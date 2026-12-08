@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nico 改良版六週段考讀書計畫（12/7 ～ 1/17）</title>
+  <title>Nico 改良版六週段考讀書計畫 v3（輕書包＋週末多科版）</title>
   <style>
     :root {
       --bg: #f5f7fb;
@@ -34,7 +34,7 @@
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 28px 18px 64px;
     }
@@ -57,12 +57,24 @@
       margin-bottom: 10px;
     }
 
+    .badge-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
     .badge {
       background: rgba(255, 255, 255, 0.22);
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
+    }
+    .badge.v3 {
+      background: #fef08a;
+      color: #713f12;
+      font-weight: 800;
     }
 
     .hero-actions {
@@ -90,7 +102,7 @@
 
     header.hero h1 {
       margin: 4px 0 8px;
-      font-size: 1.8rem;
+      font-size: 1.78rem;
     }
     header.hero p {
       margin: 0;
@@ -111,9 +123,7 @@
       gap: 18px;
       flex-wrap: wrap;
     }
-    .progress-info {
-      min-width: 220px;
-    }
+    .progress-info { min-width: 220px; }
     .progress-info strong { font-size: 1rem; color: var(--primary); }
     .progress-bar-wrap {
       flex: 1;
@@ -159,7 +169,7 @@
 
     .card h2 {
       margin: 0 0 12px;
-      font-size: 1.15rem;
+      font-size: 1.13rem;
       color: #0f172a;
       display: flex;
       align-items: center;
@@ -200,6 +210,55 @@
     .p-buf  { background: var(--buf);  color: var(--buf-t); }
     .p-evt  { background: var(--event); color: var(--event-t); }
 
+    /* Vocab Daily Line */
+    .vocab-line {
+      margin-top: 5px;
+      padding: 4px 8px;
+      background: #f5f3ff;
+      border-left: 3px solid #7c3aed;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      color: #4c1d95;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .vocab-link {
+      color: #6d28d9;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 0.8rem;
+      background: #ede9fe;
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1px solid #ddd6fe;
+    }
+    .vocab-link:hover {
+      background: #7c3aed;
+      color: #fff;
+    }
+
+    /* Bag Tag */
+    .bag-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      background: #ecfeff;
+      color: #155e75;
+      border: 1px solid #a5f3fc;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .bag-tag.multi {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
     /* Week Section */
     .week-card {
       background: var(--card);
@@ -222,11 +281,11 @@
     }
     .week-header h3 {
       margin: 0;
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       color: #0f172a;
     }
     .week-goal {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       color: var(--primary);
       background: var(--primary-light);
@@ -285,17 +344,19 @@
       white-space: nowrap;
       font-weight: 700;
       color: var(--primary);
-      width: 64px;
+      width: 60px;
       text-align: center !important;
+    }
+    .bag-cell {
+      width: 138px;
+      font-size: 0.82rem;
     }
     .note-cell {
       color: #475569;
-      font-size: 0.85rem;
-      width: 195px;
+      font-size: 0.84rem;
+      width: 175px;
     }
-    .task-line {
-      margin: 2px 0;
-    }
+    .task-line { margin: 2px 0; }
 
     .rhythm-table {
       width: 100%;
@@ -328,20 +389,24 @@
   <div class="container">
     <header class="hero">
       <div class="hero-top">
-        <span class="badge">高 203 段考衝刺計畫（改良版）</span>
+        <div class="badge-group">
+          <span class="badge">高 203 段考衝刺計畫</span>
+          <span class="badge v3">🎒 v3 平日輕書包＋週末多科＋假期升級版</span>
+        </div>
         <div class="hero-actions">
-          <a class="btn btn-white" href="./讀書計畫健檢與建議.html">📋 查看健檢與建議</a>
+          <a class="btn btn-white" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">🔤 英7-9單字15分系統</a>
+          <a class="btn btn-white" href="./讀書計畫健檢與建議.html">📋 健檢與建議</a>
           <button class="btn btn-ghost" onclick="window.print()">🖨️ 列印計畫表</button>
         </div>
       </div>
-      <h1>Nico 改良版六週讀書計畫（12/7 ～ 1/17）</h1>
-      <p>採「雙科交錯 1.5h＋1.5h」、「單字每日滾動」、「每兩週間隔回顧」與「每週空白緩衝」，1/10 即可 100% 完成一刷，留足整整 7 天全科二刷！</p>
+      <h1>Nico 改良版六週讀書計畫 v3（12/7 ～ 1/17）</h1>
+      <p><strong>平日（一、四）只帶 1 本書</strong>、<strong>週五帶 3 本回家</strong>讓週末多科推進；納入 <strong>12/12 成發照常 7h</strong>、<strong>12/25 與 1/1 國定假日</strong>，大幅提前於 <strong>1/8（五）100% 完成一刷</strong>，考前留足整整 <strong>9 天全科二刷＋弱科三刷</strong>！</p>
     </header>
 
     <!-- Interactive Progress Bar -->
     <div class="progress-card">
       <div class="progress-info">
-        <div><strong>執行進度追蹤</strong>（可勾選每日完成，自動儲存在本機瀏覽器）</div>
+        <div><strong>執行進度追蹤</strong>（勾選每日完成，自動儲存於本機瀏覽器）</div>
         <div style="font-size: 0.85rem; color: var(--muted);" id="progress-text">已完成 0 / 42 天（0%）</div>
       </div>
       <div class="progress-bar-wrap">
@@ -353,40 +418,41 @@
     <!-- Principles & Rhythm -->
     <div class="grid-2">
       <div class="card">
-        <h2>📌 每日固定零碎微習慣（不佔主科時段）</h2>
+        <h2>🎒 輕書包帶書規則＆每日微習慣（總實讀 141h）</h2>
         <ul>
-          <li><strong>英文單字（英7～9）</strong>：每日 <strong>15～20 分鐘</strong> 滾動背誦與抽測（通勤、早餐後或開書前），不再一週一次硬背 1 小時。</li>
-          <li><strong>《讀心閱情》5、6</strong>：每日 <strong>1 回（約 15 分鐘）</strong>，建議睡前或寫主科前暖身完成。</li>
-          <li><strong>🎹 練鋼琴</strong>：每週 3 次 × 30 分鐘（原則排在週一、四、六，讀書時間外）。</li>
-          <li><strong>平日保底原則</strong>：週一、四、五若學校作業多，<strong>保底完成 2h</strong> 不熬夜，剩餘 1h 移至週日緩衝或 1/1 元旦補齊。</li>
+          <li><strong>週一、週四（1 本書）</strong>：只帶當天那 1 本主科書，採「同書三段切換」不恍神；平日作業多時<strong>保底完成前 2h</strong> 不熬夜。</li>
+          <li><strong>週五／放假前（可帶 3 本書）</strong>：一次帶齊週末 2～3 科用書，週六、週日即可在家輕鬆多科交錯！</li>
+          <li><strong>12/12 成發＆兩天國定假日</strong>：12/12（六）照常排 7h（錯開演出分段讀）；<strong>12/25（五）放假排 5h</strong>、<strong>1/1（五）元旦排 4h</strong>（中場結算緩衝，仍留足休息）。</li>
+          <li><strong>英文單字（英7～9）</strong>：每日 <strong>15 分鐘</strong>直接使用 <a href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener" style="color:#6d28d9; font-weight:700;">《英7-9單字15分鐘背誦與複習系統》</a>（42 天進度已直接排入每日任務）。</li>
+          <li><strong>《讀心閱情》5、6＋練琴</strong>：《讀心》每日 1 回（放家裡）；🎹 練琴每週 3 次 × 30 分鐘（讀書時間外）。</li>
         </ul>
       </div>
 
       <div class="card">
-        <h2>⏱️ 雙科交錯與休息節奏模板</h2>
+        <h2>⏱️ 同書三段切換與休息節奏模板</h2>
         <table class="rhythm-table">
           <thead>
             <tr>
               <th>日型（實讀）</th>
-              <th>建議分段（文理交錯＋休息）</th>
+              <th>建議分段（防疲勞＋高吸收）</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>平日 3h</strong><br><span style="color:#64748b;font-size:0.8rem;">一、四、五</span></td>
-              <td>科目 A 45分→休10分→科目 A 45分→<strong>大休15分</strong>→科目 B 45分→休10分→科目 B 45分（共約 3.6h）</td>
+              <td><strong>第 1h（輸入）</strong>看課文/重點 → 休 15m → <strong>第 2h（輸出）</strong>寫講義/習作題 → 休 15m → <strong>第 3h（檢核）</strong>對答案＋紅點錯題遮詳解重做（共 3.5h）</td>
             </tr>
             <tr>
               <td><strong>忙碌日 1h</strong><br><span style="color:#64748b;font-size:0.8rem;">二、三</span></td>
-              <td>讀 30 分 → 休 10 分 → 讀 30 分（共 70 分）</td>
+              <td>讀 30 分 → 休 10 分 → 讀 30 分（共 70 分；免帶厚重主科書）</td>
             </tr>
             <tr>
-              <td><strong>週六 7h</strong></td>
-              <td>上午 3h → 午休 1.5h → 下午 2.5h → 晚餐 1.5h → 晚上 1.5h（每 50～60 分休 15 分）</td>
+              <td><strong>假日／週六 7h</strong></td>
+              <td>上午 3h → 午休 1.5h → 下午 2.5h → 晚餐 1.5h → 晚上 1.5h（週末多科交錯，每 60 分休 15 分）</td>
             </tr>
             <tr>
               <td><strong>週日 5h</strong><br><span style="color:#64748b;font-size:0.8rem;">補英文</span></td>
-              <td>錯開補習時段，拆為 <strong>3h 區塊 ＋ 2h 區塊</strong>；英文作業拆成週六 1.5h ＋ 週日 1.5h 避免週日疲勞</td>
+              <td>錯開補習時段，拆為 <strong>3h 區塊 ＋ 2h 區塊</strong>；W1～W5 補習班英文拆成週六 1.5h ＋ 週日 1.5h 減壓</td>
             </tr>
           </tbody>
         </table>
@@ -399,30 +465,32 @@
       <span class="pill p-chi">國文</span>
       <span class="pill p-eng">英文</span>
       <span class="pill p-soc">社會（地/歷/公）</span>
-      <span class="pill p-cram">補習班作業</span>
-      <span class="pill p-rev">間隔回顧／二刷</span>
+      <span class="pill p-cram">補習班作業（在家）</span>
+      <span class="pill p-rev">間隔回顧／二刷三刷</span>
       <span class="pill p-buf">空白緩衝／訂正</span>
-      <span class="pill p-evt">特殊活動／假日</span>
+      <span class="pill p-evt">國定假日／里程碑</span>
     </div>
 
     <!-- WEEK 1 -->
     <section class="week-card">
       <div class="week-header">
-        <h3>第一週（12/7 ～ 12/13）：鋼琴成發週，穩住開局節奏</h3>
-        <span class="week-goal">本週實讀 16h ｜ 完成：數8講義、英7、國9、補數＆補英</span>
+        <h3>第一週（12/7 ～ 12/13）：滿血開局（12/12 成發照常 7h）</h3>
+        <span class="week-goal">本週實讀 23h ｜ 完成：數8講義、數8習、英7、地6、國9</span>
       </div>
       <div class="table-wrap">
         <table class="plan">
           <thead>
-            <tr><th class="check-cell">完成</th><th>日期</th><th>實讀</th><th>安排進度（雙科交錯＋錯題訂正）</th><th>課外／備註</th></tr>
+            <tr><th class="check-cell">完成</th><th>日期</th><th>實讀</th><th>🎒 今日攜帶</th><th>安排進度（主科進度＋每日 15 分單字）</th><th>課外／備註</th></tr>
           </thead>
           <tbody>
             <tr data-day="1207">
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/7（一）</td>
               <td class="hours-cell">3h</td>
+              <td class="bag-cell"><span class="bag-tag">🎒 數8講義</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-math">數學</span> 數8 講義 3h（依 Nico 原定開局計畫）</div>
+                <div class="task-line"><span class="pill p-math">數學</span> 數8 講義 3h（依 Nico 原定計畫）</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英7 新字 Day 1（核心 1～6）</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">🎹 練琴 30 分｜英7單字啟動</td>
             </tr>
@@ -430,17 +498,21 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/8（二）</td>
               <td class="hours-cell">1h</td>
+              <td class="bag-cell"><span class="bag-tag">🎒 英7講義</span></td>
               <td class="task-cell">
                 <div class="task-line"><span class="pill p-eng">英文</span> 英7 文法 0.5h ＋ 英7 翻譯 0.5h</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英7 新字 Day 2（核心 7～12）</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
-              <td class="note-cell">上鋼琴課｜英7單字 15m</td>
+              <td class="note-cell">上鋼琴課</td>
             </tr>
             <tr data-day="1209">
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/9（三）</td>
               <td class="hours-cell">1h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 家中舊書</span></td>
               <td class="task-cell">
                 <div class="task-line"><span class="pill p-buf">訂正</span> 數8 講義錯題初訂 0.5h ＋ <span class="pill p-eng">英文</span> 英7 課文 10m ＋ 英7 單字小測 20m</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英7 新字 Day 3（核心 13～18）</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">補數學</td>
             </tr>
@@ -448,8 +520,10 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/10（四）</td>
               <td class="hours-cell">3h</td>
+              <td class="bag-cell"><span class="bag-tag">🎒 地理講義</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-cram">補習</span> 補習班數學 3h（因應週六鋼琴成發提前完成）</div>
+                <div class="task-line"><span class="pill p-soc">社會</span> 地6 3h（週二已上完地理；同書三段切換）</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英7 新字 Day 4（核心 19～23＋片語 1～3）</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">🎹 練琴 30 分</td>
             </tr>
@@ -457,26 +531,34 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/11（五）</td>
               <td class="hours-cell">3h</td>
+              <td class="bag-cell"><span class="bag-tag multi">🎒 帶3本：國/數8習/考卷</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-chi">國文</span> 國9（上）1.5h（週五上完國文）＋ <span class="pill p-math">數學</span> 數8 習作（上）1.5h</div>
+                <div class="task-line"><span class="pill p-chi">國文</span> 國9 3h（週五上完國文；順手帶數8習作與考卷回家供週末用）</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英7 新字 Day 5（片語 4～7＋認識字 6個）</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
-              <td class="note-cell">🎹 練琴 30 分（成發前順手）</td>
+              <td class="note-cell">—</td>
             </tr>
-            <tr data-day="1212" class="special-row">
+            <tr data-day="1212">
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/12（六）</td>
-              <td class="hours-cell">0h</td>
+              <td class="hours-cell">7h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 週末多科</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-evt">成發</span> <strong>🎹 鋼琴成發（完全排空，安心演出與休息！）</strong></div>
+                <div class="task-line"><span class="pill p-cram">補習</span> 補習班數學 3.5h ＋ 補習班英文（上）1.5h</div>
+                <div class="task-line"><span class="pill p-math">數學</span> 數8 習作（上）1.5h ＋ <span class="pill p-buf">訂正</span> 本週考卷初訂 0.5h（<em>錯開成發時段分段完成</em>）</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：🎹 鋼琴成發休兵日</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
-              <td class="note-cell">晚上有空可先寫補數 0.5h</td>
+              <td class="note-cell">🎹 鋼琴成發（不影響讀書）</td>
             </tr>
             <tr data-day="1213">
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/13（日）</td>
               <td class="hours-cell">5h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 週末多科</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-cram">補習</span> 補習班英文 3h ＋ 補數收尾 0.5h ＋ <span class="pill p-chi">國文</span> 國9（下）1.5h</div>
+                <div class="task-line"><span class="pill p-cram">補習</span> 補習班英文（下）1.5h ＋ <span class="pill p-math">數學</span> 數8 習作（下）1.5h</div>
+                <div class="task-line"><span class="pill p-buf">訂正</span> W1 講義＆考卷錯題總訂正（數8、地6、國9、英7）1.5h ＋ <span class="pill p-buf">緩衝</span> <strong>空白緩衝 0.5h</strong></div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英7 全課總快測＆紅點收斂</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">補英文</td>
             </tr>
@@ -488,21 +570,23 @@
     <!-- WEEK 2 -->
     <section class="week-card">
       <div class="week-header">
-        <h3>第二週（12/14 ～ 12/20）：全面啟動雙科交錯與每週緩衝</h3>
-        <span class="week-goal">本週實讀 23h ｜ 完成：數8習、英8、地6、國10、國補</span>
+        <h3>第二週（12/14 ～ 12/20）：平日一本書，週末多科穩健推進</h3>
+        <span class="week-goal">本週實讀 23h ｜ 完成：數9講義、英8、公4-4、國10、國補、歷5</span>
       </div>
       <div class="table-wrap">
         <table class="plan">
           <thead>
-            <tr><th class="check-cell">完成</th><th>日期</th><th>實讀</th><th>安排進度（雙科交錯＋錯題訂正）</th><th>課外／備註</th></tr>
+            <tr><th class="check-cell">完成</th><th>日期</th><th>實讀</th><th>🎒 今日攜帶</th><th>安排進度（主科進度＋每日 15 分單字）</th><th>課外／備註</th></tr>
           </thead>
           <tbody>
             <tr data-day="1214">
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/14（一）</td>
               <td class="hours-cell">3h</td>
+              <td class="bag-cell"><span class="bag-tag">🎒 數9講義</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-math">數學</span> 數8 習作（下）1.5h ＋ <span class="pill p-buf">訂正</span> W1 講義＆學校小考錯題訂正 1.5h</div>
+                <div class="task-line"><span class="pill p-math">數學</span> 數9 講義 3h（同書三段切換：觀念→練習→紅點重算）</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英8 新字 Day 1（核心 1～6）</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">🎹 練琴 30 分｜英8單字啟動</td>
             </tr>
@@ -510,17 +594,21 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/15（二）</td>
               <td class="hours-cell">1h</td>
+              <td class="bag-cell"><span class="bag-tag">🎒 英8講義</span></td>
               <td class="task-cell">
                 <div class="task-line"><span class="pill p-eng">英文</span> 英8 文法 0.5h ＋ 英8 翻譯 0.5h</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英8 新字 Day 2（核心 7～13）</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
-              <td class="note-cell">上鋼琴課｜英8單字 15m</td>
+              <td class="note-cell">上鋼琴課</td>
             </tr>
             <tr data-day="1216">
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/16（三）</td>
               <td class="hours-cell">1h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 家中考卷</span></td>
               <td class="task-cell">
                 <div class="task-line"><span class="pill p-eng">英文</span> 英7～8 單字抽測＋英文小考錯題訂正 1h</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英8 新字 Day 3（核心 14～20）</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">補數學</td>
             </tr>
@@ -528,8 +616,10 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/17（四）</td>
               <td class="hours-cell">3h</td>
+              <td class="bag-cell"><span class="bag-tag">🎒 公民講義</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-soc">社會</span> 地6（上）1.5h（週二上完地理）＋ <span class="pill p-math">數學</span> 數9 講義（上）1.5h</div>
+                <div class="task-line"><span class="pill p-soc">社會</span> 公4-4 3h（週三已上完公民；同書三段切換）</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英8 新字 Day 4（片語 6個＋認識字 6個）</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">🎹 練琴 30 分</td>
             </tr>
@@ -537,8 +627,10 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/18（五）</td>
               <td class="hours-cell">3h</td>
+              <td class="bag-cell"><span class="bag-tag multi">🎒 帶3本：國/國補/歷</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-chi">國文</span> 國10（上）1.5h（週五上完國文）＋ <span class="pill p-soc">社會</span> 地6（下）1.5h</div>
+                <div class="task-line"><span class="pill p-chi">國文</span> 國10 3h（週五上完國文；順手帶國補、歷史回家供週末用）</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英8 全課快刷＆紅點收斂</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">—</td>
             </tr>
@@ -546,9 +638,11 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/19（六）</td>
               <td class="hours-cell">7h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 週末多科</span></td>
               <td class="task-cell">
                 <div class="task-line"><span class="pill p-cram">補習</span> 補習班數學 3.5h ＋ 補習班英文（上）1.5h</div>
-                <div class="task-line"><span class="pill p-soc">社會</span> 公4-4（上）1.5h（週三上完公民）＋ <span class="pill p-buf">訂正</span> 本週考卷錯題初訂 0.5h</div>
+                <div class="task-line"><span class="pill p-chi">國文</span> 國補 1h ＋ <span class="pill p-soc">社會</span> 歷5（上）1h（週四已上完歷史）</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英7＋英8 雙課紅點混測</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">🎹 練琴 30 分</td>
             </tr>
@@ -556,9 +650,11 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/20（日）</td>
               <td class="hours-cell">5h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 週末多科</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-cram">補習</span> 補習班英文（下）1.5h ＋ <span class="pill p-chi">國文</span> 國10（下）1.5h ＋ 國補 1h</div>
-                <div class="task-line"><span class="pill p-buf">緩衝</span> <strong>空白緩衝／W2 講義＆考卷錯題總訂正 1h</strong></div>
+                <div class="task-line"><span class="pill p-cram">補習</span> 補習班英文（下）1.5h ＋ <span class="pill p-soc">社會</span> 歷5（下）2h</div>
+                <div class="task-line"><span class="pill p-buf">訂正</span> W2 講義＆考卷錯題訂正 1h ＋ <span class="pill p-buf">緩衝</span> <strong>空白緩衝 0.5h</strong></div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英7＋英8 衍生詞＆詞性變化巡禮</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">補英文</td>
             </tr>
@@ -570,21 +666,23 @@
     <!-- WEEK 3 -->
     <section class="week-card">
       <div class="week-header">
-        <h3>第三週（12/21 ～ 12/27）：推進中段＋第一次「間隔回顧」</h3>
-        <span class="week-goal">本週實讀 23h ｜ 完成：數9講義、公4-4、英9、公5、國11＋回顧數8/國9/地6</span>
+        <h3>第三週（12/21 ～ 12/27）：12/25 行憲紀念日放假週＋第一次間隔回顧</h3>
+        <span class="week-goal">本週實讀 25h ｜ 完成：數9習、英9、公5、國11、地7＋回顧數8/地6/國9</span>
       </div>
       <div class="table-wrap">
         <table class="plan">
           <thead>
-            <tr><th class="check-cell">完成</th><th>日期</th><th>實讀</th><th>安排進度（雙科交錯＋間隔回顧）</th><th>課外／備註</th></tr>
+            <tr><th class="check-cell">完成</th><th>日期</th><th>實讀</th><th>🎒 今日攜帶</th><th>安排進度（主科進度＋每日 15 分單字）</th><th>課外／備註</th></tr>
           </thead>
           <tbody>
             <tr data-day="1221">
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/21（一）</td>
               <td class="hours-cell">3h</td>
+              <td class="bag-cell"><span class="bag-tag">🎒 數9習作</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-math">數學</span> 數9 講義（下）1.5h ＋ <span class="pill p-soc">社會</span> 公4-4（下）1.5h</div>
+                <div class="task-line"><span class="pill p-math">數學</span> 數9 習作 3h（寫題→對答案→紅點重算）</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英9 新字 Day 1（核心 1～6）</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">🎹 練琴 30 分｜英9單字啟動</td>
             </tr>
@@ -592,17 +690,21 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/22（二）</td>
               <td class="hours-cell">1h</td>
+              <td class="bag-cell"><span class="bag-tag">🎒 英9講義</span></td>
               <td class="task-cell">
                 <div class="task-line"><span class="pill p-eng">英文</span> 英9 文法 0.5h ＋ 英9 翻譯 0.5h</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英9 新字 Day 2（核心 7～12）</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
-              <td class="note-cell">上鋼琴課｜英9單字 15m</td>
+              <td class="note-cell">上鋼琴課</td>
             </tr>
             <tr data-day="1223">
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/23（三）</td>
               <td class="hours-cell">1h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 家中舊書</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-eng">英文</span> 英9 課文 10m ＋ <span class="pill p-rev">間隔回顧</span> <strong>數8 講義/習作紅點錯題快刷 50m</strong>（防止遺忘）</div>
+                <div class="task-line"><span class="pill p-eng">英文</span> 英9 課文 10m ＋ <span class="pill p-rev">間隔回顧</span> <strong>數8 講義/習作紅點錯題快刷 50m</strong>（免背書）</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英9 新字 Day 3（核心 13～18）</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">補數學</td>
             </tr>
@@ -610,27 +712,33 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/24（四）</td>
               <td class="hours-cell">3h</td>
+              <td class="bag-cell"><span class="bag-tag multi">🎒 帶3本：公/國/地</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-soc">社會</span> 公5（上）1.5h（週三上完公民）＋ <span class="pill p-math">數學</span> 數9 習作（上）1.5h</div>
+                <div class="task-line"><span class="pill p-soc">社會</span> 公5 3h（週三已上完公民；因明天放假，週四帶齊 3 本回家）</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英9 新字 Day 4（核心 19～24）</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">🎹 練琴 30 分</td>
             </tr>
-            <tr data-day="1225">
+            <tr data-day="1225" class="special-row">
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/25（五）</td>
-              <td class="hours-cell">3h</td>
+              <td class="hours-cell">5h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 假日多科</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-chi">國文</span> 國11（上）1.5h（週五上完國文）＋ <span class="pill p-soc">社會</span> 公5（下）1.5h</div>
+                <div class="task-line"><span class="pill p-evt">國定假日</span> <span class="pill p-chi">國文</span> 國11 3h ＋ <span class="pill p-rev">間隔回顧</span> <strong>地6＋國9 紅點錯題快刷 1.5h</strong> ＋ <span class="pill p-buf">緩衝</span> <strong>空白緩衝 0.5h</strong></div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英9 新字 Day 5（片語 5個＋認識字 10個）</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
-              <td class="note-cell">—</td>
+              <td class="note-cell">🎄 行憲紀念日放假（留足休息）</td>
             </tr>
             <tr data-day="1226">
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/26（六）</td>
               <td class="hours-cell">7h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 週末多科</span></td>
               <td class="task-cell">
                 <div class="task-line"><span class="pill p-cram">補習</span> 補習班數學 3.5h ＋ 補習班英文（上）1.5h</div>
-                <div class="task-line"><span class="pill p-soc">社會</span> 歷5（上）1.5h（週四上完歷史）＋ <span class="pill p-buf">訂正</span> 本週考卷錯題初訂 0.5h</div>
+                <div class="task-line"><span class="pill p-soc">社會</span> 地7（上）1.5h（週二已上完地理）＋ <span class="pill p-buf">訂正</span> 本週考卷初訂 0.5h</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英9 全課快刷＆紅點收斂</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">🎹 練琴 30 分</td>
             </tr>
@@ -638,9 +746,11 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/27（日）</td>
               <td class="hours-cell">5h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 週末多科</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-cram">補習</span> 補習班英文（下）1.5h ＋ <span class="pill p-chi">國文</span> 國11（下）1.5h</div>
-                <div class="task-line"><span class="pill p-rev">間隔回顧</span> <strong>國9＋地6 紅點錯題快刷 1h</strong> ＋ <span class="pill p-buf">緩衝</span> <strong>空白緩衝／W3 訂正 1h</strong></div>
+                <div class="task-line"><span class="pill p-cram">補習</span> 補習班英文（下）1.5h ＋ <span class="pill p-soc">社會</span> 地7（下）1.5h</div>
+                <div class="task-line"><span class="pill p-buf">訂正</span> W3 講義＆考卷錯題訂正 1.5h ＋ <span class="pill p-buf">緩衝</span> <strong>空白緩衝 0.5h</strong></div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英7～9 三課紅點總整理</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">補英文</td>
             </tr>
@@ -652,21 +762,23 @@
     <!-- WEEK 4 -->
     <section class="week-card">
       <div class="week-header">
-        <h3>第四週（12/28 ～ 1/3）：元旦中場結算緩衝週＋攻克後段新課</h3>
-        <span class="week-goal">本週實讀 23h ｜ 完成：數9習、歷5、地7、數10講義、歷6</span>
+        <h3>第四週（12/28 ～ 1/3）：1/1 元旦放假結算週＋英文全範圍一刷達標</h3>
+        <span class="week-goal">本週實讀 24h ｜ 完成：數10講義、數10習、歷6、英文法總＋回顧公/國10/數9</span>
       </div>
       <div class="table-wrap">
         <table class="plan">
           <thead>
-            <tr><th class="check-cell">完成</th><th>日期</th><th>實讀</th><th>安排進度（雙科交錯＋元旦緩衝）</th><th>課外／備註</th></tr>
+            <tr><th class="check-cell">完成</th><th>日期</th><th>實讀</th><th>🎒 今日攜帶</th><th>安排進度（主科進度＋每日 15 分單字）</th><th>課外／備註</th></tr>
           </thead>
           <tbody>
             <tr data-day="1228">
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/28（一）</td>
               <td class="hours-cell">3h</td>
+              <td class="bag-cell"><span class="bag-tag">🎒 數10講義</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-math">數學</span> 數9 習作（下）1.5h ＋ <span class="pill p-soc">社會</span> 歷5（下）1.5h</div>
+                <div class="task-line"><span class="pill p-math">數學</span> 數10 講義 3h（同書三段切換）</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英7～9 總抽測前預熱（紅點快刷）</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">🎹 練琴 30 分</td>
             </tr>
@@ -674,8 +786,10 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/29（二）</td>
               <td class="hours-cell">1h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 家中考卷</span></td>
               <td class="task-cell">
                 <div class="task-line"><span class="pill p-eng">英文</span> 英7～9 單字總抽測＋英文考卷錯題訂正 1h</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：⭐ 英7～9 單字總抽測日</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">上鋼琴課</td>
             </tr>
@@ -683,8 +797,10 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/30（三）</td>
               <td class="hours-cell">1h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 家中舊書</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-rev">間隔回顧</span> <strong>公4-4／公5／國10 紅點錯題快刷 1h</strong></div>
+                <div class="task-line"><span class="pill p-rev">間隔回顧</span> <strong>公4-4／公5／國10 紅點錯題快刷 1h</strong>（免背書）</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：三課輪轉 Day 1：英7 紅點＋片語精熟</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">補數學</td>
             </tr>
@@ -692,27 +808,33 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">12/31（四）</td>
               <td class="hours-cell">3h</td>
+              <td class="bag-cell"><span class="bag-tag multi">🎒 帶3本：數10習/歷/英法</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-soc">社會</span> 地7（上）1.5h（週二上完地理）＋ <span class="pill p-math">數學</span> 數10 講義（上）1.5h</div>
+                <div class="task-line"><span class="pill p-math">數學</span> 數10 習作 3h（因明天元旦放假，週四帶齊 3 本回家）</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：三課輪轉 Day 2：英8 紅點＋片語精熟</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">🎹 練琴 30 分</td>
             </tr>
             <tr data-day="0101" class="special-row">
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">1/1（五）</td>
-              <td class="hours-cell">3h</td>
+              <td class="hours-cell">4h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 元旦緩衝</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-evt">元旦緩衝</span> <strong>【中場結算日】</strong>先補齊 W1～W4 任何落後進度；若無落後，完成 <span class="pill p-soc">社會</span> 地7（下）1.5h ＋ <span class="pill p-math">數學</span> 數10 講義（下）1.5h，其餘時間充分休息！</div>
+                <div class="task-line"><span class="pill p-evt">元旦緩衝</span> <strong>【中場結算日】</strong>先補齊 W1～W4 任何落後；若無落後，完成 <span class="pill p-soc">社會</span> 歷6 3h（週四已上完歷史）＋ <span class="pill p-rev">間隔回顧</span> <strong>數9 紅點快刷 1h</strong>！</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：🎉 元旦中場結算日（輕量 5 分鐘）</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
-              <td class="note-cell">元旦國定假日（高彈性）</td>
+              <td class="note-cell">🎉 元旦國定假日（充分休息）</td>
             </tr>
             <tr data-day="0102">
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">1/2（六）</td>
               <td class="hours-cell">7h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 週末多科</span></td>
               <td class="task-cell">
                 <div class="task-line"><span class="pill p-cram">補習</span> 補習班數學 3.5h ＋ 補習班英文（上）1.5h</div>
-                <div class="task-line"><span class="pill p-soc">社會</span> 歷6（上）1.5h（週四上完歷史）＋ <span class="pill p-buf">訂正</span> 本週考卷錯題初訂 0.5h</div>
+                <div class="task-line"><span class="pill p-eng">英文</span> 英文法總複習（上）1.5h ＋ <span class="pill p-buf">訂正</span> 本週考卷初訂 0.5h</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：三課輪轉 Day 3：英9 紅點＋片語精熟</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">🎹 練琴 30 分</td>
             </tr>
@@ -720,9 +842,11 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">1/3（日）</td>
               <td class="hours-cell">5h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 週末多科</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-cram">補習</span> 補習班英文（下）1.5h ＋ <span class="pill p-soc">社會</span> 歷6（下）1.5h ＋ <span class="pill p-math">數學</span> 數10 習作（上）1.5h</div>
-                <div class="task-line"><span class="pill p-buf">緩衝</span> <strong>空白緩衝／W4 訂正 0.5h</strong></div>
+                <div class="task-line"><span class="pill p-cram">補習</span> 補習班英文（下）1.5h ＋ <span class="pill p-eng">英文</span> 英文法總複習（下）1.5h（英文一刷 100% 完成！）</div>
+                <div class="task-line"><span class="pill p-buf">訂正</span> W4 講義＆考卷錯題訂正 1.5h ＋ <span class="pill p-buf">緩衝</span> <strong>空白緩衝 0.5h</strong></div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英7～9 全片語（18 個）總快測</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">補英文</td>
             </tr>
@@ -734,21 +858,23 @@
     <!-- WEEK 5 -->
     <section class="week-card">
       <div class="week-header">
-        <h3>第五週（1/4 ～ 1/10）：提前一週完成全範圍 100% 一刷！</h3>
-        <span class="week-goal">本週實讀 23h ｜ 完成：數10習、公6、國12、數8-10習、英文法總</span>
+        <h3>第五週（1/4 ～ 1/10）：1/8（五）提前 10 天完成一刷，週末開跑全科二刷！</h3>
+        <span class="week-goal">本週實讀 23h ｜ 完成：數8-10習、公6、國12 → 1/9 啟動二刷！</span>
       </div>
       <div class="table-wrap">
         <table class="plan">
           <thead>
-            <tr><th class="check-cell">完成</th><th>日期</th><th>實讀</th><th>安排進度（一刷收尾＋間隔回顧）</th><th>課外／備註</th></tr>
+            <tr><th class="check-cell">完成</th><th>日期</th><th>實讀</th><th>🎒 今日攜帶</th><th>安排進度（一刷收尾 → 週末提前開跑二刷）</th><th>課外／備註</th></tr>
           </thead>
           <tbody>
             <tr data-day="0104">
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">1/4（一）</td>
               <td class="hours-cell">3h</td>
+              <td class="bag-cell"><span class="bag-tag">🎒 數8-10習</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-math">數學</span> 數10 習作（下）1.5h ＋ <span class="pill p-eng">英文</span> 英文法總複習（上）1.5h</div>
+                <div class="task-line"><span class="pill p-math">數學</span> 數8-10 習 3h（數學全範圍一刷 100% 完成！）</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英7 衍生詞＆例句語境特訓</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">🎹 練琴 30 分</td>
             </tr>
@@ -756,8 +882,10 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">1/5（二）</td>
               <td class="hours-cell">1h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 家中舊書</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-rev">間隔回顧</span> <strong>數9 講義/習作紅點錯題快刷 1h</strong></div>
+                <div class="task-line"><span class="pill p-rev">間隔回顧</span> <strong>歷5＋地7 紅點錯題快刷 1h</strong>（免背書）</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英8 衍生詞＆例句語境特訓</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">上鋼琴課</td>
             </tr>
@@ -765,8 +893,10 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">1/6（三）</td>
               <td class="hours-cell">1h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 家中舊書</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-rev">間隔回顧</span> <strong>國11＋歷5 紅點錯題快刷 1h</strong></div>
+                <div class="task-line"><span class="pill p-rev">間隔回顧</span> <strong>國11＋英文法總 紅點錯題快刷 1h</strong>（免背書）</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英9 衍生詞＆例句語境特訓</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">補數學</td>
             </tr>
@@ -774,37 +904,45 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">1/7（四）</td>
               <td class="hours-cell">3h</td>
+              <td class="bag-cell"><span class="bag-tag">🎒 公民講義</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-soc">社會</span> 公6（上）1.5h（週三上完公民）＋ <span class="pill p-math">數學</span> 數8-10 習（上）1.5h</div>
+                <div class="task-line"><span class="pill p-soc">社會</span> 公6 3h（週三已上完公民；社會三科一刷 100% 完成！）</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英7～9 紅點字（🔴）全面消滅戰</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">🎹 練琴 30 分</td>
             </tr>
-            <tr data-day="0108">
+            <tr data-day="0108" class="special-row">
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">1/8（五）</td>
               <td class="hours-cell">3h</td>
+              <td class="bag-cell"><span class="bag-tag multi">🎒 帶3本：國/地/公</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-chi">國文</span> 國12（上）1.5h（週五上完國文）＋ <span class="pill p-soc">社會</span> 公6（下）1.5h</div>
+                <div class="task-line"><span class="pill p-chi">國文</span> 國12 3h（週五上完國文；<strong>🎉 全範圍一刷 100% 達標！</strong> 順手帶地理、公民回家供週末二刷）</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英7～9 核心字「看中拼英」隨機 15 題</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
-              <td class="note-cell">—</td>
+              <td class="note-cell">🏆 提前 10 天一刷達標</td>
             </tr>
             <tr data-day="0109">
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">1/9（六）</td>
               <td class="hours-cell">7h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 週末二刷</span></td>
               <td class="task-cell">
                 <div class="task-line"><span class="pill p-cram">補習</span> 補習班數學 3.5h ＋ 補習班英文（上）1.5h</div>
-                <div class="task-line"><span class="pill p-math">數學</span> 數8-10 習（下）1.5h ＋ <span class="pill p-buf">訂正</span> W5 錯題初訂 0.5h</div>
+                <div class="task-line"><span class="pill p-buf">訂正</span> W5（公6/國12/數8-10習）錯題訂正 1h ＋ <span class="pill p-rev">二刷</span> <span class="pill p-math">數學</span> 數8～9 紅點錯題重算 1h</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英7～9 認識字（22 個）2 秒認意快刷</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">🎹 練琴 30 分</td>
             </tr>
-            <tr data-day="0110" class="special-row">
+            <tr data-day="0110">
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">1/10（日）</td>
               <td class="hours-cell">5h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 週末二刷</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-cram">補習</span> 補習班英文（下）1.5h ＋ <span class="pill p-chi">國文</span> 國12（下）1.5h ＋ <span class="pill p-eng">英文</span> 英文法總（下）1.5h</div>
-                <div class="task-line"><span class="pill p-buf">達標</span> <strong>🎉 全範圍一刷 100% 完成！</strong> ＋ W5 錯題總訂正 0.5h</div>
+                <div class="task-line"><span class="pill p-cram">補習</span> 補習班英文（下）1.5h ＋ <span class="pill p-rev">二刷</span> <span class="pill p-soc">地理</span> 地6～7 圖表＆紅點錯題 1.5h</div>
+                <div class="task-line"><span class="pill p-rev">二刷</span> <span class="pill p-soc">公民</span> 公4-4/5/6 紅點錯題重做 1.5h ＋ <span class="pill p-buf">緩衝</span> <strong>空白緩衝 0.5h</strong></div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：🎉 一刷達標！紅點清單清零檢核</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">補英文</td>
             </tr>
@@ -816,21 +954,23 @@
     <!-- WEEK 6 -->
     <section class="week-card">
       <div class="week-header">
-        <h3>第六週（1/11 ～ 1/17）：考前完整 7 天全科二刷＆分天衝刺</h3>
-        <span class="week-goal">本週實讀 23h ｜ 社會二刷擴充至 5.5h，遮詳解重寫紅點題！</span>
+        <h3>第六週（1/11 ～ 1/17）：考前黃金衝刺週（全科二刷＋弱科三刷）</h3>
+        <span class="week-goal">本週實讀 23h ｜ 社會二刷/三刷總計達 7h，遮詳解重寫紅點題！</span>
       </div>
       <div class="table-wrap">
         <table class="plan">
           <thead>
-            <tr><th class="check-cell">完成</th><th>日期</th><th>實讀</th><th>安排進度（全科二刷＋考前定型）</th><th>課外／備註</th></tr>
+            <tr><th class="check-cell">完成</th><th>日期</th><th>實讀</th><th>🎒 今日攜帶</th><th>安排進度（全科二刷＋考前定型衝刺）</th><th>課外／備註</th></tr>
           </thead>
           <tbody>
             <tr data-day="0111">
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">1/11（一）</td>
               <td class="hours-cell">3h</td>
+              <td class="bag-cell"><span class="bag-tag">🎒 數學一本</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-rev">二刷</span> <span class="pill p-math">數學</span> 數8～10 講義＆習作錯題遮詳解重算 2h ＋ <span class="pill p-soc">公民</span> 公4-4/5/6 錯題重做 1h</div>
+                <div class="task-line"><span class="pill p-rev">二刷</span> <span class="pill p-math">數學</span> 數10 講義/習作＋數8-10習＋學校數學考卷紅點錯題遮詳解重算 3h</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：考前二刷：拼寫弱點快篩（看中默寫）</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">🎹 練琴 30 分</td>
             </tr>
@@ -838,8 +978,10 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">1/12（二）</td>
               <td class="hours-cell">1h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 家中單字/卷</span></td>
               <td class="task-cell">
                 <div class="task-line"><span class="pill p-rev">二刷</span> <span class="pill p-eng">英文</span> 英7～9 易錯單字＋翻譯易錯句遮住默寫 1h</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：⭐ 英7～9 易錯單字默寫總攻</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">上鋼琴課</td>
             </tr>
@@ -847,8 +989,10 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">1/13（三）</td>
               <td class="hours-cell">1h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 家中歷史卷</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-rev">二刷</span> <span class="pill p-soc">歷史</span> 歷5～6 時間軸與考卷錯題重做 1h</div>
+                <div class="task-line"><span class="pill p-rev">二刷</span> <span class="pill p-soc">歷史</span> 歷5～6 時間軸與考卷紅點錯題重做 1h</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：頑固雙紅點（🔴🔴）專攻 — 英7</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">補數學</td>
             </tr>
@@ -856,8 +1000,10 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">1/14（四）</td>
               <td class="hours-cell">3h</td>
+              <td class="bag-cell"><span class="bag-tag">🎒 國文一本</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-rev">二刷</span> <span class="pill p-chi">國文</span> 國9～12＋國補＋讀心5～6 錯題重做 1.5h ＋ <span class="pill p-soc">地理</span> 地6～7 圖表與錯題重做 1.5h</div>
+                <div class="task-line"><span class="pill p-rev">二刷</span> <span class="pill p-chi">國文</span> 國9～12＋國補＋讀心5～6 紅點錯題重做＋形音義／修辭總掃描 3h</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：頑固雙紅點（🔴🔴）專攻 — 英8</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">🎹 練琴 30 分</td>
             </tr>
@@ -865,18 +1011,22 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">1/15（五）</td>
               <td class="hours-cell">3h</td>
+              <td class="bag-cell"><span class="bag-tag multi">🎒 帶3本：英/歷/衝刺</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-rev">二刷</span> <span class="pill p-eng">英文</span> 文法總複習＆學校英文考卷錯題 1.5h ＋ <span class="pill p-math">數學</span> 學校數學考卷高頻錯題重算 1.5h</div>
+                <div class="task-line"><span class="pill p-rev">二刷</span> <span class="pill p-eng">英文</span> 英文法總＆學校英文考卷錯題 2h ＋ <span class="pill p-soc">歷史</span> 歷5～6 易錯觀念收尾 1h</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：頑固雙紅點（🔴🔴）專攻 — 英9</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
-              <td class="note-cell">—</td>
+              <td class="note-cell">週五帶齊週末衝刺用書</td>
             </tr>
             <tr data-day="0116">
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">1/16（六）</td>
               <td class="hours-cell">7h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 考前衝刺</span></td>
               <td class="task-cell">
-                <div class="task-line"><span class="pill p-cram">補習</span> 補習班數學 3.5h（<em>*若考前停發作業，改為數學＋弱科三刷</em>）</div>
-                <div class="task-line"><span class="pill p-rev">二刷總檢</span> <span class="pill p-soc">社會三科</span> 高頻易錯觀念＆考卷重做 2h ＋ <span class="pill p-chi">國文</span> 形音義/修辭與錯題掃描 1.5h</div>
+                <div class="task-line"><span class="pill p-cram">補習</span> 補習班數學 3.5h（<em>*若考前停發作業，改為數學三刷</em>）</div>
+                <div class="task-line"><span class="pill p-rev">三刷總檢</span> <span class="pill p-soc">社會三科</span> 地/歷/公頑固紅點題總複習 2h ＋ <span class="pill p-chi">國文</span> 高頻易錯形音義/古文重點 1.5h</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：英7～9 終極紅點＋片語總掃描</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">🎹 練琴 30 分</td>
             </tr>
@@ -884,9 +1034,11 @@
               <td class="check-cell"><input type="checkbox" class="day-check" /></td>
               <td class="date-cell">1/17（日）</td>
               <td class="hours-cell">5h</td>
+              <td class="bag-cell"><span class="bag-tag">🏠 考前收心</span></td>
               <td class="task-cell">
                 <div class="task-line"><span class="pill p-cram">補習</span> 補習班英文 3h（<em>*若考前停發作業，改為 1/18 考科全真衝刺</em>）</div>
                 <div class="task-line"><span class="pill p-evt">考前衝刺</span> <strong>專攻 1/18（週一）第一天考科</strong>紅點錯題與筆記最後瀏覽 2h（<em>1/19 考科留待 1/18 考完下午再衝</em>）</div>
+                <div class="vocab-line"><span>🔤 <strong>15分單字系統</strong>：🌙 考前最後瀏覽（10 分鐘定心）</span><a class="vocab-link" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">開始背誦 ↗</a></div>
               </td>
               <td class="note-cell">補英文｜<strong>22:30 前就寢養神</strong></td>
             </tr>
@@ -896,12 +1048,12 @@
     </section>
 
     <footer>
-      Nico 改良版段考讀書計畫 ｜ 搭配文件：<a href="./讀書計畫健檢與建議.html" style="color: #0f766e; text-decoration: none; font-weight: 600;">讀書計畫健檢與建議.html</a>
+      Nico 改良版段考讀書計畫 v3（平日輕書包＋週末多科＋假期升級版，2026/12/08 更新） ｜ 搭配：<a href="./讀書計畫健檢與建議.html" style="color: #0f766e; text-decoration: none; font-weight: 600;">讀書計畫健檢與建議.html</a> ｜ <a href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener" style="color: #6d28d9; text-decoration: none; font-weight: 600;">英7-9單字15分鐘背誦與複習系統.html</a>
     </footer>
   </div>
 
   <script>
-    const STORAGE_KEY = "nico_study_plan_v2_checks";
+    const STORAGE_KEY = "nico_study_plan_v3_checks";
     const rows = document.querySelectorAll("tr[data-day]");
     const progressText = document.getElementById("progress-text");
     const progressFill = document.getElementById("progress-fill");

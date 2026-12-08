@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nico 讀書計畫健檢與優化建議</title>
+  <title>Nico 讀書計畫健檢與優化建議（v2 輕書包版）</title>
   <style>
     :root {
       --bg: #f6f8fb;
@@ -21,6 +21,8 @@
       --danger-soft: #fef2f2;
       --purple: #7c3aed;
       --purple-soft: #f5f3ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
     }
 
     * { box-sizing: border-box; }
@@ -44,7 +46,7 @@
       border-radius: 18px;
       padding: 32px 36px;
       box-shadow: 0 10px 28px rgba(37, 99, 235, 0.18);
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .hero-top {
@@ -56,6 +58,13 @@
       margin-bottom: 10px;
     }
 
+    .badge-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
     .badge {
       display: inline-block;
       padding: 4px 12px;
@@ -64,6 +73,11 @@
       font-weight: 600;
       background: rgba(255, 255, 255, 0.2);
       color: #fff;
+    }
+    .badge.v2 {
+      background: #fbbf24;
+      color: #78350f;
+      font-weight: 800;
     }
 
     .nav-btn {
@@ -87,7 +101,7 @@
 
     header.hero h1 {
       margin: 6px 0 8px;
-      font-size: 1.85rem;
+      font-size: 1.82rem;
       letter-spacing: 0.5px;
     }
     header.hero p {
@@ -96,11 +110,50 @@
       font-size: 0.98rem;
     }
 
+    /* v2 Update Banner */
+    .v2-banner {
+      background: var(--teal-soft);
+      border: 2px solid #5eead4;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+    .v2-banner h2 {
+      margin: 0 0 10px;
+      font-size: 1.18rem;
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .v2-banner p {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+    }
+    .v2-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .pillar {
+      background: #fff;
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+    }
+    .pillar strong {
+      display: block;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+
     .meta-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 14px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .meta-card {
@@ -115,7 +168,7 @@
       margin-bottom: 4px;
     }
     .meta-card .value {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 700;
       color: var(--text);
     }
@@ -131,7 +184,7 @@
 
     section.card h2 {
       margin: 0 0 16px;
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -153,7 +206,7 @@
       color: #065f46;
       border-radius: 12px;
       padding: 12px 14px;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
     }
     .pros-list strong {
       display: block;
@@ -190,7 +243,7 @@
       margin-bottom: 8px;
     }
     .issue-title {
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       font-weight: 700;
       margin: 0;
     }
@@ -203,6 +256,7 @@
     .tag.high { background: #fee2e2; color: #991b1b; }
     .tag.med { background: #fef3c7; color: #92400e; }
     .tag.low { background: #ede9fe; color: #5b21b6; }
+    .tag.adj { background: #ccfbf1; color: #115e59; }
 
     .issue-item ul {
       margin: 6px 0 0;
@@ -210,18 +264,18 @@
     }
     .issue-item li {
       margin-bottom: 5px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
     .compare-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.93rem;
+      font-size: 0.91rem;
       margin-top: 8px;
     }
     .compare-table th, .compare-table td {
       border: 1px solid var(--border);
-      padding: 12px 14px;
+      padding: 11px 12px;
       text-align: left;
       vertical-align: top;
     }
@@ -231,7 +285,8 @@
       color: #334155;
     }
     .compare-table td.old { background: #fff7f7; }
-    .compare-table td.new { background: #f0fdf4; }
+    .compare-table td.v1 { background: #f8fafc; }
+    .compare-table td.v2 { background: #f0fdf4; }
 
     .action-list {
       counter-reset: step;
@@ -299,7 +354,7 @@
     @media print {
       body { background: #fff; }
       .nav-btn { display: none; }
-      section.card, header.hero { box-shadow: none; break-inside: avoid; }
+      section.card, header.hero, .v2-banner { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
@@ -307,12 +362,35 @@
   <div class="container">
     <header class="hero">
       <div class="hero-top">
-        <span class="badge">段考讀書計畫健檢報告</span>
-        <a class="nav-btn" href="./改良版讀書計畫.html">👉 前往《改良版讀書計畫》</a>
+        <div class="badge-group">
+          <span class="badge">段考讀書計畫健檢報告</span>
+          <span class="badge v2">v2 輕書包修訂版</span>
+        </div>
+        <a class="nav-btn" href="./改良版讀書計畫.html">👉 前往《改良版讀書計畫 v2》</a>
       </div>
-      <h1>Nico 讀書計畫健檢與優化建議</h1>
-      <p>針對 Nico 使用 Gemini 網頁版制定的 6 週段考讀書計畫（12/7 ～ 1/17），從作息負荷、記憶曲線、容錯緩衝與考前衝刺等面向進行全面評估。</p>
+      <h1>Nico 讀書計畫健檢與優化建議（v2）</h1>
+      <p>結合 Nico「書包太重、平日只想帶一本書回家」的實際回饋，修正 v1 的雙科交錯做法，改採<strong>「輕書包單科＋同書三段切換」</strong>策略，兼顧通勤負擔與高效率記憶。</p>
     </header>
+
+    <!-- v2 Update Highlight -->
+    <div class="v2-banner">
+      <h2>🎒 v2 核心修訂：回應 Nico「書包重，平日只想帶一本書」的回饋</h2>
+      <p>Nico 的觀察非常實際！高中講義與習作厚重，每天多背兩三本書通勤會大幅增加阻力。<strong>「能輕鬆執行下去」永遠比「理論上最完美」更重要</strong>，因此 v2 改採以下折衷方案，同時保有輕書包與高效率：</p>
+      <div class="v2-pillars">
+        <div class="pillar">
+          <strong>1. 平日維持「一天一科、只帶一本書」</strong>
+          週一、四、五不拆雙科、不增加書包重量，改用<strong>「同書三段切換」</strong>（1h 輸入看重點 → 1h 輸出寫題目 → 1h 對答案與紅點重算）防止連讀 3 小時恍神。
+        </div>
+        <div class="pillar">
+          <strong>2. 切換大腦只搭「放家裡／零重量」項目</strong>
+          週二、三的 1h 與間隔回顧，只使用<strong>已放家裡的舊課講義、學校考卷</strong>，或幾乎零重量的英文單字本／手機 App，完全不多背書。
+        </div>
+        <div class="pillar">
+          <strong>3. 完整保留 v1 不增重的 4 大優化</strong>
+          保留<strong>平日保底 2h 彈性</strong>、<strong>單字每日 15–20 分滾動</strong>、<strong>每兩週間隔回顧</strong>、以及<strong>週日空白緩衝＋1/1 元旦結算日</strong>。
+        </div>
+      </div>
+    </div>
 
     <div class="meta-grid">
       <div class="meta-card">
@@ -324,12 +402,12 @@
         <div class="value">2027/1/18（一）～ 1/19（二）</div>
       </div>
       <div class="meta-card">
-        <div class="label">原計畫總實讀時數</div>
-        <div class="value">131 小時（已扣 12/12 成發）</div>
+        <div class="label">平日書包原則（v2）</div>
+        <div class="value" style="color: #0f766e;">一天一科，只帶 1 本主科書</div>
       </div>
       <div class="meta-card">
-        <div class="label">健檢核心結論</div>
-        <div class="value" style="color: #d97706;">架構佳，但執行風險偏高</div>
+        <div class="label">考前二刷（v2）</div>
+        <div class="value" style="color: #2563eb;">1/11 一刷達標，社會二刷增至 6h</div>
       </div>
     </div>
 
@@ -341,12 +419,12 @@
           有明確區分「一刷（64.5h）」、「補習班作業（39h）」與「錯題訂正／二刷」，沒有憑空亂排。
         </li>
         <li>
-          <strong>對齊高 203 學校課表</strong>
-          地理（週四）、公民（週四／六）、國文（週五／日）均安排在當週正課結束後才複習。
+          <strong>貼合實際書包重量（Nico 堅持的亮點）</strong>
+          平日一天一科原本就是為了只帶一本書回家，大幅降低通勤負擔與啟動阻力，v2 已完整保留。
         </li>
         <li>
-          <strong>貼心排空 12/12 鋼琴成發</strong>
-          演出當天設為 0 小時並提前拆解補習班數學，避免成發當天背負進度壓力。
+          <strong>對齊高 203 學校課表與 12/12 成發</strong>
+          地理（週四）、公民（週四／日）、國文（週五）皆在當週上完課後才複習，並排空 12/12 成發。
         </li>
         <li>
           <strong>納入休息節奏與錯題二刷</strong>
@@ -356,27 +434,27 @@
     </section>
 
     <section class="card">
-      <h2>⚠️ 原計畫的 6 大不合理與執行風險</h2>
+      <h2>⚠️ 原計畫的 6 大執行風險與 v2 解法</h2>
       <div class="issue-grid">
         <div class="issue-item">
           <div class="issue-header">
-            <h3 class="issue-title">1. 平日實際負荷嚴重超載（忽略學校日常作業與作息）</h3>
+            <h3 class="issue-title">1. 平日實際負荷偏重（忽略學校日常作業與作息）</h3>
             <span class="tag high">高風險</span>
           </div>
           <ul>
-            <li>原計畫週一、四、五排了「實讀 3 小時」，但實際佔用時間是：<strong>實讀 3h ＋ 休息 0.5h ＋ 練鋼琴 0.5h ＋《讀心閱情》0.25h ＝ 4 小時 15 分鐘</strong>。</li>
-            <li>這還<strong>完全未計入學校每天的回家作業、隔天小考背誦與通勤晚餐時間</strong>。高中生若 19:00 才坐到書桌前，照表做完會逼近半夜 12 點，長期睡眠不足反而導致上課打瞌睡、記憶力大幅下滑。</li>
+            <li>原計畫週一、四、五實讀 3h 加上休息 0.5h、練琴 0.5h、《讀心閱情》0.25h，實際耗時 <strong>4 小時 15 分</strong>，尚未計入學校日常作業與小考預習。</li>
+            <li><strong>v2 解法</strong>：設定<strong>「平日保底 2h、目標 3h」</strong>，當天學校功課多時先完成前 2 小時不熬夜，剩餘 1 小時移至週末緩衝補齊。</li>
           </ul>
         </div>
 
-        <div class="issue-item">
+        <div class="issue-item warn">
           <div class="issue-header">
-            <h3 class="issue-title">2. 「單日單科連讀 3 小時」違反大腦專注規律</h3>
-            <span class="tag high">高風險</span>
+            <h3 class="issue-title">2. 單科連讀 3 小時容易麻木恍神（v2 修正策略）</h3>
+            <span class="tag adj">v2 輕書包解法</span>
           </div>
           <ul>
-            <li>原計畫幾乎每天只讀單一科目（例如連續 3 小時地6、連續 3 小時國10、連續 3 小時數8）。</li>
-            <li>研究顯示單科連續讀超過 <strong>60～90 分鐘</strong> 後吸收效率會急遽遞減，尤其是文科與社會科背誦容易恍神；且每科一週只碰一次，容易產生「剛讀完就忘」的現象。</li>
+            <li>v1 曾建議改成雙科交錯，但考量 Nico <strong>不想多背書回家</strong>，v2 改回「平日一天一科」。</li>
+            <li><strong>v2 解法</strong>：改用<strong>「同書三段切換」</strong>——第 1h 看重點（輸入）→ 第 2h 寫題目（輸出）→ 第 3h 對答案＋遮詳解重寫錯題（檢核）。同一本書、三種不同用腦模式，兼顧輕書包與專注力！</li>
           </ul>
         </div>
 
@@ -386,10 +464,8 @@
             <span class="tag high">高風險</span>
           </div>
           <ul>
-            <li>前期讀完的課次，到考前一週才安排二刷，中間間隔長達 <strong>3～5 週</strong>：
-              <strong>數8</strong>（12/7 → 1/14，隔 5 週）、<strong>國9</strong>（12/11 → 1/15，隔 5 週）、<strong>地6</strong>（12/17 → 1/16，隔 4 週）。考前二刷時很可能幾乎忘光，變成重頭一刷。
-            </li>
-            <li><strong>英文單字</strong>（英7～9）每課只排 1 小時一次硬背，隔 2～3 週才抽測（12/29），完全不符合單字「少量多次、高頻重複」的記憶原則。</li>
+            <li>原計畫前期課次（如數8、國9、地6）讀完後隔了 <strong>3～5 週</strong>才二刷；英文單字每課一週只集中背 1 小時，隔 2～3 週才抽測，極易忘光。</li>
+            <li><strong>v2 解法</strong>：英文單字改<strong>每日 15～20 分鐘零碎時間滾動背</strong>；第 3～5 週穿插「間隔回顧快刷」，且<strong>只用已放家裡的舊課講義與學校考卷</strong>，不增加書包重量。</li>
           </ul>
         </div>
 
@@ -399,116 +475,123 @@
             <span class="tag med">中風險</span>
           </div>
           <ul>
-            <li>除了 12/12 鋼琴成發外，其餘 41 天 100% 塞滿。只要中途遇到一次感冒、學校臨時加考、報告截稿，或某課數學特別難寫超過 3 小時，進度就會骨牌式延遲，極易產生挫敗感而放棄整份計畫。</li>
+            <li>原計畫 41 天全滿，遇到感冒或學校臨時大考就會骨牌延遲。</li>
+            <li><strong>v2 解法</strong>：每週日保留 <strong>0.5～1h 空白緩衝</strong>，並將 <strong>1/1（元旦假日）</strong>設為中場結算緩衝日。</li>
           </ul>
         </div>
 
         <div class="issue-item warn">
           <div class="issue-header">
-            <h3 class="issue-title">5. 週日與考前黃金週末配置過於緊繃</h3>
+            <h3 class="issue-title">5. 週日英文過載＆考前社會科二刷時間不足</h3>
             <span class="tag med">中風險</span>
           </div>
           <ul>
-            <li><strong>週日英文過載</strong>：週日本來就要去補英文，原計畫又把「補習班英文作業 3h」全部壓在週日（加上另 2h 複習與休息共 6h），週日整天幾乎都在碰英文，疲勞度極高；且尚未確認作業是「上課前交」還是「下課後寫」。</li>
-            <li><strong>考前週末被作業吃掉</strong>：1/16（六）～1/17（日）仍排了 6.5h 補習班作業，導致社會科 7 課的考前二刷合計只剩 <strong>3 小時</strong>（公民 1h、地理＋歷史 2h），考前最後一天（1/17）也只剩 2 小時能看第一天考科。</li>
+            <li>週日補英文當天又寫 3h 補習班英文作業容易疲勞；原版考前社會 7 課二刷合計僅 3h。</li>
+            <li><strong>v2 解法</strong>：W2～W5 補習班英文拆為<strong>週六 1.5h ＋ 週日 1.5h</strong>（補習班講義放家裡，免背書）；考前社會科二刷總時數由 3h 翻倍至 <strong>6 小時</strong>。</li>
           </ul>
         </div>
 
         <div class="issue-item info">
           <div class="issue-header">
-            <h3 class="issue-title">6. 範圍與細節仍有未確認項目</h3>
+            <h3 class="issue-title">6. 範圍與細節仍有待確認項目</h3>
             <span class="tag low">待確認</span>
           </div>
           <ul>
-            <li><strong>1/18、1/19 兩天考科順序未區分</strong>：1/17 應優先衝刺 1/18（週一）要考的科目，1/19 的考科可留待 1/18 考完下午再最後總複習。</li>
-            <li><strong>自然科與英8課文</strong>：原範圍完全沒有自然科（若為社會組不考自然則無礙），另外英文只列了英7課文與英9課文，建議確認「英8課文」是否漏列。</li>
+            <li>確認 <strong>1/18、1/19 考科順序</strong>（1/17 晚上 2h 專攻第一天考科）、確認高 203 是否確定不考自然科、以及「英8課文」是否漏列。</li>
           </ul>
         </div>
       </div>
     </section>
 
     <section class="card">
-      <h2>🔄 原計畫 vs. 改良版核心差異對照</h2>
+      <h2>🔄 三版本核心差異對照（原版 vs. v1 vs. v2 輕書包版）</h2>
       <table class="compare-table">
         <thead>
           <tr>
-            <th style="width: 18%;">檢視面向</th>
-            <th style="width: 41%;">原版（Gemini 網頁版）</th>
-            <th style="width: 41%;">改良版建議方案</th>
+            <th style="width: 17%;">檢視面向</th>
+            <th style="width: 26%;">原版（Gemini）</th>
+            <th style="width: 26%;">v1 雙科交錯版</th>
+            <th style="width: 31%;">v2 輕書包單科版（推薦）</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>單日讀書結構</strong></td>
-            <td class="old">平日單科連讀 3 小時（如整晚地6）</td>
-            <td class="new"><strong>雙科交錯（1.5h ＋ 1.5h）</strong>，文理交替、降低疲勞並提高接觸頻率</td>
+            <td><strong>平日書包負擔</strong></td>
+            <td class="old">一天一科（只帶 1 本）</td>
+            <td class="v1">一天兩科（需帶 2 本，偏重）</td>
+            <td class="v2"><strong>一天一科（只帶 1 本）</strong>，回歸輕書包！</td>
           </tr>
           <tr>
-            <td><strong>英文單字策略</strong></td>
-            <td class="old">每週二集中背 1 小時，隔 2～3 週才抽測</td>
-            <td class="new">改為<strong>每日 15～20 分鐘零碎時間滾動背誦</strong>，週二改做文法翻譯與抽測</td>
+            <td><strong>防疲勞方式</strong></td>
+            <td class="old">僅排休息時間，單科易恍神</td>
+            <td class="v1">靠切換科目（1.5h＋1.5h）</td>
+            <td class="v2"><strong>同書三段切換</strong>（讀重點→寫題→訂正重算）</td>
           </tr>
           <tr>
-            <td><strong>記憶維持機制</strong></td>
-            <td class="old">一刷後隔 3～5 週，考前一週才二刷</td>
-            <td class="new">第 3～5 週穿插<strong>「間隔回顧快刷」</strong>（每 2 週重看舊課錯題），防止遺忘</td>
+            <td><strong>英文單字</strong></td>
+            <td class="old">週二一次背 1h</td>
+            <td class="v1">每日 15–20m 滾動背</td>
+            <td class="v2"><strong>每日 15–20m 滾動背</strong>（單字本/App 零重量）</td>
           </tr>
           <tr>
-            <td><strong>緩衝與容錯</strong></td>
-            <td class="old">幾乎零緩衝，1/1 元旦仍塞新課</td>
-            <td class="new"><strong>每週日保留 0.5～1h 空白緩衝</strong>＋<strong>1/1 元旦設為中場結算緩衝日</strong></td>
+            <td><strong>間隔回顧</strong></td>
+            <td class="old">無（隔 3–5 週才二刷）</td>
+            <td class="v1">W3–W5 穿插舊課快刷</td>
+            <td class="v2"><strong>W3–W5 穿插家中考卷/舊講義快刷</strong>（免背書）</td>
           </tr>
           <tr>
-            <td><strong>補習班英文作業</strong></td>
-            <td class="old">3 小時全塞在補英文當天（週日）</td>
-            <td class="new">拆成<strong>週六 1.5h ＋ 週日 1.5h</strong>，避免週日英文疲勞轟炸</td>
+            <td><strong>緩衝＆作業</strong></td>
+            <td class="old">零緩衝；週日全塞英文</td>
+            <td class="v1">週日緩衝＋1/1 結算＋補英拆半</td>
+            <td class="v2"><strong>完整保留</strong>週日緩衝、1/1 元旦結算與補英拆半</td>
           </tr>
           <tr>
-            <td><strong>一刷完成＆二刷</strong></td>
-            <td class="old">1/11（一）完成一刷；社會科二刷僅 3h</td>
-            <td class="new">提前於 <strong>1/10（日）100% 完成一刷</strong>；完整 7 天二刷，社會科增至 <strong>5.5h</strong></td>
+            <td><strong>考前社會二刷</strong></td>
+            <td class="old">僅 3 小時</td>
+            <td class="v1">5.5 小時</td>
+            <td class="v2"><strong>6 小時</strong>（公民 1h＋地/歷 3h＋社會總檢 2h）</td>
           </tr>
         </tbody>
       </table>
     </section>
 
     <section class="card">
-      <h2>💡 給 Nico 的 5 個落地執行建議</h2>
+      <h2>💡 給 Nico 的 5 個輕書包落地心法</h2>
       <ol class="action-list">
         <li>
-          <strong>平日設定「保底 2 小時、目標 3 小時」的彈性機制</strong>
-          如果當天學校功課特別多或身體疲累，至少完成前 1.5～2 小時的核心進度（保底不熬夜），剩下的 1 小時移到週日緩衝時段或 1/1 元旦補齊。
+          <strong>平日「1 本書 × 3 種動作」不恍神</strong>
+          只帶當天那一本書回家，第 1 小時讀重點整理、第 2 小時動手寫題目、第 3 小時對答案＋把錯題標紅點並遮詳解重寫 3～5 題。
         </li>
         <li>
-          <strong>把 3 小時拆成「理科／計算 1.5h ＋ 文科／記憶 1.5h」</strong>
-          大腦切換不同型態的任務時，專注力會重新恢復，讀起來比較不痛苦，效率也比連讀 3 小時同一科高出許多。
+          <strong>上完的舊講義直接「放家裡」當間隔回顧素材</strong>
+          例如數8、國9、地6 學校教完且複習過後，如果學校不再用到，直接留在書桌，週三或週末的 1 小時間隔回顧隨手就能複習，完全不佔書包空間。
         </li>
         <li>
-          <strong>單字與《讀心閱情》固定綁定日常習慣</strong>
-          例如：通勤／早餐後背 15 分鐘英文單字，睡前寫 1 回《讀心閱情》（15 分鐘）。少量多次的複利效果遠勝過一次猛衝。
+          <strong>平日設定「保底 2 小時、目標 3 小時」</strong>
+          學校功課多時先完成前 2 小時（讀重點＋寫完大部分題目）就去睡覺，剩下 1 小時的訂正移到週末緩衝時段，絕不硬撐熬夜。
         </li>
         <li>
-          <strong>考前先跟補習班確認兩件事</strong>
-          ① 數學與英文作業的「繳交死線」是在上課前還是下課後？② 考前最後一週（1/11～1/17）是否會停發作業？若停發，1/16～1/17 的 6.5 小時就能直接升級成考前弱科衝刺。
+          <strong>單字與《讀心閱情》綁定每日零碎時間</strong>
+          通勤或早餐後用小本子／手機 App 滾動背 15 分鐘單字，睡前花 15 分鐘寫 1 回放家裡的《讀心閱情》。
         </li>
         <li>
-          <strong>善用「錯題紅綠燈」標記法</strong>
-          一刷訂正時，把「完全不會／算錯」的題目標紅點；間隔回顧與二刷時<strong>只重做紅點題並遮住詳解</strong>，做對就劃掉，考前一天只看還留著紅點的題目即可。
+          <strong>考前先跟補習班確認作業死線與考前週安排</strong>
+          確認補習班考前最後一週（1/11～1/17）是否停發作業；若停發，1/16～1/17 就能多出 6.5 小時衝刺弱科與第一天考科。
         </li>
       </ol>
 
       <div class="checklist-box">
-        <h3>📋 執行前請再跟 Nico 確認的 3 個小細節</h3>
+        <h3>📋 執行前待確認的 3 個小細節</h3>
         <ul>
           <li>高 203 這次段考是否確定<strong>不考自然科</strong>？</li>
-          <li>英文第 8 課（英8）是否需要瀏覽課文，還是真的只考單字、文法、翻譯？</li>
-          <li>學校公布 <strong>1/18、1/19 考科順序</strong>後，記得把 1/17（日）晚上的 2 小時對準「第一天考科」。</li>
+          <li>英文第 8 課（英8）是否需要瀏覽課文，還是只考單字、文法、翻譯？</li>
+          <li>學校公布 <strong>1/18、1/19 考科順序</strong>後，記得把 1/17（日）晚上 2 小時對準「1/18 第一天考科」。</li>
         </ul>
       </div>
     </section>
 
     <footer>
-      製作日期：2026/12/08 ｜ 搭配文件：<a href="./改良版讀書計畫.html" style="color: #2563eb; text-decoration: none; font-weight: 600;">改良版讀書計畫.html</a>
+      版本：v2 輕書包版（2026/12/08 更新） ｜ 搭配文件：<a href="./改良版讀書計畫.html" style="color: #2563eb; text-decoration: none; font-weight: 600;">改良版讀書計畫.html</a>
     </footer>
   </div>
 </body>

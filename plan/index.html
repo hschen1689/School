@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>讀書計畫｜段考規劃與每日背誦導覽</title>
+<style>
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --header-bg: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #14b8a6 100%);
+  --primary: #0f766e;
+  --primary-light: #f0fdfa;
+  --ink: #1e293b;
+  --ink-muted: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+header {
+  background: var(--header-bg);
+  border-bottom: 5px solid #5eead4;
+  color: #ffffff;
+  padding: 40px 20px;
+  text-align: center;
+}
+.back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #f0fdfa;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+  transition: background 0.15s ease;
+}
+.back-home:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+header .badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ccfbf1;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+header h1 {
+  font-size: 1.9rem;
+  letter-spacing: 0.03em;
+  margin-bottom: 8px;
+}
+header p {
+  color: #ccfbf1;
+  font-size: 1rem;
+}
+main {
+  max-width: 960px;
+  width: 100%;
+  margin: 36px auto;
+  padding: 0 20px;
+  flex: 1;
+}
+.section-title {
+  font-size: 1.25rem;
+  color: var(--primary);
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+  font-weight: 700;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  margin-bottom: 32px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15, 118, 110, 0.14);
+  border-color: var(--primary);
+}
+.tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  width: fit-content;
+  background: var(--primary-light);
+  color: var(--primary);
+}
+.tag-eng {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+.card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+.card p {
+  font-size: 0.93rem;
+  color: var(--ink-muted);
+  margin-bottom: 18px;
+}
+.card .go {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.card.card-eng:hover {
+  border-color: #7c3aed;
+  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.14);
+}
+.card.card-eng .go {
+  color: #5b21b6;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+</style>
+</head>
+<body>
+<header>
+  <div><a class="back-home" href="../index.html">← 返回各科總首頁</a></div>
+  <span class="badge">段考讀書計畫專區</span>
+  <h1>讀書計畫｜段考規劃與每日背誦導覽</h1>
+  <p>整合六週段考讀書計畫、計畫健檢建議與每日 15 分鐘英文單字複習系統</p>
+</header>
+<main>
+  <div class="section-title">段考讀書計畫與健檢</div>
+  <div class="grid">
+    <a class="card" href="./改良版讀書計畫.html">
+      <div>
+        <span class="tag">六週進度表（12/7 ～ 1/17）</span>
+        <h2>改良版六週段考讀書計畫（v3 輕書包＋週末多科版）</h2>
+        <p>完整排定六週每日讀書進度、雙科交錯與週末多科配置，附互動式完成進度條與勾選紀錄，方便每日追蹤執行狀況。</p>
+      </div>
+      <span class="go">開啟改良版讀書計畫 →</span>
+    </a>
+    <a class="card" href="./讀書計畫健檢與建議.html">
+      <div>
+        <span class="tag">診斷與優化</span>
+        <h2>讀書計畫健檢與優化建議（v2 輕書包版）</h2>
+        <p>對照原版與改良版計畫的核心差異，說明減輕書包負擔、間隔回顧、緩衝時段與落地執行建議。</p>
+      </div>
+      <span class="go">檢視健檢與建議 →</span>
+    </a>
+  </div>
+
+  <div class="section-title">搭配每日習慣工具</div>
+  <div class="grid">
+    <a class="card card-eng" href="../english/英7-9單字15分鐘背誦與複習系統.html">
+      <div>
+        <span class="tag tag-eng">每日 15 分鐘英文單字</span>
+        <h2>英7～9 單字 15 分鐘背誦與複習系統（12/7 ～ 1/17）</h2>
+        <p>配合六週讀書計畫的每日零碎時間滾動背誦工具，涵蓋英文第 7～9 課單字分日排程與互動複習測驗。</p>
+      </div>
+      <span class="go">開啟單字背誦與複習系統 →</span>
+    </a>
+  </div>
+</main>
+<footer>
+  Nico 高中數位學習網 · 讀書計畫導覽
+</footer>
+</body>
+</html>
