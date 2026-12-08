@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nico 改良版六週段考讀書計畫（12/7 ～ 1/17）</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --accent: #2563eb;
+      --math: #dbeafe; --math-t: #1e40af;
+      --chi: #fce7f3; --chi-t: #9d174d;
+      --eng: #ede9fe; --eng-t: #5b21b6;
+      --soc: #fef3c7; --soc-t: #92400e;
+      --cram: #f1f5f9; --cram-t: #334155;
+      --rev: #dcfce7; --rev-t: #166534;
+      --buf: #ffedd5; --buf-t: #9a3412;
+      --event: #fee2e2; --event-t: #991b1b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #14b8a6 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 32px;
+      box-shadow: 0 10px 26px rgba(15, 118, 110, 0.2);
+      margin-bottom: 24px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-white { background: #fff; color: #0f766e; }
+    .btn-ghost { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+
+    header.hero h1 {
+      margin: 4px 0 8px;
+      font-size: 1.8rem;
+    }
+    header.hero p {
+      margin: 0;
+      opacity: 0.94;
+      font-size: 0.96rem;
+    }
+
+    /* Progress Bar */
+    .progress-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 22px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .progress-info {
+      min-width: 220px;
+    }
+    .progress-info strong { font-size: 1rem; color: var(--primary); }
+    .progress-bar-wrap {
+      flex: 1;
+      min-width: 240px;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0d9488, #22c55e);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .reset-btn {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .reset-btn:hover { background: #e2e8f0; }
+
+    /* Rules & Daily Habit */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.92rem;
+    }
+    .card li { margin-bottom: 6px; }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+    .legend-label { font-size: 0.85rem; color: var(--muted); font-weight: 700; margin-right: 4px; }
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin: 2px 3px 2px 0;
+      white-space: nowrap;
+    }
+    .p-math { background: var(--math); color: var(--math-t); }
+    .p-chi  { background: var(--chi);  color: var(--chi-t); }
+    .p-eng  { background: var(--eng);  color: var(--eng-t); }
+    .p-soc  { background: var(--soc);  color: var(--soc-t); }
+    .p-cram { background: var(--cram); color: var(--cram-t); }
+    .p-rev  { background: var(--rev);  color: var(--rev-t); }
+    .p-buf  { background: var(--buf);  color: var(--buf-t); }
+    .p-evt  { background: var(--event); color: var(--event-t); }
+
+    /* Week Section */
+    .week-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 24px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .week-header {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .week-header h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: #0f172a;
+    }
+    .week-goal {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table.plan {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+    }
+    table.plan th, table.plan td {
+      border-bottom: 1px solid var(--border);
+      padding: 11px 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    table.plan th {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+    table.plan tr:last-child td { border-bottom: none; }
+    table.plan tr.done-row {
+      background: #f0fdf4;
+      opacity: 0.72;
+    }
+    table.plan tr.done-row td.task-cell {
+      text-decoration: line-through;
+    }
+    table.plan tr.special-row {
+      background: #fffbeb;
+    }
+
+    .check-cell {
+      width: 40px;
+      text-align: center !important;
+    }
+    .day-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .date-cell {
+      white-space: nowrap;
+      font-weight: 700;
+      color: #0f172a;
+      width: 92px;
+    }
+    .hours-cell {
+      white-space: nowrap;
+      font-weight: 700;
+      color: var(--primary);
+      width: 64px;
+      text-align: center !important;
+    }
+    .note-cell {
+      color: #475569;
+      font-size: 0.85rem;
+      width: 195px;
+    }
+    .task-line {
+      margin: 2px 0;
+    }
+
+    .rhythm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 6px;
+    }
+    .rhythm-table th, .rhythm-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .rhythm-table th { background: #f8fafc; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .hero-actions, .progress-card { display: none; }
+      .week-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="badge">高 203 段考衝刺計畫（改良版）</span>
+        <div class="hero-actions">
+          <a class="btn btn-white" href="./讀書計畫健檢與建議.html">📋 查看健檢與建議</a>
+          <button class="btn btn-ghost" onclick="window.print()">🖨️ 列印計畫表</button>
+        </div>
+      </div>
+      <h1>Nico 改良版六週讀書計畫（12/7 ～ 1/17）</h1>
+      <p>採「雙科交錯 1.5h＋1.5h」、「單字每日滾動」、「每兩週間隔回顧」與「每週空白緩衝」，1/10 即可 100% 完成一刷，留足整整 7 天全科二刷！</p>
+    </header>
+
+    <!-- Interactive Progress Bar -->
+    <div class="progress-card">
+      <div class="progress-info">
+        <div><strong>執行進度追蹤</strong>（可勾選每日完成，自動儲存在本機瀏覽器）</div>
+        <div style="font-size: 0.85rem; color: var(--muted);" id="progress-text">已完成 0 / 42 天（0%）</div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+      <button class="reset-btn" onclick="resetChecks()">重設勾選</button>
+    </div>
+
+    <!-- Principles & Rhythm -->
+    <div class="grid-2">
+      <div class="card">
+        <h2>📌 每日固定零碎微習慣（不佔主科時段）</h2>
+        <ul>
+          <li><strong>英文單字（英7～9）</strong>：每日 <strong>15～20 分鐘</strong> 滾動背誦與抽測（通勤、早餐後或開書前），不再一週一次硬背 1 小時。</li>
+          <li><strong>《讀心閱情》5、6</strong>：每日 <strong>1 回（約 15 分鐘）</strong>，建議睡前或寫主科前暖身完成。</li>
+          <li><strong>🎹 練鋼琴</strong>：每週 3 次 × 30 分鐘（原則排在週一、四、六，讀書時間外）。</li>
+          <li><strong>平日保底原則</strong>：週一、四、五若學校作業多，<strong>保底完成 2h</strong> 不熬夜，剩餘 1h 移至週日緩衝或 1/1 元旦補齊。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>⏱️ 雙科交錯與休息節奏模板</h2>
+        <table class="rhythm-table">
+          <thead>
+            <tr>
+              <th>日型（實讀）</th>
+              <th>建議分段（文理交錯＋休息）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>平日 3h</strong><br><span style="color:#64748b;font-size:0.8rem;">一、四、五</span></td>
+              <td>科目 A 45分→休10分→科目 A 45分→<strong>大休15分</strong>→科目 B 45分→休10分→科目 B 45分（共約 3.6h）</td>
+            </tr>
+            <tr>
+              <td><strong>忙碌日 1h</strong><br><span style="color:#64748b;font-size:0.8rem;">二、三</span></td>
+              <td>讀 30 分 → 休 10 分 → 讀 30 分（共 70 分）</td>
+            </tr>
+            <tr>
+              <td><strong>週六 7h</strong></td>
+              <td>上午 3h → 午休 1.5h → 下午 2.5h → 晚餐 1.5h → 晚上 1.5h（每 50～60 分休 15 分）</td>
+            </tr>
+            <tr>
+              <td><strong>週日 5h</strong><br><span style="color:#64748b;font-size:0.8rem;">補英文</span></td>
+              <td>錯開補習時段，拆為 <strong>3h 區塊 ＋ 2h 區塊</strong>；英文作業拆成週六 1.5h ＋ 週日 1.5h 避免週日疲勞</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span class="legend-label">科目標籤：</span>
+      <span class="pill p-math">數學</span>
+      <span class="pill p-chi">國文</span>
+      <span class="pill p-eng">英文</span>
+      <span class="pill p-soc">社會（地/歷/公）</span>
+      <span class="pill p-cram">補習班作業</span>
+      <span class="pill p-rev">間隔回顧／二刷</span>
+      <span class="pill p-buf">空白緩衝／訂正</span>
+      <span class="pill p-evt">特殊活動／假日</span>
+    </div>
+
+    <!-- WEEK 1 -->
+    <section class="week-card">
+      <div class="week-header">
+        <h3>第一週（12/7 ～ 12/13）：鋼琴成發週，穩住開局節奏</h3>
+        <span class="week-goal">本週實讀 16h ｜ 完成：數8講義、英7、國9、補數＆補英</span>
+      </div>
+      <div class="table-wrap">
+        <table class="plan">
+          <thead>
+            <tr><th class="check-cell">完成</th><th>日期</th><th>實讀</th><th>安排進度（雙科交錯＋錯題訂正）</th><th>課外／備註</th></tr>
+          </thead>
+          <tbody>
+            <tr data-day="1207">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/7（一）</td>
+              <td class="hours-cell">3h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-math">數學</span> 數8 講義 3h（依 Nico 原定開局計畫）</div>
+              </td>
+              <td class="note-cell">🎹 練琴 30 分｜英7單字啟動</td>
+            </tr>
+            <tr data-day="1208">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/8（二）</td>
+              <td class="hours-cell">1h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-eng">英文</span> 英7 文法 0.5h ＋ 英7 翻譯 0.5h</div>
+              </td>
+              <td class="note-cell">上鋼琴課｜英7單字 15m</td>
+            </tr>
+            <tr data-day="1209">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/9（三）</td>
+              <td class="hours-cell">1h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-buf">訂正</span> 數8 講義錯題初訂 0.5h ＋ <span class="pill p-eng">英文</span> 英7 課文 10m ＋ 英7 單字小測 20m</div>
+              </td>
+              <td class="note-cell">補數學</td>
+            </tr>
+            <tr data-day="1210">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/10（四）</td>
+              <td class="hours-cell">3h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-cram">補習</span> 補習班數學 3h（因應週六鋼琴成發提前完成）</div>
+              </td>
+              <td class="note-cell">🎹 練琴 30 分</td>
+            </tr>
+            <tr data-day="1211">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/11（五）</td>
+              <td class="hours-cell">3h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-chi">國文</span> 國9（上）1.5h（週五上完國文）＋ <span class="pill p-math">數學</span> 數8 習作（上）1.5h</div>
+              </td>
+              <td class="note-cell">🎹 練琴 30 分（成發前順手）</td>
+            </tr>
+            <tr data-day="1212" class="special-row">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/12（六）</td>
+              <td class="hours-cell">0h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-evt">成發</span> <strong>🎹 鋼琴成發（完全排空，安心演出與休息！）</strong></div>
+              </td>
+              <td class="note-cell">晚上有空可先寫補數 0.5h</td>
+            </tr>
+            <tr data-day="1213">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/13（日）</td>
+              <td class="hours-cell">5h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-cram">補習</span> 補習班英文 3h ＋ 補數收尾 0.5h ＋ <span class="pill p-chi">國文</span> 國9（下）1.5h</div>
+              </td>
+              <td class="note-cell">補英文</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- WEEK 2 -->
+    <section class="week-card">
+      <div class="week-header">
+        <h3>第二週（12/14 ～ 12/20）：全面啟動雙科交錯與每週緩衝</h3>
+        <span class="week-goal">本週實讀 23h ｜ 完成：數8習、英8、地6、國10、國補</span>
+      </div>
+      <div class="table-wrap">
+        <table class="plan">
+          <thead>
+            <tr><th class="check-cell">完成</th><th>日期</th><th>實讀</th><th>安排進度（雙科交錯＋錯題訂正）</th><th>課外／備註</th></tr>
+          </thead>
+          <tbody>
+            <tr data-day="1214">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/14（一）</td>
+              <td class="hours-cell">3h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-math">數學</span> 數8 習作（下）1.5h ＋ <span class="pill p-buf">訂正</span> W1 講義＆學校小考錯題訂正 1.5h</div>
+              </td>
+              <td class="note-cell">🎹 練琴 30 分｜英8單字啟動</td>
+            </tr>
+            <tr data-day="1215">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/15（二）</td>
+              <td class="hours-cell">1h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-eng">英文</span> 英8 文法 0.5h ＋ 英8 翻譯 0.5h</div>
+              </td>
+              <td class="note-cell">上鋼琴課｜英8單字 15m</td>
+            </tr>
+            <tr data-day="1216">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/16（三）</td>
+              <td class="hours-cell">1h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-eng">英文</span> 英7～8 單字抽測＋英文小考錯題訂正 1h</div>
+              </td>
+              <td class="note-cell">補數學</td>
+            </tr>
+            <tr data-day="1217">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/17（四）</td>
+              <td class="hours-cell">3h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-soc">社會</span> 地6（上）1.5h（週二上完地理）＋ <span class="pill p-math">數學</span> 數9 講義（上）1.5h</div>
+              </td>
+              <td class="note-cell">🎹 練琴 30 分</td>
+            </tr>
+            <tr data-day="1218">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/18（五）</td>
+              <td class="hours-cell">3h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-chi">國文</span> 國10（上）1.5h（週五上完國文）＋ <span class="pill p-soc">社會</span> 地6（下）1.5h</div>
+              </td>
+              <td class="note-cell">—</td>
+            </tr>
+            <tr data-day="1219">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/19（六）</td>
+              <td class="hours-cell">7h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-cram">補習</span> 補習班數學 3.5h ＋ 補習班英文（上）1.5h</div>
+                <div class="task-line"><span class="pill p-soc">社會</span> 公4-4（上）1.5h（週三上完公民）＋ <span class="pill p-buf">訂正</span> 本週考卷錯題初訂 0.5h</div>
+              </td>
+              <td class="note-cell">🎹 練琴 30 分</td>
+            </tr>
+            <tr data-day="1220">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/20（日）</td>
+              <td class="hours-cell">5h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-cram">補習</span> 補習班英文（下）1.5h ＋ <span class="pill p-chi">國文</span> 國10（下）1.5h ＋ 國補 1h</div>
+                <div class="task-line"><span class="pill p-buf">緩衝</span> <strong>空白緩衝／W2 講義＆考卷錯題總訂正 1h</strong></div>
+              </td>
+              <td class="note-cell">補英文</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- WEEK 3 -->
+    <section class="week-card">
+      <div class="week-header">
+        <h3>第三週（12/21 ～ 12/27）：推進中段＋第一次「間隔回顧」</h3>
+        <span class="week-goal">本週實讀 23h ｜ 完成：數9講義、公4-4、英9、公5、國11＋回顧數8/國9/地6</span>
+      </div>
+      <div class="table-wrap">
+        <table class="plan">
+          <thead>
+            <tr><th class="check-cell">完成</th><th>日期</th><th>實讀</th><th>安排進度（雙科交錯＋間隔回顧）</th><th>課外／備註</th></tr>
+          </thead>
+          <tbody>
+            <tr data-day="1221">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/21（一）</td>
+              <td class="hours-cell">3h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-math">數學</span> 數9 講義（下）1.5h ＋ <span class="pill p-soc">社會</span> 公4-4（下）1.5h</div>
+              </td>
+              <td class="note-cell">🎹 練琴 30 分｜英9單字啟動</td>
+            </tr>
+            <tr data-day="1222">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/22（二）</td>
+              <td class="hours-cell">1h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-eng">英文</span> 英9 文法 0.5h ＋ 英9 翻譯 0.5h</div>
+              </td>
+              <td class="note-cell">上鋼琴課｜英9單字 15m</td>
+            </tr>
+            <tr data-day="1223">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/23（三）</td>
+              <td class="hours-cell">1h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-eng">英文</span> 英9 課文 10m ＋ <span class="pill p-rev">間隔回顧</span> <strong>數8 講義/習作紅點錯題快刷 50m</strong>（防止遺忘）</div>
+              </td>
+              <td class="note-cell">補數學</td>
+            </tr>
+            <tr data-day="1224">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/24（四）</td>
+              <td class="hours-cell">3h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-soc">社會</span> 公5（上）1.5h（週三上完公民）＋ <span class="pill p-math">數學</span> 數9 習作（上）1.5h</div>
+              </td>
+              <td class="note-cell">🎹 練琴 30 分</td>
+            </tr>
+            <tr data-day="1225">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/25（五）</td>
+              <td class="hours-cell">3h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-chi">國文</span> 國11（上）1.5h（週五上完國文）＋ <span class="pill p-soc">社會</span> 公5（下）1.5h</div>
+              </td>
+              <td class="note-cell">—</td>
+            </tr>
+            <tr data-day="1226">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/26（六）</td>
+              <td class="hours-cell">7h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-cram">補習</span> 補習班數學 3.5h ＋ 補習班英文（上）1.5h</div>
+                <div class="task-line"><span class="pill p-soc">社會</span> 歷5（上）1.5h（週四上完歷史）＋ <span class="pill p-buf">訂正</span> 本週考卷錯題初訂 0.5h</div>
+              </td>
+              <td class="note-cell">🎹 練琴 30 分</td>
+            </tr>
+            <tr data-day="1227">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/27（日）</td>
+              <td class="hours-cell">5h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-cram">補習</span> 補習班英文（下）1.5h ＋ <span class="pill p-chi">國文</span> 國11（下）1.5h</div>
+                <div class="task-line"><span class="pill p-rev">間隔回顧</span> <strong>國9＋地6 紅點錯題快刷 1h</strong> ＋ <span class="pill p-buf">緩衝</span> <strong>空白緩衝／W3 訂正 1h</strong></div>
+              </td>
+              <td class="note-cell">補英文</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- WEEK 4 -->
+    <section class="week-card">
+      <div class="week-header">
+        <h3>第四週（12/28 ～ 1/3）：元旦中場結算緩衝週＋攻克後段新課</h3>
+        <span class="week-goal">本週實讀 23h ｜ 完成：數9習、歷5、地7、數10講義、歷6</span>
+      </div>
+      <div class="table-wrap">
+        <table class="plan">
+          <thead>
+            <tr><th class="check-cell">完成</th><th>日期</th><th>實讀</th><th>安排進度（雙科交錯＋元旦緩衝）</th><th>課外／備註</th></tr>
+          </thead>
+          <tbody>
+            <tr data-day="1228">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/28（一）</td>
+              <td class="hours-cell">3h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-math">數學</span> 數9 習作（下）1.5h ＋ <span class="pill p-soc">社會</span> 歷5（下）1.5h</div>
+              </td>
+              <td class="note-cell">🎹 練琴 30 分</td>
+            </tr>
+            <tr data-day="1229">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/29（二）</td>
+              <td class="hours-cell">1h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-eng">英文</span> 英7～9 單字總抽測＋英文考卷錯題訂正 1h</div>
+              </td>
+              <td class="note-cell">上鋼琴課</td>
+            </tr>
+            <tr data-day="1230">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/30（三）</td>
+              <td class="hours-cell">1h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-rev">間隔回顧</span> <strong>公4-4／公5／國10 紅點錯題快刷 1h</strong></div>
+              </td>
+              <td class="note-cell">補數學</td>
+            </tr>
+            <tr data-day="1231">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">12/31（四）</td>
+              <td class="hours-cell">3h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-soc">社會</span> 地7（上）1.5h（週二上完地理）＋ <span class="pill p-math">數學</span> 數10 講義（上）1.5h</div>
+              </td>
+              <td class="note-cell">🎹 練琴 30 分</td>
+            </tr>
+            <tr data-day="0101" class="special-row">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">1/1（五）</td>
+              <td class="hours-cell">3h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-evt">元旦緩衝</span> <strong>【中場結算日】</strong>先補齊 W1～W4 任何落後進度；若無落後，完成 <span class="pill p-soc">社會</span> 地7（下）1.5h ＋ <span class="pill p-math">數學</span> 數10 講義（下）1.5h，其餘時間充分休息！</div>
+              </td>
+              <td class="note-cell">元旦國定假日（高彈性）</td>
+            </tr>
+            <tr data-day="0102">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">1/2（六）</td>
+              <td class="hours-cell">7h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-cram">補習</span> 補習班數學 3.5h ＋ 補習班英文（上）1.5h</div>
+                <div class="task-line"><span class="pill p-soc">社會</span> 歷6（上）1.5h（週四上完歷史）＋ <span class="pill p-buf">訂正</span> 本週考卷錯題初訂 0.5h</div>
+              </td>
+              <td class="note-cell">🎹 練琴 30 分</td>
+            </tr>
+            <tr data-day="0103">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">1/3（日）</td>
+              <td class="hours-cell">5h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-cram">補習</span> 補習班英文（下）1.5h ＋ <span class="pill p-soc">社會</span> 歷6（下）1.5h ＋ <span class="pill p-math">數學</span> 數10 習作（上）1.5h</div>
+                <div class="task-line"><span class="pill p-buf">緩衝</span> <strong>空白緩衝／W4 訂正 0.5h</strong></div>
+              </td>
+              <td class="note-cell">補英文</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- WEEK 5 -->
+    <section class="week-card">
+      <div class="week-header">
+        <h3>第五週（1/4 ～ 1/10）：提前一週完成全範圍 100% 一刷！</h3>
+        <span class="week-goal">本週實讀 23h ｜ 完成：數10習、公6、國12、數8-10習、英文法總</span>
+      </div>
+      <div class="table-wrap">
+        <table class="plan">
+          <thead>
+            <tr><th class="check-cell">完成</th><th>日期</th><th>實讀</th><th>安排進度（一刷收尾＋間隔回顧）</th><th>課外／備註</th></tr>
+          </thead>
+          <tbody>
+            <tr data-day="0104">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">1/4（一）</td>
+              <td class="hours-cell">3h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-math">數學</span> 數10 習作（下）1.5h ＋ <span class="pill p-eng">英文</span> 英文法總複習（上）1.5h</div>
+              </td>
+              <td class="note-cell">🎹 練琴 30 分</td>
+            </tr>
+            <tr data-day="0105">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">1/5（二）</td>
+              <td class="hours-cell">1h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-rev">間隔回顧</span> <strong>數9 講義/習作紅點錯題快刷 1h</strong></div>
+              </td>
+              <td class="note-cell">上鋼琴課</td>
+            </tr>
+            <tr data-day="0106">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">1/6（三）</td>
+              <td class="hours-cell">1h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-rev">間隔回顧</span> <strong>國11＋歷5 紅點錯題快刷 1h</strong></div>
+              </td>
+              <td class="note-cell">補數學</td>
+            </tr>
+            <tr data-day="0107">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">1/7（四）</td>
+              <td class="hours-cell">3h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-soc">社會</span> 公6（上）1.5h（週三上完公民）＋ <span class="pill p-math">數學</span> 數8-10 習（上）1.5h</div>
+              </td>
+              <td class="note-cell">🎹 練琴 30 分</td>
+            </tr>
+            <tr data-day="0108">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">1/8（五）</td>
+              <td class="hours-cell">3h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-chi">國文</span> 國12（上）1.5h（週五上完國文）＋ <span class="pill p-soc">社會</span> 公6（下）1.5h</div>
+              </td>
+              <td class="note-cell">—</td>
+            </tr>
+            <tr data-day="0109">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">1/9（六）</td>
+              <td class="hours-cell">7h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-cram">補習</span> 補習班數學 3.5h ＋ 補習班英文（上）1.5h</div>
+                <div class="task-line"><span class="pill p-math">數學</span> 數8-10 習（下）1.5h ＋ <span class="pill p-buf">訂正</span> W5 錯題初訂 0.5h</div>
+              </td>
+              <td class="note-cell">🎹 練琴 30 分</td>
+            </tr>
+            <tr data-day="0110" class="special-row">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">1/10（日）</td>
+              <td class="hours-cell">5h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-cram">補習</span> 補習班英文（下）1.5h ＋ <span class="pill p-chi">國文</span> 國12（下）1.5h ＋ <span class="pill p-eng">英文</span> 英文法總（下）1.5h</div>
+                <div class="task-line"><span class="pill p-buf">達標</span> <strong>🎉 全範圍一刷 100% 完成！</strong> ＋ W5 錯題總訂正 0.5h</div>
+              </td>
+              <td class="note-cell">補英文</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- WEEK 6 -->
+    <section class="week-card">
+      <div class="week-header">
+        <h3>第六週（1/11 ～ 1/17）：考前完整 7 天全科二刷＆分天衝刺</h3>
+        <span class="week-goal">本週實讀 23h ｜ 社會二刷擴充至 5.5h，遮詳解重寫紅點題！</span>
+      </div>
+      <div class="table-wrap">
+        <table class="plan">
+          <thead>
+            <tr><th class="check-cell">完成</th><th>日期</th><th>實讀</th><th>安排進度（全科二刷＋考前定型）</th><th>課外／備註</th></tr>
+          </thead>
+          <tbody>
+            <tr data-day="0111">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">1/11（一）</td>
+              <td class="hours-cell">3h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-rev">二刷</span> <span class="pill p-math">數學</span> 數8～10 講義＆習作錯題遮詳解重算 2h ＋ <span class="pill p-soc">公民</span> 公4-4/5/6 錯題重做 1h</div>
+              </td>
+              <td class="note-cell">🎹 練琴 30 分</td>
+            </tr>
+            <tr data-day="0112">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">1/12（二）</td>
+              <td class="hours-cell">1h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-rev">二刷</span> <span class="pill p-eng">英文</span> 英7～9 易錯單字＋翻譯易錯句遮住默寫 1h</div>
+              </td>
+              <td class="note-cell">上鋼琴課</td>
+            </tr>
+            <tr data-day="0113">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">1/13（三）</td>
+              <td class="hours-cell">1h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-rev">二刷</span> <span class="pill p-soc">歷史</span> 歷5～6 時間軸與考卷錯題重做 1h</div>
+              </td>
+              <td class="note-cell">補數學</td>
+            </tr>
+            <tr data-day="0114">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">1/14（四）</td>
+              <td class="hours-cell">3h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-rev">二刷</span> <span class="pill p-chi">國文</span> 國9～12＋國補＋讀心5～6 錯題重做 1.5h ＋ <span class="pill p-soc">地理</span> 地6～7 圖表與錯題重做 1.5h</div>
+              </td>
+              <td class="note-cell">🎹 練琴 30 分</td>
+            </tr>
+            <tr data-day="0115">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">1/15（五）</td>
+              <td class="hours-cell">3h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-rev">二刷</span> <span class="pill p-eng">英文</span> 文法總複習＆學校英文考卷錯題 1.5h ＋ <span class="pill p-math">數學</span> 學校數學考卷高頻錯題重算 1.5h</div>
+              </td>
+              <td class="note-cell">—</td>
+            </tr>
+            <tr data-day="0116">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">1/16（六）</td>
+              <td class="hours-cell">7h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-cram">補習</span> 補習班數學 3.5h（<em>*若考前停發作業，改為數學＋弱科三刷</em>）</div>
+                <div class="task-line"><span class="pill p-rev">二刷總檢</span> <span class="pill p-soc">社會三科</span> 高頻易錯觀念＆考卷重做 2h ＋ <span class="pill p-chi">國文</span> 形音義/修辭與錯題掃描 1.5h</div>
+              </td>
+              <td class="note-cell">🎹 練琴 30 分</td>
+            </tr>
+            <tr data-day="0117" class="special-row">
+              <td class="check-cell"><input type="checkbox" class="day-check" /></td>
+              <td class="date-cell">1/17（日）</td>
+              <td class="hours-cell">5h</td>
+              <td class="task-cell">
+                <div class="task-line"><span class="pill p-cram">補習</span> 補習班英文 3h（<em>*若考前停發作業，改為 1/18 考科全真衝刺</em>）</div>
+                <div class="task-line"><span class="pill p-evt">考前衝刺</span> <strong>專攻 1/18（週一）第一天考科</strong>紅點錯題與筆記最後瀏覽 2h（<em>1/19 考科留待 1/18 考完下午再衝</em>）</div>
+              </td>
+              <td class="note-cell">補英文｜<strong>22:30 前就寢養神</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Nico 改良版段考讀書計畫 ｜ 搭配文件：<a href="./讀書計畫健檢與建議.html" style="color: #0f766e; text-decoration: none; font-weight: 600;">讀書計畫健檢與建議.html</a>
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "nico_study_plan_v2_checks";
+    const rows = document.querySelectorAll("tr[data-day]");
+    const progressText = document.getElementById("progress-text");
+    const progressFill = document.getElementById("progress-fill");
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function updateProgress() {
+      const total = rows.length;
+      let done = 0;
+      rows.forEach(row => {
+        const cb = row.querySelector(".day-check");
+        if (cb && cb.checked) {
+          done++;
+          row.classList.add("done-row");
+        } else {
+          row.classList.remove("done-row");
+        }
+      });
+      const pct = Math.round((done / total) * 100);
+      progressText.textContent = `已完成 ${done} / ${total} 天（${pct}%）`;
+      progressFill.style.width = pct + "%";
+    }
+
+    const saved = loadState();
+    rows.forEach(row => {
+      const key = row.dataset.day;
+      const cb = row.querySelector(".day-check");
+      if (!cb) return;
+      if (saved[key]) cb.checked = true;
+      cb.addEventListener("change", () => {
+        const st = loadState();
+        st[key] = cb.checked;
+        saveState(st);
+        updateProgress();
+      });
+    });
+
+    function resetChecks() {
+      if (!confirm("確定要清除所有已完成勾選嗎？")) return;
+      saveState({});
+      rows.forEach(row => {
+        const cb = row.querySelector(".day-check");
+        if (cb) cb.checked = false;
+      });
+      updateProgress();
+    }
+
+    updateProgress();
+  </script>
+</body>
+</html>

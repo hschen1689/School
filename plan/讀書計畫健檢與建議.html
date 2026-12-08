@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nico 讀書計畫健檢與優化建議</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #3b82f6 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 32px 36px;
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.18);
+      margin-bottom: 28px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: #fff;
+      color: #1e3a8a;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .nav-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+
+    header.hero h1 {
+      margin: 6px 0 8px;
+      font-size: 1.85rem;
+      letter-spacing: 0.5px;
+    }
+    header.hero p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .meta-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .meta-card .label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .meta-card .value {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    section.card h2 {
+      margin: 0 0 16px;
+      font-size: 1.32rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .pros-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .pros-list li {
+      background: var(--success-soft);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.94rem;
+    }
+    .pros-list strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .issue-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .issue-item {
+      border-radius: 14px;
+      padding: 18px 20px;
+      border-left: 5px solid var(--danger);
+      background: var(--danger-soft);
+    }
+    .issue-item.warn {
+      border-left-color: var(--warn);
+      background: var(--warn-soft);
+    }
+    .issue-item.info {
+      border-left-color: var(--purple);
+      background: var(--purple-soft);
+    }
+
+    .issue-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .issue-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .tag.high { background: #fee2e2; color: #991b1b; }
+    .tag.med { background: #fef3c7; color: #92400e; }
+    .tag.low { background: #ede9fe; color: #5b21b6; }
+
+    .issue-item ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+    .issue-item li {
+      margin-bottom: 5px;
+      font-size: 0.95rem;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+      margin-top: 8px;
+    }
+    .compare-table th, .compare-table td {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .compare-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #334155;
+    }
+    .compare-table td.old { background: #fff7f7; }
+    .compare-table td.new { background: #f0fdf4; }
+
+    .action-list {
+      counter-reset: step;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 14px;
+    }
+    .action-list li {
+      position: relative;
+      padding: 16px 18px 16px 56px;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+    }
+    .action-list li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .action-list strong {
+      display: block;
+      color: #1e3a8a;
+      margin-bottom: 4px;
+      font-size: 1rem;
+    }
+
+    .checklist-box {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-top: 16px;
+    }
+    .checklist-box h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: #334155;
+    }
+    .checklist-box ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 32px;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .nav-btn { display: none; }
+      section.card, header.hero { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="badge">段考讀書計畫健檢報告</span>
+        <a class="nav-btn" href="./改良版讀書計畫.html">👉 前往《改良版讀書計畫》</a>
+      </div>
+      <h1>Nico 讀書計畫健檢與優化建議</h1>
+      <p>針對 Nico 使用 Gemini 網頁版制定的 6 週段考讀書計畫（12/7 ～ 1/17），從作息負荷、記憶曲線、容錯緩衝與考前衝刺等面向進行全面評估。</p>
+    </header>
+
+    <div class="meta-grid">
+      <div class="meta-card">
+        <div class="label">規劃期間</div>
+        <div class="value">2026/12/7 ～ 2027/1/17（6 週）</div>
+      </div>
+      <div class="meta-card">
+        <div class="label">段考日期</div>
+        <div class="value">2027/1/18（一）～ 1/19（二）</div>
+      </div>
+      <div class="meta-card">
+        <div class="label">原計畫總實讀時數</div>
+        <div class="value">131 小時（已扣 12/12 成發）</div>
+      </div>
+      <div class="meta-card">
+        <div class="label">健檢核心結論</div>
+        <div class="value" style="color: #d97706;">架構佳，但執行風險偏高</div>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>✅ 原計畫值得肯定的優點</h2>
+      <ul class="pros-list">
+        <li>
+          <strong>完整盤點總時數</strong>
+          有明確區分「一刷（64.5h）」、「補習班作業（39h）」與「錯題訂正／二刷」，沒有憑空亂排。
+        </li>
+        <li>
+          <strong>對齊高 203 學校課表</strong>
+          地理（週四）、公民（週四／六）、國文（週五／日）均安排在當週正課結束後才複習。
+        </li>
+        <li>
+          <strong>貼心排空 12/12 鋼琴成發</strong>
+          演出當天設為 0 小時並提前拆解補習班數學，避免成發當天背負進度壓力。
+        </li>
+        <li>
+          <strong>納入休息節奏與錯題二刷</strong>
+          有設計「讀 60 分／休 15 分」模板，並強調二刷要「遮住詳解重寫」。
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>⚠️ 原計畫的 6 大不合理與執行風險</h2>
+      <div class="issue-grid">
+        <div class="issue-item">
+          <div class="issue-header">
+            <h3 class="issue-title">1. 平日實際負荷嚴重超載（忽略學校日常作業與作息）</h3>
+            <span class="tag high">高風險</span>
+          </div>
+          <ul>
+            <li>原計畫週一、四、五排了「實讀 3 小時」，但實際佔用時間是：<strong>實讀 3h ＋ 休息 0.5h ＋ 練鋼琴 0.5h ＋《讀心閱情》0.25h ＝ 4 小時 15 分鐘</strong>。</li>
+            <li>這還<strong>完全未計入學校每天的回家作業、隔天小考背誦與通勤晚餐時間</strong>。高中生若 19:00 才坐到書桌前，照表做完會逼近半夜 12 點，長期睡眠不足反而導致上課打瞌睡、記憶力大幅下滑。</li>
+          </ul>
+        </div>
+
+        <div class="issue-item">
+          <div class="issue-header">
+            <h3 class="issue-title">2. 「單日單科連讀 3 小時」違反大腦專注規律</h3>
+            <span class="tag high">高風險</span>
+          </div>
+          <ul>
+            <li>原計畫幾乎每天只讀單一科目（例如連續 3 小時地6、連續 3 小時國10、連續 3 小時數8）。</li>
+            <li>研究顯示單科連續讀超過 <strong>60～90 分鐘</strong> 後吸收效率會急遽遞減，尤其是文科與社會科背誦容易恍神；且每科一週只碰一次，容易產生「剛讀完就忘」的現象。</li>
+          </ul>
+        </div>
+
+        <div class="issue-item">
+          <div class="issue-header">
+            <h3 class="issue-title">3. 複習間隔拉太長，違反「遺忘曲線」</h3>
+            <span class="tag high">高風險</span>
+          </div>
+          <ul>
+            <li>前期讀完的課次，到考前一週才安排二刷，中間間隔長達 <strong>3～5 週</strong>：
+              <strong>數8</strong>（12/7 → 1/14，隔 5 週）、<strong>國9</strong>（12/11 → 1/15，隔 5 週）、<strong>地6</strong>（12/17 → 1/16，隔 4 週）。考前二刷時很可能幾乎忘光，變成重頭一刷。
+            </li>
+            <li><strong>英文單字</strong>（英7～9）每課只排 1 小時一次硬背，隔 2～3 週才抽測（12/29），完全不符合單字「少量多次、高頻重複」的記憶原則。</li>
+          </ul>
+        </div>
+
+        <div class="issue-item warn">
+          <div class="issue-header">
+            <h3 class="issue-title">4. 沒有任何「空白緩衝時間（Buffer）」，容錯率為零</h3>
+            <span class="tag med">中風險</span>
+          </div>
+          <ul>
+            <li>除了 12/12 鋼琴成發外，其餘 41 天 100% 塞滿。只要中途遇到一次感冒、學校臨時加考、報告截稿，或某課數學特別難寫超過 3 小時，進度就會骨牌式延遲，極易產生挫敗感而放棄整份計畫。</li>
+          </ul>
+        </div>
+
+        <div class="issue-item warn">
+          <div class="issue-header">
+            <h3 class="issue-title">5. 週日與考前黃金週末配置過於緊繃</h3>
+            <span class="tag med">中風險</span>
+          </div>
+          <ul>
+            <li><strong>週日英文過載</strong>：週日本來就要去補英文，原計畫又把「補習班英文作業 3h」全部壓在週日（加上另 2h 複習與休息共 6h），週日整天幾乎都在碰英文，疲勞度極高；且尚未確認作業是「上課前交」還是「下課後寫」。</li>
+            <li><strong>考前週末被作業吃掉</strong>：1/16（六）～1/17（日）仍排了 6.5h 補習班作業，導致社會科 7 課的考前二刷合計只剩 <strong>3 小時</strong>（公民 1h、地理＋歷史 2h），考前最後一天（1/17）也只剩 2 小時能看第一天考科。</li>
+          </ul>
+        </div>
+
+        <div class="issue-item info">
+          <div class="issue-header">
+            <h3 class="issue-title">6. 範圍與細節仍有未確認項目</h3>
+            <span class="tag low">待確認</span>
+          </div>
+          <ul>
+            <li><strong>1/18、1/19 兩天考科順序未區分</strong>：1/17 應優先衝刺 1/18（週一）要考的科目，1/19 的考科可留待 1/18 考完下午再最後總複習。</li>
+            <li><strong>自然科與英8課文</strong>：原範圍完全沒有自然科（若為社會組不考自然則無礙），另外英文只列了英7課文與英9課文，建議確認「英8課文」是否漏列。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🔄 原計畫 vs. 改良版核心差異對照</h2>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th style="width: 18%;">檢視面向</th>
+            <th style="width: 41%;">原版（Gemini 網頁版）</th>
+            <th style="width: 41%;">改良版建議方案</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>單日讀書結構</strong></td>
+            <td class="old">平日單科連讀 3 小時（如整晚地6）</td>
+            <td class="new"><strong>雙科交錯（1.5h ＋ 1.5h）</strong>，文理交替、降低疲勞並提高接觸頻率</td>
+          </tr>
+          <tr>
+            <td><strong>英文單字策略</strong></td>
+            <td class="old">每週二集中背 1 小時，隔 2～3 週才抽測</td>
+            <td class="new">改為<strong>每日 15～20 分鐘零碎時間滾動背誦</strong>，週二改做文法翻譯與抽測</td>
+          </tr>
+          <tr>
+            <td><strong>記憶維持機制</strong></td>
+            <td class="old">一刷後隔 3～5 週，考前一週才二刷</td>
+            <td class="new">第 3～5 週穿插<strong>「間隔回顧快刷」</strong>（每 2 週重看舊課錯題），防止遺忘</td>
+          </tr>
+          <tr>
+            <td><strong>緩衝與容錯</strong></td>
+            <td class="old">幾乎零緩衝，1/1 元旦仍塞新課</td>
+            <td class="new"><strong>每週日保留 0.5～1h 空白緩衝</strong>＋<strong>1/1 元旦設為中場結算緩衝日</strong></td>
+          </tr>
+          <tr>
+            <td><strong>補習班英文作業</strong></td>
+            <td class="old">3 小時全塞在補英文當天（週日）</td>
+            <td class="new">拆成<strong>週六 1.5h ＋ 週日 1.5h</strong>，避免週日英文疲勞轟炸</td>
+          </tr>
+          <tr>
+            <td><strong>一刷完成＆二刷</strong></td>
+            <td class="old">1/11（一）完成一刷；社會科二刷僅 3h</td>
+            <td class="new">提前於 <strong>1/10（日）100% 完成一刷</strong>；完整 7 天二刷，社會科增至 <strong>5.5h</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>💡 給 Nico 的 5 個落地執行建議</h2>
+      <ol class="action-list">
+        <li>
+          <strong>平日設定「保底 2 小時、目標 3 小時」的彈性機制</strong>
+          如果當天學校功課特別多或身體疲累，至少完成前 1.5～2 小時的核心進度（保底不熬夜），剩下的 1 小時移到週日緩衝時段或 1/1 元旦補齊。
+        </li>
+        <li>
+          <strong>把 3 小時拆成「理科／計算 1.5h ＋ 文科／記憶 1.5h」</strong>
+          大腦切換不同型態的任務時，專注力會重新恢復，讀起來比較不痛苦，效率也比連讀 3 小時同一科高出許多。
+        </li>
+        <li>
+          <strong>單字與《讀心閱情》固定綁定日常習慣</strong>
+          例如：通勤／早餐後背 15 分鐘英文單字，睡前寫 1 回《讀心閱情》（15 分鐘）。少量多次的複利效果遠勝過一次猛衝。
+        </li>
+        <li>
+          <strong>考前先跟補習班確認兩件事</strong>
+          ① 數學與英文作業的「繳交死線」是在上課前還是下課後？② 考前最後一週（1/11～1/17）是否會停發作業？若停發，1/16～1/17 的 6.5 小時就能直接升級成考前弱科衝刺。
+        </li>
+        <li>
+          <strong>善用「錯題紅綠燈」標記法</strong>
+          一刷訂正時，把「完全不會／算錯」的題目標紅點；間隔回顧與二刷時<strong>只重做紅點題並遮住詳解</strong>，做對就劃掉，考前一天只看還留著紅點的題目即可。
+        </li>
+      </ol>
+
+      <div class="checklist-box">
+        <h3>📋 執行前請再跟 Nico 確認的 3 個小細節</h3>
+        <ul>
+          <li>高 203 這次段考是否確定<strong>不考自然科</strong>？</li>
+          <li>英文第 8 課（英8）是否需要瀏覽課文，還是真的只考單字、文法、翻譯？</li>
+          <li>學校公布 <strong>1/18、1/19 考科順序</strong>後，記得把 1/17（日）晚上的 2 小時對準「第一天考科」。</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      製作日期：2026/12/08 ｜ 搭配文件：<a href="./改良版讀書計畫.html" style="color: #2563eb; text-decoration: none; font-weight: 600;">改良版讀書計畫.html</a>
+    </footer>
+  </div>
+</body>
+</html>
