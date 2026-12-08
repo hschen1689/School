@@ -266,13 +266,39 @@
 </header>
 
 <div class="tabs">
-  <button class="tab-btn active" onclick="filterGroup('all', this)">全部科目 (10)</button>
+  <button class="tab-btn active" onclick="filterGroup('all', this)">全部項目 (11)</button>
+  <button class="tab-btn" onclick="filterGroup('plan', this)">讀書計畫 (1)</button>
   <button class="tab-btn" onclick="filterGroup('core', this)">語文與數學 (3)</button>
   <button class="tab-btn" onclick="filterGroup('social', this)">社會領域 (3)</button>
   <button class="tab-btn" onclick="filterGroup('science', this)">自然科學領域 (4)</button>
 </div>
 
 <main>
+  <!-- 讀書計畫專區 -->
+  <section class="section-group" data-group="plan">
+    <div class="section-title">
+      讀書計畫與複習排程
+      <span>六週段考計畫 · 計畫健檢 · 每日單字</span>
+    </div>
+    <div class="grid">
+      <!-- 讀書計畫（已開放） -->
+      <a class="card" href="./plan/index.html" style="--theme:#0d9488; --theme-bg:#f0fdfa;">
+        <div>
+          <div class="card-top">
+            <div class="subject-icon">📅</div>
+            <span class="slug-tag">/plan/</span>
+          </div>
+          <h3>讀書計畫</h3>
+          <p>改良版六週段考讀書計畫、讀書計畫健檢與優化建議，以及每日 15 分鐘英 7～9 單字背誦與複習系統。</p>
+        </div>
+        <div class="card-footer">
+          <span>進入讀書計畫專頁</span>
+          <span>→</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
   <!-- 語文與數學領域 -->
   <section class="section-group" data-group="core">
     <div class="section-title">
