@@ -421,6 +421,74 @@
       border: 1px dashed #cbd5e1;
     }
 
+    /* Student & Cloud Sync Bar */
+    .sync-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      font-size: 0.88rem;
+    }
+    .sync-student, .sync-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sync-student strong {
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+    .sync-badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .sync-ok { background: var(--green-soft); color: #166534; }
+    .sync-warn { background: var(--amber-soft); color: #92400e; }
+    .sync-err { background: var(--red-soft); color: var(--red); }
+
+    /* Student Login Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    }
+    .modal-input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: 2px solid #c4b5fd;
+      border-radius: 12px;
+      outline: none;
+    }
+    .modal-input:focus { border-color: var(--primary); }
+
     footer {
       text-align: center;
       color: var(--muted);
@@ -449,6 +517,35 @@
     <h1>Nico 英7～9 單字 15 分鐘背誦與複習系統</h1>
     <p>收錄龍騰 B3 L7～L9 全部 <strong>107 筆</strong>（核心必拼 67 ＋ 片語 18 ＋ 認識字 22，含衍生詞與課本例句），對齊 12/7～1/17 六週進度，採「<strong>5分舊字複習 ＋ 7分新字推進 ＋ 3分即時快測</strong>」與<strong>紅點消去法</strong>。</p>
   </header>
+
+  <!-- Student & Cloud Sync Bar -->
+  <div class="sync-bar no-print">
+    <div class="sync-student">
+      <span>👤 目前學生：</span>
+      <strong id="student-label">尚未設定</strong>
+      <button class="btn btn-outline btn-sm" onclick="openStudentModal(false)">🔄 切換學生</button>
+    </div>
+    <div class="sync-right">
+      <span id="sync-status" class="sync-badge">☁️ 準備中…</span>
+      <button class="btn btn-primary btn-sm" id="btn-sync-now" onclick="syncNow(true)">☁️ 立即同步</button>
+    </div>
+  </div>
+
+  <!-- Student Entry Modal -->
+  <div id="student-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card">
+      <h2 style="margin:0 0 6px; font-size:1.22rem; color:var(--primary);">👋 歡迎使用英7～9單字系統</h2>
+      <p style="margin:0 0 14px; font-size:0.88rem; color:var(--muted);">
+        請輸入你的<strong>姓名或座號</strong>，系統會自動同步學習進度與錯題；換不同裝置時只要輸入相同名稱就能繼續學！
+      </p>
+      <input type="text" id="student-input" class="modal-input" maxlength="30" placeholder="例如：Nico 或 70105" autocomplete="off" onkeydown="if(event.key==='Enter') confirmStudent()" />
+      <div id="student-err" style="color:var(--red); font-size:0.82rem; min-height:20px; margin-top:6px;"></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
+        <button class="btn btn-outline" id="btn-modal-cancel" onclick="closeStudentModal()" style="display:none;">取消</button>
+        <button class="btn btn-primary" onclick="confirmStudent()">開始學習 ▶</button>
+      </div>
+    </div>
+  </div>
 
   <!-- KPI Summary -->
   <div class="kpi-grid">
@@ -665,39 +762,293 @@
 const VOCAB = [{"id": "L7-01", "lesson": "L7", "type": "core", "word": "theory", "kk": "[`θiərɪ]", "pos": "n. [C, U]", "zh": "學說；理論", "deriv": ["theoretical adj. 理論上的"], "ex": "Darwin's theory of evolution is one of the most important sets of ideas in the history of science.", "ex_zh": "達爾文的演化論是科學史上最重要的理論體系之一。"}, {"id": "L7-02", "lesson": "L7", "type": "core", "word": "psychology", "kk": "[saɪ`kɑlədʒɪ]", "pos": "n. [U]", "zh": "心理學", "deriv": ["psychological adj. 心理上的"], "ex": "Wes Craven majored in psychology, which taught him a lot about the human mind.", "ex_zh": "衛斯・克萊文主修心理學，這讓他對人類心智有深入了解。"}, {"id": "L7-03", "lesson": "L7", "type": "core", "word": "demonstrate", "kk": "[`dɛmənˏstret]", "pos": "vt.", "zh": "表達；展示", "deriv": ["demonstration n. [C] 表達；示範"], "ex": "Luke has demonstrated much excitement and interest in his new job.", "ex_zh": "路克對他的新工作表現出極大的興奮與興趣。"}, {"id": "L7-04", "lesson": "L7", "type": "core", "word": "interpret", "kk": "[ɪn`tɝprɪt]", "pos": "vt.", "zh": "理解；詮釋", "deriv": ["interpretation n. [C, U] 解釋；詮釋"], "ex": "One can often interpret what a person is saying simply by observing his or her body language.", "ex_zh": "人們通常只需觀察肢體語言，就能解讀對方正在說什麼。"}, {"id": "L7-05", "lesson": "L7", "type": "core", "word": "stiff", "kk": "[stɪf]", "pos": "adj.", "zh": "僵硬的", "deriv": [], "ex": "After a long, hard day in the mines, the miners' arms were stiff and sore from all the digging.", "ex_zh": "在礦坑辛苦工作一整天後，礦工們的手臂因不斷挖掘而僵硬痠痛。"}, {"id": "L7-06", "lesson": "L7", "type": "core", "word": "scratch", "kk": "[skrætʃ]", "pos": "vt. / n. [C]", "zh": "搔抓；刮痕、抓傷", "deriv": [], "ex": "It's better not to scratch an itchy mosquito bite because that just makes it worse.", "ex_zh": "最好不要去抓發癢的蚊子叮咬處，因為那只會讓情況更糟。"}, {"id": "L7-07", "lesson": "L7", "type": "core", "word": "exhibit", "kk": "[ɪg`zɪbɪt]", "pos": "vt.", "zh": "表現；表露；展覽", "deriv": ["exhibition n. 表現；展覽 (on exhibition)"], "ex": "The bull exhibited its dislike for the stranger by angrily scratching the ground.", "ex_zh": "這頭公牛憤怒地刨著地面，表露出對陌生人的厭惡。"}, {"id": "L7-08", "lesson": "L7", "type": "core", "word": "gesture", "kk": "[`dʒɛstʃɚ]", "pos": "n. [C] / vi.", "zh": "手勢；姿勢；用動作示意", "deriv": [], "ex": "The traffic officer made a gesture at the driver to show that she could safely turn right.", "ex_zh": "交通警察對駕駛比了個手勢，示意她現在可以安全右轉。"}, {"id": "L7-09", "lesson": "L7", "type": "core", "word": "moreover", "kk": "[mor`ovɚ]", "pos": "adv.", "zh": "此外", "deriv": [], "ex": "The Danube is the second longest river in Europe. Moreover, it flows through the most countries.", "ex_zh": "多瑙河是歐洲第二長河；此外，它也是流經最多國家的河流。"}, {"id": "L7-10", "lesson": "L7", "type": "core", "word": "conscious", "kk": "[`kɑnʃəs]", "pos": "adj.", "zh": "意識到；注意到 (be conscious of)", "deriv": ["consciousness n. [U] 意識"], "ex": "When Jim woke up after the accident, he slowly became conscious of the machine beeping.", "ex_zh": "吉姆在車禍後醒來，慢慢意識到病床旁機器發出的嗶嗶聲。"}, {"id": "L7-11", "lesson": "L7", "type": "core", "word": "observe", "kk": "[əb`zɝv]", "pos": "vt.", "zh": "觀察", "deriv": ["observation n. [U, C] 觀察 (under observation)"], "ex": "The class closely observed their yoga teacher's graceful movements so that they could copy her.", "ex_zh": "全班仔細觀察瑜珈老師優雅的動作，以便跟著模仿。"}, {"id": "L7-12", "lesson": "L7", "type": "core", "word": "reverse", "kk": "[rɪ`vɝs]", "pos": "n. / vt. / adj.", "zh": "相反的情況；反轉；相反的", "deriv": [], "ex": "Some say Leila is a liar, but quite the reverse is true. She is very honest.", "ex_zh": "有人說蕾拉愛說謊，但事實正好相反，她非常誠實。"}, {"id": "L7-13", "lesson": "L7", "type": "core", "word": "significant", "kk": "[sɪg`nɪfəkənt]", "pos": "adj.", "zh": "重要的；顯著的", "deriv": ["significance n. [U] 重要性；意義"], "ex": "The researchers couldn't find any significant evidence to support the theory.", "ex_zh": "研究人員找不到任何顯著的證據來支持這項理論。"}, {"id": "L7-14", "lesson": "L7", "type": "core", "word": "circumstance", "kk": "[`sɝkəmˏstæns]", "pos": "n. [C]", "zh": "條件；狀況 (under no circumstances)", "deriv": [], "ex": "Under no circumstances can visitors to the museum touch or remove any artworks.", "ex_zh": "無論在任何情況下，博物館訪客都不得觸碰或移走任何藝術品。"}, {"id": "L7-15", "lesson": "L7", "type": "core", "word": "initially", "kk": "[ɪ`nɪʃəlɪ]", "pos": "adv.", "zh": "起初", "deriv": ["initial adj. 最初的"], "ex": "Initially, the bruises on Arthur's leg were deep purple. Then they slowly turned brown.", "ex_zh": "起初亞瑟腿上的瘀青是深紫色的，接著才慢慢轉為褐色。"}, {"id": "L7-16", "lesson": "L7", "type": "core", "word": "glance", "kk": "[glæns]", "pos": "vi. / n. [C]", "zh": "匆匆一瞥 (glance at)", "deriv": [], "ex": "Although Arnold didn't want his date to know he was bored, he still glanced at the clock.", "ex_zh": "雖然阿諾不想讓約會對象知道他很無聊，他還是忍不住瞥了時鐘一眼。"}, {"id": "L7-17", "lesson": "L7", "type": "core", "word": "automatically", "kk": "[ˏɔtə`mætɪkḷɪ]", "pos": "adv.", "zh": "無意識地；不假思索地", "deriv": ["automatic adj. 自動的"], "ex": "We automatically raise our eyebrows more when we speak to people we are attracted to.", "ex_zh": "當我們和自己心儀的對象說話時，會無意識地更常挑眉。"}, {"id": "L7-18", "lesson": "L7", "type": "core", "word": "track", "kk": "[træk]", "pos": "vt.", "zh": "追蹤", "deriv": [], "ex": "With this app, one can track friends' movements and spot their locations at any time.", "ex_zh": "透過這款應用程式，你可以隨時追蹤朋友的行蹤並找出他們的位置。"}, {"id": "L7-19", "lesson": "L7", "type": "core", "word": "adore", "kk": "[ə`dɔr]", "pos": "vt.", "zh": "愛慕；熱愛", "deriv": [], "ex": "Angie adores the man who saved her cat and believes him to be a hero.", "ex_zh": "安琪非常愛慕那位救了她貓咪的男子，並把他當成英雄。"}, {"id": "L7-20", "lesson": "L7", "type": "core", "word": "affection", "kk": "[ə`fɛkʃən]", "pos": "n. [U, sing.]", "zh": "喜愛 (affection for/to)", "deriv": [], "ex": "Even after being married for 40 years, the couple still showed a lot of affection to each other.", "ex_zh": "即使結婚四十年了，這對夫妻仍然對彼此流露出滿滿的愛意。"}, {"id": "L7-21", "lesson": "L7", "type": "core", "word": "interact", "kk": "[ˏɪntɚ`ækt]", "pos": "vi.", "zh": "互動；交流 (interact with)", "deriv": ["interaction n. [U, C] 互動"], "ex": "Scientists grouped children together to see how they would interact with one another.", "ex_zh": "科學家將孩童分組，以觀察他們彼此之間如何互動。"}, {"id": "L7-22", "lesson": "L7", "type": "core", "word": "meaningful", "kk": "[`minɪŋfəl]", "pos": "adj.", "zh": "有意義的；重要的", "deriv": [], "ex": "All the employees had prepared a lot, so they had a very meaningful discussion.", "ex_zh": "所有員工都為會議做了充分準備，因此進行了一場非常有意義的討論。"}, {"id": "L7-23", "lesson": "L7", "type": "core", "word": "fellow", "kk": "[`fɛlo]", "pos": "adj. / n. [C]", "zh": "同伴的；同事的；同輩", "deriv": [], "ex": "Don and his fellow workers usually spend their lunch break eating and chatting together.", "ex_zh": "唐和他的同事們通常會一起吃午餐並聊天。"}, {"id": "L7-P1", "lesson": "L7", "type": "idiom", "word": "account for", "kk": "", "pos": "phr.", "zh": "（數量上）佔……", "deriv": [], "ex": "International students account for half of the student population in the university.", "ex_zh": "國際學生佔了這所大學總學生人數的一半。"}, {"id": "L7-P2", "lesson": "L7", "type": "idiom", "word": "as well", "kk": "", "pos": "phr.", "zh": "此外；也", "deriv": [], "ex": "All the students loved Rita's presentation. The teacher thought highly of it as well.", "ex_zh": "全班同學都很喜歡麗塔的簡報，老師也給予高度評價。"}, {"id": "L7-P3", "lesson": "L7", "type": "idiom", "word": "in the case of", "kk": "", "pos": "phr.", "zh": "關於；在……的情況下", "deriv": [], "ex": "In the case of females, their average body weight is around 1,700 kg.", "ex_zh": "就雌性而言，牠們的平均體重約為 1,700 公斤。"}, {"id": "L7-P4", "lesson": "L7", "type": "idiom", "word": "under the circumstances", "kk": "", "pos": "phr.", "zh": "在這種情況下", "deriv": [], "ex": "Eric couldn't afford the tuition. Under the circumstances, he had no other choice.", "ex_zh": "艾瑞克付不起學費，在這種情況下，他別無選擇。"}, {"id": "L7-P5", "lesson": "L7", "type": "idiom", "word": "follow suit", "kk": "", "pos": "phr.", "zh": "照著做", "deriv": [], "ex": "Once a baby in the hospital room starts crying, the others usually follow suit.", "ex_zh": "只要病房裡有一個嬰兒開始哭，其他嬰兒通常也會跟著哭起來。"}, {"id": "L7-P6", "lesson": "L7", "type": "idiom", "word": "aside from", "kk": "", "pos": "phr.", "zh": "除了……之外", "deriv": [], "ex": "Aside from numerous teas and coffees, the drink shop also serves fresh juice.", "ex_zh": "除了各式各樣的茶飲和咖啡之外，這家飲料店也有賣新鮮果汁。"}, {"id": "L7-P7", "lesson": "L7", "type": "idiom", "word": "best of all", "kk": "", "pos": "phr.", "zh": "最棒地", "deriv": [], "ex": "Leanne had a great day at the picnic. Best of all, she made several new friends.", "ex_zh": "莉安在野餐玩得很開心，最棒的是，她還交了幾個新朋友。"}, {"id": "L7-R1", "lesson": "L7", "type": "recog", "word": "Albert Mehrabian", "kk": "[`ælbɚt mə`rebjən]", "pos": "n.", "zh": "艾伯特．麥拉賓（提出 7-38-55 法則的心理學教授）", "deriv": [], "ex": "", "ex_zh": ""}, {"id": "L7-R2", "lesson": "L7", "type": "recog", "word": "telltale", "kk": "[`tɛlˏtel]", "pos": "adj.", "zh": "無法掩飾的", "deriv": [], "ex": "", "ex_zh": ""}, {"id": "L7-R3", "lesson": "L7", "type": "recog", "word": "outward", "kk": "[`aʊtwɚd]", "pos": "adj.", "zh": "朝外的", "deriv": [], "ex": "", "ex_zh": ""}, {"id": "L7-R4", "lesson": "L7", "type": "recog", "word": "falsehood", "kk": "[ˋfɔls͵hʊd]", "pos": "n. [C]", "zh": "謊言", "deriv": [], "ex": "", "ex_zh": ""}, {"id": "L7-R5", "lesson": "L7", "type": "recog", "word": "telling", "kk": "[`tɛlɪŋ]", "pos": "adj.", "zh": "顯露內心活動的", "deriv": [], "ex": "", "ex_zh": ""}, {"id": "L7-R6", "lesson": "L7", "type": "recog", "word": "subconsciously", "kk": "[ˏsʌb`kɑnʃəslɪ]", "pos": "adv.", "zh": "潛意識地", "deriv": [], "ex": "", "ex_zh": ""}, {"id": "L8-01", "lesson": "L8", "type": "core", "word": "abuse", "kk": "[ə`bjus / ə`bjuz]", "pos": "n. [U] / vt.", "zh": "虐待", "deriv": [], "ex": "Many of the animals on the farm were abused by the cruel workers there.", "ex_zh": "農場裡的許多動物都遭到當地殘忍工人的虐待。"}, {"id": "L8-02", "lesson": "L8", "type": "core", "word": "highlight", "kk": "[`haɪˏlaɪt]", "pos": "n. [C] / vt.", "zh": "最精彩的部分；強調", "deriv": [], "ex": "The highlight of Benny and Liz's European honeymoon was their romantic picnic under the Eiffel Tower.", "ex_zh": "班尼和莉茲歐洲蜜月行最精彩的部分，是在艾菲爾鐵塔下的浪漫野餐。"}, {"id": "L8-03", "lesson": "L8", "type": "core", "word": "economy", "kk": "[ɪ`kɑnəmɪ]", "pos": "n. [C]", "zh": "經濟", "deriv": ["economic adj. 經濟上的", "economical adj. 節約的；實惠的"], "ex": "It will take a long time before the economy is able to recover.", "ex_zh": "這段經濟要能夠復甦，還需要很長一段時間。"}, {"id": "L8-04", "lesson": "L8", "type": "core", "word": "demand", "kk": "[dɪ`mænd]", "pos": "n. [U] / vt.", "zh": "需求；要求", "deriv": [], "ex": "The small factory is struggling to produce enough products to satisfy the demand of customers.", "ex_zh": "這家小工廠正努力生產足夠的產品，以滿足顧客的需求。"}, {"id": "L8-05", "lesson": "L8", "type": "core", "word": "illegally", "kk": "[ɪ`ligḷɪ]", "pos": "adv.", "zh": "非法地", "deriv": ["illegal adj. 非法的", "legal adj. 合法的；法律的"], "ex": "The fishermen were caught using nets illegally in restricted waters.", "ex_zh": "這些漁民被查獲在管制水域非法使用漁網。"}, {"id": "L8-06", "lesson": "L8", "type": "core", "word": "lure", "kk": "[lʊr]", "pos": "vt. / n. sing.", "zh": "引誘；誘惑、吸引力", "deriv": [], "ex": "In the story, the hunter manages to lure the bear into a deep hole with raw meat.", "ex_zh": "在故事中，獵人設法用生肉把熊引誘進一個深坑裡。"}, {"id": "L8-07", "lesson": "L8", "type": "core", "word": "herd", "kk": "[hɝd]", "pos": "n. [C]", "zh": "獸群 (a herd of)", "deriv": [], "ex": "At the dairy farm, we saw a large herd of cattle in the field.", "ex_zh": "在酪農場裡，我們看見田野上有一大群牛。"}, {"id": "L8-08", "lesson": "L8", "type": "core", "word": "brutal", "kk": "[`brutḷ]", "pos": "adj.", "zh": "殘暴的", "deriv": [], "ex": "Sadly, many innocent women and children were killed in the army's brutal attack.", "ex_zh": "令人痛心的是，許多無辜的婦女和兒童在軍隊的殘暴攻擊中喪生。"}, {"id": "L8-09", "lesson": "L8", "type": "core", "word": "operator", "kk": "[`ɑpəˏretɚ]", "pos": "n. [C]", "zh": "經營者", "deriv": ["operate vi. 經營；營運", "operation n. [C] 營運；業務"], "ex": "Due to increasing demand, one more ferry operator will begin providing transport.", "ex_zh": "由於需求增加，將再增加一家渡輪經營者來提供運輸服務。"}, {"id": "L8-10", "lesson": "L8", "type": "core", "word": "mercilessly", "kk": "[`mɝsɪlɪslɪ]", "pos": "adv.", "zh": "冷酷無情地；殘忍地", "deriv": ["merciless adj. 冷酷無情的", "mercy n. [U] 仁慈；慈悲"], "ex": "The cruel king mercilessly punished all criminals by ordering his soldiers to torture them.", "ex_zh": "殘忍的國王下令士兵折磨所有罪犯，冷酷無情地懲罰他們。"}, {"id": "L8-11", "lesson": "L8", "type": "core", "word": "strike", "kk": "[straɪk]", "pos": "vt. / n. [U]", "zh": "打、擊 (struck-struck)；罷工 (on strike)", "deriv": [], "ex": "After hearing the news, Roy was so angry that he struck the wall with his fist.", "ex_zh": "聽到這消息後，羅伊氣得用拳頭猛擊牆壁。"}, {"id": "L8-12", "lesson": "L8", "type": "core", "word": "commit", "kk": "[kə`mɪt]", "pos": "vt.", "zh": "犯（罪）；承諾、致力 (commit oneself to)", "deriv": ["commitment n. [C] 承諾；保證"], "ex": "Terry committed a criminal act when he broke into his neighbor's house.", "ex_zh": "泰瑞闖入鄰居家時犯下了犯罪行為。"}, {"id": "L8-13", "lesson": "L8", "type": "core", "word": "obedient", "kk": "[ə`bidɪənt]", "pos": "adj.", "zh": "服從的；順從的 (be obedient to)", "deriv": ["obedience n. [U] 服從"], "ex": "Helix the guide dog is very obedient to his owner and always does what she asks.", "ex_zh": "導盲犬赫利克斯非常服從主人，總是立刻照她說的去做。"}, {"id": "L8-14", "lesson": "L8", "type": "core", "word": "tame", "kk": "[tem]", "pos": "vt. / adj.", "zh": "馴服；馴服的", "deriv": [], "ex": "By feeding the wolf daily for a month, Scott was finally able to tame it.", "ex_zh": "透過每天餵食這隻狼長達一個月，史考特終於馴服了牠。"}, {"id": "L8-15", "lesson": "L8", "type": "core", "word": "vulnerable", "kk": "[`vʌlnərəbḷ]", "pos": "adj.", "zh": "脆弱的；容易受傷害的 (be vulnerable to)", "deriv": [], "ex": "Without a helmet, cyclists are particularly vulnerable to head injuries in an accident.", "ex_zh": "沒戴安全帽的話，單車騎士在事故中特別容易遭受頭部傷害。"}, {"id": "L8-16", "lesson": "L8", "type": "core", "word": "permanent", "kk": "[`pɝmənənt]", "pos": "adj.", "zh": "永久的", "deriv": [], "ex": "Think twice before you get a permanent tattoo because you'll live with it for life.", "ex_zh": "刺永久性刺青前請三思，因為你得帶著它一輩子。"}, {"id": "L8-17", "lesson": "L8", "type": "core", "word": "adequate", "kk": "[`ædəkwɪt]", "pos": "adj.", "zh": "充足的；足夠的", "deriv": [], "ex": "One large pizza should be adequate for two people, but it's slightly small for three.", "ex_zh": "一個大披薩對兩個人來說應該足夠了，但對三個人來說稍微小了點。"}, {"id": "L8-18", "lesson": "L8", "type": "core", "word": "exhaustion", "kk": "[ɪg`zɔstʃən]", "pos": "n. [U]", "zh": "筋疲力盡", "deriv": ["exhaust vt. 使筋疲力盡"], "ex": "As soon as the runner crossed the finish line, she fell to the ground with exhaustion.", "ex_zh": "這位跑者一衝過終點線，就筋疲力盡地倒在地上。"}, {"id": "L8-19", "lesson": "L8", "type": "core", "word": "complex", "kk": "[kəm`plɛks]", "pos": "adj.", "zh": "複雜的", "deriv": [], "ex": "Some psychological disorders are highly complex and thus difficult to treat.", "ex_zh": "某些心理疾病極為複雜，因此難以治療。"}, {"id": "L8-20", "lesson": "L8", "type": "core", "word": "intelligent", "kk": "[ɪn`tɛlədʒənt]", "pos": "adj.", "zh": "聰明的；有才智的", "deriv": ["intelligence n. [U] 智力；才智"], "ex": "Though he was considered highly intelligent, Einstein failed an entrance exam at sixteen.", "ex_zh": "雖然愛因斯坦被認為極為聰明，但他在十六歲時仍曾入學考試落榜。"}, {"id": "L8-P1", "lesson": "L8", "type": "idiom", "word": "lead to", "kk": "", "pos": "phr.", "zh": "導致；造成", "deriv": [], "ex": "The company's advertisements on YouTube led to a huge increase in sales.", "ex_zh": "這家公司在 YouTube 上的廣告帶來了銷售量的大幅成長。"}, {"id": "L8-P2", "lesson": "L8", "type": "idiom", "word": "what's more", "kk": "", "pos": "phr.", "zh": "此外", "deriv": [], "ex": "Running a red light is illegal. What's more, it's extremely dangerous.", "ex_zh": "闖紅燈是違法的；此外，這也極為危險。"}, {"id": "L8-P3", "lesson": "L8", "type": "idiom", "word": "worse still", "kk": "", "pos": "phr.", "zh": "更糟的是", "deriv": [], "ex": "The building's power supply was cut off. Worse still, the entire reception area was flooded.", "ex_zh": "大樓的電力供應中斷了；更糟的是，整個接待區都淹水了。"}, {"id": "L8-P4", "lesson": "L8", "type": "idiom", "word": "deal with", "kk": "", "pos": "phr.", "zh": "解決；處理", "deriv": [], "ex": "The manager didn't deal with his customers' problems quickly enough and got fired.", "ex_zh": "那位經理沒有夠快處理顧客的問題，最後遭到解僱。"}, {"id": "L8-P5", "lesson": "L8", "type": "idiom", "word": "take pleasure in", "kk": "", "pos": "phr.", "zh": "以……為樂；喜歡做……", "deriv": [], "ex": "Bill and Jane take great pleasure in hearing their daughter sing.", "ex_zh": "比爾和珍非常喜歡聽他們女兒唱歌。"}, {"id": "L8-P6", "lesson": "L8", "type": "idiom", "word": "go about", "kk": "", "pos": "phr.", "zh": "做……；忙碌於……", "deriv": [], "ex": "Debra lets her employees go about their work independently.", "ex_zh": "黛布拉讓她的員工獨立進行他們的工作。"}, {"id": "L8-R1", "lesson": "L8", "type": "recog", "word": "calf", "kk": "[kæf]", "pos": "n. [C]", "zh": "小牛；幼象", "deriv": [], "ex": "", "ex_zh": ""}, {"id": "L8-R2", "lesson": "L8", "type": "recog", "word": "trapper", "kk": "[`træpɚ]", "pos": "n. [C]", "zh": "捕殺動物者", "deriv": [], "ex": "", "ex_zh": ""}, {"id": "L8-R3", "lesson": "L8", "type": "recog", "word": "spine", "kk": "[spaɪn]", "pos": "n. [C]", "zh": "脊柱；脊椎", "deriv": [], "ex": "", "ex_zh": ""}, {"id": "L8-R4", "lesson": "L8", "type": "recog", "word": "flesh", "kk": "[flɛʃ]", "pos": "n. [U]", "zh": "（人或動物的）肉；果肉", "deriv": [], "ex": "", "ex_zh": ""}, {"id": "L8-R5", "lesson": "L8", "type": "recog", "word": "bullhook", "kk": "[`bʊlhʊk]", "pos": "n. [C]", "zh": "（趕象、馴象用的）象鉤", "deriv": [], "ex": "", "ex_zh": ""}, {"id": "L8-R6", "lesson": "L8", "type": "recog", "word": "roam", "kk": "[rom]", "pos": "vi.", "zh": "閒逛（於）；漫步（於）", "deriv": [], "ex": "", "ex_zh": ""}, {"id": "L9-01", "lesson": "L9", "type": "core", "word": "pilgrimage", "kk": "[`pɪlgrəmɪdʒ]", "pos": "n. [C]", "zh": "朝聖之旅", "deriv": ["pilgrim n. [C] 朝聖者；香客"], "ex": "There are two main Mazu pilgrimages in Taiwan, usually taking place in January and April.", "ex_zh": "台灣有兩場主要的媽祖遶境朝聖活動，通常在一月和四月舉行。"}, {"id": "L9-02", "lesson": "L9", "type": "core", "word": "unify", "kk": "[`junəˏfaɪ]", "pos": "vt.", "zh": "使……成為一體；凝聚", "deriv": [], "ex": "The country's first president unified the people and is considered the founding father.", "ex_zh": "該國的第一任總統凝聚了全國人民，並被尊為開國元勳。"}, {"id": "L9-03", "lesson": "L9", "type": "core", "word": "exaggeration", "kk": "[ɪgˏzædʒə`reʃən]", "pos": "n. [U, C]", "zh": "誇張；誇大", "deriv": ["exaggerate vi. 誇張；誇大"], "ex": "Newspaper reports should be written without exaggeration and personal opinions.", "ex_zh": "報紙報導的撰寫不應帶有誇大與個人主觀意見。"}, {"id": "L9-04", "lesson": "L9", "type": "core", "word": "undoubtedly", "kk": "[ʌnˋdaʊtɪdlɪ]", "pos": "adv.", "zh": "無疑地", "deriv": [], "ex": "Physical contact, especially a hug, is undoubtedly one of the best ways to comfort someone.", "ex_zh": "肢體接觸（尤其是擁抱）無疑是安慰他人的最佳方式之一。"}, {"id": "L9-05", "lesson": "L9", "type": "core", "word": "exact", "kk": "[ɪg`zækt]", "pos": "adj.", "zh": "精確的", "deriv": [], "ex": "Though the travel agent couldn't give us the exact price, she promised it would be under $30,000.", "ex_zh": "雖然旅行社人員無法給我們確切的價格，但她保證會在三萬元以下。"}, {"id": "L9-06", "lesson": "L9", "type": "core", "word": "authorities", "kk": "[ə`θɔrətɪz]", "pos": "n. pl.", "zh": "當局；掌權者", "deriv": ["authority n. [U] 權力"], "ex": "Ashley has to contact the transportation authorities to get her towed car back.", "ex_zh": "艾希莉必須聯繫交通當局，才能把她被拖吊的車領回來。"}, {"id": "L9-07", "lesson": "L9", "type": "core", "word": "cast", "kk": "[kæst]", "pos": "vt. / n. [C]", "zh": "擲、拋 (cast-cast)；全體演員", "deriv": [], "ex": "In one quick movement, the cowboy cast the rope around the pole and pulled it tight.", "ex_zh": "牛仔動作俐落地一甩，將繩索套在柱子上並拉緊。"}, {"id": "L9-08", "lesson": "L9", "type": "core", "word": "devotion", "kk": "[dɪ`voʃən]", "pos": "n. [U]", "zh": "虔誠；致力、投入 (devotion to)", "deriv": ["devote vt. 致力；投入 (devote oneself to)"], "ex": "Catherine's lifelong devotion to her faith guided every decision she made.", "ex_zh": "凱瑟琳對信仰的終身虔誠指引著她所做的每一個決定。"}, {"id": "L9-09", "lesson": "L9", "type": "core", "word": "throng", "kk": "[θrɔŋ]", "pos": "n. [C]", "zh": "聚集的人群；一大群人 (a throng of)", "deriv": [], "ex": "The politician was surrounded by a throng of reporters asking about his recent statements.", "ex_zh": "這位政治人物被一大群記者團團圍住，追問他最近的發言。"}, {"id": "L9-10", "lesson": "L9", "type": "core", "word": "explosive", "kk": "[ɪk`splosɪv]", "pos": "adj.", "zh": "震耳欲聾的；爆炸性的", "deriv": ["explode vi./vt. 爆炸；引爆", "explosion n. [C] 爆炸；爆裂"], "ex": "The explosive sounds coming from the stadium really angered the nearby residents.", "ex_zh": "體育場傳來震耳欲聾的聲響，徹底激怒了附近的居民。"}, {"id": "L9-11", "lesson": "L9", "type": "core", "word": "pierce", "kk": "[pɪrs]", "pos": "vt. / vi.", "zh": "（光線、聲音）穿過；扎、刺穿", "deriv": [], "ex": "Villagers spent the evening watching flashes of lightning pierce the dark sky above.", "ex_zh": "村民們整晚看著一道道閃電劃破上方的夜空。"}, {"id": "L9-12", "lesson": "L9", "type": "core", "word": "emerge", "kk": "[ɪ`mɝdʒ]", "pos": "vi.", "zh": "出現 (emerge from)", "deriv": [], "ex": "A sharp cry of fear pierced the night air as Nicholas saw two bears emerge from the cave.", "ex_zh": "當尼可拉斯看見兩隻熊從洞穴裡走出來時，一聲恐懼的尖叫劃破夜空。"}, {"id": "L9-13", "lesson": "L9", "type": "core", "word": "blessing", "kk": "[`blɛsɪŋ]", "pos": "n. sing.", "zh": "神的祝福", "deriv": ["bless vt. 祝福"], "ex": "In their prayers, the devoted nuns always ask for the Lord's blessing.", "ex_zh": "在禱告中，虔誠的修女們總是祈求主的祝福。"}, {"id": "L9-14", "lesson": "L9", "type": "core", "word": "kneel", "kk": "[nil]", "pos": "vi.", "zh": "跪 (knelt-knelt)", "deriv": [], "ex": "Megan was stunned when Pat knelt down right in the street and asked her to marry him.", "ex_zh": "當派特就在街上單膝下跪向她求婚時，梅根驚呆了。"}, {"id": "L9-15", "lesson": "L9", "type": "core", "word": "pavement", "kk": "[`pevmənt]", "pos": "n. [U]", "zh": "（鋪過的）路面", "deriv": [], "ex": "Vehicles should be equipped with snow chains to prevent sliding on the icy pavement.", "ex_zh": "車輛應加裝雪鏈，以防止在結冰的路面上打滑。"}, {"id": "L9-16", "lesson": "L9", "type": "core", "word": "hospitality", "kk": "[ˏhɑspɪ`tælətɪ]", "pos": "n. [U]", "zh": "好客；殷勤款待", "deriv": ["hospitable adj. 好客的"], "ex": "The guest thanked the hosts again for offering her such warm hospitality during her stay.", "ex_zh": "這位客人再次感謝主人們在她停留期間如此熱情的款待。"}, {"id": "L9-17", "lesson": "L9", "type": "core", "word": "enthusiastically", "kk": "[ɪnˏθuzɪ`æstɪklɪ]", "pos": "adv.", "zh": "熱情地", "deriv": ["enthusiastic adj. 熱情的 (be enthusiastic about)", "enthusiasm n. [U] 熱情"], "ex": "Fans cheered enthusiastically when the singer emerged onto the stage.", "ex_zh": "當那位歌手登上舞台時，歌迷們熱情地歡呼。"}, {"id": "L9-18", "lesson": "L9", "type": "core", "word": "facilities", "kk": "[fə`sɪlətɪz]", "pos": "n. pl.", "zh": "設施", "deriv": ["facility n. [C] 場所"], "ex": "Princeton University boasts a splendid range of sports facilities.", "ex_zh": "普林斯頓大學擁有一系列極為出色的運動設施。"}, {"id": "L9-19", "lesson": "L9", "type": "core", "word": "accommodations", "kk": "[əˏkɑmə`deʃənz]", "pos": "n. pl.", "zh": "住宿", "deriv": ["accommodate vt. 容納"], "ex": "The hotel offers small but clean rooms to travelers seeking cheaper accommodations.", "ex_zh": "這家飯店為尋找平價住宿的旅客提供小而整潔的房間。"}, {"id": "L9-20", "lesson": "L9", "type": "core", "word": "religious", "kk": "[rɪ`lɪdʒəs]", "pos": "adj.", "zh": "宗教的", "deriv": ["religion n. [C] 宗教"], "ex": "It's not that the monks don't enjoy meat dishes. They're vegetarian for religious reasons.", "ex_zh": "僧侶們不是不喜歡吃肉，他們是基於宗教原因而吃素。"}, {"id": "L9-21", "lesson": "L9", "type": "core", "word": "humanity", "kk": "[hju`mænətɪ]", "pos": "n. [U]", "zh": "人道；仁慈", "deriv": [], "ex": "If those leaders had any humanity, they wouldn't let so many innocent people suffer.", "ex_zh": "如果那些領導者還有一點人道關懷，就不會讓這麼多無辜百姓受苦。"}, {"id": "L9-22", "lesson": "L9", "type": "core", "word": "ritual", "kk": "[`rɪtʃʊəl]", "pos": "n. [C]", "zh": "宗教儀式", "deriv": [], "ex": "Before offering the beast to the gods, the tribe performs an ancient ritual.", "ex_zh": "在將祭品獻給神明之前，該部落會舉行一場古老的儀式。"}, {"id": "L9-23", "lesson": "L9", "type": "core", "word": "designate", "kk": "[`dɛzɪgˏnet]", "pos": "vt.", "zh": "指定；認定", "deriv": [], "ex": "The government has officially designated the water crisis a national emergency.", "ex_zh": "政府已正式將這場缺水危機認定為國家緊急狀態。"}, {"id": "L9-24", "lesson": "L9", "type": "core", "word": "heritage", "kk": "[`hɛrətɪdʒ]", "pos": "n. usually sing.", "zh": "（國家或社會的）文化遺產", "deriv": [], "ex": "Folk songs appear to be an important part of this country's national heritage.", "ex_zh": "民謠似乎是這個國家民族文化遺產中重要的一部分。"}, {"id": "L9-P1", "lesson": "L9", "type": "idiom", "word": "set out", "kk": "", "pos": "phr.", "zh": "出發", "deriv": [], "ex": "After enjoying the family's hospitality for three nights, the pilgrim set out again.", "ex_zh": "在享受這家人三晚的熱情款待後，這位香客再次啟程出發。"}, {"id": "L9-P2", "lesson": "L9", "type": "idiom", "word": "send...off", "kk": "", "pos": "phr.", "zh": "送行", "deriv": [], "ex": "When Harold set out on a trip across Europe, his whole family came to send him off.", "ex_zh": "當哈洛德出發展開歐洲之旅時，全家人前來為他送行。"}, {"id": "L9-P3", "lesson": "L9", "type": "idiom", "word": "in the meantime", "kk": "", "pos": "phr.", "zh": "期間；同時", "deriv": [], "ex": "I am going grocery shopping later. In the meantime, you can help finish the chores.", "ex_zh": "我晚點要去買菜，這段期間你可以幫忙把家事做完。"}, {"id": "L9-P4", "lesson": "L9", "type": "idiom", "word": "all manner of", "kk": "", "pos": "phr.", "zh": "各式各樣的", "deriv": [], "ex": "At the night market, visitors feasted on all manner of delicious local snacks.", "ex_zh": "在夜市裡，遊客們大啖各式各樣的美味在地小吃。"}, {"id": "L9-P5", "lesson": "L9", "type": "idiom", "word": "be looking to", "kk": "", "pos": "phr.", "zh": "試圖……", "deriv": [], "ex": "Ryder had been looking to open his own company for years, and his dream came true.", "ex_zh": "萊德多年來一直試圖創辦自己的公司，而他的夢想終於實現了。"}, {"id": "L9-R1", "lesson": "L9", "type": "recog", "word": "Mazu", "kk": "[`mɑzu]", "pos": "n.", "zh": "媽祖", "deriv": [], "ex": "", "ex_zh": ""}, {"id": "L9-R2", "lesson": "L9", "type": "recog", "word": "mania", "kk": "[`menɪə]", "pos": "n. [C]", "zh": "瘋狂；狂熱", "deriv": [], "ex": "", "ex_zh": ""}, {"id": "L9-R3", "lesson": "L9", "type": "recog", "word": "festivity", "kk": "[fɛs`tɪvətɪ]", "pos": "n. [C]", "zh": "慶典", "deriv": [], "ex": "", "ex_zh": ""}, {"id": "L9-R4", "lesson": "L9", "type": "recog", "word": "Zhenlan Temple", "kk": "[`zɛnˏlæn `tɛmpḷ]", "pos": "n.", "zh": "鎮瀾宮", "deriv": [], "ex": "", "ex_zh": ""}, {"id": "L9-R5", "lesson": "L9", "type": "recog", "word": "lunar calendar", "kk": "[`lunɚ `kæləndɚ]", "pos": "n. [C]", "zh": "陰曆；農曆", "deriv": [], "ex": "", "ex_zh": ""}, {"id": "L9-R6", "lesson": "L9", "type": "recog", "word": "sedan chair", "kk": "[sɪ`dæn ˏtʃɛr]", "pos": "n. [C]", "zh": "轎座", "deriv": [], "ex": "", "ex_zh": ""}, {"id": "L9-R7", "lesson": "L9", "type": "recog", "word": "wane", "kk": "[wen]", "pos": "vi.", "zh": "衰退；下降", "deriv": [], "ex": "", "ex_zh": ""}, {"id": "L9-R8", "lesson": "L9", "type": "recog", "word": "horn", "kk": "[hɔrn]", "pos": "n. [C]", "zh": "（樂器）號角", "deriv": [], "ex": "", "ex_zh": ""}, {"id": "L9-R9", "lesson": "L9", "type": "recog", "word": "firework", "kk": "[`faɪrˏwɝk]", "pos": "n. [C]", "zh": "煙火", "deriv": [], "ex": "", "ex_zh": ""}, {"id": "L9-R10", "lesson": "L9", "type": "recog", "word": "firecracker", "kk": "[`faɪrˏkrækɚ]", "pos": "n. [C]", "zh": "爆竹", "deriv": [], "ex": "", "ex_zh": ""}];
 const SCHEDULE = [{"date": "12/07", "dow": "一", "week": 1, "phase": "new", "title": "英7 新字 Day 1（核心 1～6）", "review": "無（首日啟動，專注建立節奏）", "planNote": "🎹 練琴 30 分｜英7單字啟動", "ids": ["L7-01", "L7-02", "L7-03", "L7-04", "L7-05", "L7-06"]}, {"date": "12/08", "dow": "二", "week": 1, "phase": "new", "title": "英7 新字 Day 2（核心 7～12）", "review": "滾動複習 12/07（6字）＋ 紅點字", "planNote": "主計畫：英7 文法＋翻譯 1h", "ids": ["L7-07", "L7-08", "L7-09", "L7-10", "L7-11", "L7-12"]}, {"date": "12/09", "dow": "三", "week": 1, "phase": "new", "title": "英7 新字 Day 3（核心 13～18）", "review": "滾動複習 12/08（6字）＋ 紅點字", "planNote": "主計畫：英7 課文 10m ＋ 單字小測 20m", "ids": ["L7-13", "L7-14", "L7-15", "L7-16", "L7-17", "L7-18"]}, {"date": "12/10", "dow": "四", "week": 1, "phase": "new", "title": "英7 新字 Day 4（核心 19～23＋片語 1～3）", "review": "滾動複習 12/09（6字）＋ 紅點字", "planNote": "🎹 練琴 30 分", "ids": ["L7-19", "L7-20", "L7-21", "L7-22", "L7-23", "L7-P1", "L7-P2", "L7-P3"]}, {"date": "12/11", "dow": "五", "week": 1, "phase": "new", "title": "英7 新字 Day 5（片語 4～7＋認識字 6個）", "review": "滾動複習 12/10（8字）；認識字只認中文", "planNote": "🎹 練琴 30 分（成發前順手）", "ids": ["L7-P4", "L7-P5", "L7-P6", "L7-P7", "L7-R1", "L7-R2", "L7-R3", "L7-R4", "L7-R5", "L7-R6"]}, {"date": "12/12", "dow": "六", "week": 1, "phase": "rest", "title": "🎹 鋼琴成發休兵日", "review": "完全排空！若有餘力睡前只滑 3 分鐘紅點字", "planNote": "🎹 鋼琴成發（安心演出與休息）", "ids": [], "scope": "red"}, {"date": "12/13", "dow": "日", "week": 1, "phase": "review", "title": "英7 全課總快測＆紅點收斂", "review": "L7 全部 36 筆快掃，篩出紅點清單（L7 一刷達標！）", "planNote": "補英文｜補英作業 3h", "ids": [], "scope": "L7"}, {"date": "12/14", "dow": "一", "week": 2, "phase": "new", "title": "英8 新字 Day 1（核心 1～6）", "review": "前 5m 複習 L7 紅點字", "planNote": "🎹 練琴 30 分｜英8單字啟動", "ids": ["L8-01", "L8-02", "L8-03", "L8-04", "L8-05", "L8-06"]}, {"date": "12/15", "dow": "二", "week": 2, "phase": "new", "title": "英8 新字 Day 2（核心 7～13）", "review": "前 5m 複習 12/14（6字）＋ L7 紅點", "planNote": "主計畫：英8 文法＋翻譯 1h", "ids": ["L8-07", "L8-08", "L8-09", "L8-10", "L8-11", "L8-12", "L8-13"]}, {"date": "12/16", "dow": "三", "week": 2, "phase": "new", "title": "英8 新字 Day 3（核心 14～20）", "review": "前 5m 複習 12/15（7字）", "planNote": "⭐ 主計畫：英7～8 單字抽測＋訂正 1h", "ids": ["L8-14", "L8-15", "L8-16", "L8-17", "L8-18", "L8-19", "L8-20"]}, {"date": "12/17", "dow": "四", "week": 2, "phase": "new", "title": "英8 新字 Day 4（片語 6個＋認識字 6個）", "review": "前 5m 複習 12/16（7字）；認識字只認中文", "planNote": "🎹 練琴 30 分", "ids": ["L8-P1", "L8-P2", "L8-P3", "L8-P4", "L8-P5", "L8-P6", "L8-R1", "L8-R2", "L8-R3", "L8-R4", "L8-R5", "L8-R6"]}, {"date": "12/18", "dow": "五", "week": 2, "phase": "review", "title": "英8 全課快刷＆紅點收斂", "review": "L8 全部 32 筆快掃，標記不熟字", "planNote": "—", "ids": [], "scope": "L8"}, {"date": "12/19", "dow": "六", "week": 2, "phase": "review", "title": "英7＋英8 雙課紅點混測", "review": "專測 L7＋L8 所有紅點字與片語", "planNote": "🎹 練琴 30 分｜補英（上）", "ids": [], "scope": "red"}, {"date": "12/20", "dow": "日", "week": 2, "phase": "deriv", "title": "英7＋英8 衍生詞＆詞性變化巡禮", "review": "專看 L7～L8 衍生詞（如 economic/economical）", "planNote": "補英文｜週日緩衝", "ids": [], "scope": "L7L8_deriv"}, {"date": "12/21", "dow": "一", "week": 3, "phase": "new", "title": "英9 新字 Day 1（核心 1～6）", "review": "前 5m 複習 L7/L8 紅點字", "planNote": "🎹 練琴 30 分｜英9單字啟動", "ids": ["L9-01", "L9-02", "L9-03", "L9-04", "L9-05", "L9-06"]}, {"date": "12/22", "dow": "二", "week": 3, "phase": "new", "title": "英9 新字 Day 2（核心 7～12）", "review": "前 5m 複習 12/21（6字）＋ 紅點", "planNote": "主計畫：英9 文法＋翻譯 1h", "ids": ["L9-07", "L9-08", "L9-09", "L9-10", "L9-11", "L9-12"]}, {"date": "12/23", "dow": "三", "week": 3, "phase": "new", "title": "英9 新字 Day 3（核心 13～18）", "review": "前 5m 複習 12/22（6字）＋ 紅點", "planNote": "主計畫：英9 課文 10m", "ids": ["L9-13", "L9-14", "L9-15", "L9-16", "L9-17", "L9-18"]}, {"date": "12/24", "dow": "四", "week": 3, "phase": "new", "title": "英9 新字 Day 4（核心 19～24）", "review": "前 5m 複習 12/23（6字）＋ 紅點", "planNote": "🎹 練琴 30 分", "ids": ["L9-19", "L9-20", "L9-21", "L9-22", "L9-23", "L9-24"]}, {"date": "12/25", "dow": "五", "week": 3, "phase": "new", "title": "英9 新字 Day 5（片語 5個＋認識字 10個）", "review": "前 5m 複習 12/24（6字）；認識字只認中文", "planNote": "—", "ids": ["L9-P1", "L9-P2", "L9-P3", "L9-P4", "L9-P5", "L9-R1", "L9-R2", "L9-R3", "L9-R4", "L9-R5", "L9-R6", "L9-R7", "L9-R8", "L9-R9", "L9-R10"]}, {"date": "12/26", "dow": "六", "week": 3, "phase": "review", "title": "英9 全課快刷＆紅點收斂", "review": "L9 全部 39 筆快掃（三課新字 100% 掃完！）", "planNote": "🎹 練琴 30 分｜補英（上）", "ids": [], "scope": "L9"}, {"date": "12/27", "dow": "日", "week": 3, "phase": "review", "title": "英7～9 三課紅點總整理", "review": "集中檢視目前所有紅點字，為下週總抽測熱身", "planNote": "補英文｜間隔回顧＋緩衝", "ids": [], "scope": "red"}, {"date": "12/28", "dow": "一", "week": 4, "phase": "review", "title": "英7～9 總抽測前預熱（紅點快刷）", "review": "15 分鐘專掃三課紅點字與核心片語", "planNote": "🎹 練琴 30 分", "ids": [], "scope": "red"}, {"date": "12/29", "dow": "二", "week": 4, "phase": "exam", "title": "⭐ 英7～9 單字總抽測日", "review": "對齊主計畫 1h 總抽測，把錯字全標上 🔴", "planNote": "⭐ 主計畫：英7～9 單字總抽測＋訂正 1h", "ids": [], "scope": "all_core"}, {"date": "12/30", "dow": "三", "week": 4, "phase": "review", "title": "三課輪轉 Day 1：英7 紅點＋片語精熟", "review": "只刷英7 紅點字與 7 個核心片語", "planNote": "補數學｜間隔回顧", "ids": [], "scope": "L7"}, {"date": "12/31", "dow": "四", "week": 4, "phase": "review", "title": "三課輪轉 Day 2：英8 紅點＋片語精熟", "review": "只刷英8 紅點字與 6 個核心片語", "planNote": "🎹 練琴 30 分", "ids": [], "scope": "L8"}, {"date": "01/01", "dow": "五", "week": 4, "phase": "rest", "title": "🎉 元旦中場結算日（輕量 5 分鐘）", "review": "只需花 5 分鐘輕掃頑固紅點字，充分休息！", "planNote": "元旦國定假日（高彈性緩衝）", "ids": [], "scope": "red"}, {"date": "01/02", "dow": "六", "week": 4, "phase": "review", "title": "三課輪轉 Day 3：英9 紅點＋片語精熟", "review": "只刷英9 紅點字與 5 個核心片語", "planNote": "🎹 練琴 30 分｜補英（上）", "ids": [], "scope": "L9"}, {"date": "01/03", "dow": "日", "week": 4, "phase": "review", "title": "英7～9 全片語（18 個）總快測", "review": "專測 18 個片語的中英互換與介系詞", "planNote": "補英文｜週日緩衝", "ids": [], "scope": "all_idiom"}, {"date": "01/04", "dow": "一", "week": 5, "phase": "deriv", "title": "英7 衍生詞＆例句語境特訓", "review": "專攻 L7 詞性變化與搭配詞（配合英文法總複習）", "planNote": "主計畫：英文法總複習（上）1.5h", "ids": [], "scope": "L7_deriv"}, {"date": "01/05", "dow": "二", "week": 5, "phase": "deriv", "title": "英8 衍生詞＆例句語境特訓", "review": "專攻 L8 詞性變化與搭配詞（如 commit/obedient）", "planNote": "上鋼琴課｜間隔回顧", "ids": [], "scope": "L8_deriv"}, {"date": "01/06", "dow": "三", "week": 5, "phase": "deriv", "title": "英9 衍生詞＆例句語境特訓", "review": "專攻 L9 詞性變化與搭配詞（如 devote/enthusiasm）", "planNote": "補數學｜間隔回顧", "ids": [], "scope": "L9_deriv"}, {"date": "01/07", "dow": "四", "week": 5, "phase": "review", "title": "英7～9 紅點字（🔴）全面消滅戰", "review": "只測所有紅點字，答對一次即消紅點！", "planNote": "🎹 練琴 30 分", "ids": [], "scope": "red"}, {"date": "01/08", "dow": "五", "week": 5, "phase": "exam", "title": "英7～9 核心字「看中拼英」隨機 15 題", "review": "模擬段考文意字彙拼寫手感", "planNote": "—", "ids": [], "scope": "all_core"}, {"date": "01/09", "dow": "六", "week": 5, "phase": "review", "title": "英7～9 認識字（22 個）2 秒認意快刷", "review": "不背拼法，確認看英文能 2 秒說出中文", "planNote": "🎹 練琴 30 分｜補英（上）", "ids": [], "scope": "all_recog"}, {"date": "01/10", "dow": "日", "week": 5, "phase": "review", "title": "🎉 一刷達標！紅點清單清零檢核", "review": "確認三課紅點數壓低至 15 字以內", "planNote": "⭐ 主計畫：英文法總（下）｜全範圍一刷 100%", "ids": [], "scope": "red"}, {"date": "01/11", "dow": "一", "week": 6, "phase": "exam", "title": "考前二刷：拼寫弱點快篩（看中默寫）", "review": "針對紅點字進行嚴格拼寫測試", "planNote": "🎹 練琴 30 分｜全科二刷啟動", "ids": [], "scope": "red"}, {"date": "01/12", "dow": "二", "week": 6, "phase": "exam", "title": "⭐ 英7～9 易錯單字默寫總攻", "review": "對齊主計畫 1h 易錯單字＋翻譯遮住默寫", "planNote": "⭐ 主計畫：英7～9 易錯單字＋翻譯默寫 1h", "ids": [], "scope": "red"}, {"date": "01/13", "dow": "三", "week": 6, "phase": "review", "title": "頑固雙紅點（🔴🔴）專攻 — 英7", "review": "只看英7 仍留著紅點的字＋易錯片語", "planNote": "補數學｜歷史二刷", "ids": [], "scope": "L7"}, {"date": "01/14", "dow": "四", "week": 6, "phase": "review", "title": "頑固雙紅點（🔴🔴）專攻 — 英8", "review": "只看英8 仍留著紅點的字＋易錯片語", "planNote": "🎹 練琴 30 分｜國文地理二刷", "ids": [], "scope": "L8"}, {"date": "01/15", "dow": "五", "week": 6, "phase": "review", "title": "頑固雙紅點（🔴🔴）專攻 — 英9", "review": "只看英9 仍留著紅點的字＋學校考卷錯字", "planNote": "⭐ 主計畫：英文法＆考卷錯題 1.5h", "ids": [], "scope": "L9"}, {"date": "01/16", "dow": "六", "week": 6, "phase": "review", "title": "英7～9 終極紅點＋片語總掃描", "review": "最後一次全面確認無死角", "planNote": "🎹 練琴 30 分｜考前週末", "ids": [], "scope": "red"}, {"date": "01/17", "dow": "日", "week": 6, "phase": "rest", "title": "🌙 考前最後瀏覽（10 分鐘定心）", "review": "只看剩餘終極紅點清單，保持信心早睡！", "planNote": "補英文｜22:30 前就寢養神", "ids": [], "scope": "red"}];
 const VOCAB_MAP = Object.fromEntries(VOCAB.map(v => [v.id, v]));
-const STORAGE_KEY = "nico_eng_b3_l7_l9_srs_v1";
 
-// State: { daysDone: {"12/07": true}, wordStatus: {"L7-01": { level: 0|1|-1|-2, hits: 0, misses: 0 }} }
-// level: 0=unseen, 1=mastered(ok), -1=red1, -2=red2
-function loadState() {
+// ===== 跨裝置雲端同步設定（Google 試算表 + Apps Script）=====
+// 部署 School/english/apps-script/Code.gs 後，把網頁應用程式網址（結尾 /exec）貼在下方：
+const CLOUD_API = "https://script.google.com/macros/s/AKfycbxYrAzSDAAw6Tmoec9sIpvXcZNZzE6G-JW192QHbjaNB9v6qWMj8q-DmTrlk1C53MUx/exec";
+const CLOUD_READY = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(CLOUD_API);
+const POLL_MS = 60000;
+const LEGACY_STORAGE_KEY = "nico_eng_b3_l7_l9_srs_v1";
+const STUDENT_KEY = "eng_b3_l7_l9_current_student_v2";
+const STORAGE_PREFIX = "eng_b3_l7_l9_srs_v2_";
+
+let currentStudent = "";
+let STATE = emptyState();
+let syncDirty = false;
+let syncTimer = null;
+let syncInFlight = false;
+let syncQueued = false;
+
+function emptyState() {
+  return { daysDone: {}, wordStatus: {}, resetAt: 0 };
+}
+
+function cleanStudentName(s) {
+  return String(s == null ? "" : s).trim().replace(/\s+/g, " ").replace(/^[=+\-@]+/, "").trim().slice(0, 30);
+}
+
+function normalizeState(raw) {
+  const out = emptyState();
+  if (!raw || typeof raw !== "object") return out;
+  out.resetAt = Math.max(0, Number(raw.resetAt) || 0);
+  if (raw.daysDone && typeof raw.daysDone === "object") {
+    Object.keys(raw.daysDone).forEach(k => {
+      const v = raw.daysDone[k];
+      if (typeof v === "boolean") out.daysDone[k] = { done: v, at: 1 };
+      else if (v && typeof v === "object") out.daysDone[k] = { done: !!v.done, at: Number(v.at) || 1 };
+    });
+  }
+  if (raw.wordStatus && typeof raw.wordStatus === "object") {
+    Object.keys(raw.wordStatus).forEach(id => {
+      const v = raw.wordStatus[id];
+      if (!v || typeof v !== "object") return;
+      out.wordStatus[id] = {
+        level: Number(v.level) || 0,
+        hits: Math.max(0, Number(v.hits) || 0),
+        misses: Math.max(0, Number(v.misses) || 0),
+        at: Number(v.at) || 1
+      };
+    });
+  }
+  return out;
+}
+
+function mergeStates(a, b) {
+  const resetAt = Math.max(a.resetAt || 0, b.resetAt || 0);
+  const out = { daysDone: {}, wordStatus: {}, resetAt };
+  const dayKeys = new Set([...Object.keys(a.daysDone || {}), ...Object.keys(b.daysDone || {})]);
+  dayKeys.forEach(k => {
+    const x = a.daysDone[k], y = b.daysDone[k];
+    const xOk = x && (x.at || 0) >= resetAt;
+    const yOk = y && (y.at || 0) >= resetAt;
+    if (!xOk && !yOk) return;
+    if (xOk && !yOk) out.daysDone[k] = x;
+    else if (!xOk && yOk) out.daysDone[k] = y;
+    else out.daysDone[k] = (y.at > x.at) ? y : x;
+  });
+  const wordKeys = new Set([...Object.keys(a.wordStatus || {}), ...Object.keys(b.wordStatus || {})]);
+  wordKeys.forEach(k => {
+    const x = a.wordStatus[k], y = b.wordStatus[k];
+    const xOk = x && (x.at || 0) >= resetAt;
+    const yOk = y && (y.at || 0) >= resetAt;
+    if (!xOk && !yOk) return;
+    if (xOk && !yOk) out.wordStatus[k] = x;
+    else if (!xOk && yOk) out.wordStatus[k] = y;
+    else out.wordStatus[k] = (y.at > x.at) ? y : x;
+  });
+  return out;
+}
+
+function storageKeyFor(student) {
+  return STORAGE_PREFIX + encodeURIComponent(student);
+}
+
+function loadLocalState(student) {
+  if (!student) return emptyState();
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      return { daysDone: parsed.daysDone || {}, wordStatus: parsed.wordStatus || {} };
+    const raw = localStorage.getItem(storageKeyFor(student));
+    if (raw) return normalizeState(JSON.parse(raw));
+    // 相容舊版單人本機紀錄：第一次切換進來時自動搬移一次
+    const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (legacy) {
+      const migrated = normalizeState(JSON.parse(legacy));
+      localStorage.setItem(storageKeyFor(student), JSON.stringify(migrated));
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
+      syncDirty = true;
+      return migrated;
     }
   } catch {}
-  return { daysDone: {}, wordStatus: {} };
+  return emptyState();
 }
-let STATE = loadState();
-function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE)); } catch {}
+
+function saveLocalState() {
+  if (!currentStudent) return;
+  try { localStorage.setItem(storageKeyFor(currentStudent), JSON.stringify(STATE)); } catch {}
+}
+
+function saveState(markDirty = true) {
+  saveLocalState();
+  if (markDirty) {
+    syncDirty = true;
+    scheduleCloudSync(800);
+  }
+}
+
+function isDayDone(dateKey) {
+  const v = STATE.daysDone[dateKey];
+  return !!(v && (v === true || v.done === true));
+}
+
+function hasAnyProgress(st) {
+  return Object.keys(st.daysDone || {}).length > 0 || Object.keys(st.wordStatus || {}).length > 0 || (st.resetAt || 0) > 0;
+}
+
+function buildWordLabels() {
+  const labels = {};
+  Object.keys(STATE.wordStatus).forEach(id => {
+    if (VOCAB_MAP[id] && STATE.wordStatus[id].level < 0) {
+      labels[id] = VOCAB_MAP[id].word;
+    }
+  });
+  return labels;
+}
+
+function setSyncStatus(text, cls) {
+  const el = document.getElementById("sync-status");
+  if (!el) return;
+  el.textContent = text;
+  el.className = "sync-badge" + (cls ? " " + cls : "");
+}
+
+function timeStamp() {
+  return new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" });
+}
+
+function scheduleCloudSync(delayMs = 800) {
+  if (!CLOUD_READY || !currentStudent) return;
+  setSyncStatus("☁️ 待同步…", "");
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => syncNow(false), delayMs);
+}
+
+async function callCloud(payload) {
+  const res = await fetch(CLOUD_API, {
+    method: "POST",
+    redirect: "follow",
+    body: JSON.stringify(payload)
+  });
+  const out = await res.json();
+  if (!out.ok) throw new Error(out.error || "雲端同步失敗");
+  return out.data;
+}
+
+async function syncNow(manual = false) {
+  if (!currentStudent) return;
+  if (!CLOUD_READY) {
+    setSyncStatus("⚙️ 尚未設定雲端網址（僅存本機）", "sync-warn");
+    return;
+  }
+  if (syncInFlight) {
+    syncQueued = true;
+    return;
+  }
+  clearTimeout(syncTimer);
+  syncTimer = null;
+  syncInFlight = true;
+  const studentAtStart = currentStudent;
+  const shouldPush = syncDirty || manual || hasAnyProgress(STATE);
+  setSyncStatus("☁️ 同步中…", "");
+
+  try {
+    let data;
+    if (shouldPush) {
+      const snapshotDirty = syncDirty;
+      syncDirty = false;
+      data = await callCloud({
+        action: "sync",
+        student: studentAtStart,
+        state: STATE,
+        wordLabels: buildWordLabels()
+      });
+      if (snapshotDirty && currentStudent !== studentAtStart) syncDirty = true;
+    } else {
+      data = await callCloud({ action: "get", student: studentAtStart });
+    }
+
+    if (currentStudent === studentAtStart && data && data.state) {
+      STATE = mergeStates(STATE, normalizeState(data.state));
+      saveLocalState();
+      refreshAll();
+      setSyncStatus(`✅ 已同步（${timeStamp()}）`, "sync-ok");
+    }
+  } catch (err) {
+    console.warn("cloud sync failed:", err);
+    if (shouldPush) syncDirty = true;
+    setSyncStatus("⚠️ 離線暫存（連網後自動同步）", "sync-warn");
+  } finally {
+    syncInFlight = false;
+    if (syncQueued) {
+      syncQueued = false;
+      scheduleCloudSync(300);
+    }
+  }
+}
+
+function openStudentModal(force = false) {
+  const modal = document.getElementById("student-modal");
+  const inp = document.getElementById("student-input");
+  const cancelBtn = document.getElementById("btn-modal-cancel");
+  document.getElementById("student-err").textContent = "";
+  inp.value = currentStudent || "";
+  cancelBtn.style.display = (!force && currentStudent) ? "inline-flex" : "none";
+  modal.style.display = "flex";
+  setTimeout(() => { inp.focus(); inp.select(); }, 30);
+}
+
+function closeStudentModal() {
+  if (!currentStudent) return;
+  document.getElementById("student-modal").style.display = "none";
+}
+
+async function confirmStudent() {
+  const inp = document.getElementById("student-input");
+  const name = cleanStudentName(inp.value);
+  if (!name) {
+    document.getElementById("student-err").textContent = "請輸入姓名或座號（例如：Nico 或 70105）。";
+    inp.focus();
+    return;
+  }
+  // 切換學生前先把前一位學生尚未上傳的變更送出
+  if (currentStudent && currentStudent !== name && syncDirty && CLOUD_READY) {
+    await syncNow(true);
+  }
+  switchStudent(name);
+  document.getElementById("student-modal").style.display = "none";
+}
+
+function switchStudent(name) {
+  currentStudent = name;
+  try { localStorage.setItem(STUDENT_KEY, name); } catch {}
+  document.getElementById("student-label").textContent = name;
+  syncDirty = false;
+  STATE = loadLocalState(name);
+  refreshAll();
+  if (CLOUD_READY) {
+    syncNow(false);
+  } else {
+    setSyncStatus("⚙️ 尚未設定雲端網址（僅存本機）", "sync-warn");
+  }
+}
+
+function flushBeaconIfDirty() {
+  if (!syncDirty || !CLOUD_READY || !currentStudent || !navigator.sendBeacon) return;
+  try {
+    const payload = JSON.stringify({
+      action: "sync",
+      student: currentStudent,
+      state: STATE,
+      wordLabels: buildWordLabels()
+    });
+    navigator.sendBeacon(CLOUD_API, new Blob([payload], { type: "text/plain;charset=UTF-8" }));
+    syncDirty = false;
+  } catch {}
 }
 
 function getWordState(id) {
-  return STATE.wordStatus[id] || { level: 0, hits: 0, misses: 0 };
+  return STATE.wordStatus[id] || { level: 0, hits: 0, misses: 0, at: 0 };
 }
 function setWordLevel(id, level) {
-  const cur = getWordState(id);
+  const cur = { ...getWordState(id) };
   cur.level = level;
   if (level < 0) cur.misses = (cur.misses || 0) + 1;
   if (level === 1) cur.hits = (cur.hits || 0) + 1;
+  cur.at = Date.now();
   STATE.wordStatus[id] = cur;
   saveState();
   refreshAll();
 }
 function markQuizResult(id, isCorrect) {
-  const cur = getWordState(id);
+  const cur = { ...getWordState(id) };
   if (isCorrect) {
     cur.hits = (cur.hits || 0) + 1;
     if (cur.level === -2) cur.level = -1;
@@ -707,6 +1058,7 @@ function markQuizResult(id, isCorrect) {
     if (cur.level === -1 || cur.level === -2) cur.level = -2;
     else cur.level = -1;
   }
+  cur.at = Date.now();
   STATE.wordStatus[id] = cur;
   saveState();
   updateKPIs();
@@ -752,7 +1104,7 @@ let currentDayIdx = detectTodayIndex();
 function initDaySelect() {
   const sel = document.getElementById("day-select");
   sel.innerHTML = SCHEDULE.map((d, i) => {
-    const mark = STATE.daysDone[d.date] ? "✅ " : "";
+    const mark = isDayDone(d.date) ? "✅ " : "";
     return `<option value="${i}">${mark}W${d.week}｜${d.date}（${d.dow}）${d.title}</option>`;
   }).join("");
   sel.value = String(currentDayIdx);
@@ -770,7 +1122,7 @@ function jumpToToday() { selectDay(detectTodayIndex()); }
 
 function toggleDayDone(dateKey) {
   const key = dateKey || SCHEDULE[currentDayIdx].date;
-  STATE.daysDone[key] = !STATE.daysDone[key];
+  STATE.daysDone[key] = { done: !isDayDone(key), at: Date.now() };
   saveState();
   refreshAll();
 }
@@ -871,7 +1223,7 @@ function toggleMask(gridId, mode) {
 
 function renderToday() {
   const day = SCHEDULE[currentDayIdx];
-  const isDone = !!STATE.daysDone[day.date];
+  const isDone = isDayDone(day.date);
   const btn = document.getElementById("btn-checkin");
   btn.textContent = isDone ? "✅ 今日 15 分鐘已完成（點此取消）" : "⬜ 標記今日 15 分鐘完成";
   btn.className = isDone ? "btn btn-green" : "btn btn-teal";
@@ -1153,7 +1505,7 @@ function renderSchedule() {
   const todayIdx = detectTodayIndex();
   const tbody = document.getElementById("schedule-tbody");
   tbody.innerHTML = SCHEDULE.map((d, i) => {
-    const done = !!STATE.daysDone[d.date];
+    const done = isDayDone(d.date);
     const rowCls = [done ? "done-row" : "", i === todayIdx ? "today-row" : "", d.phase === "rest" ? "rest-row" : ""].join(" ");
     const countTag = d.ids.length > 0
       ? `<span class="pill p-core">新字 ${d.ids.length} 筆</span>`
@@ -1182,7 +1534,7 @@ function goDay(idx) {
 
 // KPIs
 function updateKPIs() {
-  const doneDays = SCHEDULE.filter(d => STATE.daysDone[d.date]).length;
+  const doneDays = SCHEDULE.filter(d => isDayDone(d.date)).length;
   const pct = Math.round((doneDays / SCHEDULE.length) * 100);
   document.getElementById("kpi-days").textContent = `${doneDays} / ${SCHEDULE.length} 天（${pct}%）`;
   document.getElementById("kpi-days-bar").style.width = pct + "%";
@@ -1208,10 +1560,12 @@ function updateKPIs() {
 
 // Export / Import / Reset
 function exportProgress() {
-  const blob = new Blob([JSON.stringify(STATE, null, 2)], { type: "application/json" });
+  const payload = { student: currentStudent, ...STATE };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "nico_eng_b3_l7_l9_backup.json";
+  const safeName = (currentStudent || "backup").replace(/[\\/:*?"<>|]/g, "_");
+  a.download = `eng_b3_l7_l9_${safeName}_backup.json`;
   a.click();
 }
 function importProgress(ev) {
@@ -1222,20 +1576,25 @@ function importProgress(ev) {
     try {
       const parsed = JSON.parse(reader.result);
       if (parsed && typeof parsed === "object") {
-        STATE = { daysDone: parsed.daysDone || {}, wordStatus: parsed.wordStatus || {} };
+        const now = Date.now();
+        const normalized = normalizeState(parsed);
+        Object.keys(normalized.daysDone).forEach(k => { normalized.daysDone[k].at = now; });
+        Object.keys(normalized.wordStatus).forEach(k => { normalized.wordStatus[k].at = now; });
+        STATE = normalized;
         saveState();
         refreshAll();
-        alert("✅ 學習紀錄匯入成功！");
+        alert("✅ 學習紀錄匯入成功，並將自動同步至雲端！");
       }
     } catch { alert("❌ 檔案格式不正確"); }
   };
   reader.readAsText(file);
 }
 function resetAllData() {
-  if (!confirm("確定要清除全部打卡與單字紅點紀錄嗎？此動作無法復原。")) return;
-  STATE = { daysDone: {}, wordStatus: {} };
+  if (!confirm(`確定要清除「${currentStudent || "目前學生"}」的全部打卡與單字紅點紀錄嗎？（雲端紀錄也會一起清除，無法復原）`)) return;
+  STATE = { daysDone: {}, wordStatus: {}, resetAt: Date.now() };
   saveState();
   refreshAll();
+  syncNow(true);
 }
 
 // Tabs
@@ -1256,7 +1615,28 @@ function refreshAll() {
   renderSchedule();
 }
 
-refreshAll();
+// Startup & Auto-Sync Lifecycle
+(function initApp() {
+  let savedStudent = "";
+  try { savedStudent = cleanStudentName(localStorage.getItem(STUDENT_KEY) || ""); } catch {}
+  if (savedStudent) {
+    switchStudent(savedStudent);
+  } else {
+    refreshAll();
+    setSyncStatus(CLOUD_READY ? "☁️ 請先輸入學生姓名／座號" : "⚙️ 尚未設定雲端網址（僅存本機）", "sync-warn");
+    openStudentModal(true);
+  }
+
+  setInterval(() => {
+    if (document.visibilityState === "visible" && currentStudent && CLOUD_READY) syncNow(false);
+  }, POLL_MS);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") flushBeaconIfDirty();
+    else if (currentStudent && CLOUD_READY) syncNow(false);
+  });
+  window.addEventListener("pagehide", flushBeaconIfDirty);
+  window.addEventListener("online", () => { if (currentStudent && CLOUD_READY) syncNow(false); });
+})();
 </script>
 </body>
 </html>

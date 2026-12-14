@@ -140,6 +140,87 @@
       border-radius: 999px;
       transition: width 0.3s ease;
     }
+    .sync-bar {
+      flex-basis: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .sync-left, .sync-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sync-left strong { color: #0f766e; font-size: 0.92rem; }
+    .sync-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+    .sync-ok { background: #dcfce7; color: #15803d; }
+    .sync-warn { background: #fef3c7; color: #b45309; }
+    .sync-err { background: #fee2e2; color: #b91c1c; }
+    .sync-btn {
+      background: #0f766e;
+      color: #fff;
+      border: 1px solid #0f766e;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sync-btn:hover { background: #115e59; }
+    .sync-btn-outline {
+      background: #fff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sync-btn-outline:hover { background: #f8fafc; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    }
+    .modal-input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: 2px solid #99f6e4;
+      border-radius: 10px;
+      outline: none;
+    }
+    .modal-input:focus { border-color: #0f766e; }
     .reset-btn {
       background: #f1f5f9;
       color: #475569;
@@ -406,13 +487,40 @@
     <!-- Interactive Progress Bar -->
     <div class="progress-card">
       <div class="progress-info">
-        <div><strong>執行進度追蹤</strong>（勾選每日完成，自動儲存於本機瀏覽器）</div>
+        <div><strong>執行進度追蹤</strong>（勾選每日完成，直接存到 Google 試算表，手機電腦都看得到）</div>
         <div style="font-size: 0.85rem; color: var(--muted);" id="progress-text">已完成 0 / 42 天（0%）</div>
       </div>
       <div class="progress-bar-wrap">
         <div class="progress-bar-fill" id="progress-fill"></div>
       </div>
       <button class="reset-btn" onclick="resetChecks()">重設勾選</button>
+      <div class="sync-bar">
+        <div class="sync-left">
+          <span>👤 目前學生：</span>
+          <strong id="student-label">尚未設定</strong>
+          <button class="sync-btn-outline" onclick="openStudentModal(false)">🔄 切換學生</button>
+        </div>
+        <div class="sync-right">
+          <span id="sync-status" class="sync-badge">☁️ 準備中…</span>
+          <button class="sync-btn" onclick="syncNow(true)">☁️ 立即同步</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Student Entry Modal -->
+    <div id="student-modal" class="modal-backdrop" style="display:none;">
+      <div class="modal-card">
+        <h2 style="margin:0 0 6px; font-size:1.2rem; color:#0f766e;">👋 歡迎使用讀書計畫進度追蹤</h2>
+        <p style="margin:0 0 14px; font-size:0.88rem; color:#64748b;">
+          請輸入你的<strong>姓名或座號</strong>，每天勾選的讀書進度會自動同步到雲端；換手機、平板或電腦輸入相同名稱就能接著記錄！
+        </p>
+        <input type="text" id="student-input" class="modal-input" maxlength="30" placeholder="例如：Nico 或 70105" autocomplete="off" onkeydown="if(event.key==='Enter') confirmStudent()" />
+        <div id="student-err" style="color:#dc2626; font-size:0.82rem; min-height:20px; margin-top:6px;"></div>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
+          <button class="sync-btn-outline" id="btn-modal-cancel" onclick="closeStudentModal()" style="display:none; padding:8px 14px;">取消</button>
+          <button class="sync-btn" onclick="confirmStudent()" style="padding:8px 16px;">開始記錄 ▶</button>
+        </div>
+      </div>
     </div>
 
     <!-- Principles & Rhythm -->
@@ -1053,31 +1161,122 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "nico_study_plan_v3_checks";
+    // ===== 多學生跨裝置雲端同步（Google 試算表 + Apps Script，本機快取 + 背景同步）=====
+    const CLOUD_API = "https://script.google.com/macros/s/AKfycbxYrAzSDAAw6Tmoec9sIpvXcZNZzE6G-JW192QHbjaNB9v6qWMj8q-DmTrlk1C53MUx/exec";
+    const CLOUD_READY = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(CLOUD_API);
+    const POLL_MS = 60000;
+    const STUDENT_KEY = "eng_b3_l7_l9_current_student_v2"; // 與英7-9單字系統共用，同一裝置免重複輸入
+    const STORAGE_PREFIX = "nico_study_plan_v4_";
+    const OLD_LOCAL_KEY = "nico_study_plan_v3_checks";
+
     const rows = document.querySelectorAll("tr[data-day]");
     const progressText = document.getElementById("progress-text");
     const progressFill = document.getElementById("progress-fill");
+    const syncStatus = document.getElementById("sync-status");
+    const boxes = [...rows].map(r => r.querySelector(".day-check")).filter(Boolean);
 
-    function loadState() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      } catch {
-        return {};
+    let currentStudent = "";
+    let STATE = emptyState();
+    let syncDirty = false;
+    let syncTimer = null;
+    let syncInFlight = false;
+    let syncQueued = false;
+
+    function emptyState() {
+      return { days: {}, resetAt: 0 };
+    }
+
+    function cleanStudentName(s) {
+      return String(s == null ? "" : s).trim().replace(/\s+/g, " ").replace(/^[=+\-@]+/, "").trim().slice(0, 30);
+    }
+
+    function normalizeState(raw) {
+      const out = emptyState();
+      if (!raw || typeof raw !== "object") return out;
+      out.resetAt = Math.max(0, Number(raw.resetAt) || 0);
+      if (raw.days && typeof raw.days === "object") {
+        Object.keys(raw.days).forEach(k => {
+          if (!/^\d{4}$/.test(k)) return;
+          const v = raw.days[k];
+          if (typeof v === "boolean") out.days[k] = { done: v, at: 1 };
+          else if (v && typeof v === "object") out.days[k] = { done: !!v.done, at: Number(v.at) || 1 };
+        });
       }
+      return out;
     }
 
-    function saveState(state) {
+    function mergeStates(a, b) {
+      const resetAt = Math.max(a.resetAt || 0, b.resetAt || 0);
+      const out = { days: {}, resetAt };
+      const keys = new Set([...Object.keys(a.days || {}), ...Object.keys(b.days || {})]);
+      keys.forEach(k => {
+        const x = a.days[k], y = b.days[k];
+        const xOk = x && (x.at || 0) >= resetAt;
+        const yOk = y && (y.at || 0) >= resetAt;
+        if (!xOk && !yOk) return;
+        if (xOk && !yOk) out.days[k] = x;
+        else if (!xOk && yOk) out.days[k] = y;
+        else out.days[k] = (y.at > x.at) ? y : x;
+      });
+      return out;
+    }
+
+    function storageKeyFor(student) {
+      return STORAGE_PREFIX + encodeURIComponent(student);
+    }
+
+    function loadLocalState(student) {
+      if (!student) return emptyState();
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const raw = localStorage.getItem(storageKeyFor(student));
+        if (raw) return normalizeState(JSON.parse(raw));
+        // 相容舊版單人本機勾選紀錄
+        const legacy = localStorage.getItem(OLD_LOCAL_KEY);
+        if (legacy) {
+          const old = JSON.parse(legacy);
+          const migrated = emptyState();
+          if (old && typeof old === "object") {
+            Object.keys(old).forEach(d => {
+              if (old[d] && /^\d{4}$/.test(d)) migrated.days[d] = { done: true, at: 1 };
+            });
+          }
+          localStorage.setItem(storageKeyFor(student), JSON.stringify(migrated));
+          localStorage.removeItem(OLD_LOCAL_KEY);
+          if (Object.keys(migrated.days).length) syncDirty = true;
+          return migrated;
+        }
       } catch {}
+      return emptyState();
     }
 
-    function updateProgress() {
+    function saveLocalState() {
+      if (!currentStudent) return;
+      try { localStorage.setItem(storageKeyFor(currentStudent), JSON.stringify(STATE)); } catch {}
+    }
+
+    function setStatus(text, cls) {
+      syncStatus.textContent = text;
+      syncStatus.className = "sync-badge" + (cls ? " " + cls : "");
+    }
+
+    function stamp() {
+      return new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function hasAnyProgress(st) {
+      return Object.keys(st.days || {}).length > 0 || (st.resetAt || 0) > 0;
+    }
+
+    function applyStateToUI() {
       const total = rows.length;
       let done = 0;
       rows.forEach(row => {
         const cb = row.querySelector(".day-check");
-        if (cb && cb.checked) {
+        if (!cb) return;
+        const rec = STATE.days[row.dataset.day];
+        const checked = !!(rec && rec.done);
+        cb.checked = checked;
+        if (checked) {
           done++;
           row.classList.add("done-row");
         } else {
@@ -1089,31 +1288,179 @@
       progressFill.style.width = pct + "%";
     }
 
-    const saved = loadState();
+    function scheduleCloudSync(delayMs = 600) {
+      if (!CLOUD_READY || !currentStudent) return;
+      setStatus("☁️ 待同步…", "");
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => syncNow(false), delayMs);
+    }
+
+    async function callCloud(payload) {
+      const res = await fetch(CLOUD_API, {
+        method: "POST",
+        redirect: "follow",
+        body: JSON.stringify(payload)
+      });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || "雲端同步失敗");
+      return out.data;
+    }
+
+    async function syncNow(manual = false) {
+      if (!currentStudent) return;
+      if (!CLOUD_READY) {
+        setStatus("⚙️ 尚未設定雲端網址（僅存本機）", "sync-warn");
+        return;
+      }
+      if (syncInFlight) {
+        syncQueued = true;
+        return;
+      }
+      clearTimeout(syncTimer);
+      syncTimer = null;
+      syncInFlight = true;
+      const studentAtStart = currentStudent;
+      const shouldPush = syncDirty || manual || hasAnyProgress(STATE);
+      setStatus("☁️ 同步中…", "");
+
+      try {
+        let data;
+        if (shouldPush) {
+          const snapshotDirty = syncDirty;
+          syncDirty = false;
+          data = await callCloud({
+            action: "plan_sync",
+            student: studentAtStart,
+            state: STATE,
+            totalDays: rows.length
+          });
+          if (snapshotDirty && currentStudent !== studentAtStart) syncDirty = true;
+        } else {
+          data = await callCloud({ action: "plan_get", student: studentAtStart });
+        }
+
+        if (currentStudent === studentAtStart && data && data.state) {
+          STATE = mergeStates(STATE, normalizeState(data.state));
+          saveLocalState();
+          applyStateToUI();
+          setStatus(`✅ 已同步（${stamp()}）`, "sync-ok");
+        }
+      } catch (err) {
+        console.warn("plan sync failed:", err);
+        if (shouldPush) syncDirty = true;
+        setStatus("⚠️ 離線暫存（連網後自動同步）", "sync-warn");
+      } finally {
+        syncInFlight = false;
+        if (syncQueued) {
+          syncQueued = false;
+          scheduleCloudSync(300);
+        }
+      }
+    }
+
+    function openStudentModal(force = false) {
+      const modal = document.getElementById("student-modal");
+      const inp = document.getElementById("student-input");
+      const cancelBtn = document.getElementById("btn-modal-cancel");
+      document.getElementById("student-err").textContent = "";
+      inp.value = currentStudent || "";
+      cancelBtn.style.display = (!force && currentStudent) ? "inline-block" : "none";
+      modal.style.display = "flex";
+      setTimeout(() => { inp.focus(); inp.select(); }, 30);
+    }
+
+    function closeStudentModal() {
+      if (!currentStudent) return;
+      document.getElementById("student-modal").style.display = "none";
+    }
+
+    async function confirmStudent() {
+      const inp = document.getElementById("student-input");
+      const name = cleanStudentName(inp.value);
+      if (!name) {
+        document.getElementById("student-err").textContent = "請輸入姓名或座號（例如：Nico 或 70105）。";
+        inp.focus();
+        return;
+      }
+      if (currentStudent && currentStudent !== name && syncDirty && CLOUD_READY) {
+        await syncNow(true);
+      }
+      switchStudent(name);
+      document.getElementById("student-modal").style.display = "none";
+    }
+
+    function switchStudent(name) {
+      currentStudent = name;
+      try { localStorage.setItem(STUDENT_KEY, name); } catch {}
+      document.getElementById("student-label").textContent = name;
+      syncDirty = false;
+      STATE = loadLocalState(name);
+      applyStateToUI();
+      if (CLOUD_READY) syncNow(false);
+      else setStatus("⚙️ 尚未設定雲端網址（僅存本機）", "sync-warn");
+    }
+
+    function flushBeaconIfDirty() {
+      if (!syncDirty || !CLOUD_READY || !currentStudent || !navigator.sendBeacon) return;
+      try {
+        const payload = JSON.stringify({
+          action: "plan_sync",
+          student: currentStudent,
+          state: STATE,
+          totalDays: rows.length
+        });
+        navigator.sendBeacon(CLOUD_API, new Blob([payload], { type: "text/plain;charset=UTF-8" }));
+        syncDirty = false;
+      } catch {}
+    }
+
     rows.forEach(row => {
-      const key = row.dataset.day;
       const cb = row.querySelector(".day-check");
       if (!cb) return;
-      if (saved[key]) cb.checked = true;
       cb.addEventListener("change", () => {
-        const st = loadState();
-        st[key] = cb.checked;
-        saveState(st);
-        updateProgress();
+        if (!currentStudent) {
+          cb.checked = !cb.checked;
+          openStudentModal(true);
+          return;
+        }
+        STATE.days[row.dataset.day] = { done: cb.checked, at: Date.now() };
+        saveLocalState();
+        applyStateToUI();
+        syncDirty = true;
+        scheduleCloudSync(600);
       });
     });
 
     function resetChecks() {
-      if (!confirm("確定要清除所有已完成勾選嗎？")) return;
-      saveState({});
-      rows.forEach(row => {
-        const cb = row.querySelector(".day-check");
-        if (cb) cb.checked = false;
-      });
-      updateProgress();
+      if (!confirm(`確定要清除「${currentStudent || "目前學生"}」的所有已完成勾選嗎？（雲端試算表裡的紀錄也會一起清除）`)) return;
+      STATE = { days: {}, resetAt: Date.now() };
+      saveLocalState();
+      applyStateToUI();
+      syncDirty = true;
+      syncNow(true);
     }
 
-    updateProgress();
+    (function initPlanApp() {
+      let savedStudent = "";
+      try { savedStudent = cleanStudentName(localStorage.getItem(STUDENT_KEY) || ""); } catch {}
+      if (savedStudent) {
+        switchStudent(savedStudent);
+      } else {
+        applyStateToUI();
+        setStatus("☁️ 請先輸入學生姓名／座號", "sync-warn");
+        openStudentModal(true);
+      }
+
+      setInterval(() => {
+        if (document.visibilityState === "visible" && currentStudent && CLOUD_READY) syncNow(false);
+      }, POLL_MS);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") flushBeaconIfDirty();
+        else if (currentStudent && CLOUD_READY) syncNow(false);
+      });
+      window.addEventListener("pagehide", flushBeaconIfDirty);
+      window.addEventListener("online", () => { if (currentStudent && CLOUD_READY) syncNow(false); });
+    })();
   </script>
 </body>
 </html>
