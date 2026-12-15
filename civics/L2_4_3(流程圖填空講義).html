@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>B2 CH4 犯罪追訴＆犯罪成立｜流程圖填空講義（老師講義 20261215 原貌重現）</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #d9d9d9;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    font-size: 8.6pt; color: #1a1a1a; line-height: 1.35;
+  }
+  .toolbar {
+    position: sticky; top: 0; z-index: 9; background: #1a3d6e; color: #fff;
+    padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 10pt;
+  }
+  .toolbar button, .toolbar a {
+    font-size: 9.5pt; padding: 5px 11px; cursor: pointer; border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.14);
+    color: #fff; text-decoration: none; font-weight: 700;
+  }
+  .toolbar button.primary { background: #eab308; color: #1e293b; border-color: #eab308; }
+  .page {
+    width: 297mm; height: 210mm; margin: 8mm auto; background: #fff;
+    padding: 6.5mm 8.5mm 6mm; position: relative; overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,.25); page-break-after: always;
+    display: flex; flex-direction: column;
+  }
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none !important; }
+    .page { margin: 0; box-shadow: none; }
+  }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.8mm; }
+  .head h1 { font-size: 13pt; margin: 0; font-weight: 900; letter-spacing: .4px; }
+  .head h1 small { font-size: 8.8pt; font-weight: 600; color: #444; margin-left: 6px; }
+  .head .who { font-size: 8.8pt; color: #333; }
+  .head .who span { display: inline-block; border-bottom: 1px solid #333; width: 20mm; margin: 0 5px 0 3px; }
+
+  .box {
+    border: 1.5px solid #222; position: relative; min-height: 11.5mm;
+    padding: 3.2mm 2mm 1.2mm; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; background: #fff;
+  }
+  .box .no { position: absolute; top: .5mm; left: 1.3mm; font-size: 7.8pt; font-weight: 800; }
+  .box .sub { font-size: 7.3pt; color: #444; margin-top: .5mm; }
+  .pbox {
+    border: 1.5px solid #222; padding: 1.5mm 2mm; text-align: center; font-weight: 700;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; background: #f4f4f4;
+  }
+  .ans {
+    font-family: "DFKai-SB", "標楷體", "BiauKai", "Kaiti TC", "KaiTi", serif;
+    color: #1d4ed8; font-size: 12pt; font-weight: 700; visibility: hidden; line-height: 1.2;
+  }
+  .ans.sm { font-size: 9.8pt; }
+  body.show .ans { visibility: visible; }
+  .note { font-size: 7.5pt; line-height: 1.35; }
+  .note b { font-weight: 800; }
+  .col-hd { text-align: center; font-weight: 900; font-size: 9.5pt; margin-bottom: 1.5mm; }
+  .bracket {
+    border-top: 1.6px solid #222; border-left: 1.6px solid #222; border-right: 1.6px solid #222;
+    height: 2.5mm; margin: 0 4mm 1mm; position: relative;
+  }
+  .bracket span {
+    position: absolute; top: -3mm; left: 50%; transform: translateX(-50%);
+    background: #fff; padding: 0 3mm; font-weight: 900; font-size: 8.8pt;
+  }
+  .fn-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.8mm;
+    border-top: 1.5px solid #222; padding-top: 1.8mm; margin-top: auto;
+    font-size: 6.9pt; line-height: 1.3;
+  }
+  .fn-box { border: 1px solid #888; padding: 1.2mm 1.6mm; background: #fafafa; }
+  .fn-box b { color: #111; }
+  .arr { text-align: center; font-size: 12pt; font-weight: 800; align-self: start; }
+  /* Page 2 helpers */
+  .row2 { display: flex; align-items: stretch; gap: 2.5mm; border-top: 1px dashed #bbb; padding: 2.5mm 0; }
+  .row2:first-of-type { border-top: none; }
+  .vlabel {
+    width: 9mm; flex: none; writing-mode: vertical-rl; text-orientation: upright;
+    font-weight: 900; font-size: 10.5pt; letter-spacing: 2px; text-align: center;
+    border-right: 3px solid #222; padding-right: 1mm;
+  }
+  .blank-line {
+    display: inline-block; border-bottom: 1.3px solid #222; min-width: 18mm;
+    text-align: center; padding: 0 1.5mm; margin: 0 1mm;
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <strong>📐 B2 CH4 犯罪追訴 ＆ 4-2 犯罪成立（老師講義 20261215 原貌填空版）</strong>
+  <button class="primary" onclick="document.body.classList.toggle('show')">👁 顯示／隱藏手寫答案</button>
+  <button onclick="window.print()">🖨 列印（A4 橫式）</button>
+  <a href="L2_4_1-4_3(條列背誦版).html">📋 全章條列背誦版</a>
+  <a href="L2_4_3(簡要版).html">📙 4.3 簡要版</a>
+  <a href="L2_4_3.html">📄 4.3 完整版</a>
+</div>
+
+<!-- ==================================== PAGE 1 : B2 CH4 犯罪追訴 (1:1 還原老師講義) ==================================== -->
+<section class="page">
+  <div class="head">
+    <h1>B2 CH4 犯罪追訴 <small>＊流程：偵查 ➔ 起訴 ➔ 審判 ➔ 執行（原貌還原 公民-2026121503.jpg）</small></h1>
+    <div class="who">班級<span></span>座號<span style="width:11mm"></span>姓名<span></span></div>
+  </div>
+
+  <!-- 審檢分隸大括弧 -->
+  <div style="display:grid; grid-template-columns: 31mm 52mm 30mm 85mm 34mm 48mm; gap:0; margin-top:1.5mm;">
+    <div></div>
+    <div style="grid-column: 2 / 5;"><div class="bracket"><span>審檢分隸</span></div></div>
+    <div></div><div></div>
+  </div>
+
+  <!-- 主流程 6 欄網格 -->
+  <div style="display:grid; grid-template-columns: 31mm 3.5mm 49mm 3.5mm 29mm 3.5mm 84mm 3.5mm 32mm 3.5mm 37.5mm; align-items:start; flex:1; gap:0;">
+
+    <!-- Col 1: 犯罪消息來源 -->
+    <div>
+      <div class="col-hd">犯罪消息的來源</div>
+      <div class="box" style="height:14mm; margin-bottom:2mm;"><span class="no">1</span><span class="ans">告發</span><span class="sub">（任何人）</span></div>
+      <div class="box" style="height:14mm; margin-bottom:2mm;"><span class="no">2</span><span class="ans">自首</span><span class="sub">（犯罪行為人）</span></div>
+      <div class="box" style="height:14mm; margin-bottom:2mm;"><span class="no">3</span><span class="ans">告訴</span><span class="sub">（被害人或特定親屬）</span></div>
+      <div class="pbox" style="height:16mm; font-size:7.8pt; margin-bottom:2mm;">其他情事<span style="font-weight:400; font-size:6.8pt;">（新聞報導等管道得知 ex：剪報分案）</span></div>
+      <div class="note" style="margin-top:3mm; font-weight:800;">＊告訴、自訴只能擇一</div>
+    </div>
+
+    <div class="arr" style="padding-top:18mm;">➔</div>
+
+    <!-- Col 2: ❶ 偵查 -->
+    <div>
+      <div class="col-hd">❶ 偵查</div>
+      <div style="border:1.2px solid #444; padding:1.5mm; margin-bottom:1.8mm; font-size:7.3pt; text-align:center; background:#fafafa;">
+        <b>檢察官</b> ──(指揮)──▶ <b>警察</b><br>
+        ↓ 分析　　　蒐集過濾證據＋訊問 ↓<br>
+        <div style="border:1px solid #222; background:#fff; padding:.6mm; margin-top:1mm; font-weight:800;">對被告做出處分</div>
+      </div>
+      <div class="note">
+        <b>＊令狀主義</b><br>
+        <b>＊不得夜間訊問、刑求逼供</b>（警察）<br>
+        <b>＊偵訊過程應錄音錄影</b><br>
+        <b>＊偵查不公開</b>：原則上不得對外公開，必要時（ex 維護公益）得適度揭露<br>
+        <b>＊無罪推定</b>：有罪判決確定前，應推定被告無罪<br>
+        <b>＊選任辯護人與強制辯護</b>：強制辯護案件未選律師，法院應指定公設辯護人或律師<br>
+        <b>＊被告無舉證責任</b>：<br>
+        (1) <b>不自證己罪原則</b>：毋須證明清白，不得強迫供述不利於己事項<br>
+        (2) <b>緘默權</b>：有權保持沉默，不得僅因緘默作不利認定
+      </div>
+    </div>
+
+    <div class="arr" style="padding-top:18mm;">➔</div>
+
+    <!-- Col 3: ❷ 起訴 -->
+    <div>
+      <div class="col-hd">❷ 起訴</div>
+      <div class="pbox" style="height:12mm; margin-bottom:2mm; font-size:8.5pt;">起訴<br>（公訴）</div>
+      <div class="box" style="height:13mm; margin-bottom:1mm;"><span class="no">4</span><span class="ans sm">緩起訴</span></div>
+      <div class="note" style="font-size:6.8pt; margin-bottom:2mm;">構成犯罪，但檢察官給予改過機會，「暫時」不起訴被告</div>
+      <div class="box" style="height:13mm; margin-bottom:1mm;"><span class="no">5</span><span class="ans sm">不起訴</span></div>
+      <div class="note" style="font-size:6.8pt; margin-bottom:4mm;">1.證據不足<br>2.追訴時效已過</div>
+      <div class="pbox" style="height:13mm; background:#fff; font-size:8pt;">自訴<span style="font-weight:400; font-size:6.6pt;">被害者委任律師提起</span></div>
+      <div class="note" style="text-align:center; font-weight:800; margin-top:.8mm;">＊律師強制主義</div>
+    </div>
+
+    <div class="arr" style="padding-top:12mm;">➔</div>
+
+    <!-- Col 4: ❸ 審判 -->
+    <div>
+      <div class="col-hd">❸ 審判</div>
+      <div style="display:flex; gap:1.5mm; align-items:stretch; margin-bottom:1.8mm;">
+        <div style="flex:1.25; border:1.3px solid #222; padding:1.2mm; font-size:7pt; text-align:center;">
+          <b>法院刑事庭</b><br>
+          [被告＋律師/公設辯護人] ⇄ <b>言詞辯論</b> ⇄ [檢察官(不處理自訴)/原告]<br>
+          <b>法官</b>（居中公正審判）➔ <b>法官判決</b>（有罪／無罪）
+        </div>
+        <div style="flex:0.75; border:1.3px solid #222; padding:1.2mm; font-size:7pt; text-align:center; background:#f8f8f8;">
+          <b>三級三審制</b><br>
+          第三級 最高法院<br>▲<br>第二級 高等法院<br>▲<br>第一級 地方法院
+        </div>
+      </div>
+      <div class="note">
+        <b>＊公開審理、不告不理</b>　｜　<b>＊法官依證據認定事實、作成裁判</b><br>
+        <b>＊法官自由心證</b>：<br>
+        ‧<b>論理法則</b>：合乎邏輯推論（ex 監視器拍到甲在臺北 ➔ 不可能同時在高雄犯案）<br>
+        ‧<b>經驗法則</b>：一般生活經驗判斷（ex 光線昏暗、距離遙遠、酒醉 ➔ 難辨認長相）<br>
+        <b>＊被害人訴訟參與制度</b>：特定重大犯罪公訴後，被害人得聲請出席、閱卷、選任代理人及表達意見<br>
+        <b>＊上訴限制</b>（原則不得上訴第三審）：最重本刑 3 年以下、拘役或罰金、普通傷害、竊盜、侵占、恐嚇等<br>
+        <b>＊《刑事妥速審判法》（速審法）</b>：保障公平迅速審判（迅速≠草率）：<br>
+        ‧<b>限制羈押期間（§5）</b>：審判中羈押累計不得超過 <b>5 年</b>，期滿未確定應釋放<br>
+        ‧<b>限制反覆上訴（§8）</b>：進第一審逾 <b>6 年</b>＋最高法院至少 <b>3 次</b>發回更審＋二審累計至少 <b>3 次無罪</b>，不得再上訴最高法院
+      </div>
+    </div>
+
+    <div class="arr" style="padding-top:14mm;">➔</div>
+
+    <!-- Col 5: 判決結果確定（定讞） -->
+    <div>
+      <div class="col-hd" style="font-size:8.6pt;">判決結果確定<br>（定讞）</div>
+      <div class="box" style="height:13mm; margin-bottom:2.5mm;"><span class="no">6</span><span class="ans">無罪</span></div>
+      <div class="box" style="height:13mm; margin-bottom:3mm;"><span class="no">7</span><span class="ans">有罪</span></div>
+      <div class="pbox" style="padding:1.8mm; font-size:7pt; font-weight:500; text-align:left; background:#fff;">
+        <b style="display:block; text-align:center; font-size:8pt; margin-bottom:.6mm;">有罪，緩刑</b>
+        被判 <b>2 年以下</b>有期徒刑、拘役、罰金，得宣告 <b>2～5 年</b>緩刑；期滿未被撤銷，其刑失其效力。
+      </div>
+    </div>
+
+    <div class="arr" style="padding-top:26mm;">➔</div>
+
+    <!-- Col 6: ❹ 執行 -->
+    <div>
+      <div class="col-hd">❹ 執行</div>
+      <div class="pbox" style="margin-top:16mm; margin-bottom:2mm; font-size:8.5pt;">檢察署</div>
+      <div style="text-align:center; font-size:10pt; font-weight:800;">↓</div>
+      <div class="pbox" style="margin:1.5mm 0 2mm; font-size:8pt;">檢察官指揮<br>執行刑罰</div>
+      <div style="border:1.2px solid #222; padding:1.5mm; font-size:7.3pt; text-align:center; font-weight:700;">
+        生命刑｜自由刑<br>財產刑｜資格刑
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部註釋區 【註1】～【註12】 -->
+  <div class="fn-grid">
+    <div class="fn-box">
+      <b>【註1】</b>自訴必須委任律師為代理人。<br>
+      <b>【註2】</b>公訴罪、自訴罪是錯誤用法！<br>
+      ‧<b>告訴乃論</b>：告訴權人提告才追究。<br>
+      ‧<b>非告訴乃論</b>：檢警主動偵辦。
+    </div>
+    <div class="fn-box">
+      <b>【註3】令狀主義</b>：搜索、羈押須事前取得法官書面許可（搜索票、押票）。<br>
+      <b>【註4】緩起訴</b>：1～3年，須遵守道歉、繳國庫、義務勞動等條件。<br>
+      <b>【註5】再議</b>：不服不起訴／緩起訴可提再議。
+    </div>
+    <div class="fn-box">
+      <b>【註6】當事人進行主義</b>：檢察官與被告（辯護人）主導攻防，法官中立裁判。<br>
+      <b>【註7】毒樹果實理論</b>：違法取得（無票搜索、違法監聽）衍生之第二波證據原則上無證據能力。
+    </div>
+    <div class="fn-box">
+      <b>【註9】更審</b>：判決未確定時，上級法院撤銷原判決發回原審法院重審。<br>
+      <b>【註10】國民法官</b>：2023實行；限第一審、最輕本刑10年以上或故意致死（不含少年＆毒品）。
+    </div>
+    <div class="fn-box">
+      <b>【註11】緩刑</b>：效力不及於從刑、保安處分及沒收（仍須強制執行）。<br>
+      <b>【註12】刑罰</b>：主刑（死/無期/有期/拘役/罰金）、從刑（褫奪公權）、保安處分、沒收（追討不法利得）。
+    </div>
+  </div>
+</section>
+
+<!-- ==================================== PAGE 2 : 4-2 犯罪成立（板書 01 & 02 填空） ==================================== -->
+<section class="page">
+  <div class="head">
+    <h1>B2 CH4 4-2 犯罪成立三階層 <small>（還原老師黑板板書 公民-2026121501.jpg ＆ 02.jpg）</small></h1>
+    <div class="who">班級<span></span>座號<span style="width:11mm"></span>姓名<span></span></div>
+  </div>
+
+  <!-- 一、構成要件該當性 -->
+  <div class="row2" style="flex:0 0 auto;">
+    <div class="vlabel">一、該當性</div>
+    <div style="width:45mm;">
+      <div class="box" style="height:15mm;"><span class="no">8</span><span class="ans">構成要件該當性</span></div>
+      <div class="note" style="margin-top:1.5mm;">核心意義：行為<b>符合</b>刑法犯罪要件<br>1. <b>客觀</b>：外在行為符合法條描述</div>
+    </div>
+    <div class="arr" style="padding-top:5mm;">➔</div>
+    <div style="flex:1; display:grid; grid-template-columns: 1fr 1fr; gap:3mm;">
+      <div style="border:1.4px solid #222; padding:2mm 2.5mm;">
+        <div style="display:flex; align-items:center; gap:2mm; margin-bottom:1.5mm;">
+          <b>2. 主觀：</b>
+          <div class="box" style="width:24mm; min-height:9mm; padding:2mm 1mm 1mm;"><span class="no">9</span><span class="ans sm">故意</span></div>
+          <span class="note"><b>（原則罰）</b></span>
+        </div>
+        <div class="note">
+          ① <b>直接故意</b>：明知且有意使其發生<br>
+          ② <b>間接（未必）故意</b>：能預見其發生且<span class="blank-line"><span style="font-size:7pt;font-weight:700;">10 </span><span class="ans sm">不違背本意</span></span>
+        </div>
+      </div>
+      <div style="border:1.4px solid #222; padding:2mm 2.5mm;">
+        <div style="display:flex; align-items:center; gap:2mm; margin-bottom:1.5mm;">
+          <b>或</b>
+          <div class="box" style="width:24mm; min-height:9mm; padding:2mm 1mm 1mm;"><span class="no">11</span><span class="ans sm">過失</span></div>
+          <span class="note"><b>（依法條判斷，有明文才罰）</b></span>
+        </div>
+        <div class="note">
+          ① <b>無認識過失</b>：應注意、能注意而不注意<br>
+          ② <b>有認識過失</b>：能預見其發生但<span class="blank-line"><span style="font-size:7pt;font-weight:700;">12 </span><span class="ans sm">確信其不發生</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 二、違法性 -->
+  <div class="row2" style="flex:0 0 auto;">
+    <div class="vlabel">二、違法性</div>
+    <div style="width:45mm;">
+      <div class="box" style="height:15mm;"><span class="no">13</span><span class="ans">違法性</span></div>
+      <div class="note" style="margin-top:1.5mm;">無「<b>阻卻違法事由</b>」才具違法性；有阻卻事由 ➔ <b>合法不罰</b></div>
+    </div>
+    <div class="arr" style="padding-top:5mm;">➔</div>
+    <div style="flex:1; display:grid; grid-template-columns: repeat(4, 1fr) 1.15fr; gap:2mm;">
+      <div style="border:1.2px solid #222; padding:1.8mm;">
+        <div class="box" style="min-height:10mm; margin-bottom:1mm;"><span class="no">14</span><span class="ans sm">依法令的行為</span></div>
+        <div class="note">ex <b>逮捕現行犯</b>、<b>警械使用條例</b></div>
+      </div>
+      <div style="border:1.2px solid #222; padding:1.8mm;">
+        <div class="box" style="min-height:10mm; margin-bottom:1mm;"><span class="no">15</span><span class="ans sm">業務正當行為</span></div>
+        <div class="note">合業務目的＆範圍（醫師開刀）</div>
+      </div>
+      <div style="border:1.2px solid #222; padding:1.8mm;">
+        <div class="box" style="min-height:10mm; margin-bottom:1mm;"><span class="no">16</span><span class="ans sm">正當防衛</span></div>
+        <div class="note"><b>Now 不法侵害</b>，保護自己或他人之必要防衛手段</div>
+      </div>
+      <div style="border:1.2px solid #222; padding:1.8mm;">
+        <div class="box" style="min-height:10mm; margin-bottom:1mm;"><span class="no">17</span><span class="ans sm">緊急避難</span></div>
+        <div class="note">為避免更大危害，不得已犧牲其他利益</div>
+      </div>
+      <div style="border:1.5px solid #222; background:#fafafa; padding:1.8mm;">
+        <div style="font-weight:900; font-size:8pt; text-align:center; margin-bottom:1mm;">☆ 超法規阻卻違法</div>
+        <div class="note">
+          1. <span class="blank-line" style="min-width:24mm;"><span class="ans sm">得被害人承諾</span></span><br>
+          2. <span class="blank-line" style="min-width:24mm;"><span class="ans sm">法容許之風險</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 三、有責性 -->
+  <div class="row2" style="flex:1;">
+    <div class="vlabel">三、有責性</div>
+    <div style="flex:1; display:flex; flex-direction:column; gap:5mm;">
+      <!-- ① 年齡數線 -->
+      <div style="border:1.4px solid #222; padding:2.5mm 4mm;">
+        <div style="font-weight:900; font-size:9pt; margin-bottom:2mm;">① 年齡（責任能力數線）</div>
+        <div style="display:grid; grid-template-columns: repeat(4, 1fr); border-top:2.2px solid #222; position:relative; padding-top:2mm; text-align:center;">
+          <div>
+            <b>0 ～ 未滿 14 歲</b><br>
+            <span class="blank-line"><span style="font-size:7pt;">18 </span><span class="ans sm">無責任能力</span></span><br>
+            <span class="note">（不受刑事處罰）</span>
+          </div>
+          <div style="border-left:1.5px dashed #666;">
+            <b>14 ～ 未滿 18 歲</b><br>
+            <span class="blank-line"><span class="ans sm">限制責任能力</span></span><br>
+            <span class="note">（得減輕其刑）</span>
+          </div>
+          <div style="border-left:1.5px dashed #666;">
+            <b>18 ～ 未滿 80 歲</b><br>
+            <span class="blank-line"><span class="ans sm">完全責任能力</span></span><br>
+            <span class="note">（負完全的刑責）</span>
+          </div>
+          <div style="border-left:1.5px dashed #666;">
+            <b>滿 80 歲以上</b><br>
+            <span class="blank-line"><span class="ans sm">限制責任能力</span></span><br>
+            <span class="note">（得減輕其刑）</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ② 精神狀態 & ③ 瘖啞 -->
+      <div style="display:grid; grid-template-columns: 1.35fr 1fr; gap:3mm; margin-top:2mm;">
+        <div style="border:1.4px solid #222; padding:2mm 3mm;">
+          <b>② 精神狀態（刑法 §19）</b>
+          <div class="note" style="margin-top:1mm;">
+            1. <b>無責任能力（不罰）</b>：喪失<b>辨識、控制能力</b><br>
+            2. <b>限制責任能力（得減輕）</b>：辨識、控制能力<b>顯著降低</b><br>
+            ☆ <span class="blank-line" style="min-width:26mm;"><span style="font-size:7pt;">19 </span><span class="ans sm">原因自由行為</span></span>：自行招致（自醉／吸毒）➔ <b>不得減免刑責！</b>
+          </div>
+        </div>
+        <div style="border:1.4px solid #222; padding:2mm 3mm;">
+          <b>③ 瘖啞（限制責任能力，得減輕其刑）</b>
+          <div class="note" style="margin-top:1mm;">
+            定義：<b>出生或自幼失去聽力及語言能力者</b><br>
+            （若為成年後因意外失聰或失語，則不屬於刑法上之瘖啞人）
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

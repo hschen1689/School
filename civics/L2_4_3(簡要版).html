@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>考前衝刺｜4.3 犯罪追訴＆4-2 犯罪成立（SVG板書簡要版）</title>
+<style>
+:root {
+  --bg: #f3f6fa;
+  --card: #ffffff;
+  --primary: #1a3d6e;
+  --accent: #2563eb;
+  --teal: #0f766e;
+  --amber: #b45309;
+  --danger: #b91c1c;
+  --ink: #1e293b;
+  --border: #e2e8f0;
+  --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.65; padding-bottom: 50px;
+}
+.top-nav {
+  background: #142a4a; color: #fff; padding: 10px 20px;
+  position: sticky; top: 0; z-index: 100;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.brand { font-weight: 900; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+.badge-fast { background: #ffe066; color: #1a2a3a; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; font-weight: 900; }
+.nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.nav-links a {
+  color: #fff; text-decoration: none; font-size: 0.84rem; padding: 5px 11px;
+  border-radius: 7px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+}
+.nav-links a.active, .nav-links a:hover { background: #fff; color: #142a4a; font-weight: 800; }
+.btn-quiz {
+  background: #facc15; color: #1e293b; border: none; padding: 5px 12px;
+  border-radius: 7px; font-size: 0.84rem; font-weight: 800; cursor: pointer;
+}
+.btn-quiz.active { background: #ef4444; color: #fff; }
+.container { max-width: 1060px; margin: 22px auto; padding: 0 16px; }
+.banner {
+  background: linear-gradient(135deg, #1e352f 0%, #1a3d6e 100%);
+  color: #fff; border-radius: 14px; padding: 22px 26px; margin-bottom: 22px;
+  border-left: 6px solid #ffe066;
+}
+.banner h1 { font-size: 1.5rem; font-weight: 900; margin-bottom: 6px; }
+.banner p { font-size: 0.92rem; opacity: 0.92; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 22px; margin-bottom: 24px; box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 1.2rem; font-weight: 900; color: var(--primary);
+  margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.src-tag {
+  background: #1e352f; color: #ffe066; font-size: 0.74rem; padding: 3px 10px;
+  border-radius: 6px; font-weight: 700;
+}
+.svg-wrap { width: 100%; overflow-x: auto; margin-bottom: 16px; }
+svg.board {
+  width: 100%; min-width: 780px; height: auto; display: block;
+  border-radius: 12px; border: 6px solid #8c6239; background: #1e352f;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+}
+.summary-box {
+  background: #f8fafc; border: 1px solid var(--border); border-left: 5px solid var(--teal);
+  border-radius: 10px; padding: 14px 18px; font-size: 0.93rem;
+}
+.summary-box p { margin-bottom: 6px; }
+.summary-box p:last-child { margin-bottom: 0; }
+.trap-box {
+  background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid var(--danger);
+  border-radius: 10px; padding: 12px 16px; margin-top: 12px; font-size: 0.92rem;
+}
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 10px; }
+th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; color: var(--primary); font-weight: 800; }
+.k { background: #fef08a; color: #854d0e; padding: 1px 5px; border-radius: 4px; font-weight: 800; }
+body.quiz .k { background: #334155; color: transparent; cursor: pointer; user-select: none; }
+body.quiz .k.rev { background: #dcfce7; color: #166534; }
+details.qa {
+  border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px;
+  margin-bottom: 8px; background: #fafcff;
+}
+details.qa summary { font-weight: 800; cursor: pointer; color: var(--primary); }
+details.qa p { margin-top: 6px; color: var(--teal); font-weight: 700; font-size: 0.93rem; }
+@media print {
+  .top-nav { display: none; }
+  body { background: #fff; }
+  .card { box-shadow: none; page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="brand">
+    <span class="badge-fast">⚡ 考前衝刺（SVG板書＋流程圖解）</span>
+    <span>Ch4 刑事法與人權保障</span>
+  </div>
+  <div class="nav-links">
+    <a href="L2_4_1(簡要版).html">📘 4.1 簡要版</a>
+    <a href="L2_4_2(簡要版).html">📗 4.2 簡要版</a>
+    <a href="L2_4_3(簡要版).html" class="active">📙 4.3 衝刺簡要版</a>
+    <a href="L2_4_3.html">📄 4.3 完整版</a>
+    <a href="L2_4_3(流程圖填空講義).html">📐 4.3 填空講義</a>
+    <button class="btn-quiz" id="qBtn" onclick="toggleQ()">🎯 遮罩自測</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="banner">
+    <h1>4.3 犯罪追訴（刑事訴訟程序）＋ 4-2 犯罪成立（SVG板書衝刺版）</h1>
+    <p>以 SVG 向量黑板 1:1 還原老師「4-2 犯罪成立」板書（含超法規阻卻違法事由與年齡數線），並將《B2 CH4 犯罪追訴》四階段（偵查➔起訴➔審判➔執行）與速審法、國民法官、毒樹果實等必考陷阱一次秒殺！</p>
+  </section>
+
+  <!-- ==================== 壹、SVG 4-2 犯罪成立板書 ==================== -->
+  <section class="card">
+    <div class="card-title">
+      <span>壹、4-2 犯罪成立三階層（老師黑板 1:1 還原）</span>
+      <span class="src-tag">對應板書：公民-2026121501.jpg ＆ 02.jpg</span>
+    </div>
+    <div class="svg-wrap">
+      <svg class="board" viewBox="0 0 980 390" xmlns="http://www.w3.org/2000/svg">
+        <!-- Title -->
+        <text x="24" y="34" fill="#ffe066" font-size="20" font-weight="900">4-2 犯罪成立（依序 1 ➔ 2 ➔ 3 全部通過才成立犯罪）</text>
+        <line x1="20" y1="46" x2="960" y2="46" stroke="rgba(255,255,255,0.28)" stroke-dasharray="6,4"/>
+
+        <!-- Col 1: 構成要件該當性 -->
+        <rect x="20" y="60" width="295" height="310" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.3)"/>
+        <text x="34" y="88" fill="#ffe066" font-size="17" font-weight="800">一、構成要件該當性（符合）</text>
+        <text x="34" y="118" fill="#ffffff" font-size="15" font-weight="700">1. 客觀：行為符合犯罪要件</text>
+        <text x="34" y="148" fill="#ffffff" font-size="15" font-weight="700">2. 主觀：</text>
+        <ellipse cx="136" cy="143" rx="28" ry="14" fill="none" stroke="#ff99ac" stroke-width="2"/>
+        <text x="120" y="148" fill="#ff99ac" font-size="15" font-weight="800">故意</text>
+        <text x="172" y="148" fill="#ffffff" font-size="14">or</text>
+        <ellipse cx="224" cy="143" rx="28" ry="14" fill="none" stroke="#8ce99a" stroke-width="2"/>
+        <text x="208" y="148" fill="#8ce99a" font-size="15" font-weight="800">過失</text>
+        <text x="124" y="172" fill="#ff99ac" font-size="13" font-weight="700">(原則罰)</text>
+        <text x="195" y="172" fill="#8ce99a" font-size="13" font-weight="700">(依法條判斷)</text>
+
+        <line x1="168" y1="184" x2="168" y2="355" stroke="rgba(255,255,255,0.25)" stroke-dasharray="4,4"/>
+        <text x="32" y="205" fill="#ff99ac" font-size="13" font-weight="700">① 明知且有意</text>
+        <text x="46" y="225" fill="#e2e8f0" font-size="13">使其發生</text>
+        <text x="32" y="260" fill="#ff99ac" font-size="13" font-weight="700">② 能預見其發生</text>
+        <text x="46" y="280" fill="#e2e8f0" font-size="13">且不違背本意</text>
+        <text x="46" y="302" fill="#ffe066" font-size="12">(間接/未必故意)</text>
+
+        <text x="178" y="205" fill="#8ce99a" font-size="13" font-weight="700">① 應注意能注意</text>
+        <text x="192" y="225" fill="#e2e8f0" font-size="13">而不注意</text>
+        <text x="178" y="260" fill="#8ce99a" font-size="13" font-weight="700">② 能預見其發生</text>
+        <text x="192" y="280" fill="#e2e8f0" font-size="13">但確信其不發生</text>
+        <text x="192" y="302" fill="#ffe066" font-size="12">(有認識過失)</text>
+
+        <!-- Col 2: 違法性 -->
+        <rect x="330" y="60" width="315" height="310" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.3)"/>
+        <text x="344" y="88" fill="#ffe066" font-size="17" font-weight="800">二、違法性（☆ 阻卻違法事由）</text>
+        <text x="344" y="118" fill="#ffffff" font-size="14" font-weight="700">1. 依法令的行為</text>
+        <text x="360" y="138" fill="#8ce99a" font-size="13">ex 逮捕現行犯、警械使用條例</text>
+        <text x="344" y="166" fill="#ffffff" font-size="14" font-weight="700">2. 業務正當行為</text>
+        <text x="360" y="186" fill="#8ce99a" font-size="13">合業務目的 ＆ 範圍（醫師開刀）</text>
+        <text x="344" y="214" fill="#ffffff" font-size="14" font-weight="700">3. 正當防衛</text>
+        <text x="360" y="234" fill="#8ce99a" font-size="13">Now 不法侵害／保護自己 or 他人</text>
+        <text x="360" y="252" fill="#e2e8f0" font-size="13">必要防衛手段（過當仍罰得減免）</text>
+        <text x="344" y="280" fill="#ffffff" font-size="14" font-weight="700">4. 緊急避難</text>
+        <text x="360" y="300" fill="#8ce99a" font-size="13">為避免更大危害，不得已犧牲他益</text>
+        <rect x="344" y="316" width="288" height="44" rx="6" fill="rgba(255,153,172,0.14)" stroke="#ff99ac"/>
+        <text x="354" y="335" fill="#ff99ac" font-size="13" font-weight="800">☆ 板書超法規補充：</text>
+        <text x="354" y="353" fill="#ffe066" font-size="13" font-weight="700">① 得被害人承諾　② 法容許之風險</text>
+
+        <!-- Col 3: 有責性 -->
+        <rect x="660" y="60" width="300" height="310" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.3)"/>
+        <text x="674" y="88" fill="#ffe066" font-size="17" font-weight="800">三、有責性（責任能力）</text>
+        <text x="674" y="116" fill="#ffffff" font-size="14" font-weight="700">① 年齡數線：</text>
+        <!-- Age Timeline -->
+        <line x1="678" y1="142" x2="945" y2="142" stroke="#ffe066" stroke-width="2.5"/>
+        <polygon points="945,137 954,142 945,147" fill="#ffe066"/>
+        <line x1="680" y1="136" x2="680" y2="148" stroke="#fff" stroke-width="2"/>
+        <line x1="746" y1="136" x2="746" y2="148" stroke="#fff" stroke-width="2"/>
+        <line x1="812" y1="136" x2="812" y2="148" stroke="#fff" stroke-width="2"/>
+        <line x1="882" y1="136" x2="882" y2="148" stroke="#fff" stroke-width="2"/>
+        <text x="676" y="132" fill="#ffe066" font-size="12" font-weight="800">0</text>
+        <text x="738" y="132" fill="#ffe066" font-size="12" font-weight="800">14</text>
+        <text x="804" y="132" fill="#ffe066" font-size="12" font-weight="800">18</text>
+        <text x="874" y="132" fill="#ffe066" font-size="12" font-weight="800">80</text>
+        <text x="688" y="164" fill="#ff99ac" font-size="12.5" font-weight="800">無責任</text>
+        <text x="688" y="180" fill="#cbd5e1" font-size="11">(不受刑罰)</text>
+        <text x="760" y="164" fill="#8ce99a" font-size="12.5" font-weight="800">限制</text>
+        <text x="752" y="180" fill="#cbd5e1" font-size="11">(得減輕)</text>
+        <text x="830" y="164" fill="#ffe066" font-size="12.5" font-weight="800">完全</text>
+        <text x="822" y="180" fill="#cbd5e1" font-size="11">(負全責)</text>
+        <text x="898" y="164" fill="#8ce99a" font-size="12.5" font-weight="800">限制</text>
+        <text x="892" y="180" fill="#cbd5e1" font-size="11">(得減輕)</text>
+
+        <text x="674" y="214" fill="#ffffff" font-size="14" font-weight="700">② 精神狀態：</text>
+        <text x="686" y="236" fill="#e2e8f0" font-size="13">1. 無：喪失辨識、控制能力（不罰）</text>
+        <text x="686" y="256" fill="#e2e8f0" font-size="13">2. 限制：顯著降低（得減輕）</text>
+        <text x="686" y="280" fill="#ff99ac" font-size="13.5" font-weight="800">☆ 原因自由行為（自醉／吸毒不減免）</text>
+
+        <text x="674" y="314" fill="#ffffff" font-size="14" font-weight="700">③ 瘖啞（限制責任能力）：</text>
+        <text x="686" y="336" fill="#8ce99a" font-size="13">出生或自幼失去聽力及語言能力者</text>
+      </svg>
+    </div>
+    <div class="summary-box">
+      <p>🔍 <strong>板書秒殺口訣</strong>：構成要件看<strong>客觀＋主觀</strong>（故意原則罰、過失有明文才罰）；違法性看<strong>4＋2 阻卻違法事由</strong>（依法令、業務正當、正當防衛、緊急避難＋得被害人承諾、法容許之風險）；有責性背<strong>年齡 14／18／80、精障雙能力（原因自由行為不減免）、自幼瘖啞</strong>。</p>
+    </div>
+  </section>
+
+  <!-- ==================== 貳、SVG 4-3 犯罪追訴全流程 ==================== -->
+  <section class="card">
+    <div class="card-title">
+      <span>貳、4-3 犯罪追訴全流程（偵查 ➔ 起訴 ➔ 審判 ➔ 執行）</span>
+      <span class="src-tag">對應講義：公民-2026121503.jpg</span>
+    </div>
+    <div class="svg-wrap">
+      <svg class="board" viewBox="0 0 980 320" xmlns="http://www.w3.org/2000/svg">
+        <!-- Bracket 審檢分隸 -->
+        <text x="410" y="28" fill="#ffe066" font-size="16" font-weight="900">── 審檢分隸（檢察官：偵查/起訴/執行｜法官：中立審判）──</text>
+
+        <!-- Col 1: 消息來源 -->
+        <rect x="18" y="46" width="145" height="252" rx="8" fill="rgba(255,255,255,0.06)" stroke="#ffe066"/>
+        <text x="32" y="70" fill="#ffe066" font-size="14" font-weight="800">犯罪消息來源</text>
+        <text x="30" y="102" fill="#fff" font-size="13" font-weight="700">1. 告發（任何人）</text>
+        <text x="30" y="134" fill="#fff" font-size="13" font-weight="700">2. 自首（行為人）</text>
+        <text x="30" y="166" fill="#fff" font-size="13" font-weight="700">3. 告訴（被害人）</text>
+        <text x="30" y="198" fill="#fff" font-size="13" font-weight="700">4. 其他情事</text>
+        <text x="42" y="218" fill="#cbd5e1" font-size="11.5">(新聞剪報分案)</text>
+        <text x="26" y="264" fill="#ff99ac" font-size="12" font-weight="800">*告訴、自訴</text>
+        <text x="34" y="282" fill="#ff99ac" font-size="12" font-weight="800">只能擇一！</text>
+
+        <text x="169" y="170" fill="#ffe066" font-size="22" font-weight="900">➔</text>
+
+        <!-- Col 2: 偵查 -->
+        <rect x="195" y="46" width="175" height="252" rx="8" fill="rgba(255,255,255,0.06)" stroke="#8ce99a"/>
+        <text x="210" y="70" fill="#8ce99a" font-size="15" font-weight="800">❶ 偵查（檢警）</text>
+        <text x="208" y="96" fill="#ffe066" font-size="12.5" font-weight="700">檢察官指揮警察蒐證</text>
+        <text x="208" y="124" fill="#fff" font-size="12.5">• 令狀主義(搜索/押票)</text>
+        <text x="208" y="148" fill="#fff" font-size="12.5">• 禁夜間訊問、刑求</text>
+        <text x="208" y="172" fill="#fff" font-size="12.5">• 全程錄音錄影</text>
+        <text x="208" y="196" fill="#fff" font-size="12.5">• 偵查不公開(原則)</text>
+        <text x="208" y="220" fill="#fff" font-size="12.5">• 無罪推定＆強制辯護</text>
+        <text x="208" y="244" fill="#ff99ac" font-size="12.5" font-weight="700">• 被告無舉證責任：</text>
+        <text x="216" y="264" fill="#e2e8f0" font-size="12">(1) 不自證己罪</text>
+        <text x="216" y="284" fill="#e2e8f0" font-size="12">(2) 緘默權</text>
+
+        <text x="376" y="170" fill="#ffe066" font-size="22" font-weight="900">➔</text>
+
+        <!-- Col 3: 起訴 -->
+        <rect x="402" y="46" width="160" height="252" rx="8" fill="rgba(255,255,255,0.06)" stroke="#ffe066"/>
+        <text x="418" y="70" fill="#ffe066" font-size="15" font-weight="800">❷ 起訴</text>
+        <rect x="414" y="84" width="136" height="34" rx="5" fill="rgba(140,233,154,0.18)" stroke="#8ce99a"/>
+        <text x="434" y="106" fill="#8ce99a" font-size="13.5" font-weight="800">起訴（公訴）</text>
+        <rect x="414" y="128" width="136" height="44" rx="5" fill="rgba(255,255,255,0.08)" stroke="#fff"/>
+        <text x="444" y="148" fill="#ffe066" font-size="13" font-weight="800">4. 緩起訴</text>
+        <text x="424" y="165" fill="#cbd5e1" font-size="11">(1~3年暫不起訴)</text>
+        <rect x="414" y="182" width="136" height="44" rx="5" fill="rgba(255,255,255,0.08)" stroke="#fff"/>
+        <text x="444" y="202" fill="#ffe066" font-size="13" font-weight="800">5. 不起訴</text>
+        <text x="420" y="219" fill="#cbd5e1" font-size="11">(不服可提「再議」)</text>
+        <rect x="414" y="238" width="136" height="48" rx="5" fill="rgba(255,153,172,0.16)" stroke="#ff99ac"/>
+        <text x="458" y="258" fill="#ff99ac" font-size="13.5" font-weight="800">自訴</text>
+        <text x="422" y="276" fill="#ffe066" font-size="11.5">(律師強制主義)</text>
+
+        <text x="568" y="170" fill="#ffe066" font-size="22" font-weight="900">➔</text>
+
+        <!-- Col 4: 審判 -->
+        <rect x="594" y="46" width="195" height="252" rx="8" fill="rgba(255,255,255,0.06)" stroke="#8ce99a"/>
+        <text x="608" y="70" fill="#8ce99a" font-size="15" font-weight="800">❸ 審判（三級三審）</text>
+        <text x="606" y="96" fill="#fff" font-size="12.5">• 公開審理、不告不理</text>
+        <text x="606" y="118" fill="#fff" font-size="12.5">• 當事人進行主義</text>
+        <text x="606" y="140" fill="#fff" font-size="12.5">• 自由心證(論理/經驗)</text>
+        <text x="606" y="162" fill="#ff99ac" font-size="12.5" font-weight="700">• 毒樹果實(無證據能力)</text>
+        <text x="606" y="184" fill="#fff" font-size="12.5">• 被害人訴訟參與</text>
+        <text x="606" y="208" fill="#ffe066" font-size="12.5" font-weight="700">• 速審法：</text>
+        <text x="614" y="226" fill="#e2e8f0" font-size="11.5">羈押≤5年；逾6年+3次</text>
+        <text x="614" y="242" fill="#e2e8f0" font-size="11.5">更審+3次無罪禁上訴</text>
+        <text x="606" y="266" fill="#8ce99a" font-size="12.5" font-weight="700">• 國民法官(2023一審)：</text>
+        <text x="614" y="284" fill="#e2e8f0" font-size="11.5">10年↑/故意致死(不含少/毒)</text>
+
+        <text x="794" y="170" fill="#ffe066" font-size="22" font-weight="900">➔</text>
+
+        <!-- Col 5: 定讞 & 執行 -->
+        <rect x="820" y="46" width="142" height="252" rx="8" fill="rgba(255,255,255,0.06)" stroke="#ff99ac"/>
+        <text x="832" y="70" fill="#ff99ac" font-size="14.5" font-weight="800">定讞 ＆ ❹ 執行</text>
+        <text x="832" y="102" fill="#8ce99a" font-size="13.5" font-weight="800">6. 無罪</text>
+        <text x="832" y="134" fill="#ffe066" font-size="13.5" font-weight="800">7. 有罪</text>
+        <text x="836" y="156" fill="#fff" font-size="12">➔ 檢察官指揮執行</text>
+        <text x="836" y="176" fill="#cbd5e1" font-size="11.5">(生命/自由/財產/資格)</text>
+        <line x1="830" y1="194" x2="950" y2="194" stroke="rgba(255,255,255,0.25)"/>
+        <text x="832" y="218" fill="#ff99ac" font-size="13" font-weight="800">有罪，緩刑</text>
+        <text x="832" y="238" fill="#e2e8f0" font-size="11.5">判2年↓→緩2~5年</text>
+        <text x="832" y="258" fill="#ffe066" font-size="11.5" font-weight="700">*不及於從刑、</text>
+        <text x="838" y="276" fill="#ffe066" font-size="11.5" font-weight="700">保安處分、沒收</text>
+      </svg>
+    </div>
+
+    <h3 style="font-size:1.05rem; color:var(--primary); margin:8px 0;">🔥 必考秒殺對照表（段考最愛混淆 4 大組！）</h3>
+    <table>
+      <thead>
+        <tr><th style="width:22%;">易混概念組</th><th style="width:39%;">前者重點</th><th style="width:39%;">後者重點</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>告訴 vs. 告發 vs. 自首</strong></td>
+          <td><span class="k">告訴</span>＝被害人或特定親屬提告；<span class="k">告發</span>＝不特定第三人舉報。</td>
+          <td><span class="k">自首</span>＝犯罪行為人於發覺前主動向檢警承認犯行。</td>
+        </tr>
+        <tr>
+          <td><strong>告訴乃論 vs. 非告訴乃論</strong></td>
+          <td><span class="k">告訴乃論</span>＝須提告才追究（如普通傷害、毀損、公然侮辱）。</td>
+          <td><span class="k">非告訴乃論</span>＝檢警主動偵辦（如殺人、竊盜、酒駕）。⚠️ 沒有「公訴罪」這詞！</td>
+        </tr>
+        <tr>
+          <td><strong>緩起訴 vs. 緩刑</strong></td>
+          <td><span class="k">緩起訴</span>＝<strong>檢察官</strong>（起訴階段）給 1～3 年暫不起訴；不服提<span class="k">再議</span>。</td>
+          <td><span class="k">緩刑</span>＝<strong>法官</strong>（審判階段）判 2 年以下給 2～5 年暫緩執行主刑（不及於從刑／保安處分／沒收）。</td>
+        </tr>
+        <tr>
+          <td><strong>論理法則 vs. 經驗法則</strong></td>
+          <td><span class="k">論理法則</span>＝邏輯推論（同時在臺北不可能在高雄犯案）。</td>
+          <td><span class="k">經驗法則</span>＝生活經驗（光線昏暗、酒醉難辨認長相）。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="trap-box">
+      ⚠️ <strong>三大高頻陷阱提醒</strong>：① <strong>自訴</strong>採「<span class="k">律師強制主義</span>」，且與告訴只能擇一；② <strong>國民法官</strong>限<strong>第一審</strong>（10 年以上重罪或故意犯罪致死），<strong>不包含少年刑事與毒品案件</strong>；③ 違法監聽或無票搜索衍生的第二波證據，依「<span class="k">毒樹果實理論</span>」原則上無證據能力！
+    </div>
+  </section>
+
+  <!-- ==================== 參、考前 30 秒自我檢測 ==================== -->
+  <section class="card">
+    <div class="card-title"><span>✅ 考前 30 秒自我檢測（點擊展開答案）</span></div>
+    <details class="qa">
+      <summary>1. 路人目擊超商搶案向警局報案，在刑事訴訟上稱為「告訴」還是「告發」？</summary>
+      <p>答：「告發」（被害人以外的任何人向檢警申告犯罪事實）。</p>
+    </details>
+    <details class="qa">
+      <summary>2. 被告在偵訊時保持沉默不回答，檢察官或法官能否因此認定被告心虛有罪？</summary>
+      <p>答：不能！依據「無罪推定」與「被告無舉證責任（不自證己罪原則、緘默權）」，不得僅因被告緘默而作不利認定。</p>
+    </details>
+    <details class="qa">
+      <summary>3. 被害人不服檢察官作出的「不起訴」或「緩起訴」處分，可以提出什麼救濟？</summary>
+      <p>答：提出「再議」（【註5】）。</p>
+    </details>
+    <details class="qa">
+      <summary>4. 依《刑事妥速審判法》，審判中羈押累計最長不得超過幾年？滿足何種條件不得再上訴最高法院？</summary>
+      <p>答：羈押累計不得超過 5 年（第 5 條）；案件繫屬第一審逾 6 年、經最高法院至少 3 次發回更審，且二審累計至少 3 次無罪判決，不得再上訴最高法院（第 8 條）。</p>
+    </details>
+    <details class="qa">
+      <summary>5. 國民法官可以參與哪一審級？哪兩類案件依法排除適用國民法官？</summary>
+      <p>答：只能參與「第一審」（最輕本刑 10 年以上或故意犯罪致死）；排除「少年刑事案件」與「毒品案件」。</p>
+    </details>
+    <details class="qa">
+      <summary>6. 法院判處被告有期徒刑 1 年、緩刑 3 年，並宣告沒收不法所得 50 萬元，該 50 萬元是否也暫緩執行？</summary>
+      <p>答：否！緩刑之效力不及於「從刑、保安處分及沒收」之宣告，沒收仍須強制執行（【註11】）。</p>
+    </details>
+  </section>
+</main>
+
+<script>
+function toggleQ() {
+  const b = document.body, btn = document.getElementById('qBtn');
+  b.classList.toggle('quiz');
+  btn.classList.toggle('active');
+  btn.textContent = b.classList.contains('quiz') ? '👁 顯示答案' : '🎯 遮罩自測';
+  if (b.classList.contains('quiz')) document.querySelectorAll('.k').forEach(e => e.classList.remove('rev'));
+}
+document.addEventListener('click', e => {
+  if (document.body.classList.contains('quiz') && e.target.classList.contains('k')) e.target.classList.toggle('rev');
+});
+</script>
+</body>
+</html>

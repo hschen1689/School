@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L2_4_3｜4.3 犯罪追訴與刑事程序（含 4-2 犯罪成立板書）— 公民與社會筆記</title>
+<style>
+:root {
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --board-bg: #1e352f;
+  --board-border: #8c6239;
+  --board-text: #f5f7f0;
+  --chalk-yellow: #ffe066;
+  --chalk-pink: #ff99ac;
+  --chalk-blue: #8ce99a;
+  --primary: #1a3d6e;
+  --accent: #2563eb;
+  --accent-light: #eff6ff;
+  --teal: #0f766e;
+  --teal-light: #f0fdfa;
+  --amber: #b45309;
+  --amber-light: #fffbeb;
+  --danger: #b91c1c;
+  --danger-light: #fef2f2;
+  --ink: #1e293b;
+  --ink-muted: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.7;
+  padding-bottom: 60px;
+}
+.top-nav {
+  background: var(--primary);
+  color: #fff;
+  padding: 12px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; }
+.brand-badge {
+  background: var(--chalk-yellow); color: #1a2a3a; font-size: 0.75rem;
+  padding: 2px 8px; border-radius: 999px; font-weight: 900;
+}
+.nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nav-link {
+  color: #fff; text-decoration: none; font-size: 0.86rem; padding: 6px 12px;
+  border-radius: 8px; background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25); transition: all 0.15s;
+}
+.nav-link:hover, .nav-link.active { background: #fff; color: var(--primary); font-weight: 700; }
+.btn-quiz-mode {
+  background: #eab308; color: #1e293b; border: none; padding: 6px 14px;
+  border-radius: 8px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+}
+.btn-quiz-mode.active { background: #ef4444; color: #fff; }
+.container { max-width: 1040px; margin: 28px auto; padding: 0 18px; }
+.hero {
+  background: linear-gradient(135deg, #1a3d6e 0%, #7c2d12 100%);
+  color: #fff; border-radius: 16px; padding: 28px 32px; margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.hero-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.tag { font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.18); font-weight: 600; }
+.hero h1 { font-size: 1.75rem; font-weight: 900; margin-bottom: 8px; }
+.hero p { font-size: 0.95rem; opacity: 0.92; }
+.toc-bar {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 20px; margin-bottom: 24px; display: flex; align-items: center;
+  gap: 10px; flex-wrap: wrap; box-shadow: var(--shadow);
+}
+.toc-label { font-weight: 800; font-size: 0.88rem; color: var(--primary); }
+.toc-chip {
+  text-decoration: none; font-size: 0.85rem; color: var(--ink); background: var(--bg);
+  padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border);
+}
+.toc-chip:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.section-card {
+  background: var(--card); border-radius: 16px; border: 1px solid var(--border);
+  padding: 28px; margin-bottom: 28px; box-shadow: var(--shadow);
+}
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px; border-bottom: 2px solid var(--border);
+  padding-bottom: 14px; margin-bottom: 20px;
+}
+.section-title { font-size: 1.35rem; font-weight: 900; color: var(--primary); }
+.badge-board {
+  background: #1e352f; color: var(--chalk-yellow); font-size: 0.76rem;
+  padding: 3px 10px; border-radius: 6px; font-weight: 700; border: 1px solid var(--board-border);
+}
+.badge-book {
+  background: var(--accent-light); color: var(--accent); font-size: 0.76rem;
+  padding: 3px 10px; border-radius: 6px; font-weight: 700; border: 1px solid #bfdbfe;
+}
+.chalkboard {
+  background: var(--board-bg); color: var(--board-text);
+  border: 6px solid var(--board-border); border-radius: 12px;
+  padding: 22px 24px; margin: 16px 0 22px;
+  box-shadow: inset 0 0 24px rgba(0,0,0,0.35), 0 4px 12px rgba(0,0,0,0.12);
+}
+.chalkboard-header {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+  border-bottom: 1px dashed rgba(255,255,255,0.25); padding-bottom: 8px; margin-bottom: 16px;
+  font-size: 0.82rem; color: rgba(255,255,255,0.75);
+}
+.chalk-yellow { color: var(--chalk-yellow); font-weight: 800; }
+.chalk-pink { color: var(--chalk-pink); font-weight: 800; }
+.chalk-blue { color: var(--chalk-blue); font-weight: 800; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin: 14px 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 14px 0; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 14px 0; }
+.info-card {
+  background: #f8fafc; border: 1px solid var(--border);
+  border-left: 5px solid var(--primary); border-radius: 10px; padding: 16px 18px;
+}
+.info-card.warn { border-left-color: var(--danger); background: var(--danger-light); }
+.info-card.ok { border-left-color: var(--teal); background: var(--teal-light); }
+.info-card.amber { border-left-color: var(--amber); background: var(--amber-light); }
+.info-card h4 { font-size: 1.04rem; margin-bottom: 8px; color: var(--primary); }
+.info-card.warn h4 { color: var(--danger); }
+.info-card.ok h4 { color: var(--teal); }
+.info-card.amber h4 { color: var(--amber); }
+.info-card ul, .info-card ol { padding-left: 18px; font-size: 0.93rem; }
+.info-card li { margin-bottom: 6px; }
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+th, td { border: 1px solid var(--border); padding: 11px 14px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; color: var(--primary); font-weight: 800; }
+tr:nth-child(even) td { background: #fafcff; }
+.key-term {
+  background: #fef08a; color: #854d0e; padding: 1px 6px; border-radius: 4px;
+  font-weight: 800; transition: all 0.2s;
+}
+body.quiz-mode .key-term {
+  background: #334155; color: transparent; cursor: pointer; user-select: none;
+  border-bottom: 2px dashed #94a3b8;
+}
+body.quiz-mode .key-term.revealed { background: #dcfce7; color: #166534; }
+h3.sub-title {
+  font-size: 1.12rem; font-weight: 800; color: var(--ink);
+  margin: 22px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent);
+}
+.callout {
+  background: var(--accent-light); border: 1px solid #bfdbfe; border-radius: 10px;
+  padding: 14px 18px; margin: 14px 0; font-size: 0.93rem;
+}
+.callout-title { font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+.flow-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 10px; background: #f8fafc; border: 2px solid var(--primary);
+  border-radius: 12px; padding: 16px; margin: 14px 0;
+}
+.flow-step {
+  background: var(--primary); color: #fff; padding: 8px 18px; border-radius: 10px;
+  font-weight: 800; text-align: center;
+}
+.flow-step small { display: block; font-weight: 500; font-size: 0.78rem; color: var(--chalk-yellow); }
+.flow-arrow { font-size: 1.4rem; font-weight: 900; color: var(--primary); }
+.source-list { list-style: none; padding: 0; }
+.source-list li {
+  padding: 10px 14px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; gap: 10px; font-size: 0.92rem;
+}
+.source-list li:last-child { border-bottom: none; }
+.src-badge { font-size: 0.75rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+.src-primary { background: #1e352f; color: var(--chalk-yellow); }
+.src-handout { background: #fef3c7; color: #92400e; }
+@media print {
+  .top-nav, .toc-bar, .btn-quiz-mode { display: none !important; }
+  body { background: #fff; padding: 0; }
+  .section-card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="brand">
+    <span class="brand-badge">高中公民 第二冊</span>
+    <span>Ch.4 刑事法與人權保障（4-2 犯罪成立板書 ＆ 4-3 犯罪追訴）</span>
+  </div>
+  <div class="nav-actions">
+    <a href="L2_4_1.html" class="nav-link">📘 4.1</a>
+    <a href="L2_4_2.html" class="nav-link">📗 4.2</a>
+    <a href="L2_4_3.html" class="nav-link active">📙 4.3 犯罪追訴</a>
+    <a href="L2_4_3(簡要版).html" class="nav-link">⚡ 4.3 簡要版</a>
+    <a href="L2_4_3(流程圖填空講義).html" class="nav-link">📐 4.3 填空講義</a>
+    <a href="L2_4_1-4_3(條列背誦版).html" class="nav-link">📋 全章背誦版</a>
+    <button class="btn-quiz-mode" id="quizBtn" onclick="toggleQuizMode()">🎯 開啟遮罩自測模式</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="hero-meta">
+      <span class="tag">📌 老師板書 2026121501–02</span>
+      <span class="tag">📄 老師講義 2026121503《B2 CH4 犯罪追訴》</span>
+      <span class="tag">⭐ 審檢分隸・四大階段・12 大必考註釋</span>
+    </div>
+    <h1>4.3 犯罪追訴與刑事程序（含 4-2 犯罪成立板書完整整理）</h1>
+    <p>完整對照老師黑板筆記「4-2 犯罪成立」三階層細節（含超法規阻卻違法事由、故意／過失雙型態、年齡數線與原因自由行為），以及老師發放之《B2 CH4 犯罪追訴》流程講義：從犯罪消息來源、❶ 偵查、❷ 起訴、❸ 審判到 ❹ 執行，搭配【註1】～【註12】考點全解析。</p>
+  </section>
+
+  <nav class="toc-bar">
+    <span class="toc-label">⚡ 快速跳轉：</span>
+    <a href="#sec-1" class="toc-chip">壹、4-2 犯罪成立（老師板書補強）</a>
+    <a href="#sec-2" class="toc-chip">貳、犯罪消息來源 ＆ ❶ 偵查階段</a>
+    <a href="#sec-3" class="toc-chip">參、❷ 起訴（公訴／緩起訴／不起訴／自訴）</a>
+    <a href="#sec-4" class="toc-chip">肆、❸ 審判階段（速審法・國民法官・上訴）</a>
+    <a href="#sec-5" class="toc-chip">伍、判決確定（定讞）＆ ❹ 執行階段</a>
+    <a href="#sec-6" class="toc-chip">陸、講義 12 大註釋核心總整理</a>
+  </nav>
+
+  <!-- ==================== 壹、4-2 犯罪成立（老師板書完整原貌） ==================== -->
+  <section class="section-card" id="sec-1">
+    <div class="section-header">
+      <h2 class="section-title">壹、4-2 犯罪成立三階層（老師黑板板書完整補強）</h2>
+      <div>
+        <span class="badge-board">板書來源：公民-2026121501.jpg ＆ 02.jpg</span>
+      </div>
+    </div>
+
+    <div class="chalkboard">
+      <div class="chalkboard-header">
+        <span>👩‍🏫 老師黑板筆記原貌重現（4-2 犯罪成立：一、構成要件該當性｜二、違法性｜三、有責性）</span>
+        <span>檔案：_收件匣/公民-2026121501.jpg、02.jpg</span>
+      </div>
+      <div class="grid-3" style="margin:0;">
+        <div style="background:rgba(255,255,255,0.06); padding:14px; border-radius:8px; border:1px dashed rgba(255,255,255,0.25);">
+          <p class="chalk-yellow" style="font-size:1.05rem; margin-bottom:6px;">一、構成要件該當性（符合）</p>
+          <p><strong>1. 客觀：</strong>行為符合犯罪要件</p>
+          <p style="margin-top:6px;"><strong>2. 主觀：</strong><span class="chalk-pink">故意</span>（罰） or <span class="chalk-blue">過失</span>（依法條判斷）</p>
+          <p style="font-size:0.88rem; margin-top:6px; padding-left:8px;">
+            <strong>故意：</strong>① 明知且有意使其發生<br>
+            ② 能預見其發生且不違背本意<br>
+            <strong>過失：</strong>① 應注意能注意而不注意<br>
+            ② 能預見其發生但確信其不發生
+          </p>
+        </div>
+        <div style="background:rgba(255,255,255,0.06); padding:14px; border-radius:8px; border:1px dashed rgba(255,255,255,0.25);">
+          <p class="chalk-yellow" style="font-size:1.05rem; margin-bottom:6px;">二、違法性（☆ 阻卻違法事由）</p>
+          <p style="font-size:0.9rem; line-height:1.7;">
+            1. <strong>依法令的行為</strong>（ex 逮捕現行犯、警械使用條例）<br>
+            2. <strong>業務正當行為</strong>（合業務目的＆範圍）<br>
+            3. <strong>正當防衛</strong>（Now 不法侵害、保護自己 or 他人、必要防衛手段）<br>
+            4. <strong>緊急避難</strong>（為避免更大危害，不得已犧牲其他利益）
+          </p>
+          <p class="chalk-pink" style="font-size:0.86rem; margin-top:8px;">
+            ☆ 補充（超法規）：得被害人承諾、法容許之風險
+          </p>
+        </div>
+        <div style="background:rgba(255,255,255,0.06); padding:14px; border-radius:8px; border:1px dashed rgba(255,255,255,0.25);">
+          <p class="chalk-yellow" style="font-size:1.05rem; margin-bottom:6px;">三、有責性（責任能力）</p>
+          <p style="font-size:0.9rem;"><strong>① 年齡數線：</strong><br>
+            <code>0 ── 14 ── 18 ── 80 ──▶</code><br>
+            • 0～未滿14：<strong>無責任能力</strong>（不受刑事處罰）<br>
+            • 14～未滿18、滿80↑：<strong>限制</strong>（得減輕其刑）<br>
+            • 18～未滿80：<strong>完全</strong>（負完全的刑責）
+          </p>
+          <p style="font-size:0.9rem; margin-top:6px;"><strong>② 精神狀態：</strong>1. 無（喪失辨識、控制能力）｜2. 限制（顯著降低）｜<span class="chalk-pink">☆ 原因自由行為</span></p>
+          <p style="font-size:0.9rem; margin-top:4px;"><strong>③ 瘖啞（限制）：</strong>出生或自幼失去聽力及語言能力者</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">💡 這次老師黑板特別新增的 4 大進階考點</div>
+      <ul style="padding-left:20px;">
+        <li><strong>故意 vs. 過失的「雙型態」精準區分</strong>：
+          「<span class="key-term">間接故意（未必故意）</span>」是能預見發生且<strong>不違背本意</strong>（反正發生也沒關係）；「<span class="key-term">有認識過失</span>」是能預見發生但<strong>確信其不發生</strong>（過度自信以為不會出事，如飆車自認技術好不會撞到人）。</li>
+        <li><strong>依法令之行為的實務舉例</strong>：民眾或警察<span class="key-term">逮捕現行犯</span>、警察依《<span class="key-term">警械使用條例</span>》合法用槍。</li>
+        <li><strong>超法規阻卻違法事由（板書右上 ☆）</strong>：除了刑法明文 4 項外，尚包含「<span class="key-term">得被害人承諾</span>」（如刺青師在顧客同意下刺青不成立傷害罪）與「<span class="key-term">法容許之風險</span>」（如遵守規則的拳擊比賽造成對方瘀青）。</li>
+        <li><strong>精神狀態雙能力標準</strong>：同時檢視「<strong>辨識能力</strong>（知不知道違法）」與「<strong>控制能力</strong>（能不能控制自己不去做）」，喪失者無責任能力、顯著降低者限制責任能力；但自行喝醉／吸毒屬於<span class="key-term">原因自由行為</span>，不得減免刑責！</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== 貳、犯罪消息來源 & 偵查 ==================== -->
+  <section class="section-card" id="sec-2">
+    <div class="section-header">
+      <h2 class="section-title">貳、4-3 犯罪追訴：犯罪消息來源 ＆ ❶ 偵查階段</h2>
+      <div>
+        <span class="badge-board">講義：公民-2026121503.jpg</span>
+        <span class="badge-book">審檢分隸・四大流程</span>
+      </div>
+    </div>
+
+    <div class="flow-bar">
+      <div class="flow-step">犯罪消息來源<small>告發／自首／告訴／其他</small></div>
+      <span class="flow-arrow">➔</span>
+      <div class="flow-step">❶ 偵查<small>檢察官指揮警察</small></div>
+      <span class="flow-arrow">➔</span>
+      <div class="flow-step">❷ 起訴<small>公訴／緩起訴／不起訴／自訴</small></div>
+      <span class="flow-arrow">➔</span>
+      <div class="flow-step">❸ 審判<small>法院三級三審</small></div>
+      <span class="flow-arrow">➔</span>
+      <div class="flow-step">❹ 執行<small>檢察署指揮執行</small></div>
+    </div>
+
+    <h3 class="sub-title">1. 審檢分隸 ＆ 犯罪消息的四大來源（講義填空 1～3）</h3>
+    <p style="margin-bottom:10px;">我國刑事訴訟採「<span class="key-term">審檢分隸</span>」原則：<strong>檢察官</strong>隸屬法務部檢察署，負責「偵查、起訴、執行」；<strong>法官</strong>隸屬司法院各級法院，負責中立「審判」，彼此分工制衡。</p>
+    <div class="grid-4">
+      <div class="info-card">
+        <h4>① <span class="key-term">告發</span>（任何人）</h4>
+        <p style="font-size:0.9rem;">被害人以外的<strong>不特定第三人</strong>（路人、目擊者、熱心民眾），發現犯罪事實向檢警舉報。</p>
+      </div>
+      <div class="info-card ok">
+        <h4>② <span class="key-term">自首</span>（犯罪行為人）</h4>
+        <p style="font-size:0.9rem;"><strong>犯罪行為人本人</strong>在犯罪尚未被發覺前，主動向有偵查權的機關申告犯罪並願受裁判（得減輕其刑）。</p>
+      </div>
+      <div class="info-card amber">
+        <h4>③ <span class="key-term">告訴</span>（被害人或特定親屬）</h4>
+        <p style="font-size:0.9rem;">由<strong>被害人或其法定代理人、配偶等特定親屬</strong>向檢警申告犯罪事實並請求追訴。<br>⚠️ <strong>告訴、自訴只能擇一</strong>！</p>
+      </div>
+      <div class="info-card">
+        <h4>④ <span class="key-term">其他情事</span></h4>
+        <p style="font-size:0.9rem;">檢察官從<strong>新聞報導、網路影片</strong>等管道得知疑似犯罪（例如：檢方「<strong>剪報分案</strong>」主動偵辦）。</p>
+      </div>
+    </div>
+
+    <h3 class="sub-title">2. ❶ 偵查階段：檢警分工與七大人權保障原則</h3>
+    <ul>
+      <li><strong>檢警偵查流程</strong>：由<strong>檢察官指揮警察</strong> ➔ 警察「蒐集、過濾各類證據 ＋ 訊問相關人士」 ➔ 檢察官「分析」後對被告做出處分（起訴／緩起訴／不起訴）。</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%;">偵查核心原則</th>
+            <th style="width:76%;">講義重點內容與必考關鍵字</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. <span class="key-term">令狀主義</span></strong>（【註3】）</td>
+            <td>國家機關實施<strong>搜索、羈押</strong>等侵害隱私權、人身自由的強制處分前，原則上須事先取得<strong>法官核發的書面許可（令狀）</strong>始得依法執行：<br>• <strong>搜索票</strong>：由法官核發，供檢察官、警察依法搜索並扣押犯罪證物。<br>• <strong>押票</strong>：檢察官向法院聲請羈押，經法官訊問審酌後裁定簽發，將被告羈押於看守所。</td>
+          </tr>
+          <tr>
+            <td><strong>2. 正當訊問程序</strong></td>
+            <td>• <strong>不得<span class="key-term">夜間訊問</span></strong>、禁止<strong>刑求逼供</strong>（警察不得以強暴、脅迫、利誘、詐欺等不正方法取供）。<br>• <strong>偵訊過程應全程<span class="key-term">錄音錄影</span></strong>，確保筆錄真實性。</td>
+          </tr>
+          <tr>
+            <td><strong>3. <span class="key-term">偵查不公開</span></strong></td>
+            <td>偵查中所知事項，<strong>原則上不得對外公開</strong>（保護名譽、避免串證與未審先判）；僅在必要時（如維護重大公益、通緝追捕）得適度揭露偵查資訊。</td>
+          </tr>
+          <tr>
+            <td><strong>4. <span class="key-term">無罪推定原則</span></strong></td>
+            <td>被告在「<strong>有罪判決確定（定讞）前</strong>」，一律應推定為無罪。</td>
+          </tr>
+          <tr>
+            <td><strong>5. 選任辯護人與<span class="key-term">強制辯護</span></strong></td>
+            <td>犯罪嫌疑人、被告有權隨時自行選任律師為辯護人；若屬<strong>強制辯護案件</strong>（如最輕本刑 3 年以上重罪、精障無法完全陳述、原住民或低收入戶聲請等）卻未選任律師，法院應指定<strong>公設辯護人或義務辯護律師</strong>。</td>
+          </tr>
+          <tr>
+            <td><strong>6. <span class="key-term">被告無舉證責任</span></strong></td>
+            <td>證明被告有罪的責任在檢察官，被告受以下兩大權利保障：<br>
+              (1) <strong><span class="key-term">不自證己罪原則</span></strong>：被告毋須證明自身的清白，國家不得強迫被告供述不利於己的事項。<br>
+              (2) <strong><span class="key-term">緘默權</span></strong>：被告有權保持沉默，法院<strong>不得僅因為其緘默</strong>而作出對其不利的認定。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== 參、❷ 起訴階段 ==================== -->
+  <section class="section-card" id="sec-3">
+    <div class="section-header">
+      <h2 class="section-title">參、❷ 起訴階段：公訴、緩起訴、不起訴 vs. 自訴</h2>
+      <div><span class="badge-board">講義填空 4～5｜【註1】【註2】【註4】【註5】</span></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="info-card">
+        <h4>⚖️ 檢察官的三種偵查終結處分</h4>
+        <ol>
+          <li><strong><span class="key-term">起訴（公訴）</span></strong>：檢察官認被告犯罪嫌疑重大且證據充足，向法院提起公訴，進入審判階段。</li>
+          <li><strong><span class="key-term">緩起訴</span></strong>（填空 4｜【註4】）：被告已構成犯罪，但犯罪情節較輕，檢察官給予改過自新機會，「<strong>暫時</strong>」不起訴（期間 <strong>1～3 年</strong>不等），並命遵守條件（如向被害者道歉、繳納一定金額至國庫、服義務勞動等）；期滿未撤銷即不再追訴。</li>
+          <li><strong><span class="key-term">不起訴</span></strong>（填空 5）：不向法院起訴，常見原因如：<strong>① 證據不足（犯罪嫌疑不足）</strong>、<strong>② 追訴時效已過</strong>（或行為不罰、告訴乃論已撤告）。</li>
+        </ol>
+        <p style="margin-top:8px; font-size:0.9rem; color:var(--danger);"><strong>★ 【註5】<span class="key-term">再議</span></strong>：被害者（告訴人）若對檢察官的「不起訴」或「緩起訴」處分不服，得向上級檢察署提出「<strong>再議</strong>」救濟！</p>
+      </div>
+
+      <div class="info-card warn">
+        <h4>🚨 必考觀念：自訴 ＆「公訴罪」是錯誤用法！</h4>
+        <ul>
+          <li><strong><span class="key-term">自訴</span>（【註1】<span class="key-term">律師強制主義</span>）</strong>：由<strong>被害人直接向法院提起訴訟</strong>，不經檢察官偵查起訴；但法律規定自訴<strong>必須委任律師</strong>作為代理人（且與向檢警提「告訴」只能擇一）。</li>
+          <li><strong>【註2】「公訴罪、自訴罪」是錯誤用法！正確應區分：</strong>
+            <ul>
+              <li><strong><span class="key-term">告訴乃論</span>之罪</strong>：須由告訴權人提出告訴，檢警才予以追究（如普通傷害罪、毀損罪、公然侮辱罪），且第一審辯論終結前可撤回告訴。</li>
+              <li><strong><span class="key-term">非告訴乃論</span>之罪</strong>：無論被害人有無提出告訴（即使雙方和解），檢、警獲悉後皆須<strong>主動偵辦</strong>（如殺人罪、竊盜罪、酒駕公共危險罪）。</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 肆、❸ 審判階段 ==================== -->
+  <section class="section-card" id="sec-4">
+    <div class="section-header">
+      <h2 class="section-title">肆、❸ 審判階段：法院刑事庭、自由心證、速審法與國民法官</h2>
+      <div><span class="badge-board">三級三審制｜【註6】【註7】【註9】【註10】</span></div>
+    </div>
+
+    <h3 class="sub-title">1. 審判核心原則與法庭三角結構</h3>
+    <ul>
+      <li><strong><span class="key-term">當事人進行主義</span>（【註6】）</strong>：刑事審判以<strong>檢察官（原告方，不處理自訴）</strong>與<strong>被告（及其辯護律師／公設辯護人）</strong>為主要攻防角色，雙方主導證據提出、調查聲請及<strong>言詞辯論</strong>；<strong>法官</strong>居於公正、中立地位依法審判。</li>
+      <li><strong><span class="key-term">公開審理</span> ＆ <span class="key-term">不告不理</span></strong>：審判原則上公開旁聽（除少年、性侵害等法定不公開案件）；法院只針對檢察官或自訴人起訴的範圍審理，未經起訴不得主動審判。</li>
+      <li><strong>證據裁判主義 ＆ <span class="key-term">毒樹果實理論</span>（【註7】）</strong>：法官須依合法證據認定事實。若證據是違法取得（如無票搜索、違法監聽），就像「有毒的樹」，順著該線索衍生出的第二波證據就像樹上的「果實」，原則上也受污染而<strong>無證據能力</strong>，不得作為判決依據。</li>
+      <li><strong><span class="key-term">法官自由心證</span></strong>：法官對證據證明力的判斷不得違背兩大法則：
+        <ul>
+          <li><strong><span class="key-term">論理法則</span></strong>：合乎邏輯推論（ex：案發時監視器拍到甲在臺北 ➔ 甲不可能同時在高雄犯案）。</li>
+          <li><strong><span class="key-term">經驗法則</span></strong>：依累積歸納的一般生活經驗判斷（ex：光線昏暗、距離遙遠、酒醉狀態 ➔ 難以清楚辨認陌生人長相）。</li>
+        </ul>
+      </li>
+      <li><strong><span class="key-term">被害人訴訟參與制度</span></strong>：特定重大犯罪案件經檢察官提起公訴後，被害人得依法聲請參與審判，享有<strong>出席法院審理、閱覽卷宗、選任代理人及表達意見</strong>等權利。</li>
+    </ul>
+
+    <h3 class="sub-title">2. 上訴救濟（三級三審制）、《刑事妥速審判法》與《國民法官法》</h3>
+    <div class="grid-3">
+      <div class="info-card">
+        <h4>🏛️ 三級三審制 ＆ 上訴限制</h4>
+        <ul>
+          <li><strong>三級法院</strong>：第一級 <strong>地方法院</strong> ➔ 第二級 <strong>高等法院</strong> ➔ 第三級 <strong>最高法院</strong>。</li>
+          <li><strong>原則上不得上訴第三審（二審定讞）</strong>：最重本刑 <strong>3 年以下</strong>有期徒刑、拘役或專科罰金之罪，以及<strong>普通傷害、竊盜、侵占、恐嚇罪</strong>等輕罪。</li>
+          <li><strong>【註9】<span class="key-term">更審</span></strong>：判決尚未確定時，上級法院因下級法院事實認定不清、法律適用錯誤或程序違法，撤銷原判決並<strong>發回原審法院重審</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="info-card amber">
+        <h4>⏱️ 《<span class="key-term">刑事妥速審判法</span>》（速審法）</h4>
+        <p style="font-size:0.88rem; margin-bottom:6px;">保障人民接受公平、迅速審判的權利（避免久拖不決；但迅速審判不等於草率審判）。</p>
+        <ul>
+          <li><strong>限制羈押期間（第 5 條）</strong>：審判中羈押累計不得超過 <strong><span class="key-term">5 年</span></strong>；期滿仍未判決確定，應釋放被告。</li>
+          <li><strong>限制反覆上訴（第 8 條）</strong>：案件進入第一審後超過 <strong><span class="key-term">6 年</span></strong>，且經最高法院至少 <strong>3 次</strong>發回更審，若第二審先前已累積至少 2 次無罪、該次更審仍判無罪（<strong>合計至少 3 次無罪</strong>），<strong>不得再上訴最高法院</strong>！</li>
+        </ul>
+      </div>
+
+      <div class="info-card ok">
+        <h4>👥 【註10】<span class="key-term">國民法官</span>制度</h4>
+        <ul>
+          <li><strong>上路時間</strong>：<strong>2023 年</strong>開始實行，目的為增加司法透明、促進人民與法院的互信理解。</li>
+          <li><strong>適用審級</strong>：只能參與<strong><span class="key-term">第一審</span></strong>（地方法院）。</li>
+          <li><strong>適用案件</strong>：
+            ① <strong>最輕本刑 10 年以上</strong>有期徒刑之罪；
+            ② <strong>故意犯罪因而發生死亡結果</strong>之罪。</li>
+          <li><strong>⚠️ 排除案件</strong>：<strong>不包含<span class="key-term">少年刑事</span>＆<span class="key-term">毒品案件</span></strong>！</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 伍、判決確定 & 執行 ==================== -->
+  <section class="section-card" id="sec-5">
+    <div class="section-header">
+      <h2 class="section-title">伍、判決結果確定（定讞）＆ ❹ 執行階段</h2>
+      <div><span class="badge-board">講義填空 6～7｜【註11】【註12】</span></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="info-card ok">
+        <h4>✅ 判決確定（定讞）的三種結果</h4>
+        <ul>
+          <li><strong><span class="key-term">無罪</span></strong>（填空 6）：被告無罪開釋，不得就同一案件再行追訴。</li>
+          <li><strong><span class="key-term">有罪</span></strong>（填空 7）：送交<strong>檢察署</strong>，由<strong><span class="key-term">檢察官指揮執行刑罰</span></strong>（生命刑、自由刑、財產刑、資格刑）。</li>
+          <li><strong>有罪，<span class="key-term">緩刑</span></strong>（【註11】）：
+            <ul>
+              <li>要件：受 <strong><span class="key-term">2 年以下</span></strong>有期徒刑、拘役或罰金之宣告，得宣告 <strong><span class="key-term">2 年以上 5 年以下</span></strong>之緩刑（暫緩執行主刑）。</li>
+              <li>效果：緩刑期滿且未被撤銷，其刑之宣告失其效力。</li>
+              <li>⚠️ <strong>必考陷阱（【註11】）</strong>：緩刑之效力<strong>不及於<span class="key-term">從刑、保安處分及沒收</span></strong>之宣告，這些仍必須強制執行！</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h4>⚖️ 【註12】刑罰種類、保安處分與沒收</h4>
+        <ul>
+          <li><strong>主刑</strong>：
+            <ul>
+              <li><strong>生命刑</strong> ➔ 死刑</li>
+              <li><strong>自由刑</strong> ➔ 無期徒刑、有期徒刑、拘役</li>
+              <li><strong>財產刑</strong> ➔ 罰金</li>
+            </ul>
+          </li>
+          <li><strong>從刑（資格刑）</strong> ➔ <strong>褫奪公權</strong></li>
+          <li><strong>保安處分</strong> ➔ 替代或補充自由刑，避免再犯（如強制治療、禁戒、感化教育、監護等）</li>
+          <li><strong><span class="key-term">沒收</span></strong> ➔ 具獨立法律效果，用來<strong>追討不法利得</strong>（徹底剝奪犯罪所得，不受緩刑影響）</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 陸、12 大註釋速查表 ==================== -->
+  <section class="section-card" id="sec-6">
+    <div class="section-header">
+      <h2 class="section-title">陸、講義底部【註1】～【註12】考點一眼速查</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:18%;">註釋編號與名稱</th><th style="width:82%;">一句話必考重點</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>【註1】自訴</strong></td><td>必須委任律師為代理人（<strong>律師強制主義</strong>）；且與「告訴」只能擇一。</td></tr>
+          <tr><td><strong>【註2】告訴／非告訴乃論</strong></td><td>「公訴罪、自訴罪」是錯誤用語；應區分<strong>告訴乃論</strong>（須提告才追究）與<strong>非告訴乃論</strong>（檢警主動偵辦）。</td></tr>
+          <tr><td><strong>【註3】令狀主義</strong></td><td>搜索（搜索票）、羈押（押票）等侵害隱私與人身自由之強制處分，須經<strong>法官</strong>事前書面許可。</td></tr>
+          <tr><td><strong>【註4】緩起訴</strong></td><td>檢察官給 1～3 年觀察期暫不起訴，須遵守道歉、繳國庫、義務勞動等條件。</td></tr>
+          <tr><td><strong>【註5】再議</strong></td><td>被害者對檢察官之「不起訴」或「緩起訴」不服時提出的救濟管道。</td></tr>
+          <tr><td><strong>【註6】當事人進行主義</strong></td><td>檢察官與被告（辯護人）為主導攻防雙方，法官保持公正中立。</td></tr>
+          <tr><td><strong>【註7】毒樹果實理論</strong></td><td>違法取得證據（毒樹）所衍生之第二波證據（果實），原則上均<strong>無證據能力</strong>。</td></tr>
+          <tr><td><strong>【註9】更審</strong></td><td>判決未確定前，上級法院撤銷原判決，發回原審法院重新審理。</td></tr>
+          <tr><td><strong>【註10】國民法官</strong></td><td>2023 上路；限<strong>第一審</strong>、最輕本刑 10 年以上或故意犯罪致死；<strong>不含少年＆毒品</strong>。</td></tr>
+          <tr><td><strong>【註11】緩刑</strong></td><td>僅暫緩執行主刑；效力<strong>不及於從刑、保安處分及沒收</strong>（仍須強制執行）。</td></tr>
+          <tr><td><strong>【註12】刑罰與沒收</strong></td><td>主刑（生命／自由／財產刑）、從刑（褫奪公權）、保安處分（防再犯）、沒收（追討不法利得）。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">📂 本筆記資料來源清單</h3>
+    <ul class="source-list">
+      <li><span class="src-badge src-primary">主來源｜老師板書</span><div><strong>_收件匣 / 公民-2026121501.jpg ＆ 公民-2026121502.jpg</strong>：4-2 犯罪成立（構成要件該當性客主觀、違法性與超法規阻卻違法事由、有責性年齡數線／精神狀態／原因自由行為／瘖啞）與犯罪消息四大來源。</div></li>
+      <li><span class="src-badge src-handout">主來源｜老師講義</span><div><strong>_收件匣 / 公民-2026121503.jpg</strong>：《B2 CH4 犯罪追訴》流程圖填空講義（審檢分隸、偵查→起訴→審判→執行、速審法、國民法官與底部 12 則註釋）。</div></li>
+    </ul>
+  </section>
+
+</main>
+
+<script>
+function toggleQuizMode() {
+  const body = document.body;
+  const btn = document.getElementById('quizBtn');
+  body.classList.toggle('quiz-mode');
+  if (body.classList.contains('quiz-mode')) {
+    btn.classList.add('active');
+    btn.textContent = '👁️ 結束自測（顯示全部答案）';
+    document.querySelectorAll('.key-term').forEach(el => el.classList.remove('revealed'));
+  } else {
+    btn.classList.remove('active');
+    btn.textContent = '🎯 開啟遮罩自測模式';
+  }
+}
+document.addEventListener('click', function(e) {
+  if (document.body.classList.contains('quiz-mode') && e.target.classList.contains('key-term')) {
+    e.target.classList.toggle('revealed');
+  }
+});
+</script>
+</body>
+</html>
