@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L2_4_4｜4.4 少年事件處理法 — 公民與社會筆記</title>
+<style>
+:root {
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --board-bg: #1e352f;
+  --board-border: #8c6239;
+  --board-text: #f5f7f0;
+  --chalk-yellow: #ffe066;
+  --chalk-pink: #ff99ac;
+  --chalk-blue: #8ce99a;
+  --primary: #1a3d6e;
+  --accent: #2563eb;
+  --accent-light: #eff6ff;
+  --teal: #0f766e;
+  --teal-light: #f0fdfa;
+  --amber: #b45309;
+  --amber-light: #fffbeb;
+  --danger: #b91c1c;
+  --danger-light: #fef2f2;
+  --ink: #1e293b;
+  --ink-muted: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.7; padding-bottom: 60px;
+}
+.top-nav {
+  background: var(--primary); color: #fff; padding: 12px 24px;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; }
+.brand-badge {
+  background: var(--chalk-yellow); color: #1a2a3a; font-size: 0.75rem;
+  padding: 2px 8px; border-radius: 999px; font-weight: 900;
+}
+.nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nav-link {
+  color: #fff; text-decoration: none; font-size: 0.86rem; padding: 6px 12px;
+  border-radius: 8px; background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25); transition: all 0.15s;
+}
+.nav-link:hover, .nav-link.active { background: #fff; color: var(--primary); font-weight: 700; }
+.btn-quiz-mode {
+  background: #eab308; color: #1e293b; border: none; padding: 6px 14px;
+  border-radius: 8px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+}
+.btn-quiz-mode.active { background: #ef4444; color: #fff; }
+.container { max-width: 1040px; margin: 28px auto; padding: 0 18px; }
+.hero {
+  background: linear-gradient(135deg, #0f766e 0%, #1a3d6e 100%);
+  color: #fff; border-radius: 16px; padding: 28px 32px; margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.hero-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.tag { font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.18); font-weight: 600; }
+.hero h1 { font-size: 1.75rem; font-weight: 900; margin-bottom: 8px; }
+.hero p { font-size: 0.95rem; opacity: 0.92; }
+.toc-bar {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 20px; margin-bottom: 24px; display: flex; align-items: center;
+  gap: 10px; flex-wrap: wrap; box-shadow: var(--shadow);
+}
+.toc-label { font-weight: 800; font-size: 0.88rem; color: var(--primary); }
+.toc-chip {
+  text-decoration: none; font-size: 0.85rem; color: var(--ink); background: var(--bg);
+  padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border);
+}
+.toc-chip:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.section-card {
+  background: var(--card); border-radius: 16px; border: 1px solid var(--border);
+  padding: 28px; margin-bottom: 28px; box-shadow: var(--shadow);
+}
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px; border-bottom: 2px solid var(--border);
+  padding-bottom: 14px; margin-bottom: 20px;
+}
+.section-title { font-size: 1.35rem; font-weight: 900; color: var(--primary); }
+.badge-board {
+  background: #1e352f; color: var(--chalk-yellow); font-size: 0.76rem;
+  padding: 3px 10px; border-radius: 6px; font-weight: 700; border: 1px solid var(--board-border);
+}
+.badge-book {
+  background: var(--accent-light); color: var(--accent); font-size: 0.76rem;
+  padding: 3px 10px; border-radius: 6px; font-weight: 700; border: 1px solid #bfdbfe;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin: 14px 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 14px 0; }
+.info-card {
+  background: #f8fafc; border: 1px solid var(--border);
+  border-left: 5px solid var(--primary); border-radius: 10px; padding: 16px 18px;
+}
+.info-card.warn { border-left-color: var(--danger); background: var(--danger-light); }
+.info-card.ok { border-left-color: var(--teal); background: var(--teal-light); }
+.info-card.amber { border-left-color: var(--amber); background: var(--amber-light); }
+.info-card h4 { font-size: 1.04rem; margin-bottom: 8px; color: var(--primary); }
+.info-card.warn h4 { color: var(--danger); }
+.info-card.ok h4 { color: var(--teal); }
+.info-card.amber h4 { color: var(--amber); }
+.info-card ul, .info-card ol { padding-left: 18px; font-size: 0.93rem; }
+.info-card li { margin-bottom: 6px; }
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+th, td { border: 1px solid var(--border); padding: 11px 14px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; color: var(--primary); font-weight: 800; }
+tr:nth-child(even) td { background: #fafcff; }
+.key-term {
+  background: #fef08a; color: #854d0e; padding: 1px 6px; border-radius: 4px;
+  font-weight: 800; transition: all 0.2s;
+}
+body.quiz-mode .key-term {
+  background: #334155; color: transparent; cursor: pointer; user-select: none;
+  border-bottom: 2px dashed #94a3b8;
+}
+body.quiz-mode .key-term.revealed { background: #dcfce7; color: #166534; }
+h3.sub-title {
+  font-size: 1.12rem; font-weight: 800; color: var(--ink);
+  margin: 22px 0 10px; padding-left: 10px; border-left: 4px solid var(--teal);
+}
+.callout {
+  background: var(--accent-light); border: 1px solid #bfdbfe; border-radius: 10px;
+  padding: 14px 18px; margin: 14px 0; font-size: 0.93rem;
+}
+.callout-title { font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+.source-list { list-style: none; padding: 0; }
+.source-list li {
+  padding: 10px 14px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; gap: 10px; font-size: 0.92rem;
+}
+.src-badge { font-size: 0.75rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; white-space: nowrap; background: #fef3c7; color: #92400e; }
+@media print {
+  .top-nav, .toc-bar, .btn-quiz-mode { display: none !important; }
+  body { background: #fff; padding: 0; }
+  .section-card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="brand">
+    <span class="brand-badge">高中公民 第二冊</span>
+    <span>Ch.4 刑事法與人權保障（4-4 少年事件處理法）</span>
+  </div>
+  <div class="nav-actions">
+    <a href="L2_4_1.html" class="nav-link">📘 4.1</a>
+    <a href="L2_4_2.html" class="nav-link">📗 4.2</a>
+    <a href="L2_4_3.html" class="nav-link">📙 4.3</a>
+    <a href="L2_4_4.html" class="nav-link active">🛡️ 4.4 少事法</a>
+    <a href="L2_4_4(簡要版).html" class="nav-link">⚡ 4.4 簡要版</a>
+    <a href="L2_4_4(流程圖填空講義).html" class="nav-link">📐 4.4 填空講義</a>
+    <a href="L2_4_1-4_4(條列背誦版).html" class="nav-link">📋 全章背誦版</a>
+    <button class="btn-quiz-mode" id="quizBtn" onclick="toggleQuizMode()">🎯 開啟遮罩自測模式</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="hero-meta">
+      <span class="tag">📄 老師講義：公民4-4.jpg《B2 CH4 少年事件處理法》</span>
+      <span class="tag">⭐ 保護優先主義・行政輔導先行・前案紀錄塗銷</span>
+    </div>
+    <h1>4.4 少年事件處理法（適用對象、處理程序與保護措施）</h1>
+    <p>完整對照老師講義《B2 CH4 少年事件處理法》：掌握「保護優先主義（保護處分為優先、刑事制裁為補充）」、12–14–18 歲年齡區間與曝險／觸法分流、少年保護事件 4 大保護處分、移送檢察官 3 種情形、同行／協尋／收容與成年犯對照，以及前案紀錄塗銷制度。</p>
+  </section>
+
+  <nav class="toc-bar">
+    <span class="toc-label">⚡ 快速跳轉：</span>
+    <a href="#sec-1" class="toc-chip">壹、立法精神與適用對象（12–14–18歲）</a>
+    <a href="#sec-2" class="toc-chip">貳、曝險行為 vs. 觸法行為（含移送 3 情形）</a>
+    <a href="#sec-3" class="toc-chip">參、處理程序（不付審理／交付保護處分／少年刑事）</a>
+    <a href="#sec-4" class="toc-chip">肆、程序措施（同行／協尋／收容）＆ 前案塗銷</a>
+  </nav>
+
+  <!-- ==================== 壹、立法精神與適用對象 ==================== -->
+  <section class="section-card" id="sec-1">
+    <div class="section-header">
+      <h2 class="section-title">壹、立法精神與適用對象（行為時年齡數線）</h2>
+      <div><span class="badge-board">講義填空 1～3｜少事法 §1</span></div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">⚖️ 核心立法目的（《少年事件處理法》第 1 條）</div>
+      <p>「為<strong>保障少年健全之自我成長</strong>，<strong>調整其成長環境</strong>，並<strong>矯治其性格</strong>，特制定本法。」<br>
+      ➔ 體現核心原則：<strong>① <span class="key-term">保護優先主義</span></strong>（講義填空 1），以「<strong>② <span class="key-term">保護處分為優先</span></strong>（填空 2）」、「<strong>③ <span class="key-term">刑事制裁為補充</span></strong>（填空 3）」。</p>
+    </div>
+
+    <h3 class="sub-title">依「行為時年齡」劃分之適用範圍（必背數線！）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">行為時年齡</th>
+            <th style="width:28%;">曝險行為（尚未觸犯刑罰法律）</th>
+            <th style="width:52%;">觸法行為（已觸犯刑罰法律）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>12 歲以上～未滿 14 歲</strong><br>（<code>12 ≤ x &lt; 14</code>）</td>
+            <td rowspan="2" style="vertical-align:middle; background:#f0fdfa;">
+              採「<strong><span class="key-term">行政輔導先行</span></strong>」：先由<strong><span class="key-term">少年輔導委員會（少輔會）</span></strong>行政輔導；必要時才請求少年法院介入（列為<strong>少年保護事件</strong>處理）。
+            </td>
+            <td>一律依<strong><span class="key-term">少年保護事件</span></strong>處理（依刑法未滿 14 歲為<strong>無責任能力</strong>，<strong>無刑事責任</strong>）。</td>
+          </tr>
+          <tr>
+            <td><strong>14 歲以上～未滿 18 歲</strong><br>（<code>14 ≤ x &lt; 18</code>）</td>
+            <td>
+              • <strong>原則</strong>：<strong><span class="key-term">少年保護事件</span></strong>（保護處分為優先）。<br>
+              • <strong>例外（法定移送情形）</strong>：<strong><span class="key-term">少年刑事案件</span></strong>（刑事制裁為補充），移送檢察官偵查起訴。
+            </td>
+          </tr>
+          <tr>
+            <td><strong>18 歲以上</strong><br>（<code>x ≥ 18</code>）</td>
+            <td colspan="2" style="background:#fef2f2;"><strong>不適用《少年事件處理法》</strong>，一律採<strong>一般刑事司法程序</strong>。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== 貳、曝險行為 vs. 移送檢察官 ==================== -->
+  <section class="section-card" id="sec-2">
+    <div class="section-header">
+      <h2 class="section-title">貳、必考兩大清單：曝險行為 3 情形 ＆ 移送檢察官 3 情形</h2>
+    </div>
+
+    <div class="grid-2">
+      <div class="info-card ok">
+        <h4>🔍 「<span class="key-term">曝險行為</span>」的三種情形（尚未觸犯刑罰法律）</h4>
+        <ol>
+          <li>無正當理由經常攜帶<strong><span class="key-term">危險器械</span></strong>。</li>
+          <li>有施用<strong><span class="key-term">毒品或迷幻物品</span></strong>之行為（未達刑罰規定者）。</li>
+          <li>有<strong><span class="key-term">預備犯罪或犯罪未遂</span></strong>而為法所不罰之行為。</li>
+        </ol>
+        <p style="margin-top:8px; font-size:0.9rem;">➔ 流程：<strong>少年輔導委員會</strong>（行政輔導）➔ 開案輔導或轉介；<strong>必要時</strong>才請求少年法院介入（列為保護事件處理）。</p>
+      </div>
+
+      <div class="info-card warn">
+        <h4>🚨 觸法少年「<span class="key-term">移送檢察官</span>」的三種情形（行為時已滿 14 歲）</h4>
+        <ol>
+          <li>犯<strong><span class="key-term">最輕本刑為 5 年以上</span></strong>有期徒刑之罪 ➔ <strong><span class="key-term">應移送</span></strong>（法定強制移送）。</li>
+          <li>事件繫屬少年法院後<strong><span class="key-term">已滿 20 歲</span></strong> ➔ <strong><span class="key-term">應移送</span></strong>（法定強制移送）。</li>
+          <li>法院依調查結果，認定<strong>犯罪情節重大</strong>，參酌其品行、性格、經歷等情狀，以受刑事處分為適當 ➔ <strong><span class="key-term">得移送</span></strong>（法官裁量移送）。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 參、處理程序 ==================== -->
+  <section class="section-card" id="sec-3">
+    <div class="section-header">
+      <h2 class="section-title">參、少年事件處理程序（審前調查 ➔ 三大分流）</h2>
+      <div><span class="badge-board">保護事件 4 大處分｜友善法庭｜少年刑事</span></div>
+    </div>
+
+    <h3 class="sub-title">1. 審前調查 ＆ 少年法庭特色</h3>
+    <ul>
+      <li><strong>進入少年法院／法庭後</strong>：先由<strong><span class="key-term">少年調查官</span></strong>進行「<strong>審前調查</strong>」（調查少年家庭背景、品行、就學環境與身心狀況），再由<strong>少年法庭法官</strong>開庭調查，決定進入下列三大分流之一。</li>
+      <li><strong>少年法庭特色（落實保護優先主義）</strong>：① <strong><span class="key-term">友善法庭</span></strong>（採<strong>圓桌討論、不穿法袍</strong>，降低少年恐懼）；② <strong><span class="key-term">審理不公開</span></strong>；③ <strong><span class="key-term">裁判書不公開</span></strong>。</li>
+    </ul>
+
+    <h3 class="sub-title">2. 少年法庭開庭調查後的「三大分流」</h3>
+    <div class="grid-3">
+      <div class="info-card">
+        <h4>分流 ①｜不付審理（保護事件）</h4>
+        <ul>
+          <li><strong>應不付審理</strong>（無觸法／曝險事由等）。</li>
+          <li><strong>情節輕微得不付審理</strong>，改採三種輕微處置：
+            <ol>
+              <li><strong><span class="key-term">告誡</span></strong></li>
+              <li><strong><span class="key-term">交付家長</span></strong>（嚴加管教）</li>
+              <li><strong><span class="key-term">轉介輔導</span></strong>（福利／教養／醫療機構）</li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+
+      <div class="info-card ok">
+        <h4>分流 ②｜開始審理（保護事件）</h4>
+        <ul>
+          <li><strong>不付保護處分</strong>：審理發現證據不足，或雖有觸法／曝險但評估為初犯、情節輕微、已賠償被害人且家庭支持功能良好，不宜付保護處分。</li>
+          <li><strong><span class="key-term">交付保護處分</span>（4 種，由輕到重）</strong>：
+            <ol>
+              <li><strong><span class="key-term">訓誡，並得令假日生活輔導</span></strong>：法官當面訓勉；搭配少保官執行假日輔導課程或活動。</li>
+              <li><strong><span class="key-term">保護管束，並得令勞動服務</span></strong>：由<strong>少年保護官</strong>定期追蹤輔導；可命 <strong><span class="key-term">3 至 50 小時</span></strong>勞動服務。</li>
+              <li><strong><span class="key-term">安置輔導</span></strong>：安排至適當福利、教養機構生活。</li>
+              <li><strong><span class="key-term">感化教育</span></strong>：送入<strong>矯正學校</strong>，接受嚴格紀律之矯正教育。</li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+
+      <div class="info-card warn">
+        <h4>分流 ③｜移送檢察官（少年刑事案件）</h4>
+        <ul>
+          <li><strong>檢察官偵查後</strong>：
+            <ul>
+              <li><strong>不起訴</strong> ➔ 結案，或移送少年法院依保護事件處理。</li>
+              <li><strong>起訴</strong> ➔ 仍由<strong><span class="key-term">少年法院審理</span></strong>（不是普通刑事庭！）。</li>
+            </ul>
+          </li>
+          <li><strong>判決有罪之 3 大特殊保障</strong>：
+            <ol>
+              <li>依法科刑；若符合要件得免刑並諭知保護處分。</li>
+              <li><strong><span class="key-term">不得判處死刑或無期徒刑</span></strong>。</li>
+              <li><strong>收容於矯正學校，與成年犯區隔監禁</strong>。</li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 肆、程序措施 & 前案紀錄塗銷 ==================== -->
+  <section class="section-card" id="sec-4">
+    <div class="section-header">
+      <h2 class="section-title">肆、調查審理程序措施（同行／協尋／收容）＆ 前案紀錄塗銷制度</h2>
+      <div><span class="badge-board">講義左下 ☆☆☆ 必考專區</span></div>
+    </div>
+
+    <h3 class="sub-title">1. 調查、審理中的程序措施（少年用語 vs. 成年刑事用語秒殺對照）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:18%;">少年法用語</th><th style="width:18%;">對應成年刑事</th><th style="width:64%;">具體內容與保護差異</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong><span class="key-term">同行</span></strong></td>
+            <td>類似「<strong>拘提</strong>」</td>
+            <td>經合法傳喚，無正當理由不到場，得強制其到場。</td>
+          </tr>
+          <tr>
+            <td><strong><span class="key-term">協尋</span></strong></td>
+            <td>類似「<strong>通緝</strong>」</td>
+            <td>少年行蹤不明，得通知相關機關協尋，但<strong><span class="key-term">不得公開</span></strong>（避免標籤化）！</td>
+          </tr>
+          <tr>
+            <td><strong><span class="key-term">收容</span></strong></td>
+            <td>類似「<strong>羈押</strong>」</td>
+            <td>不能責付或責付顯不適當，且有收容必要 ➔ 收容於<strong><span class="key-term">少年觀護所</span></strong>（類似看守所）。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-title">2. <span class="key-term">少年前案紀錄塗銷制度</span>（避免標籤化：0 年 / 2 年 / 3 年）</h3>
+    <p style="margin-bottom:10px;">為避免少年因過往事件紀錄受到<strong>標籤化</strong>，影響未來就學、就業及健全成長，符合下列條件時，應塗銷其前案紀錄及相關資料：</p>
+    <div class="grid-3">
+      <div class="info-card ok">
+        <h4>⏱️ 確定後或期滿後（立即塗銷）</h4>
+        <p style="font-size:0.9rem;">不付審理、不付保護處分、無罪等判決確定；緩刑、緩起訴期滿未撤銷；不起訴確定且無須移回少年法院。</p>
+      </div>
+      <div class="info-card amber">
+        <h4>⏱️ <span class="key-term">2 年後</span>塗銷</h4>
+        <p style="font-size:0.9rem;">不付審理，而受「<strong>告誡、交付管教或轉介處分</strong>」執行完畢後 <strong>2 年</strong>。</p>
+      </div>
+      <div class="info-card">
+        <h4>⏱️ <span class="key-term">3 年後</span>塗銷</h4>
+        <p style="font-size:0.9rem;">「<strong>保護處分</strong>」或「<strong>刑之執行</strong>」完畢或赦免後 <strong>3 年</strong>。</p>
+      </div>
+    </div>
+
+    <h3 class="sub-title">📂 本筆記資料來源</h3>
+    <ul class="source-list">
+      <li><span class="src-badge">主來源｜老師講義</span><div><strong>_收件匣 / 公民4-4.jpg</strong>：《B2 CH4 少年事件處理法》流程圖填空講義（適用對象與年齡數線、曝險 3 情形、移送檢察官 3 情形、處理程序、同行／協尋／收容與前案紀錄塗銷制度）。</div></li>
+    </ul>
+  </section>
+
+</main>
+
+<script>
+function toggleQuizMode() {
+  const body = document.body, btn = document.getElementById('quizBtn');
+  body.classList.toggle('quiz-mode');
+  if (body.classList.contains('quiz-mode')) {
+    btn.classList.add('active');
+    btn.textContent = '👁️ 結束自測（顯示全部答案）';
+    document.querySelectorAll('.key-term').forEach(el => el.classList.remove('revealed'));
+  } else {
+    btn.classList.remove('active');
+    btn.textContent = '🎯 開啟遮罩自測模式';
+  }
+}
+document.addEventListener('click', e => {
+  if (document.body.classList.contains('quiz-mode') && e.target.classList.contains('key-term')) {
+    e.target.classList.toggle('revealed');
+  }
+});
+</script>
+</body>
+</html>

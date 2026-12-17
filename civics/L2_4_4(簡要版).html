@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>考前衝刺｜4.4 少年事件處理法（SVG板書簡要版）</title>
+<style>
+:root {
+  --bg: #f3f6fa;
+  --card: #ffffff;
+  --primary: #1a3d6e;
+  --teal: #0f766e;
+  --danger: #b91c1c;
+  --ink: #1e293b;
+  --border: #e2e8f0;
+  --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.65; padding-bottom: 50px;
+}
+.top-nav {
+  background: #142a4a; color: #fff; padding: 10px 20px;
+  position: sticky; top: 0; z-index: 100;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.brand { font-weight: 900; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+.badge-fast { background: #ffe066; color: #1a2a3a; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; font-weight: 900; }
+.nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.nav-links a {
+  color: #fff; text-decoration: none; font-size: 0.84rem; padding: 5px 11px;
+  border-radius: 7px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+}
+.nav-links a.active, .nav-links a:hover { background: #fff; color: #142a4a; font-weight: 800; }
+.btn-quiz {
+  background: #facc15; color: #1e293b; border: none; padding: 5px 12px;
+  border-radius: 7px; font-size: 0.84rem; font-weight: 800; cursor: pointer;
+}
+.btn-quiz.active { background: #ef4444; color: #fff; }
+.container { max-width: 1060px; margin: 22px auto; padding: 0 16px; }
+.banner {
+  background: linear-gradient(135deg, #1e352f 0%, #0f766e 100%);
+  color: #fff; border-radius: 14px; padding: 22px 26px; margin-bottom: 22px;
+  border-left: 6px solid #ffe066;
+}
+.banner h1 { font-size: 1.5rem; font-weight: 900; margin-bottom: 6px; }
+.banner p { font-size: 0.92rem; opacity: 0.92; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 22px; margin-bottom: 24px; box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 1.2rem; font-weight: 900; color: var(--primary);
+  margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.src-tag { background: #1e352f; color: #ffe066; font-size: 0.74rem; padding: 3px 10px; border-radius: 6px; font-weight: 700; }
+.svg-wrap { width: 100%; overflow-x: auto; margin-bottom: 14px; }
+svg.board {
+  width: 100%; min-width: 780px; height: auto; display: block;
+  border-radius: 12px; border: 6px solid #8c6239; background: #1e352f;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+}
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; }
+th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; color: var(--primary); font-weight: 800; }
+.k { background: #fef08a; color: #854d0e; padding: 1px 5px; border-radius: 4px; font-weight: 800; }
+body.quiz .k { background: #334155; color: transparent; cursor: pointer; user-select: none; }
+body.quiz .k.rev { background: #dcfce7; color: #166534; }
+.trap-box {
+  background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid var(--danger);
+  border-radius: 10px; padding: 12px 16px; margin-top: 12px; font-size: 0.92rem;
+}
+details.qa {
+  border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px;
+  margin-bottom: 8px; background: #fafcff;
+}
+details.qa summary { font-weight: 800; cursor: pointer; color: var(--primary); }
+details.qa p { margin-top: 6px; color: var(--teal); font-weight: 700; font-size: 0.93rem; }
+@media print { .top-nav { display: none; } body { background: #fff; } .card { box-shadow: none; page-break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="brand">
+    <span class="badge-fast">⚡ 考前衝刺（SVG圖解簡要版）</span>
+    <span>Ch4 刑事法與人權保障</span>
+  </div>
+  <div class="nav-links">
+    <a href="L2_4_1(簡要版).html">📘 4.1</a>
+    <a href="L2_4_2(簡要版).html">📗 4.2</a>
+    <a href="L2_4_3(簡要版).html">📙 4.3</a>
+    <a href="L2_4_4(簡要版).html" class="active">🛡️ 4.4 衝刺簡要版</a>
+    <a href="L2_4_4.html">📄 4.4 完整版</a>
+    <a href="L2_4_4(流程圖填空講義).html">📐 4.4 填空講義</a>
+    <button class="btn-quiz" id="qBtn" onclick="toggleQ()">🎯 遮罩自測</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="banner">
+    <h1>4.4 少年事件處理法（SVG 圖解衝刺版）</h1>
+    <p>一張 SVG 黑板看懂「12–14–18 歲年齡分流」、「曝險 3 情形 ＆ 移送檢察官 3 情形」、「4 大保護處分」、「同行／協尋／收容」與「前案紀錄塗銷 0–2–3 年」！</p>
+  </section>
+
+  <!-- 壹、SVG 全圖解 -->
+  <section class="card">
+    <div class="card-title">
+      <span>壹、4-4 少年事件處理法核心架構（SVG 黑板速覽）</span>
+      <span class="src-tag">對應講義：公民4-4.jpg</span>
+    </div>
+    <div class="svg-wrap">
+      <svg class="board" viewBox="0 0 980 390" xmlns="http://www.w3.org/2000/svg">
+        <text x="24" y="34" fill="#ffe066" font-size="19" font-weight="900">4-4 少年事件處理法 ─ 核心精神：【保護優先主義】（保護處分為優先、刑事制裁為補充）</text>
+        <line x1="20" y1="46" x2="960" y2="46" stroke="rgba(255,255,255,0.28)" stroke-dasharray="6,4"/>
+
+        <!-- Top: Age Timeline -->
+        <text x="30" y="76" fill="#fff" font-size="14" font-weight="800">行為時年齡：</text>
+        <line x1="130" y1="72" x2="930" y2="72" stroke="#ffe066" stroke-width="2.5"/>
+        <polygon points="930,67 940,72 930,77" fill="#ffe066"/>
+        <line x1="200" y1="64" x2="200" y2="80" stroke="#fff" stroke-width="2"/>
+        <line x1="470" y1="64" x2="470" y2="80" stroke="#fff" stroke-width="2"/>
+        <line x1="740" y1="64" x2="740" y2="80" stroke="#fff" stroke-width="2"/>
+        <text x="184" y="61" fill="#ffe066" font-size="13" font-weight="800">12歲</text>
+        <text x="454" y="61" fill="#ffe066" font-size="13" font-weight="800">14歲</text>
+        <text x="724" y="61" fill="#ffe066" font-size="13" font-weight="800">18歲</text>
+        <text x="295" y="61" fill="#8ce99a" font-size="12" font-weight="700">12 ≤ x &lt; 14</text>
+        <text x="565" y="61" fill="#8ce99a" font-size="12" font-weight="700">14 ≤ x &lt; 18</text>
+        <text x="805" y="61" fill="#ff99ac" font-size="12" font-weight="700">x ≥ 18（一般刑事）</text>
+
+        <!-- Row 1: 曝險 -->
+        <rect x="24" y="92" width="165" height="44" rx="6" fill="rgba(140,233,154,0.16)" stroke="#8ce99a"/>
+        <text x="36" y="111" fill="#8ce99a" font-size="13.5" font-weight="800">曝險行為(未觸刑)</text>
+        <text x="36" y="128" fill="#e2e8f0" font-size="11.5">器械/毒品/預備未遂</text>
+        <rect x="200" y="92" width="540" height="44" rx="6" fill="rgba(255,255,255,0.07)" stroke="#8ce99a"/>
+        <text x="305" y="119" fill="#ffe066" font-size="14" font-weight="800">行政輔導先行（少輔會）➔ 必要時移送「少年保護事件」</text>
+
+        <!-- Row 2: 觸法 -->
+        <rect x="24" y="146" width="165" height="60" rx="6" fill="rgba(255,153,172,0.16)" stroke="#ff99ac"/>
+        <text x="36" y="170" fill="#ff99ac" font-size="13.5" font-weight="800">觸法行為(已觸刑)</text>
+        <text x="36" y="190" fill="#e2e8f0" font-size="11.5">直接進少年法院/法庭</text>
+        <rect x="200" y="146" width="265" height="60" rx="6" fill="rgba(255,255,255,0.07)" stroke="#ffe066"/>
+        <text x="265" y="172" fill="#ffe066" font-size="14" font-weight="800">少年保護事件</text>
+        <text x="275" y="193" fill="#cbd5e1" font-size="12.5">（無刑事責任）</text>
+        <rect x="475" y="146" width="265" height="60" rx="6" fill="rgba(255,255,255,0.07)" stroke="#ff99ac"/>
+        <text x="492" y="170" fill="#8ce99a" font-size="13" font-weight="800">原則：少年保護事件（保護優先）</text>
+        <text x="492" y="193" fill="#ff99ac" font-size="13" font-weight="800">例外：少年刑事案件（移送3情形）</text>
+
+        <rect x="752" y="92" width="206" height="114" rx="6" fill="rgba(255,153,172,0.12)" stroke="#ff99ac"/>
+        <text x="765" y="114" fill="#ff99ac" font-size="13" font-weight="800">移送檢察官 3 情形(滿14歲)</text>
+        <text x="762" y="136" fill="#fff" font-size="12">① 最輕本刑 5 年↑（應移送）</text>
+        <text x="762" y="158" fill="#fff" font-size="12">② 繫屬後滿 20 歲（應移送）</text>
+        <text x="762" y="180" fill="#ffe066" font-size="12">③ 情節重大認受刑為適當</text>
+        <text x="776" y="197" fill="#ffe066" font-size="12">（得移送）</text>
+
+        <!-- Bottom: 三大分流 -->
+        <rect x="24" y="222" width="215" height="150" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.35)"/>
+        <text x="38" y="246" fill="#ffe066" font-size="14.5" font-weight="800">① 不付審理（保護事件）</text>
+        <text x="38" y="272" fill="#fff" font-size="13">• 應不付審理</text>
+        <text x="38" y="296" fill="#8ce99a" font-size="13" font-weight="700">• 情節輕微得不付審理：</text>
+        <text x="50" y="318" fill="#e2e8f0" font-size="12.5">1. 告誡</text>
+        <text x="50" y="338" fill="#e2e8f0" font-size="12.5">2. 交付家長</text>
+        <text x="50" y="358" fill="#e2e8f0" font-size="12.5">3. 轉介輔導</text>
+
+        <rect x="254" y="222" width="355" height="150" rx="8" fill="rgba(140,233,154,0.08)" stroke="#8ce99a"/>
+        <text x="268" y="246" fill="#8ce99a" font-size="14.5" font-weight="800">② 開始審理 ➔ 四大保護處分（由輕到重）</text>
+        <text x="268" y="272" fill="#fff" font-size="13">1. 訓誡，並得令假日生活輔導（少保官）</text>
+        <text x="268" y="296" fill="#fff" font-size="13">2. 保護管束，並得令勞動服務（3～50 小時）</text>
+        <text x="268" y="320" fill="#fff" font-size="13">3. 安置輔導（福利、教養機構生活）</text>
+        <text x="268" y="344" fill="#fff" font-size="13">4. 感化教育（矯正學校嚴格矯正教育）</text>
+        <text x="268" y="364" fill="#ffe066" font-size="11.5">＊友善法庭：圓桌、不穿法袍、審理＆裁判書不公開</text>
+
+        <rect x="624" y="222" width="334" height="150" rx="8" fill="rgba(255,153,172,0.08)" stroke="#ff99ac"/>
+        <text x="638" y="246" fill="#ff99ac" font-size="14.5" font-weight="800">③ 移送檢察官（少年刑事案件）</text>
+        <text x="638" y="272" fill="#fff" font-size="13">• 檢察官偵查 ➔ 不起訴 / 起訴</text>
+        <text x="638" y="294" fill="#ffe066" font-size="13" font-weight="700">• 起訴後仍由「少年法院審理」</text>
+        <text x="638" y="318" fill="#8ce99a" font-size="12.5">• 有罪保障：① 不得判死刑或無期徒刑</text>
+        <text x="648" y="338" fill="#8ce99a" font-size="12.5">② 收容於矯正學校，與成年犯區隔監禁</text>
+        <text x="638" y="360" fill="#cbd5e1" font-size="12">• 前案塗銷：立即 / 2年(告誡等) / 3年(保護處分/刑)</text>
+      </svg>
+    </div>
+
+    <h3 style="font-size:1.05rem; color:var(--primary); margin:8px 0;">🔥 必考秒殺對照表（程序措施 ＆ 前案塗銷）</h3>
+    <table>
+      <thead>
+        <tr><th style="width:22%;">常考主題</th><th style="width:78%;">一眼秒殺重點</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>程序措施 3 兄弟</strong></td>
+          <td><span class="k">同行</span>（＝拘提，傳喚不到強制到場）｜<span class="k">協尋</span>（＝通緝，行蹤不明但<strong>不得公開</strong>）｜<span class="k">收容</span>（＝羈押，收容於<span class="k">少年觀護所</span>）。</td>
+        </tr>
+        <tr>
+          <td><strong>前案紀錄塗銷</strong></td>
+          <td>① <strong>確定／期滿立即塗銷</strong>（不付審理、無罪、緩刑／緩起訴期滿）｜② <strong><span class="k">2 年後</span></strong>（不付審理之告誡、交付管教、轉介完畢）｜③ <strong><span class="k">3 年後</span></strong>（保護處分或刑之執行完畢／赦免）。</td>
+        </tr>
+        <tr>
+          <td><strong>少調官 vs. 少保官</strong></td>
+          <td><span class="k">少年調查官</span>負責「<strong>審前調查</strong>」（開庭前調查背景）；<span class="k">少年保護官</span>負責「<strong>執行輔導</strong>」（假日生活輔導、保護管束）。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="trap-box">
+      ⚠️ <strong>三大段考陷阱</strong>：① 少年「<strong>協尋</strong>」與成年通緝不同，<strong>不得公開</strong>！② 少年刑事案件經檢察官起訴後，仍由「<strong>少年法院審理</strong>」，且<strong>不得處死刑或無期徒刑</strong>！③ 行為時「<strong>最輕本刑 5 年以上</strong>」或「<strong>繫屬後滿 20 歲</strong>」是<strong>應移送</strong>；犯罪情節重大是<strong>得移送</strong>！
+    </div>
+  </section>
+
+  <!-- 貳、考前 30 秒自我檢測 -->
+  <section class="card">
+    <div class="card-title"><span>✅ 考前 30 秒自我檢測（點擊展開答案）</span></div>
+    <details class="qa">
+      <summary>1. 15 歲少年無正當理由經常攜帶折疊刀，尚未傷人，應先由哪個機關處理？</summary>
+      <p>答：屬於「曝險行為」，採「行政輔導先行」，先由「少年輔導委員會（少輔會）」開案輔導或轉介，必要時才請求少年法院介入。</p>
+    </details>
+    <details class="qa">
+      <summary>2. 13 歲少年偷竊超商商品，法官能否將其移送檢察官以少年刑事案件起訴？</summary>
+      <p>答：不能！12 歲以上未滿 14 歲為無責任能力（無刑事責任），觸法行為一律以「少年保護事件」處理。</p>
+    </details>
+    <details class="qa">
+      <summary>3. 少年法庭的「友善法庭」包含哪些具體做法？</summary>
+      <p>答：圓桌討論、法官不穿法袍、審理不公開、裁判書不公開（落實保護優先主義）。</p>
+    </details>
+    <details class="qa">
+      <summary>4. 少年保護事件中的「保護管束」，除了定期追蹤輔導外，還可以命令多少小時的勞動服務？</summary>
+      <p>答：3 至 50 小時的勞動服務。</p>
+    </details>
+    <details class="qa">
+      <summary>5. 少年「行蹤不明」時採行的措施名稱為何？與成年人通緝有何最大差異？</summary>
+      <p>答：稱為「協尋」；與成年人通緝最大差異是「不得公開」。</p>
+    </details>
+    <details class="qa">
+      <summary>6. 少年受「感化教育（保護處分）」執行完畢後，多久應塗銷其前案紀錄？</summary>
+      <p>答：3 年後（若是「不付審理」而受告誡、交付管教或轉介處分執行完畢，則為 2 年後）。</p>
+    </details>
+  </section>
+</main>
+
+<script>
+function toggleQ() {
+  const b = document.body, btn = document.getElementById('qBtn');
+  b.classList.toggle('quiz');
+  btn.classList.toggle('active');
+  btn.textContent = b.classList.contains('quiz') ? '👁 顯示答案' : '🎯 遮罩自測';
+  if (b.classList.contains('quiz')) document.querySelectorAll('.k').forEach(e => e.classList.remove('rev'));
+}
+document.addEventListener('click', e => {
+  if (document.body.classList.contains('quiz') && e.target.classList.contains('k')) e.target.classList.toggle('rev');
+});
+</script>
+</body>
+</html>

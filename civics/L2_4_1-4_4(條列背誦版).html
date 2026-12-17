@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2 CH4 全章｜4-1、4-2、4-3 ＆ 4-4 條列式考前背誦筆記</title>
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --primary: #1a3d6e;
+    --accent: #2563eb;
+    --teal: #0f766e;
+    --amber: #b45309;
+    --danger: #b91c1c;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.75; font-size: 15.5px; padding-bottom: 48px;
+  }
+  .toolbar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--primary); color: #fff;
+    padding: 10px 20px; display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .toolbar-left { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+  .badge-top {
+    background: #ffe066; color: #1e293b; font-size: 0.78rem;
+    padding: 2px 8px; border-radius: 999px; font-weight: 900;
+  }
+  .toolbar-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.12);
+    color: #fff; padding: 5px 12px; border-radius: 7px; font-size: 0.86rem;
+    font-weight: 700; cursor: pointer; text-decoration: none;
+  }
+  .btn:hover { background: rgba(255,255,255,0.24); }
+  .btn-mask { background: #eab308; color: #1e293b; border-color: #eab308; }
+  .btn-mask.active { background: #ef4444; color: #fff; border-color: #ef4444; }
+  .container { max-width: 920px; margin: 24px auto; padding: 0 16px; }
+  .toc {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 16px; margin-bottom: 20px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  }
+  .toc strong { color: var(--primary); font-size: 0.9rem; margin-right: 4px; }
+  .toc a {
+    text-decoration: none; color: var(--ink); background: #f1f5f9;
+    padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+  }
+  .toc a:hover { background: var(--primary); color: #fff; }
+  .part {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px 28px; margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(15,23,42,0.05);
+  }
+  .part-title {
+    font-size: 1.28rem; font-weight: 900; color: var(--primary);
+    border-bottom: 3px solid var(--primary); padding-bottom: 8px; margin-bottom: 16px;
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+  }
+  .part-title small { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+  h3 {
+    font-size: 1.06rem; font-weight: 800; color: #0f172a;
+    background: #f1f5f9; border-left: 5px solid var(--primary);
+    padding: 6px 12px; border-radius: 0 6px 6px 0; margin: 18px 0 10px;
+  }
+  h3:first-of-type { margin-top: 6px; }
+  ol.lv1, ul.lv1 { padding-left: 22px; margin-bottom: 8px; }
+  ol.lv1 > li, ul.lv1 > li { margin-bottom: 8px; }
+  ul.lv2, ol.lv2 { padding-left: 22px; margin-top: 4px; }
+  ul.lv2 > li, ol.lv2 > li { margin-bottom: 4px; }
+  .k {
+    background: #fef08a; color: #713f12; padding: 1px 6px; border-radius: 4px;
+    font-weight: 800; border-bottom: 2px solid #eab308; transition: all 0.15s;
+  }
+  body.mask .k {
+    background: #334155; color: transparent; border-bottom: 2px dashed #64748b;
+    cursor: pointer; user-select: none;
+  }
+  body.mask .k.show { background: #dcfce7; color: #166534; border-bottom: 2px solid #22c55e; }
+  body.blank-print .k {
+    background: transparent !important; color: transparent !important;
+    border-bottom: 1.5px solid #1e293b !important; border-radius: 0; padding: 0 8px;
+  }
+  .tag-pill {
+    display: inline-block; font-size: 0.78rem; font-weight: 800;
+    padding: 1px 8px; border-radius: 4px; margin-right: 4px; vertical-align: 1px;
+  }
+  .t-blue { background: #dbeafe; color: #1e40af; }
+  .t-green { background: #ccfbf1; color: #115e59; }
+  .t-amber { background: #fef3c7; color: #92400e; }
+  .t-red { background: #fee2e2; color: #991b1b; }
+  .tip {
+    background: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid var(--amber);
+    padding: 10px 14px; border-radius: 8px; margin-top: 10px; font-size: 0.93rem;
+  }
+  .trap {
+    background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid var(--danger);
+    padding: 10px 14px; border-radius: 8px; margin-top: 10px; font-size: 0.93rem;
+  }
+  .formula {
+    background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid var(--accent);
+    padding: 10px 14px; border-radius: 8px; margin: 8px 0; font-weight: 700;
+  }
+  @media print {
+    @page { size: A4 portrait; margin: 11mm 13mm; }
+    body { background: #fff; font-size: 10pt; line-height: 1.52; padding: 0; }
+    .toolbar, .toc { display: none !important; }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+    .part { box-shadow: none; border: 1px solid #bbb; padding: 12px 16px; margin-bottom: 12px; break-inside: avoid; }
+    h3 { background: #eee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .k { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-left">
+    <span class="badge-top">第四課全章條列背誦</span>
+    <span>B2 CH4｜4-1 刑罰謙抑・4-2 罪刑法定＆犯罪成立・4-3 犯罪追訴・4-4 少事法</span>
+  </div>
+  <div class="toolbar-btns">
+    <button class="btn btn-mask" id="maskBtn" onclick="toggleMask()">🎯 開啟遮罩背誦（點單字看答案）</button>
+    <button class="btn" onclick="printBlank()">🖨 列印手寫填空卷</button>
+    <button class="btn" onclick="window.print()">🖨 列印完整背誦版</button>
+    <a class="btn" href="L2_4_4(流程圖填空講義).html">📐 4.4 填空講義</a>
+    <a class="btn" href="L2_4_4.html">🛡️ 4.4 完整版</a>
+  </div>
+</header>
+
+<main class="container">
+
+  <nav class="toc">
+    <strong>⚡ 快速跳轉：</strong>
+    <a href="#p1">壹、4-1 刑罰正當性與目的</a>
+    <a href="#p2">貳、4-1 刑法謙抑（除罪化／入罪化）</a>
+    <a href="#p3">參、4-2 罪刑法定主義</a>
+    <a href="#p4">肆、4-2 犯罪成立三階層（最新板書）</a>
+    <a href="#p5">伍、4-3 犯罪追訴</a>
+    <a href="#p6">陸、4-4 少年事件處理法</a>
+    <a href="#p7">柒、全章 18 句秒殺口訣</a>
+  </nav>
+
+  <!-- ==================== 壹、4-1 刑罰正當性與目的 ==================== -->
+  <section class="part" id="p1">
+    <div class="part-title">
+      <span>壹、4-1 刑罰應具正當性 ＆ 刑罰的目的</span>
+      <small>板書 S__23756804｜課本 p.73, 75</small>
+    </div>
+    <h3>一、刑罰應具正當性（Why → When → How）</h3>
+    <ol class="lv1">
+      <li><span class="tag-pill t-red">Why</span>會<span class="k">剝奪重要人權</span>（生命、自由、財產）且留下前科、<span class="k">影響深遠</span>。</li>
+      <li><span class="tag-pill t-amber">When</span>僅用來制裁<span class="k">嚴重侵害「法益」</span>的行為（① <span class="k">國家法益</span>：受賄、妨害公務、偽證誣告；② <span class="k">社會法益</span>：酒駕、飆車、放火、偽造貨幣；③ <span class="k">個人法益</span>：殺人、傷害、竊盜、偷裝 GPS 妨害祕密）。</li>
+      <li><span class="tag-pill t-blue">How</span>由<span class="k">國家獨占刑罰權</span>，目的是<span class="k">防止私刑</span>。</li>
+    </ol>
+    <h3>二、刑罰目的、刑罰種類與保安處分</h3>
+    <ol class="lv1">
+      <li><strong>(一) <span class="k">應報理論</span></strong>：承擔<span class="k">罪責相當</span>之處罰（仍受<span class="k">比例原則</span>限制）。</li>
+      <li><strong>(二) 預防理論</strong>：① <span class="k">一般預防</span>＝嚇阻<span class="k">社會大眾</span>勿犯罪（殺雞儆猴、刑期無刑）；② <span class="k">特別預防</span>＝矯治<span class="k">罪犯本人</span>預防再犯（搭配<span class="k">保安處分</span>）。</li>
+      <li><strong>(三) <span class="k">綜合理論</span></strong>（我國採行）：<span class="k">應報 ＋ 預防</span>。</li>
+      <li><strong>刑罰種類與沒收（含講義【註12】）</strong>：
+        <ul class="lv2">
+          <li><strong>主刑（5 種）</strong>：生命刑（<span class="k">死刑</span>）、自由刑（<span class="k">無期徒刑、有期徒刑、拘役</span>）、財產刑（<span class="k">罰金</span>）。</li>
+          <li><strong>從刑（資格刑）</strong>：<span class="k">褫奪公權</span>（奪公務員與候選人資格，<strong>不奪<span class="k">投票權</span></strong>）。</li>
+          <li><strong><span class="k">保安處分</span>（6 大配對）</strong>：未滿18歲➔<span class="k">感化教育</span>｜精障➔<span class="k">監護</span>｜毒酒癮➔<span class="k">禁戒</span>｜性侵➔<span class="k">強制治療</span>｜假釋緩刑➔<span class="k">保護管束</span>｜外國人➔<span class="k">驅逐出境</span>。</li>
+          <li><strong><span class="k">沒收</span></strong>：追討<span class="k">不法利得</span>（具獨立效果，不受緩刑影響）。</li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ==================== 貳、4-1 刑法謙抑 ==================== -->
+  <section class="part" id="p2">
+    <div class="part-title">
+      <span>貳、4-1 刑法謙抑性（最後手段）＆ 除罪化 vs. 入罪化</span>
+      <small>板書 S__23756804–05｜釋字 791</small>
+    </div>
+    <ul class="lv1">
+      <li><strong>刑法謙抑性</strong>：「謙」＝<span class="k">謙讓</span>、「抑」＝<span class="k">抑制</span> ➔ 刑法為<span class="k">最後手段</span>（民事賠償、行政罰無效才動用）。犯罪範圍反映<span class="k">立法者的取捨</span>與<span class="k">憲法解釋的演進</span>。</li>
+      <li><span class="tag-pill t-green">除罪化</span><strong><span class="k">犯罪 ➔ 非犯罪</span></strong>：2020 年《<span class="k">釋字第 791 號</span>》宣告通姦罪違憲（侵害<span class="k">性自主權、隱私權</span>，違背比例原則）；撤告但書違背<span class="k">平等原則</span>。⚠️ <strong><span class="k">通姦除罪化 ≠ 通姦合法化</span></strong>（仍可請求民事精神賠償）。</li>
+      <li><span class="tag-pill t-red">入罪化</span><strong><span class="k">非犯罪 ➔ 犯罪</span></strong>：2021《<span class="k">跟蹤騷擾防制法</span>》、2003 妨害電腦使用罪、2007 動保法虐殺動物刑責、2021 N 號房條款。</li>
+    </ul>
+  </section>
+
+  <!-- ==================== 參、4-2 罪刑法定主義 ==================== -->
+  <section class="part" id="p3">
+    <div class="part-title">
+      <span>參、4-2 罪刑法定主義：意義與四大內涵</span>
+      <small>板書 S__23756806–07｜刑法 §1、§2</small>
+    </div>
+    <div class="formula">📜 《刑法》第 1 條：「行為之處罰，以 <span class="k">行為時</span> 之 <span class="k">法律有明文規定</span> 者為限。」➔ 落實 <span class="k">法律保留原則</span>（國會保留）</div>
+    <ol class="lv1">
+      <li><strong>(一) <span class="k">罪刑明確性</span></strong>：① <span class="k">犯罪要件</span>明確（例：§10 重傷定義）、② <span class="k">刑罰種類</span>明確、③ <span class="k">刑度範圍</span>明確（禁止絕對不定期刑，採<span class="k">相對不定期刑</span>）。</li>
+      <li><strong>(二) <span class="k">習慣法禁止</span></strong>：不以風俗習慣（不成文規定，如洗門風、罰演戲）處罰。（對照：《<span class="k">民法</span>》§1 可依習慣）。</li>
+      <li><strong>(三) <span class="k">禁止類推適用</span></strong>：不援引相似法條入罪（撞狗逃逸 ≠ 致人死傷逃逸；玩具鈔 ≠ 偽造貨幣）。（對照：《<span class="k">民法</span>》允許類推適用）。</li>
+      <li><strong>(四) <span class="k">禁止溯及既往</span></strong>（《刑法》§2 <span class="k">從舊從輕原則</span>，適用審理中未確定案件）：
+        <ul class="lv2">
+          <li><strong>原則 <span class="k">從舊</span></strong>：新法入罪或加重（不利）➔ 適用行為時舊法（例：2002.12 入侵電腦 ➔ 2003.6 增訂罪名 ➔ 判無罪）。</li>
+          <li><strong>例外 <span class="k">從輕</span></strong>：新法除罪或減輕（有利）➔ 例外適用新法（例：2020.4 通姦 ➔ 2020.5 除罪化 ➔ 免罰）。</li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ==================== 肆、4-2 犯罪成立三階層（最新板書補強） ==================== -->
+  <section class="part" id="p4">
+    <div class="part-title">
+      <span>肆、4-2 犯罪成立三階層（老師最新黑板板書完整版）</span>
+      <small>板書 公民-2026121501.jpg ＆ 02.jpg</small>
+    </div>
+    <div class="formula">⚖️ 檢驗順序：受意思支配「行為」➔ ① <span class="k">構成要件該當性</span> ➔ ② <span class="k">違法性</span> ➔ ③ <span class="k">有責性</span>（任一階不通過＝不罰）</div>
+    <ol class="lv1">
+      <li><strong>一、<span class="k">構成要件該當性</span>（符合）</strong>：
+        <ul class="lv2">
+          <li><strong>1. 客觀</strong>：外在行為符合法條之犯罪要件（夢遊、反射動作、被推撞非刑法行為，直接不罰）。</li>
+          <li><strong>2. 主觀</strong>：
+            <br>‧ <strong><span class="k">故意</span>（原則罰）</strong>：① <strong>直接故意</strong>（明知且有意使其發生）；② <strong>間接／未必故意</strong>（能預見其發生且<span class="k">不違背本意</span>）。
+            <br>‧ <strong><span class="k">過失</span>（依法條判斷，有明文才罰）</strong>：① <strong>無認識過失</strong>（應注意能注意而不注意）；② <strong>有認識過失</strong>（能預見其發生但<span class="k">確信其不發生</span>）。
+          </li>
+        </ul>
+      </li>
+      <li><strong>二、<span class="k">違法性</span>（無「<span class="k">阻卻違法事由</span>」才違法）</strong>：
+        <ul class="lv2">
+          <li><strong>法定 4 大阻卻違法事由</strong>：① <span class="k">依法令的行為</span>（ex <span class="k">逮捕現行犯</span>、《<span class="k">警械使用條例</span>》）；② <span class="k">業務正當行為</span>（合業務目的＆範圍，如醫師開刀）；③ <span class="k">正當防衛</span>（<strong>Now 現在不法侵害</strong>、保護自己或他人、必要防衛手段）；④ <span class="k">緊急避難</span>（避免更大危害，不得已犧牲其他利益）。（防衛／避難過當 ➔ 仍罰，但得減免）</li>
+          <li><strong>☆ 板書補充（超法規阻卻違法事由）</strong>：① <span class="k">得被害人承諾</span>（如同意刺青）；② <span class="k">法容許之風險</span>（如合規則拳擊賽）。</li>
+        </ul>
+      </li>
+      <li><strong>三、<span class="k">有責性</span>（責任能力）</strong>：
+        <ul class="lv2">
+          <li><strong>① 年齡數線（0 — 14 — 18 — 80）</strong>：<span class="k">未滿 14 歲</span>＝無責任能力（不受刑事處罰）；<span class="k">14～未滿 18 歲</span>＆<span class="k">滿 80 歲以上</span>＝限制責任能力（得減輕其刑）；<span class="k">18～未滿 80 歲</span>＝完全責任能力（負完全刑責）。</li>
+          <li><strong>② 精神狀態</strong>：1. 無（喪失<span class="k">辨識、控制能力</span> ➔ 不罰）；2. 限制（辨識控制能力<span class="k">顯著降低</span> ➔ 得減輕）；☆ <span class="k">原因自由行為</span>（自行喝醉／吸毒 ➔ <strong>不得減免刑責</strong>！）。</li>
+          <li><strong>③ <span class="k">瘖啞</span>（限制責任能力）</strong>：出生或自幼失去聽力及語言能力者（得減輕其刑）。</li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ==================== 伍、4-3 犯罪追訴（核心新增） ==================== -->
+  <section class="part" id="p5">
+    <div class="part-title">
+      <span>伍、4-3 犯罪追訴：偵查 ➔ 起訴 ➔ 審判 ➔ 執行（含 12 大註釋）</span>
+      <small>講義 公民-2026121503.jpg｜板書 02</small>
+    </div>
+
+    <div class="formula">🏛️ 最高架構：<span class="k">審檢分隸</span>（檢察官：偵查／起訴／執行｜法官：中立審判）</div>
+
+    <h3>一、犯罪消息的四大來源</h3>
+    <ol class="lv1">
+      <li><span class="k">告發</span>：<strong>任何人</strong>（被害人以外第三人）發現犯罪向檢警舉報。</li>
+      <li><span class="k">自首</span>：<strong>犯罪行為人</strong>在犯罪未發覺前主動向檢警承認犯行。</li>
+      <li><span class="k">告訴</span>：<strong>被害人或特定親屬</strong>提出申告請求追訴。（⚠️ <strong><span class="k">告訴、自訴只能擇一</span></strong>）</li>
+      <li><span class="k">其他情事</span>：檢察官由新聞報導等管道得知（ex <span class="k">剪報分案</span>）。</li>
+    </ol>
+
+    <h3>二、❶ 偵查階段（檢察官指揮警察蒐證、訊問、分析處分）</h3>
+    <ul class="lv1">
+      <li><strong><span class="k">令狀主義</span>（【註3】）</strong>：搜索（<span class="k">搜索票</span>）、羈押（<span class="k">押票</span>）等強制處分，原則須事前經<strong>法官</strong>書面許可。</li>
+      <li><strong>正當訊問</strong>：不得<span class="k">夜間訊問</span>、禁止刑求逼供；偵訊過程應全程<span class="k">錄音錄影</span>。</li>
+      <li><strong><span class="k">偵查不公開</span></strong>：偵查中所知事項原則不得對外公開，僅於必要時（如維護公益）得適度揭露。</li>
+      <li><strong><span class="k">無罪推定</span></strong>：有罪判決確定前，應推定被告無罪。</li>
+      <li><strong>選任辯護人與<span class="k">強制辯護</span></strong>：強制辯護案件未選律師，法院應指定公設辯護人或律師。</li>
+      <li><strong><span class="k">被告無舉證責任</span></strong>：(1) <span class="k">不自證己罪原則</span>（毋須自證清白，不得強迫供述不利於己事項）；(2) <span class="k">緘默權</span>（不得僅因保持沉默而作不利認定）。</li>
+    </ul>
+
+    <h3>三、❷ 起訴階段（公訴／緩起訴／不起訴 vs. 自訴）</h3>
+    <ul class="lv1">
+      <li><strong>檢察官 3 種處分</strong>：
+        <ul class="lv2">
+          <li>① <strong><span class="k">起訴（公訴）</span></strong>：送交法院審判。</li>
+          <li>② <strong><span class="k">緩起訴</span>（【註4】）</strong>：構成犯罪但給予改過機會，<strong>1～3 年</strong>暫時不起訴（須遵守道歉、繳國庫、義務勞動等條件）。</li>
+          <li>③ <strong><span class="k">不起訴</span></strong>：如證據不足、追訴時效已過。</li>
+          <li>★ <strong>【註5】<span class="k">再議</span></strong>：被害者不服檢察官「不起訴」或「緩起訴」，可提出「再議」。</li>
+        </ul>
+      </li>
+      <li><strong><span class="k">自訴</span>（【註1】）</strong>：被害人直接向法院提起，採「<span class="k">律師強制主義</span>」（必須委任律師為代理人）。</li>
+      <li><strong>【註2】糾正錯誤用法</strong>：「公訴罪、自訴罪」是錯的！正確為：<span class="k">告訴乃論</span>（告訴權人提告才追究）vs. <span class="k">非告訴乃論</span>（檢警主動偵辦）。</li>
+    </ul>
+
+    <h3>四、❸ 審判階段（法院刑事庭・三級三審制）</h3>
+    <ul class="lv1">
+      <li><strong>基本原則</strong>：<span class="k">公開審理</span>、<span class="k">不告不理</span>、證據裁判主義、<span class="k">當事人進行主義</span>（【註6】：檢察官與被告辯護人攻防，法官中立裁判）。</li>
+      <li><strong>【註7】<span class="k">毒樹果實理論</span></strong>：違法取得（無票搜索、違法監聽）證據所衍生之第二波證據，原則上均<span class="k">無證據能力</span>。</li>
+      <li><strong><span class="k">法官自由心證</span></strong>：須符合① <span class="k">論理法則</span>（合乎邏輯，同時在臺北不可能在高雄犯案）與② <span class="k">經驗法則</span>（生活經驗，昏暗酒醉難辨認長相）。</li>
+      <li><strong><span class="k">被害人訴訟參與制度</span></strong>：特定重大犯罪公訴後，被害人得聲請出席審理、閱覽卷宗、選任代理人及表達意見。</li>
+      <li><strong>上訴與<span class="k">三級三審制</span></strong>：地方法院 ➔ 高等法院 ➔ 最高法院。
+        <ul class="lv2">
+          <li><strong>不得上訴第三審之輕罪</strong>：最重本刑 <span class="k">3 年以下</span>、拘役或專科罰金、普通傷害、竊盜、侵占、恐嚇等。</li>
+          <li><strong>【註9】<span class="k">更審</span></strong>：判決未確定時，上級法院撤銷原判決發回原審法院重審。</li>
+        </ul>
+      </li>
+      <li><strong>《<span class="k">刑事妥速審判法</span>》（速審法，迅速 ≠ 草率）</strong>：
+        <ul class="lv2">
+          <li><strong>限制羈押（§5）</strong>：審判中羈押累計不得超過 <span class="k">5 年</span>，期滿未確定應釋放。</li>
+          <li><strong>限制反覆上訴（§8）</strong>：進入第一審逾 <span class="k">6 年</span> ＋ 最高法院至少 <span class="k">3 次</span>發回更審 ＋ 二審累計至少 <span class="k">3 次無罪</span> ➔ 不得再上訴最高法院。</li>
+        </ul>
+      </li>
+      <li><strong>【註10】<span class="k">國民法官</span>（2023 上路）</strong>：限<span class="k">第一審</span>；適用「<span class="k">最輕本刑 10 年以上</span>」或「<span class="k">故意犯罪致死</span>」案件；<strong>排除<span class="k">少年刑事</span>＆<span class="k">毒品案件</span></strong>！</li>
+    </ul>
+
+    <h3>五、判決結果確定（定讞）＆ ❹ 執行階段</h3>
+    <ul class="lv1">
+      <li><strong>定讞結果</strong>：① <span class="k">無罪</span>；② <span class="k">有罪</span> ➔ 送交<span class="k">檢察署</span>，由<span class="k">檢察官指揮執行刑罰</span>（生命、自由、財產、資格刑）。</li>
+      <li><strong>有罪，<span class="k">緩刑</span>（【註11】）</strong>：判 <span class="k">2 年以下</span>有期徒刑、拘役、罰金，得宣告 <span class="k">2～5 年</span>緩刑（期滿未撤銷，刑失其效力）。⚠️ 緩刑效力<strong>不及於<span class="k">從刑、保安處分及沒收</span></strong>（仍須強制執行）！</li>
+    </ul>
+  </section>
+
+  <!-- ==================== 陸、4-4 少年事件處理法 ==================== -->
+  <section class="part" id="p6">
+    <div class="part-title">
+      <span>陸、4-4 少年事件處理法（適用對象、處理程序與保護措施）</span>
+      <small>老師講義 公民4-4.jpg｜少事法 §1</small>
+    </div>
+
+    <div class="formula">🛡️ 立法精神（少事法 §1）：<span class="k">保護優先主義</span>（原則：<span class="k">保護處分為優先</span>；例外：<span class="k">刑事制裁為補充</span>）</div>
+
+    <h3>一、適用對象與行為時年齡分流（12 — 14 — 18 歲）</h3>
+    <ol class="lv1">
+      <li><strong><span class="k">曝險行為</span>（尚未觸犯刑罰法律，12～未滿 18 歲）</strong>：
+        <ul class="lv2">
+          <li><strong>三種情形</strong>：① 無正當理由經常攜帶<span class="k">危險器械</span>；② 施用<span class="k">毒品或迷幻物品</span>；③ <span class="k">預備犯罪或犯罪未遂</span>。</li>
+          <li><strong>處理原則</strong>：採「<span class="k">行政輔導先行</span>」，先由<span class="k">少年輔導委員會（少輔會）</span>開案輔導或轉介；<strong>必要時</strong>才請求少年法院介入（列為少年保護事件）。</li>
+        </ul>
+      </li>
+      <li><strong><span class="k">觸法行為</span>（已觸犯刑罰法律）</strong>：
+        <ul class="lv2">
+          <li><strong>12 歲以上～未滿 14 歲</strong>：一律依<span class="k">少年保護事件</span>處理（<strong>無刑事責任</strong>）。</li>
+          <li><strong>14 歲以上～未滿 18 歲</strong>：原則為<span class="k">少年保護事件</span>；例外符合法定移送情形時，移送檢察官轉為<span class="k">少年刑事案件</span>。</li>
+          <li><strong>18 歲以上</strong>：不適用少事法，採<strong>一般刑事司法程序</strong>。</li>
+        </ul>
+      </li>
+      <li><strong>觸法少年「<span class="k">移送檢察官</span>」三情形（行為時滿 14 歲）</strong>：
+        ① 犯最輕本刑 <span class="k">5 年以上</span>有期徒刑之罪（<strong>應移送</strong>）；
+        ② 事件繫屬後已滿 <span class="k">20 歲</span>（<strong>應移送</strong>）；
+        ③ 法院認犯罪情節重大，參酌品行性格經歷以受刑事處分為適當（<strong>得移送</strong>）。</li>
+    </ol>
+
+    <h3>二、處理程序（審前調查 ➔ 三大分流）</h3>
+    <ul class="lv1">
+      <li><strong>審前調查 ＆ 友善法庭</strong>：先由<span class="k">少年調查官</span>審前調查 ➔ 法官開庭調查。少年法庭採<strong>圓桌討論、不穿法袍、審理不公開、裁判書不公開</strong>。</li>
+      <li><strong>分流 ① 不付審理</strong>：應不付審理；情節輕微得不付審理 ➔ <span class="k">告誡</span>、<span class="k">交付家長</span>、<span class="k">轉介輔導</span>。</li>
+      <li><strong>分流 ② 開始審理 ➔ <span class="k">交付保護處分</span>（4 種，由輕到重）</strong>：
+        <ol class="lv2">
+          <li><span class="k">訓誡，並得令假日生活輔導</span>（法官當面訓勉；少保官假日輔導）。</li>
+          <li><span class="k">保護管束，並得令勞動服務</span>（<strong>少年保護官</strong>定期追蹤；可命 <span class="k">3～50 小時</span>勞動服務）。</li>
+          <li><span class="k">安置輔導</span>（福利、教養機構生活）。</li>
+          <li><span class="k">感化教育</span>（送入矯正學校接受嚴格矯正教育）。</li>
+        </ol>
+      </li>
+      <li><strong>分流 ③ 移送檢察官（少年刑事案件）</strong>：檢察官偵查起訴後，仍由<span class="k">少年法院審理</span>；判決有罪時<strong><span class="k">不得判死刑或無期徒刑</span></strong>，並收容於矯正學校<strong>與成年犯區隔監禁</strong>。</li>
+    </ul>
+
+    <h3>三、程序措施 ＆ 少年前案紀錄塗銷制度</h3>
+    <ul class="lv1">
+      <li><strong>程序措施對照</strong>：<span class="k">同行</span>（類似拘提）｜<span class="k">協尋</span>（類似通緝，但<strong><span class="k">不得公開</span></strong>）｜<span class="k">收容</span>（類似羈押 ➔ 收容於<span class="k">少年觀護所</span>）。</li>
+      <li><strong><span class="k">前案紀錄塗銷</span>（避免標籤化）</strong>：
+        ① <strong>確定／期滿立即塗銷</strong>（不付審理、不付保護處分、無罪、緩刑／緩起訴期滿）；
+        ② <strong><span class="k">2 年後</span></strong>（不付審理受告誡、交付管教、轉介完畢）；
+        ③ <strong><span class="k">3 年後</span></strong>（保護處分或刑之執行完畢或赦免）。</li>
+    </ul>
+  </section>
+
+  <!-- ==================== 柒、全章 18 句秒殺金句 ==================== -->
+  <section class="part" id="p7">
+    <div class="part-title">
+      <span>柒、考前 60 秒極速背誦：第四課全章 18 句必考秒殺金句</span>
+      <small>段考與學測最常出題的判斷點</small>
+    </div>
+    <ol class="lv1">
+      <li>受賄是<span class="k">國家法益</span>；酒駕放火偽鈔是<span class="k">社會法益</span>；偷裝 GPS 殺人竊盜是<span class="k">個人法益</span>。</li>
+      <li>嚇阻「社會大眾」是<span class="k">一般預防</span>；矯治「罪犯本人」配保安處分是<span class="k">特別預防</span>。</li>
+      <li>從刑<span class="k">褫奪公權</span>不剝奪投票權；刑法謙抑＝<span class="k">最後手段性</span>；<span class="k">通姦除罪化 ≠ 合法化</span>。</li>
+      <li>《刑法》禁止習慣法與不利類推適用；《<span class="k">民法</span>》可以適用習慣法與類推適用。</li>
+      <li>行為在先修法在後選<span class="k">禁止溯及既往（從舊從輕）</span>；無時間差撞狗當撞人選<span class="k">禁止類推適用</span>。</li>
+      <li>能預見且不違背本意＝<span class="k">間接故意</span>；能預見但確信不發生＝<span class="k">有認識過失</span>（過失有明文才罰）。</li>
+      <li>超法規阻卻違法事由：<span class="k">得被害人承諾</span>、<span class="k">法容許之風險</span>；自醉吸毒屬<span class="k">原因自由行為</span>不減免。</li>
+      <li>第三人舉報＝<span class="k">告發</span>、犯人主動承認＝<span class="k">自首</span>、被害人申告＝<span class="k">告訴</span>（告訴與自訴只能擇一）。</li>
+      <li>「公訴罪」是錯誤用語，正確應區分<span class="k">告訴乃論</span>與<span class="k">非告訴乃論</span>；自訴採<span class="k">律師強制主義</span>。</li>
+      <li>搜索票、押票由<strong>法官</strong>核發（<span class="k">令狀主義</span>）；被告無舉證責任＝<span class="k">不自證己罪</span>＋<span class="k">緘默權</span>。</li>
+      <li>不服檢察官不起訴／緩起訴提<span class="k">再議</span>；違法監聽衍生證據依<span class="k">毒樹果實理論</span>無證據能力。</li>
+      <li>自由心證兩界限：邏輯推論＝<span class="k">論理法則</span>；生活常理＝<span class="k">經驗法則</span>。</li>
+      <li>速審法：審判中羈押最長 <span class="k">5 年</span>；逾 <span class="k">6 年</span>＋最高法院 3 次發回＋二審 3 次無罪禁上訴最高法院。</li>
+      <li><span class="k">國民法官</span>限<strong>第一審</strong>（10 年以上重罪或故意致死），<strong>不含<span class="k">少年刑事</span>＆<span class="k">毒品</span></strong>。</li>
+      <li><span class="k">緩起訴</span>（檢察官 1～3 年）vs. <span class="k">緩刑</span>（法官判 2 年↓緩 2～5 年，效力<strong>不及於從刑、保安處分、沒收</strong>）。</li>
+      <li>少事法採<span class="k">保護優先主義</span>：曝險少年<span class="k">行政輔導先行（少輔會）</span>；滿 14 歲犯 5 年↑或滿 20 歲<strong>應移送</strong>檢察官。</li>
+      <li>少年四大保護處分（輕➔重）：<span class="k">訓誡（假日輔導）</span> ➔ <span class="k">保護管束（3～50 小時勞動服務）</span> ➔ <span class="k">安置輔導</span> ➔ <span class="k">感化教育</span>；少年刑事<strong>不得判死刑或無期</strong>。</li>
+      <li>少年程序措施：<span class="k">同行</span>（拘提）、<span class="k">協尋</span>（通緝但<strong>不得公開</strong>）、<span class="k">收容</span>（少年觀護所）；前案塗銷為<strong>立即／2 年（告誡等）／3 年（保護處分或刑）</strong>。</li>
+    </ol>
+  </section>
+
+</main>
+
+<script>
+function toggleMask() {
+  document.body.classList.remove('blank-print');
+  const isMask = document.body.classList.toggle('mask');
+  const btn = document.getElementById('maskBtn');
+  if (isMask) {
+    btn.classList.add('active');
+    btn.textContent = '👁 顯示全部答案';
+    document.querySelectorAll('.k').forEach(el => el.classList.remove('show'));
+  } else {
+    btn.classList.remove('active');
+    btn.textContent = '🎯 開啟遮罩背誦（點單字看答案）';
+  }
+}
+document.addEventListener('click', function(e) {
+  if (document.body.classList.contains('mask') && e.target.classList.contains('k')) {
+    e.target.classList.toggle('show');
+  }
+});
+function printBlank() {
+  document.body.classList.remove('mask');
+  document.body.classList.add('blank-print');
+  window.print();
+  setTimeout(() => document.body.classList.remove('blank-print'), 500);
+}
+</script>
+</body>
+</html>
