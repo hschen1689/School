@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>高二上 L10《草莓與灰燼》互動刷題</title>
+<style>
+  :root {
+    --bg: #101b27; --bg2: #1c2f42; --paper: #f7f1e3; --paper-card: #fffdf7;
+    --ink: #1e242b; --muted: #64707d; --accent: #1d5b79; --accent-dark: #134056;
+    --gold: #b07d2b; --gold-bg: #fdf5e4; --ok: #257a4b; --ok-bg: #e7f6ed;
+    --bad: #b83232; --bad-bg: #fdecec; --line: #e4dac5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif; background: linear-gradient(160deg, var(--bg) 0%, var(--bg2) 100%); color: var(--ink); min-height: 100vh; padding: 16px 12px 96px; line-height: 1.65; }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  header { text-align: center; color: #fff; padding: 10px 8px 18px; }
+  .back-link { display: inline-block; color: rgba(255,255,255,0.85); text-decoration: none; font-size: 12px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28); padding: 4px 12px; border-radius: 99px; margin: 0 4px 8px; }
+  .badge-top { display: inline-block; font-size: 12px; letter-spacing: 2px; color: #f3d285; border: 1px solid rgba(243,210,133,0.45); padding: 3px 12px; border-radius: 99px; margin-bottom: 8px; }
+  header h1 { font-size: 22px; letter-spacing: 1px; margin-bottom: 4px; }
+  header p { font-size: 13px; color: rgba(255,255,255,0.75); }
+  .panel { background: var(--paper); border: 2px solid rgba(176,125,43,0.45); border-radius: 16px; padding: 20px; box-shadow: 0 12px 32px rgba(0,0,0,0.35); }
+  .sync-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--paper-card); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; margin-bottom: 14px; font-size: 13px; }
+  .sync-left, .sync-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sync-student { font-weight: 800; color: var(--accent-dark); }
+  .sync-badge { padding: 3px 10px; border-radius: 999px; background: #eef2f6; color: #475569; font-weight: 700; font-size: 12px; }
+  .sync-badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .sync-badge.warn { background: #fef3c7; color: #b45309; }
+  .sync-mini-btn { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+  .stat-card { background: var(--paper-card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 8px; text-align: center; }
+  .stat-num { font-size: 22px; font-weight: 800; color: var(--accent); }
+  .stat-num.bad { color: var(--bad); } .stat-num.gold { color: var(--gold); }
+  .stat-lbl { font-size: 11px; color: var(--muted); }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; background: rgba(0,0,0,0.06); padding: 5px; border-radius: 12px; }
+  .tab-btn { flex: 1; border: none; background: transparent; padding: 10px 8px; border-radius: 9px; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; font-family: inherit; }
+  .tab-btn.active { background: var(--paper-card); color: var(--accent-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .section-title { font-size: 13px; font-weight: 700; color: var(--muted); margin: 10px 0 8px; }
+  .topic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .chip { background: var(--paper-card); border: 2px solid var(--line); border-radius: 12px; padding: 12px 10px; text-align: left; cursor: pointer; user-select: none; }
+  .chip .t { font-weight: 700; font-size: 15px; } .chip .d { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .chip.on { border-color: var(--accent); background: #eaf4fa; } .chip.on .t { color: var(--accent-dark); }
+  .btn { display: block; width: 100%; border: none; border-radius: 12px; padding: 14px 16px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .btn-primary { background: var(--accent); color: #fff; } .btn-warn { background: var(--bad); color: #fff; margin-top: 10px; }
+  .btn-ghost { background: var(--paper-card); color: var(--accent-dark); border: 1.5px solid var(--line); margin-top: 10px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .q-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .prog-track { height: 7px; background: #e5dcc8; border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #2e8bc0); width: 0%; transition: width .3s; }
+  .q-tag { display: inline-block; font-size: 12px; font-weight: 700; background: var(--gold-bg); color: var(--gold); border: 1px solid rgba(176,125,43,0.3); padding: 2px 10px; border-radius: 99px; margin-bottom: 10px; }
+  .q-text { font-size: 18px; font-weight: 700; margin-bottom: 16px; line-height: 1.7; }
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt { display: flex; align-items: flex-start; gap: 10px; background: var(--paper-card); border: 2px solid var(--line); border-radius: 12px; padding: 13px 14px; font-size: 16px; cursor: pointer; text-align: left; }
+  .opt .k { font-weight: 800; color: var(--accent); min-width: 22px; }
+  .opt.correct { border-color: var(--ok); background: var(--ok-bg); color: #164e2e; }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-bg); color: #7a1c1c; }
+  .feedback { display: none; margin-top: 14px; padding: 14px 16px; border-radius: 12px; font-size: 15px; line-height: 1.7; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--ok-bg); color: #164e2e; } .feedback.bad { background: var(--bad-bg); color: #7a1c1c; }
+  .feedback b { display: block; margin-bottom: 4px; }
+  .quiz-nav { display: flex; gap: 10px; margin-top: 16px; } .quiz-nav .btn { flex: 1; margin-top: 0; }
+  .result-box { text-align: center; padding: 10px 0; }
+  .result-score { font-size: 48px; font-weight: 800; color: var(--accent); }
+  .result-sub { font-size: 15px; color: var(--muted); margin: 8px 0 18px; }
+  .result-msg { background: var(--gold-bg); border-radius: 12px; padding: 14px; font-size: 14px; color: #5c4012; margin-bottom: 18px; }
+  .wrong-item { text-align: left; background: var(--paper-card); border: 1px solid var(--line); border-left: 4px solid var(--bad); border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 14px; }
+  .wrong-item .wq { font-weight: 700; margin-bottom: 4px; } .wrong-item .wa { color: var(--ok); font-weight: 700; } .wrong-item .we { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .fc-wrap { text-align: center; }
+  .fc-card { background: var(--paper-card); border: 2px solid var(--gold); border-radius: 16px; min-height: 220px; padding: 28px 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; margin: 12px 0 16px; }
+  .fc-cat { font-size: 12px; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
+  .fc-front { font-size: 24px; font-weight: 800; letter-spacing: 1px; }
+  .fc-hint { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .fc-back { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); width: 100%; }
+  .fc-card.flipped .fc-back { display: block; } .fc-card.flipped .fc-hint { display: none; }
+  .fc-ans { font-size: 20px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+  .fc-exp { font-size: 14px; }
+  .fc-actions { display: flex; gap: 10px; } .fc-actions .btn { flex: 1; padding: 12px; font-size: 15px; }
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(10,18,28,0.78); z-index: 1000; padding: 16px; overflow-y: auto; align-items: center; justify-content: center; }
+  .modal-bg.open { display: flex; }
+  .modal-box { background: var(--paper); border: 2px solid var(--gold); border-radius: 16px; max-width: 480px; width: 100%; padding: 20px; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .close-btn { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--muted); }
+  .student-input { width: 100%; padding: 12px 14px; font-size: 16px; border: 2px solid var(--line); border-radius: 10px; margin: 12px 0; font-family: inherit; }
+  .hidden { display: none !important; }
+  @media (max-width: 480px) { .topic-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <a class="back-link" href="./index.html">← 返回高中國文首頁</a>
+      <a class="back-link" href="./高二上_L10_草莓與灰燼_白話救星筆記.html">📖 看 B3L10 救星筆記</a>
+    </div>
+    <div class="badge-top">高中國文第三冊（翰林版）・L10</div>
+    <h1>《草莓與灰燼》互動刷題</h1>
+    <p>25 題翰林版高頻考題 × 16 張隨身閃卡（跨裝置雲端同步）</p>
+  </header>
+
+  <div class="panel">
+    <div class="sync-bar">
+      <div class="sync-left">
+        <span>👤 <span class="sync-student" id="student-label">未設定</span></span>
+        <span class="sync-badge" id="sync-status">☁️ 準備同步</span>
+      </div>
+      <div class="sync-right">
+        <button class="sync-mini-btn" onclick="syncNow(true)">🔄 立即同步</button>
+        <button class="sync-mini-btn" onclick="openStudentModal(false)">切換學生</button>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-card"><div class="stat-num" id="st-done">0</div><div class="stat-lbl">累計刷題數</div></div>
+      <div class="stat-card"><div class="stat-num gold" id="st-best">--</div><div class="stat-lbl">歷史最高分</div></div>
+      <div class="stat-card"><div class="stat-num bad" id="st-wrong">0</div><div class="stat-lbl">待複習錯題</div></div>
+    </div>
+
+    <div class="tabs" id="main-tabs">
+      <button class="tab-btn active" onclick="switchTab('quiz')">📝 選擇題刷題</button>
+      <button class="tab-btn" onclick="switchTab('flash')">⚡ 形音義成語閃卡</button>
+    </div>
+
+    <div id="view-home">
+      <div class="section-title">選擇練習範圍（可複選）</div>
+      <div class="topic-grid" id="topic-grid">
+        <div class="chip on" data-cat="sound" onclick="this.classList.toggle('on')"><div class="t">🔊 四組形音拆解</div><div class="d">8 題・厥/韋/戠/曾旁</div></div>
+        <div class="chip on" data-cat="idiom" onclick="this.classList.toggle('on')"><div class="t">📖 必考成語實戰</div><div class="d">5 題・諱莫如深、令人髮指等</div></div>
+        <div class="chip on" data-cat="comp" onclick="this.classList.toggle('on')"><div class="t">🍓 課文深探與人物</div><div class="d">7 題・題名、人物陷阱、對比</div></div>
+        <div class="chip on" data-cat="tech" onclick="this.classList.toggle('on')"><div class="t">🎬 蒙太奇與素養延伸</div><div class="d">5 題・蒙太奇、層遞、卡夫卡</div></div>
+      </div>
+      <button class="btn btn-primary" onclick="startQuiz(false)">開始刷題 ▶</button>
+      <button class="btn btn-warn" id="btn-wrong-mode" onclick="startQuiz(true)" style="display:none">🔥 只刷錯題本（<span id="wrong-count-btn">0</span> 題）</button>
+    </div>
+
+    <div id="view-quiz" class="hidden">
+      <div class="q-meta"><span id="q-progress-txt"></span><span id="q-score-live"></span></div>
+      <div class="prog-track"><div class="prog-fill" id="q-prog-fill"></div></div>
+      <div class="q-tag" id="q-cat-tag"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="opts" id="q-opts"></div>
+      <div class="feedback" id="q-feedback"></div>
+      <div class="quiz-nav">
+        <button class="btn btn-ghost" onclick="goHome()">回首頁</button>
+        <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()" disabled>下一題 →</button>
+      </div>
+    </div>
+
+    <div id="view-result" class="hidden">
+      <div class="result-box">
+        <div class="result-score" id="res-score">0 分</div>
+        <div class="result-sub" id="res-sub"></div>
+        <div class="result-msg" id="res-msg"></div>
+        <div id="res-wrong-list"></div>
+        <button class="btn btn-primary" onclick="goHome()">回到首頁</button>
+        <button class="btn btn-warn hidden" id="btn-retry-wrong" onclick="startQuiz(true)">馬上重刷錯題 ▶</button>
+      </div>
+    </div>
+
+    <div id="view-flash" class="hidden">
+      <div class="fc-wrap">
+        <div class="q-meta"><span id="fc-counter"></span><span id="fc-known"></span></div>
+        <div class="fc-card" id="fc-card" onclick="flipCard()">
+          <div class="fc-cat" id="fc-cat"></div>
+          <div class="fc-front" id="fc-front"></div>
+          <div class="fc-hint">👆 點擊卡片翻面看解答</div>
+          <div class="fc-back"><div class="fc-ans" id="fc-ans"></div><div class="fc-exp" id="fc-exp"></div></div>
+        </div>
+        <div class="fc-actions">
+          <button class="btn btn-ghost" onclick="markCard(false)">😅 還不熟</button>
+          <button class="btn btn-primary" onclick="markCard(true)">✅ 記起來了</button>
+        </div>
+        <button class="btn btn-ghost" style="margin-top:10px" onclick="resetFlashcards()">🔄 重新洗牌全部閃卡</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="student-modal">
+  <div class="modal-box">
+    <div class="modal-head"><h2>👤 跨裝置雲端紀錄設定</h2><button class="close-btn" id="student-close-btn" onclick="closeStudentModal()">✕</button></div>
+    <p style="font-size:14px;color:var(--muted)">輸入與「讀書計畫」相同的姓名或座號（例：<b>Nico</b>），刷題與錯題本會自動同步到 Google 試算表！</p>
+    <input class="student-input" id="student-input" type="text" maxlength="30" placeholder="請輸入學生姓名或座號" onkeydown="if(event.key==='Enter')confirmStudent()">
+    <button class="btn btn-primary" onclick="confirmStudent()">確認並同步雲端</button>
+  </div>
+</div>
+
+<script>
+const CLOUD_API = "https://script.google.com/macros/s/AKfycbxtLSvq9YSI6ap7M7HOgCYKHvzV3hCNrb-sm6vZs8sX6MTIN6fvoPbH7dJVAUydqadK/exec";
+const CLOUD_READY = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(CLOUD_API);
+const POLL_MS = 60000;
+const STUDENT_KEY = "eng_b3_l7_l9_current_student_v2";
+const QUIZ_ID = "chinese_b3_l10_strawberry";
+const QUIZ_TITLE = "高二上 L10 草莓與灰燼";
+const STORAGE_PREFIX = "nico_quiz_" + QUIZ_ID + "_v1_";
+
+const CAT_NAMES = { sound: '🔊 四組形音拆解', idiom: '📖 必考成語實戰', comp: '🍓 課文深探與人物', tech: '🎬 蒙太奇與素養延伸' };
+
+const QUESTIONS = [
+  // 形音拆解 (8)
+  { id: 's1', cat: 'sound', q: '下列「厥」旁字詞的讀音，何者與其他三者「不同」？', opts: ['大放「厥」詞', '「蕨」類植物', '一「蹶」不振', '生氣「噘」嘴'], ans: 3, exp: '厥、蕨、蹶皆讀二聲 ㄐㄩㄝˊ；唯有「噘嘴」讀一聲 ㄐㄩㄝ！' },
+  { id: 's2', cat: 'sound', q: '「甘冒大不韙」與「諱莫如深」中，「韙」與「諱」的讀音依序為？', opts: ['ㄨㄟˇ ／ ㄏㄨㄟˋ', 'ㄨㄟˊ ／ ㄏㄨㄟˋ', 'ㄏㄨㄟˋ ／ ㄨㄟˇ', 'ㄨㄟˋ ／ ㄨㄟˇ'], ans: 0, exp: '甘冒大不「韙」讀 ㄨㄟˇ（不顧一切去做眾人認為不對的事）；「諱」莫如深讀 ㄏㄨㄟˋ。' },
+  { id: 's3', cat: 'sound', q: '成語「博聞強識」中，「識」字的正確讀音與意義是？', opts: ['ㄕˋ，認識', 'ㄓˋ，通「誌」，記憶、記住', 'ㄓ，織布', 'ㄔˋ，熾熱'], ans: 1, exp: '「博聞強識」的「識」讀 ㄓˋ，通「誌」（記住），超愛考破音字！' },
+  { id: 's4', cat: 'sound', q: '下列「戠」旁字詞的讀音配對，何者「錯誤」？', opts: ['遊客如「織」：ㄓ', '獨樹一「幟」：ㄓˋ', '「熾」熱難耐：ㄓˋ', '博聞強「識」：ㄓˋ'], ans: 2, exp: '「熾熱、熾烈」的「熾」讀 ㄔˋ，不讀 ㄓˋ！' },
+  { id: 's5', cat: 'sound', q: '「面目可憎」與「甑塵釜魚」中，「憎」與「甑」的讀音依序為？', opts: ['ㄗㄥ ／ ㄗㄥˋ', 'ㄗㄥˋ ／ ㄗㄥ', 'ㄘㄥˊ ／ ㄗㄥˋ', 'ㄙㄥ ／ ㄗㄥ'], ans: 0, exp: '面目可「憎」讀一聲 ㄗㄥ；「甑」塵釜魚（形容極貧窮）讀四聲 ㄗㄥˋ。' },
+  { id: 's6', cat: 'sound', q: '「蹭蹬」與「崚嶒」的讀音與解釋，下列何者正確？', opts: ['蹭蹬（ㄘㄥˋ ㄉㄥˋ）：倒楣、失勢不得意', '崚嶒（ㄌㄥˊ ㄗㄥ）：平坦開闊', '蹭蹬（ㄗㄥˋ ㄉㄥ）：精力充沛', '崚嶒（ㄌㄧㄥˊ ㄘㄥˋ）：水流湍急'], ans: 0, exp: '蹭蹬（ㄘㄥˋ ㄉㄥˋ）＝失勢不得意；崚嶒（ㄌㄥˊ ㄘㄥˊ）＝山勢高峻重疊。' },
+  { id: 's7', cat: 'sound', q: '「韋編三絕」與「羅幃」的「韋」、「幃」讀音皆為？', opts: ['ㄨㄟˇ', 'ㄨㄟˊ', 'ㄏㄨㄟˋ', 'ㄨㄟˋ'], ans: 1, exp: '「韋編三絕」與「羅幃」（通「帷」，帳幕）皆讀 ㄨㄟˊ！瑰瑋、魁梧奇偉、大不韙才讀 ㄨㄟˇ。' },
+  { id: 's8', cat: 'sound', q: '「味□湯」與「老□入定」依序應填入何字與讀音？', opts: ['噌（ㄘㄥ） ／ 僧（ㄙㄥ）', '增（ㄗㄥ） ／ 曾（ㄘㄥˊ）', '蹭（ㄘㄥˋ） ／ 僧（ㄙㄥ）', '噌（ㄗㄥ） ／ 憎（ㄗㄥ）'], ans: 0, exp: '味「噌」湯讀 ㄘㄥ；老「僧」入定讀 ㄙㄥ（形容正襟危坐不受誘惑）。' },
+
+  // 成語實戰 (5)
+  { id: 'i1', cat: 'idiom', q: '「對於那個敏感話題，他始終□□□□，讓人無法捉摸他真正的想法。」最適合填入？', opts: ['安家落戶', '諱莫如深', '令人髮指', '推己及人'], ans: 1, exp: '「諱莫如深」意為隱瞞得非常嚴密，不讓外人得知。' },
+  { id: 'i2', cat: 'idiom', q: '「透過網路詐欺騙光老人積蓄的行為□□□□，受害人應該勇於報警。」最適合填入？', opts: ['令人髮指', '其來有自', '推己及人', '安家落戶'], ans: 0, exp: '「令人髮指」形容使人憤慨到了極點，頭髮都豎了起來！' },
+  { id: 'i3', cat: 'idiom', q: '「這次金融危機的爆發□□□□，早在幾年前的房地產泡沫化中就埋下了隱患。」最適合填入？', opts: ['深入骨髓', '其來有自', '諱莫如深', '安家落戶'], ans: 1, exp: '「其來有自」指事物的形成或發生，有其根源。' },
+  { id: 'i4', cat: 'idiom', q: '「經過多年漂泊，他終於在山明水秀的小鎮上□□□□，展開新的人生。」最適合填入？', opts: ['安家落戶', '推己及人', '深入骨髓', '令人髮指'], ans: 0, exp: '「安家落戶」指在異鄉定居。' },
+  { id: 'i5', cat: 'idiom', q: '「兩國交戰多年，彼此的仇恨已是□□□□，難以輕易化解。」最適合填入？', opts: ['推己及人', '深入骨髓', '安家落戶', '其來有自'], ans: 1, exp: '「深入骨髓」形容感受極為深刻。' },
+
+  // 課文深探與人物 (7)
+  { id: 'c1', cat: 'comp', q: '關於〈草莓與灰燼——加害者的日常〉的核心主題，敘述最適當的是？', opts: ['比較納粹黨主要決策者的領導風格與人格特質', '報導納粹設置集中營與滅絕營的緣由與退場', '追蹤納粹的孩子們，剖析父輩罪惡造成的影響', '刻劃納粹統治者的凡俗生活，推究罪惡形成的深層原因'], ans: 3, exp: '翰林版正解！A、B、C 雖有觸及但非核心，真正主旨是透過加害者的凡俗日常，推究罪惡形成的深層原因。' },
+  { id: 'c2', cat: 'comp', q: '本文題名「草莓與灰燼」，最主要想彰顯的是？', opts: ['批判讓草莓化為灰燼的政權', '經塵灰考驗的草莓更加甜美', '被輕賤和被珍視的生命對比', '福與禍相互依存的人生隱喻'], ans: 2, exp: '統治階層甜美生活（草莓）對比集中營囚徒微不足道的存在（灰燼），象徵「純淨與骯髒」的二元劃分！' },
+  { id: 'c3', cat: 'comp', q: '關於文中提到的人物與事蹟對應，下列何者「完全正確」？', opts: ['萊納・霍斯：奧斯威辛集中營的建造者與指揮官', '海因里希・希姆萊：嗜讀書、愛古典樂，著有《我的奮鬥》', '瑪佳：與魯道夫・霍斯育有一女，戰時住湖畔莊園', '安妮・法蘭克：戰時寫下的日記，成為納粹迫害猶太人的見證'], ans: 3, exp: '人物大陷阱！A 應為「魯道夫・霍斯」；B《我的奮鬥》是「希特勒」寫的；C 瑪佳是「希姆萊」之妻！只有 D 正確。' },
+  { id: 'c4', cat: 'comp', q: '作者指出「在納粹體系裡，越高階者越不用（實質上）弄髒雙手。」這句話想凸顯的是？', opts: ['「惻隱之心，人皆有之」的慈愛', '「勞心者役人」的調度合情合理', '「假他人之手」行凶的罪孽深重', '「以納粹之名」發動戰爭的不仁'], ans: 2, exp: '看似潔淨高貴的高階領導者，讓別人執行殺人髒活，反而更凸顯「假他人之手」行凶的深重罪孽與諷刺！' },
+  { id: 'c5', cat: 'comp', q: '下列哪一組敘述，真正「對比了加害者與被害者判若雲泥的處境」？', opts: ['處理殺人公事的指揮官和迫不及待回家抱小孩的父親是同一人', '集中營外湖畔莊園生活不虞匱乏 vs 集中營內囚犯吞食棉花球充飢', '指揮官妻子披掛穿戴一身的是遺物，而非禮物', '期望女兒正直善良的父親同時是「最終解決方案」頂端決策者'], ans: 1, exp: '超愛考陷阱！A、C、D 都只寫了加害者內部的矛盾；只有 B 真正對比了「加害者 vs 被害者」的懸殊處境！' },
+  { id: 'c6', cat: 'comp', q: '房慧真曾在專訪中提到「寫報導文學，你必須要把關每一個細節，每一個資料是要有來歷、有出處的」，展現了？', opts: ['追求虛構戲劇效果的決心', '對報導文學真實性與記者社會責任的嚴格把關', '對歷史資料毫無興趣', '只要文筆華麗就不必查證'], ans: 1, exp: '報導文學貴在「真實查證」與「社會責任」！' },
+  { id: 'c7', cat: 'comp', q: '文中集中營少女謊報年齡逃過死劫，而指揮官兒子卻隨意拿彈弓攻擊囚犯，這組對照呈現了？', opts: ['集中營裡大家相處融洽', '加害者與被害者判若雲泥的處境與生命的極端不平等', '孩子們都喜歡玩彈弓', '指揮官兒子非常勇敢'], ans: 1, exp: '一個掙扎求生，一個視人命如草芥，形成觸目驚心的對比！' },
+
+  // 蒙太奇與素養延伸 (5)
+  { id: 't1', cat: 'tech', q: '希姆萊下令「豐收節大屠殺」的同時，文章並置女兒日記寫爸媽買大花園、翻修湖邊莊園。這運用了哪種「蒙太奇」手法？', opts: ['將一剎那擴展為永恆', '將不連貫的畫面拼接，產生強烈對比與諷刺', '將很長的時間壓縮為一瞬間', '使用大量押韻對偶'], ans: 1, exp: '將殘酷屠殺命令與溫馨買房日記兩個不連貫畫面拼接，產生毛骨悚然的反差！' },
+  { id: 't2', cat: 'tech', q: '文末「草莓上的灰燼 → 煙囪 → 焚化爐 → 毒氣室 → 下火車 → 八天七夜 → 隔離區 → 一個完整的人」，除了層遞倒推外，屬於哪種蒙太奇？', opts: ['將很長的時間壓縮為一瞬間', '將一剎那擴展為永恆', '單純平鋪直敘', '空間平移'], ans: 0, exp: '從落在草莓上的一粒灰燼，瞬間倒推濃縮受害者漫長苦難直到「一個完整的人」，是「將很長的時間壓縮為一瞬間」！' },
+  { id: 't3', cat: 'tech', q: '〈草莓與灰燼〉末段與延伸選文〈太初有字〉後半部都運用層遞倒推，最終回歸的核心討論重點是？', opts: ['追求經濟效益最大化', '以人為本（回到「人」的角度）', '研究物理學的能量守恆定律', '檢討火車運輸的效率'], ans: 1, exp: '翰林版素養題標準答案：無論怎麼去人性化，最終都必須回到「以人為本（回到『人』的角度）」！' },
+  { id: 't4', cat: 'tech', q: '延伸選文〈太初有字〉提到集中營屠殺字眼不用「幹掉」而改用商業用語「結清（liquidiert）」，其心理作用是？', opts: ['讓執行者覺得自己只是在處理「物件」而非有靈魂的人，藉此麻痺良知', '為了讓猶太人感到比較親切', '因為德文裡沒有「殺害」這個詞', '為了方便計算財務報表'], ans: 0, exp: '把「人」物化為「物件」與商業結清流程，正是極端罪惡齒輪得以運轉的心理機制！' },
+  { id: 't5', cat: 'tech', q: '延伸閱讀中，納粹黨人將歐洲猶太人比作「害蟲／黑死病疫鼠」，與卡夫卡父親把兒子的猶太友人比作害蟲相比，納粹的用意在於？', opts: ['單純開玩笑', '意在「醜化」，作為國家層級全面迫害與種族打壓的鋪墊', '關心公共衛生防疫', '讚美卡夫卡的小說《變形記》'], ans: 1, exp: '先從語言醜化、貶抑為害蟲，進而將人降格為物件，為國家級的全面迫害鋪路！' }
+];
+
+const FLASHCARDS = [
+  { cat: '形音拆解', front: '大放「厥」詞 / 一「蹶」不振 / 「噘」嘴', ans: 'ㄐㄩㄝˊ / ㄐㄩㄝˊ / ㄐㄩㄝ', exp: '噘嘴讀一聲 ㄐㄩㄝ！' },
+  { cat: '形音拆解', front: '「諱」莫如深 / 甘冒大不「韙」', ans: 'ㄏㄨㄟˋ / ㄨㄟˇ', exp: '諱莫如深＝隱瞞極嚴密；甘冒大不韙＝不顧眾人反對。' },
+  { cat: '形音拆解', front: '「韋」編三絕 / 羅「幃」 / 瑰「瑋」', ans: 'ㄨㄟˊ / ㄨㄟˊ / ㄨㄟˇ', exp: '韋、幃讀二聲；瑋、偉、韙讀三聲！' },
+  { cat: '形音拆解', front: '獨樹一「幟」 / 博聞強「識」 / 「熾」熱', ans: 'ㄓˋ / ㄓˋ / ㄔˋ', exp: '博聞強「識」通「誌」（記住），讀 ㄓˋ！熾熱讀 ㄔˋ！' },
+  { cat: '形音拆解', front: '「蹭」蹬 / 「甑」塵釜魚 / 面目可「憎」', ans: 'ㄘㄥˋ / ㄗㄥˋ / ㄗㄥ', exp: '蹭蹬＝失勢不得意；憎讀一聲 ㄗㄥ！' },
+  { cat: '形音拆解', front: '崚「嶒」 / 味「噌」湯 / 老「僧」入定', ans: 'ㄘㄥˊ / ㄘㄥ / ㄙㄥ', exp: '崚讀 ㄌㄥˊ，崚嶒＝山勢高峻重疊。' },
+  { cat: '必考成語', front: '令人髮指', ans: '使人憤慨到了極點，頭髮都豎了起來', exp: '常形容極為殘酷惡劣的罪行。' },
+  { cat: '必考成語', front: '其來有自', ans: '事物的形成或發生，有其根源', exp: '同義近詞：冰凍三尺，非一日之寒。' },
+  { cat: '題名意涵', front: '「草莓與灰燼」的象徵', ans: '被珍視（草莓）vs 被輕賤（灰燼）的生命對比', exp: '象徵統治者純淨甜美與囚徒骯髒卑微的二元劃分。' },
+  { cat: '核心主旨', front: '〈草莓與灰燼〉核心主題', ans: '刻劃納粹統治者的凡俗日常，推究罪惡形成的深層原因', exp: '揭示平凡日常與極端罪惡並存的恐怖。' },
+  { cat: '諷刺金句', front: '越高階者越不用（實質上）弄髒雙手', ans: '諷刺「假他人之手」行凶的罪孽深重', exp: '高階領導者表面潔淨，實為罪惡根源。' },
+  { cat: '人物避雷', front: '奧斯威辛集中營建造者與指揮官', ans: '魯道夫・霍斯（非萊納・霍斯）', exp: '萊納是他的孫子！' },
+  { cat: '人物避雷', front: '《我的奮鬥》作者 / 瑪佳之夫', ans: '希特勒 / 海因里希・希姆萊', exp: '不要把希特勒、希姆萊、霍斯的事蹟搞混！' },
+  { cat: '蒙太奇(1)', front: '希姆萊下令大屠殺＋女兒買花園日記', ans: '蒙太奇：將不連貫的畫面拼接', exp: '產生強烈的對比與反諷效果。' },
+  { cat: '蒙太奇(2)', front: '草莓上的灰燼倒推回「一個完整的人」', ans: '蒙太奇（壓縮漫長時間為瞬間）＋層遞', exp: '最終回歸「以人為本（回到人的角度）」。' },
+  { cat: '素養延伸', front: '集中營用商業用語「結清」取代「幹掉」', ans: '去人性化：讓人相信處理的只是「物件」而非人', exp: '使屠殺齒輪得以無感運轉。' }
+];
+
+let currentStudent = '', state = emptyState(), syncDirty = false, syncTimer = null, syncInFlight = false, syncQueued = false;
+let quizList = [], qIdx = 0, scoreCount = 0, sessionWrongs = [], answered = false, fcDeck = [], fcIdx = 0;
+
+function emptyState() { return { totalDone: 0, bestScore: null, wrongMap: {}, flashKnown: {}, resetAt: 0 }; }
+function cleanStudentName(s) { return String(s == null ? '' : s).trim().replace(/\s+/g, ' ').replace(/^[=+\-@]+/, '').trim().slice(0, 30); }
+function storageKeyFor(student) { return STORAGE_PREFIX + encodeURIComponent(student); }
+function normalizeState(raw) {
+  const out = emptyState();
+  if (!raw || typeof raw !== 'object') return out;
+  out.resetAt = Math.max(0, Number(raw.resetAt) || 0);
+  out.totalDone = Math.max(0, Math.floor(Number(raw.totalDone) || 0));
+  if (raw.bestScore !== null && raw.bestScore !== undefined && raw.bestScore !== '' && !isNaN(Number(raw.bestScore))) out.bestScore = Math.max(0, Math.min(100, Math.round(Number(raw.bestScore))));
+  if (raw.wrongMap && typeof raw.wrongMap === 'object') Object.keys(raw.wrongMap).forEach(k => { const v = raw.wrongMap[k]; if (v && typeof v === 'object') out.wrongMap[k] = { wrong: !!v.wrong, at: Number(v.at) || 1 }; });
+  if (raw.flashKnown && typeof raw.flashKnown === 'object') Object.keys(raw.flashKnown).forEach(k => { const v = raw.flashKnown[k]; if (v && typeof v === 'object') out.flashKnown[k] = { known: !!v.known, at: Number(v.at) || 1 }; });
+  return out;
+}
+function mergeMap(a, b, resetAt) {
+  const out = {};
+  new Set([...Object.keys(a || {}), ...Object.keys(b || {})]).forEach(k => {
+    const x = a && a[k], y = b && b[k], xOk = x && (x.at || 0) >= resetAt, yOk = y && (y.at || 0) >= resetAt;
+    if (!xOk && !yOk) return;
+    out[k] = (xOk && !yOk) ? x : (!xOk && yOk) ? y : (y.at > x.at ? y : x);
+  });
+  return out;
+}
+function mergeStates(a, b) {
+  const resetAt = Math.max(a.resetAt || 0, b.resetAt || 0), aOk = (a.resetAt || 0) >= resetAt, bOk = (b.resetAt || 0) >= resetAt;
+  const totalDone = Math.max(aOk ? (a.totalDone || 0) : 0, bOk ? (b.totalDone || 0) : 0);
+  let bestScore = null, aB = aOk ? a.bestScore : null, bB = bOk ? b.bestScore : null;
+  if (aB !== null && bB !== null) bestScore = Math.max(aB, bB); else bestScore = aB !== null ? aB : bB;
+  return { totalDone, bestScore, wrongMap: mergeMap(a.wrongMap, b.wrongMap, resetAt), flashKnown: mergeMap(a.flashKnown, b.flashKnown, resetAt), resetAt };
+}
+function getActiveWrongIds() { return Object.keys(state.wrongMap).filter(id => state.wrongMap[id] && state.wrongMap[id].wrong); }
+function getKnownFlashCount() { return FLASHCARDS.filter((_, i) => state.flashKnown['fc' + i] && state.flashKnown['fc' + i].known).length; }
+function loadLocalState(s) { try { const r = localStorage.getItem(storageKeyFor(s)); if (r) return normalizeState(JSON.parse(r)); } catch {} return emptyState(); }
+function saveLocalState() { if (!currentStudent) return; try { localStorage.setItem(storageKeyFor(currentStudent), JSON.stringify(state)); } catch {} }
+function saveState(shouldSync = true) { saveLocalState(); renderStats(); if (shouldSync) { syncDirty = true; scheduleCloudSync(800); } }
+function setSyncStatus(t, c) { const el = document.getElementById('sync-status'); el.textContent = t; el.className = 'sync-badge' + (c ? ' ' + c : ''); }
+function stamp() { return new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }); }
+function buildQuestionLabels() { const m = {}; QUESTIONS.forEach(q => { m[q.id] = q.q.replace(/[「」？?]/g, '').slice(0, 18); }); return m; }
+function scheduleCloudSync(ms = 800) { if (!CLOUD_READY || !currentStudent) return; setSyncStatus('☁️ 待同步…', ''); clearTimeout(syncTimer); syncTimer = setTimeout(() => syncNow(false), ms); }
+async function callCloud(payload) { const res = await fetch(CLOUD_API, { method: 'POST', redirect: 'follow', body: JSON.stringify(payload) }); const out = await res.json(); if (!out.ok) throw new Error(out.error || '同步失敗'); return out.data; }
+function hasAnyProgress(st) { return st.totalDone > 0 || st.bestScore !== null || Object.keys(st.wrongMap || {}).length > 0 || Object.keys(st.flashKnown || {}).length > 0; }
+async function syncNow(manual = false) {
+  if (!currentStudent || !CLOUD_READY) return;
+  if (syncInFlight) { syncQueued = true; return; }
+  clearTimeout(syncTimer); syncTimer = null; syncInFlight = true;
+  const studentAtStart = currentStudent, shouldPush = syncDirty || manual || hasAnyProgress(state);
+  setSyncStatus('☁️ 同步中…', '');
+  try {
+    let data = shouldPush
+      ? (syncDirty = false, await callCloud({ action: 'quiz_sync', student: studentAtStart, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state, questionLabels: buildQuestionLabels() }))
+      : await callCloud({ action: 'quiz_get', student: studentAtStart, quizId: QUIZ_ID });
+    if (currentStudent === studentAtStart && data && data.state) {
+      state = mergeStates(state, normalizeState(data.state)); saveLocalState(); renderStats();
+      setSyncStatus(`✅ 已同步（${stamp()}）`, 'ok');
+    }
+  } catch { if (shouldPush) syncDirty = true; setSyncStatus('⚠️ 離線暫存', 'warn'); }
+  finally { syncInFlight = false; if (syncQueued) { syncQueued = false; syncNow(false); } }
+}
+function flushBeacon() {
+  if (!syncDirty || !CLOUD_READY || !currentStudent || !navigator.sendBeacon) return;
+  try { navigator.sendBeacon(CLOUD_API, new Blob([JSON.stringify({ action: 'quiz_sync', student: currentStudent, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state, questionLabels: buildQuestionLabels() })], { type: 'text/plain;charset=UTF-8' })); syncDirty = false; } catch {}
+}
+function openStudentModal(forced) { document.getElementById('student-close-btn').style.display = forced ? 'none' : ''; document.getElementById('student-input').value = currentStudent || ''; document.getElementById('student-modal').classList.add('open'); setTimeout(() => document.getElementById('student-input').focus(), 50); }
+function closeStudentModal() { document.getElementById('student-modal').classList.remove('open'); }
+function confirmStudent() {
+  const name = cleanStudentName(document.getElementById('student-input').value);
+  if (!name) { alert('請輸入學生姓名或座號！'); return; }
+  currentStudent = name; try { localStorage.setItem(STUDENT_KEY, name); } catch {}
+  document.getElementById('student-label').textContent = name; closeStudentModal();
+  state = loadLocalState(name); rebuildFlashDeck(); renderStats(); syncNow(false);
+}
+function renderStats() {
+  const wrongIds = getActiveWrongIds();
+  document.getElementById('st-done').textContent = state.totalDone;
+  document.getElementById('st-best').textContent = state.bestScore === null ? '--' : state.bestScore + '分';
+  document.getElementById('st-wrong').textContent = wrongIds.length;
+  const wb = document.getElementById('btn-wrong-mode');
+  if (wrongIds.length > 0) { wb.style.display = 'block'; document.getElementById('wrong-count-btn').textContent = wrongIds.length; } else wb.style.display = 'none';
+}
+function switchTab(tab) {
+  const btns = document.querySelectorAll('.tab-btn');
+  btns[0].classList.toggle('active', tab === 'quiz'); btns[1].classList.toggle('active', tab === 'flash');
+  document.getElementById('view-home').classList.toggle('hidden', tab !== 'quiz');
+  document.getElementById('view-quiz').classList.add('hidden'); document.getElementById('view-result').classList.add('hidden');
+  document.getElementById('view-flash').classList.toggle('hidden', tab !== 'flash');
+  if (tab === 'flash') renderFlashcard();
+}
+function shuffle(a) { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; }
+function startQuiz(onlyWrong) {
+  if (onlyWrong) { const w = getActiveWrongIds(); quizList = QUESTIONS.filter(q => w.includes(q.id)); if (!quizList.length) { alert('錯題本已清空！'); return; } }
+  else { const cats = [...document.querySelectorAll('#topic-grid .chip.on')].map(c => c.dataset.cat); if (!cats.length) { alert('請至少選一個範圍！'); return; } quizList = QUESTIONS.filter(q => cats.includes(q.cat)); }
+  quizList = shuffle(quizList); qIdx = 0; scoreCount = 0; sessionWrongs = [];
+  document.getElementById('main-tabs').classList.add('hidden'); document.getElementById('view-home').classList.add('hidden'); document.getElementById('view-result').classList.add('hidden'); document.getElementById('view-quiz').classList.remove('hidden');
+  renderQuestion();
+}
+function renderQuestion() {
+  answered = false; const q = quizList[qIdx];
+  document.getElementById('q-progress-txt').textContent = `第 ${qIdx + 1} / ${quizList.length} 題`;
+  document.getElementById('q-score-live').textContent = `答對：${scoreCount} 題`;
+  document.getElementById('q-prog-fill').style.width = (qIdx / quizList.length * 100) + '%';
+  document.getElementById('q-cat-tag').textContent = CAT_NAMES[q.cat] || '';
+  document.getElementById('q-text').textContent = q.q;
+  const fb = document.getElementById('q-feedback'); fb.className = 'feedback'; fb.innerHTML = '';
+  const ow = document.getElementById('q-opts'); ow.innerHTML = '';
+  ['A', 'B', 'C', 'D'].forEach((L, i) => {
+    const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = `<span class="k">${L}</span><span>${q.opts[i]}</span>`;
+    b.onclick = () => selectOpt(i); ow.appendChild(b);
+  });
+  const nb = document.getElementById('btn-next'); nb.disabled = true; nb.textContent = qIdx === quizList.length - 1 ? '看成績結算 🏆' : '下一題 →';
+}
+function selectOpt(idx) {
+  if (answered) return; answered = true; const q = quizList[qIdx], bs = document.querySelectorAll('#q-opts .opt'), fb = document.getElementById('q-feedback');
+  state.totalDone += 1;
+  if (idx === q.ans) {
+    scoreCount += 1; bs[idx].classList.add('correct'); fb.className = 'feedback show ok'; fb.innerHTML = `<b>✅ 答對了！</b>${q.exp}`;
+    if (state.wrongMap[q.id] && state.wrongMap[q.id].wrong) state.wrongMap[q.id] = { wrong: false, at: Date.now() };
+  } else {
+    bs[idx].classList.add('wrong'); bs[q.ans].classList.add('correct'); fb.className = 'feedback show bad';
+    fb.innerHTML = `<b>❌ 答錯了，正解是 (${['A','B','C','D'][q.ans]})</b>${q.exp}`;
+    sessionWrongs.push(q); state.wrongMap[q.id] = { wrong: true, at: Date.now() };
+  }
+  saveState(true); document.getElementById('q-score-live').textContent = `答對：${scoreCount} 題`;
+  document.getElementById('q-prog-fill').style.width = ((qIdx + 1) / quizList.length * 100) + '%';
+  document.getElementById('btn-next').disabled = false;
+}
+function nextQuestion() { if (qIdx < quizList.length - 1) { qIdx++; renderQuestion(); window.scrollTo({ top: 0, behavior: 'smooth' }); } else showResult(); }
+function showResult() {
+  document.getElementById('view-quiz').classList.add('hidden'); document.getElementById('view-result').classList.remove('hidden');
+  const pct = Math.round(scoreCount / quizList.length * 100);
+  if (state.bestScore === null || pct > state.bestScore) state.bestScore = pct;
+  saveState(true); syncNow(true);
+  document.getElementById('res-score').textContent = pct + ' 分';
+  document.getElementById('res-sub').textContent = `本次答對 ${scoreCount} / ${quizList.length} 題`;
+  document.getElementById('res-msg').textContent = pct >= 85 ? '🏆 太強了！B3L10 已經完全掌握！' : pct >= 65 ? '👍 很不錯！把錯題重刷一次就穩拿高分！' : '🌱 先回去看 B3L10 救星筆記或刷閃卡，馬上就會大幅進步！';
+  const wl = document.getElementById('res-wrong-list');
+  wl.innerHTML = sessionWrongs.length ? `<div class="section-title">本次錯題（已存入雲端錯題本）</div>` + sessionWrongs.map(q => `<div class="wrong-item"><div class="wq">${q.q}</div><div class="wa">正解：${q.opts[q.ans]}</div><div class="we">${q.exp}</div></div>`).join('') : '';
+  document.getElementById('btn-retry-wrong').classList.toggle('hidden', !sessionWrongs.length);
+}
+function goHome() { document.getElementById('main-tabs').classList.remove('hidden'); document.getElementById('view-quiz').classList.add('hidden'); document.getElementById('view-result').classList.add('hidden'); document.getElementById('view-home').classList.remove('hidden'); renderStats(); }
+function rebuildFlashDeck() { fcDeck = FLASHCARDS.map((it, i) => ({ ...it, fcId: 'fc' + i })).filter(it => !(state.flashKnown[it.fcId] && state.flashKnown[it.fcId].known)); fcIdx = 0; }
+function renderFlashcard() {
+  const c = document.getElementById('fc-card'); c.classList.remove('flipped'); const k = getKnownFlashCount();
+  if (!fcDeck.length) { document.getElementById('fc-counter').textContent = '全部完成！'; document.getElementById('fc-known').textContent = `已熟記：${k} / ${FLASHCARDS.length} 張`; document.getElementById('fc-cat').textContent = '🎉 恭喜'; document.getElementById('fc-front').textContent = '16 張閃卡全部熟記！'; document.getElementById('fc-ans').textContent = ''; document.getElementById('fc-exp').textContent = '可重新洗牌或回選擇題刷題！'; c.classList.add('flipped'); return; }
+  const it = fcDeck[fcIdx];
+  document.getElementById('fc-counter').textContent = `待熟記：${fcDeck.length} 張`; document.getElementById('fc-known').textContent = `已熟記：${k} / ${FLASHCARDS.length} 張`;
+  document.getElementById('fc-cat').textContent = it.cat; document.getElementById('fc-front').textContent = it.front; document.getElementById('fc-ans').textContent = it.ans; document.getElementById('fc-exp').textContent = it.exp;
+}
+function flipCard() { if (fcDeck.length) document.getElementById('fc-card').classList.toggle('flipped'); }
+function markCard(known) {
+  if (!fcDeck.length) return; const cur = fcDeck.splice(fcIdx, 1)[0];
+  state.flashKnown[cur.fcId] = { known, at: Date.now() }; if (!known) fcDeck.push(cur);
+  if (fcIdx >= fcDeck.length) fcIdx = 0; saveState(true); renderFlashcard();
+}
+function resetFlashcards() { const now = Date.now(); FLASHCARDS.forEach((_, i) => { state.flashKnown['fc' + i] = { known: false, at: now }; }); fcDeck = shuffle(FLASHCARDS.map((it, i) => ({ ...it, fcId: 'fc' + i }))); fcIdx = 0; saveState(true); renderFlashcard(); }
+
+(function init() {
+  let saved = ''; try { saved = cleanStudentName(localStorage.getItem(STUDENT_KEY) || ''); } catch {}
+  if (saved) { currentStudent = saved; document.getElementById('student-label').textContent = saved; state = loadLocalState(saved); rebuildFlashDeck(); renderStats(); syncNow(false); }
+  else { rebuildFlashDeck(); renderStats(); setSyncStatus('☁️ 請先設定學生', 'warn'); openStudentModal(true); }
+  setInterval(() => { if (document.visibilityState === 'visible' && currentStudent && CLOUD_READY) syncNow(false); }, POLL_MS);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushBeacon(); else if (currentStudent && CLOUD_READY) syncNow(false); });
+  window.addEventListener('pagehide', flushBeacon);
+})();
+</script>
+</body>
+</html>

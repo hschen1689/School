@@ -45,7 +45,8 @@ var QUIZ_HEAD = [
   '待複習錯題清單',
   '最後更新時間',
   '更新時間戳(ms)',
-  '同步資料(JSON)'
+  '同步資料(JSON)',
+  '學生備註／待加強'
 ];
 
 // ---------- 首次設定：建立所有工作表與標題列 ----------
@@ -319,7 +320,8 @@ function sanitizePlan_(raw, now) {
 //  模組 3：通用互動測驗／閃卡（quiz_get / quiz_sync）
 // ==========================================================
 function getQuiz_(student, quizId) {
-  var sh = ensureSheet_(QUIZ_SHEET, QUIZ_HEAD, { 1: 120, 2: 180, 3: 200, 8: 340, 9: 165, 11: 260 }, ['A:A', 'B:B', 'C:C', 'H:H', 'K:K'], 'I:I');
+  var sh = ensureSheet_(QUIZ_SHEET, QUIZ_HEAD, { 1: 120, 2: 180, 3: 200, 8: 340, 9: 165, 11: 260, 12: 360 }, ['A:A', 'B:B', 'C:C', 'H:H', 'K:K', 'L:L'], 'I:I');
+  ensureQuizNoteCol_(sh);
   var found = findQuizRow_(sh, student, quizId);
   if (!found) return { exists: false, state: emptyQuiz_() };
   return { exists: true, state: parseQuiz_(found.json) };
@@ -329,7 +331,8 @@ function syncQuiz_(student, quizId, quizTitle, clientState, questionLabels) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    var sh = ensureSheet_(QUIZ_SHEET, QUIZ_HEAD, { 1: 120, 2: 180, 3: 200, 8: 340, 9: 165, 11: 260 }, ['A:A', 'B:B', 'C:C', 'H:H', 'K:K'], 'I:I');
+    var sh = ensureSheet_(QUIZ_SHEET, QUIZ_HEAD, { 1: 120, 2: 180, 3: 200, 8: 340, 9: 165, 11: 260, 12: 360 }, ['A:A', 'B:B', 'C:C', 'H:H', 'K:K', 'L:L'], 'I:I');
+    ensureQuizNoteCol_(sh);
     var found = findQuizRow_(sh, student, quizId);
     var serverState = found ? parseQuiz_(found.json) : emptyQuiz_();
     var now = Date.now();
@@ -362,7 +365,8 @@ function syncQuiz_(student, quizId, quizTitle, clientState, questionLabels) {
       wrongList.length ? wrongList.join('、') : '（無錯題）',
       new Date(now),
       now,
-      JSON.stringify(merged)
+      JSON.stringify(merged),
+      merged.note || ''
     ];
 
     if (found) sh.getRange(found.rowIndex, 1, 1, QUIZ_HEAD.length).setValues([row]);
@@ -373,8 +377,16 @@ function syncQuiz_(student, quizId, quizTitle, clientState, questionLabels) {
   }
 }
 
+function ensureQuizNoteCol_(sh) {
+  if (sh.getLastRow() >= 1 && !String(sh.getRange(1, 12).getValue() || '').trim()) {
+    sh.getRange(1, 12).setValue('學生備註／待加強');
+    sh.getRange('L:L').setNumberFormat('@');
+    sh.setColumnWidth(12, 360);
+  }
+}
+
 function emptyQuiz_() {
-  return { totalDone: 0, bestScore: null, wrongMap: {}, flashKnown: {}, resetAt: 0 };
+  return { totalDone: 0, bestScore: null, wrongMap: {}, flashKnown: {}, note: '', noteAt: 0, resetAt: 0 };
 }
 
 function parseQuiz_(jsonStr) {
@@ -416,6 +428,11 @@ function sanitizeQuiz_(raw, now) {
       out.flashKnown[id] = { known: !!v.known, at: at };
     });
   }
+  if (typeof raw.note === 'string') {
+    out.note = raw.note.replace(/^[=+\-@]+/, '').slice(0, 2000);
+    var nAt = Number(raw.noteAt) || 0;
+    out.noteAt = nAt > maxAt ? now : Math.max(0, nAt);
+  }
   return out;
 }
 
@@ -431,11 +448,22 @@ function mergeQuiz_(server, client) {
   else if (sBest !== null) bestScore = sBest;
   else if (cBest !== null) bestScore = cBest;
 
+  var sNoteOk = (server.noteAt || 0) >= resetAt;
+  var cNoteOk = (client.noteAt || 0) >= resetAt;
+  var note = '', noteAt = 0;
+  if (sNoteOk && cNoteOk) {
+    if ((client.noteAt || 0) >= (server.noteAt || 0)) { note = client.note || ''; noteAt = client.noteAt || 0; }
+    else { note = server.note || ''; noteAt = server.noteAt || 0; }
+  } else if (cNoteOk) { note = client.note || ''; noteAt = client.noteAt || 0; }
+  else if (sNoteOk) { note = server.note || ''; noteAt = server.noteAt || 0; }
+
   return {
     totalDone: totalDone,
     bestScore: bestScore,
     wrongMap: mergeMap_(server.wrongMap, client.wrongMap, resetAt),
     flashKnown: mergeMap_(server.flashKnown, client.flashKnown, resetAt),
+    note: note,
+    noteAt: noteAt,
     resetAt: resetAt
   };
 }

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
@@ -429,6 +429,16 @@
     font-family: inherit;
   }
 
+    /* Student Notes Box */
+  .note-tools { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .note-chip { border: 1px solid var(--line); background: var(--gold-bg); color: #6e480a; border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .note-chip:hover { background: #f8e7c2; }
+  .note-area { width: 100%; min-height: 140px; padding: 12px 14px; font-size: 15px; line-height: 1.75; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font-family: inherit; resize: vertical; }
+  .note-area:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(139,26,26,0.08); }
+  .note-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .note-hint { font-size: 12.5px; color: var(--muted); }
+  .note-save-btn { border: none; background: var(--jade); color: #fff; border-radius: 9px; padding: 7px 16px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .note-save-btn:hover { opacity: 0.92; }
   @media (max-width: 600px) {
     header h1 { font-size: 22px; }
     section.card { padding: 16px 14px; }
@@ -478,6 +488,7 @@
       <a href="#sec-4">4. 修辭與文法</a>
       <a href="#sec-5">5. 國學與成語</a>
       <a href="#sec-6">6. 考前避雷針</a>
+          <a href="#sec-note">✍️ 我的備註</a>
     </div>
   </div>
 
@@ -719,6 +730,27 @@
     </div>
   </section>
 
+    <!-- 學生專屬備註與待加強區 -->
+  <section class="card" id="sec-note">
+    <div class="sec-head">
+      <h2>✍️ 我的學習筆記與待加強備註</h2>
+      <span class="sync-badge" id="note-status">自動儲存並同步雲端</span>
+    </div>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:10px">
+      可以在這裡記下老師補充的重點、看不懂的字詞，或註記需要再加強補充的地方（會自動同步至 Google 試算表，方便日後更新筆記）。
+    </p>
+    <div class="note-tools">
+      <button type="button" class="note-chip" onclick="insertNoteTag('❓ 這裡看不懂：')">＋ ❓ 這裡看不懂</button>
+      <button type="button" class="note-chip" onclick="insertNoteTag('⭐ 老師說必考：')">＋ ⭐ 老師說必考</button>
+      <button type="button" class="note-chip" onclick="insertNoteTag('🔁 需要多背／加強：')">＋ 🔁 需要多背</button>
+    </div>
+    <textarea id="student-note" class="note-area" maxlength="2000" placeholder="寫下你的筆記、疑問或想請家長／老師補充的重點……" oninput="onNoteInput()"></textarea>
+    <div class="note-foot">
+      <span class="note-hint" id="note-count">0 / 2000 字</span>
+      <button type="button" class="note-save-btn" onclick="saveNoteNow()">💾 儲存並同步備註</button>
+    </div>
+  </section>
+
   <div class="bottom-cta">
     <h3>讀完筆記了嗎？馬上用 40 題刷題＋20 張閃卡驗收！</h3>
     <p>答錯會自動存進雲端錯題本，手機跟電腦都能隨時接著練</p>
@@ -753,7 +785,7 @@ let syncInFlight = false;
 let syncQueued = false;
 
 function emptyState() {
-  return { totalDone: 0, bestScore: null, wrongMap: {}, flashKnown: {}, resetAt: 0 };
+  return { totalDone: 0, bestScore: null, wrongMap: {}, flashKnown: {}, note: "", noteAt: 0, resetAt: 0 };
 }
 function cleanStudentName(s) {
   return String(s == null ? "" : s).trim().replace(/\s+/g, " ").replace(/^[=+\-@]+/, "").trim().slice(0, 30);
@@ -775,6 +807,7 @@ function normalizeState(raw) {
       if (v && typeof v === "object") out.flashKnown[k] = { known: !!v.known, at: Number(v.at) || 1 };
     });
   }
+  if (typeof raw.note === "string") { out.note = raw.note.slice(0, 2000); out.noteAt = Math.max(0, Number(raw.noteAt) || 0); }
   return out;
 }
 function mergeMap(a, b, resetAt) {
@@ -794,14 +827,9 @@ function mergeMap(a, b, resetAt) {
 function mergeStates(a, b) {
   const resetAt = Math.max(a.resetAt || 0, b.resetAt || 0);
   const flashKnown = mergeMap(a.flashKnown, b.flashKnown, resetAt);
-  const doneCount = countDone(flashKnown);
-  return {
-    totalDone: doneCount,
-    bestScore: Math.round((doneCount / TOTAL_SECS) * 100),
-    wrongMap: {},
-    flashKnown,
-    resetAt
-  };
+  const done = countDone(flashKnown);
+  const sNoteOk = (a.noteAt || 0) >= resetAt, cNoteOk = (b.noteAt || 0) >= resetAt; let note = "", noteAt = 0; if (sNoteOk && cNoteOk) { if ((b.noteAt || 0) >= (a.noteAt || 0)) { note = b.note || ""; noteAt = b.noteAt || 0; } else { note = a.note || ""; noteAt = a.noteAt || 0; } } else if (cNoteOk) { note = b.note || ""; noteAt = b.noteAt || 0; } else if (sNoteOk) { note = a.note || ""; noteAt = a.noteAt || 0; }
+  return { totalDone: done, bestScore: Math.round((done / TOTAL_SECS) * 100), wrongMap: {}, flashKnown, note, noteAt, resetAt };
 }
 function countDone(fk) {
   let c = 0;
@@ -840,6 +868,7 @@ function applyUI() {
   const pct = Math.round((done / TOTAL_SECS) * 100);
   document.getElementById("prog-txt").textContent = `精讀進度 ${done} / ${TOTAL_SECS} 區（${pct}%）`;
   document.getElementById("prog-fill").style.width = pct + "%";
+  applyNoteUI();
 }
 function toggleSec(cb) {
   if (!currentStudent) { openStudentModal(true); cb.checked = false; return; }
@@ -867,7 +896,7 @@ async function syncNow(manual = false) {
   syncTimer = null;
   syncInFlight = true;
   const studentAtStart = currentStudent;
-  const shouldPush = syncDirty || manual || countDone(state.flashKnown) > 0;
+  const shouldPush = syncDirty || manual || (countDone(state.flashKnown) > 0 || !!(state.note && state.note.trim()));
   setStatus("☁️ 同步中…", "");
   try {
     let data;
@@ -882,6 +911,7 @@ async function syncNow(manual = false) {
       saveLocal();
       applyUI();
       setStatus(`✅ 已同步（${stamp()}）`, "ok");
+      const ns = document.getElementById("note-status"); if (ns) { ns.textContent = "✅ 已同步（" + stamp() + "）"; ns.className = "sync-badge ok"; }
     }
   } catch (e) {
     if (shouldPush) syncDirty = true;
@@ -917,6 +947,46 @@ function confirmStudent() {
 }
 
 // 遮住解答自測模式
+function onNoteInput() {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  document.getElementById("note-count").textContent = ta.value.length + " / 2000 字";
+  if (!currentStudent) return;
+  state.note = ta.value;
+  state.noteAt = Date.now();
+  saveLocal();
+  syncDirty = true;
+  document.getElementById("note-status").textContent = "✏️ 編輯中（待同步…）";
+  document.getElementById("note-status").className = "sync-badge";
+  clearTimeout(syncTimer);
+  setStatus("☁️ 待同步…", "");
+  syncTimer = setTimeout(() => syncNow(false), 1000);
+}
+function insertNoteTag(prefix) {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  const sep = ta.value && !ta.value.endsWith("\n") ? "\n" : "";
+  ta.value = (ta.value + sep + prefix).slice(0, 2000);
+  ta.focus();
+  onNoteInput();
+}
+function saveNoteNow() {
+  if (!currentStudent) { openStudentModal(); return; }
+  const ta = document.getElementById("student-note");
+  if (ta) {
+    state.note = ta.value;
+    state.noteAt = Date.now();
+    saveLocal();
+    syncDirty = true;
+  }
+  syncNow(true);
+}
+function applyNoteUI() {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  if (document.activeElement !== ta) ta.value = state.note || "";
+  document.getElementById("note-count").textContent = ta.value.length + " / 2000 字";
+}
 function toggleMaskMode() {
   const on = document.body.classList.toggle("mask-mode");
   const btn = document.getElementById("btn-mask");

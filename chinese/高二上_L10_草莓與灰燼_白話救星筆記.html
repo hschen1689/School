@@ -1,0 +1,415 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高二上 L10《草莓與灰燼——加害者的日常》白話救星筆記</title>
+<style>
+  :root {
+    --bg: #f5f1e8; --card: #fffdf8; --ink: #1f2429; --muted: #64707d;
+    --primary: #8b1a1a; --primary-dark: #631111; --primary-bg: #fef2f2;
+    --gold: #a67422; --gold-bg: #fdf6e6; --jade: #1e6b4a; --jade-bg: #eaf7f0;
+    --blue: #1d5b79; --blue-bg: #eaf4fa; --line: #e4dac7;
+    --shadow: 0 4px 16px rgba(28, 16, 8, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.75; padding-bottom: 64px; }
+  header { background: linear-gradient(135deg, #4f0a0a 0%, #8b1a1a 60%, #a52a2a 100%); color: #fff; padding: 28px 18px 30px; text-align: center; border-bottom: 4px solid #d4a44a; }
+  .top-links { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .pill-link { display: inline-flex; align-items: center; gap: 6px; color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.32); }
+  .pill-link.cta { background: #d4a44a; color: #2b1600; border-color: #f3d285; }
+  header h1 { font-size: 24px; letter-spacing: 2px; margin-bottom: 6px; }
+  header p { font-size: 14px; color: rgba(255,255,255,0.86); }
+  .meta-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .meta-tag { font-size: 12px; background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.22); color: #fde8d7; padding: 3px 10px; border-radius: 6px; }
+  .wrap { max-width: 860px; margin: 20px auto 0; padding: 0 14px; }
+  .toolbar { position: sticky; top: 8px; z-index: 100; background: rgba(255,253,248,0.96); backdrop-filter: blur(8px); border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); margin-bottom: 18px; }
+  .toolbar-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .sync-info { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+  .sync-student { font-weight: 800; color: var(--primary-dark); }
+  .sync-badge { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #eef2f6; color: #475569; }
+  .sync-badge.ok { background: var(--jade-bg); color: var(--jade); }
+  .sync-badge.warn { background: #fef3c7; color: #b45309; }
+  .tool-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tbtn { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .tbtn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .toc { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line); }
+  .toc a { font-size: 12px; font-weight: 700; color: var(--blue); background: var(--blue-bg); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
+  .prog-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .prog-track { flex: 1; height: 7px; background: #e6dfd1; border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #d4a44a); transition: width .3s; }
+  section.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px; margin-bottom: 18px; box-shadow: var(--shadow); scroll-margin-top: 125px; }
+  .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--primary-bg); }
+  .sec-head h2 { font-size: 19px; color: var(--primary); }
+  .read-check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); background: var(--bg); border: 1px solid var(--line); padding: 5px 12px; border-radius: 999px; cursor: pointer; user-select: none; }
+  .read-check input { width: 16px; height: 16px; accent-color: var(--jade); cursor: pointer; }
+  .read-check.checked { background: var(--jade-bg); border-color: rgba(30,107,74,0.35); color: var(--jade); }
+  .callout { background: var(--gold-bg); border-left: 4px solid var(--gold); border-radius: 0 10px 10px 0; padding: 12px 15px; margin-bottom: 14px; font-size: 15px; }
+  .table-wrap { overflow-x: auto; margin: 10px 0 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; background: #fff; border-radius: 10px; overflow: hidden; }
+  th, td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; vertical-align: top; }
+  th { background: #f3ecdd; color: #4a3514; font-weight: 800; white-space: nowrap; }
+  tr:nth-child(even) td { background: #fdfbf6; }
+  body.mask-mode .maskable { background: #d8ccb4 !important; color: transparent !important; border-radius: 4px; cursor: pointer; user-select: none; }
+  body.mask-mode .maskable * { color: transparent !important; }
+  body.mask-mode .maskable.revealed, body.mask-mode .maskable.revealed * { background: transparent !important; color: inherit !important; }
+  .warn-box { background: var(--primary-bg); border: 1px solid rgba(139,26,26,0.25); border-radius: 12px; padding: 14px 16px; }
+  .warn-box ol { padding-left: 20px; }
+  .warn-box li { margin-bottom: 8px; font-size: 15px; }
+  .hl { color: var(--primary); font-weight: 800; }
+  .bottom-cta { text-align: center; background: linear-gradient(135deg, #134056 0%, #1d5b79 100%); color: #fff; border-radius: 16px; padding: 24px 18px; margin-top: 12px; }
+  .bottom-cta h3 { font-size: 18px; margin-bottom: 6px; }
+  .bottom-cta p { font-size: 14px; color: rgba(255,255,255,0.85); margin-bottom: 14px; }
+  .cta-btn { display: inline-block; background: #f3d285; color: #241400; font-weight: 800; text-decoration: none; padding: 11px 26px; border-radius: 12px; font-size: 15px; }
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,20,28,0.72); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+  .modal-bg.open { display: flex; }
+  .modal-box { background: var(--card); border: 2px solid var(--gold); border-radius: 16px; padding: 20px; max-width: 400px; width: 100%; }
+  .modal-box h3 { color: var(--primary); margin-bottom: 8px; }
+  .modal-box input { width: 100%; padding: 11px 12px; font-size: 16px; border: 2px solid var(--line); border-radius: 10px; margin: 12px 0; font-family: inherit; }
+  .modal-box button { width: 100%; border: none; background: var(--primary); color: #fff; padding: 12px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    /* Student Notes Box */
+  .note-tools { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .note-chip { border: 1px solid var(--line); background: var(--gold-bg); color: #6e480a; border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .note-chip:hover { background: #f8e7c2; }
+  .note-area { width: 100%; min-height: 140px; padding: 12px 14px; font-size: 15px; line-height: 1.75; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font-family: inherit; resize: vertical; }
+  .note-area:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(139,26,26,0.08); }
+  .note-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .note-hint { font-size: 12.5px; color: var(--muted); }
+  .note-save-btn { border: none; background: var(--jade); color: #fff; border-radius: 9px; padding: 7px 16px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .note-save-btn:hover { opacity: 0.92; }
+  @media (max-width: 600px) { header h1 { font-size: 20px; } section.card { padding: 16px 14px; } th, td { font-size: 13.5px; padding: 7px 8px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-links">
+    <a class="pill-link" href="./index.html">← 返回高中國文首頁</a>
+    <a class="pill-link cta" href="./高二上_L10_草莓與灰燼_互動測驗.html">📝 馬上刷 B3L10 互動測驗 →</a>
+  </div>
+  <h1>《草莓與灰燼——加害者的日常》救星筆記</h1>
+  <p>翰林版高二上 L10：四組必考形音拆解 × 蒙太奇手法 × 人物辨析與反諷對比</p>
+  <div class="meta-tags">
+    <span class="meta-tag">作者：房慧真</span>
+    <span class="meta-tag">文體：報導文學／深度評論</span>
+    <span class="meta-tag">核心：刻劃凡俗日常，推究罪惡根源</span>
+    <span class="meta-tag">翰林版 高二上 L10</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <div class="sync-info">
+        <span>👤 <span class="sync-student" id="student-label">未設定</span></span>
+        <span class="sync-badge" id="sync-status">☁️ 準備同步</span>
+      </div>
+      <div class="tool-btns">
+        <button class="tbtn" id="btn-mask" onclick="toggleMaskMode()">🙈 遮住解答自測</button>
+        <button class="tbtn" onclick="syncNow(true)">🔄 同步</button>
+        <button class="tbtn" onclick="openStudentModal()">切換學生</button>
+      </div>
+    </div>
+    <div class="prog-row">
+      <span id="prog-txt">精讀進度 0 / 5 區</span>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    </div>
+    <div class="toc">
+      <a href="#sec-1">1. 30秒主旨＆題名</a>
+      <a href="#sec-2">2. 四組必考形音拆解</a>
+      <a href="#sec-3">3. 蒙太奇＆層遞</a>
+      <a href="#sec-4">4. 人物辨析＆成語</a>
+      <a href="#sec-5">5. 考前避雷針</a>
+          <a href="#sec-note">✍️ 我的備註</a>
+    </div>
+  </div>
+
+  <!-- 1 -->
+  <section class="card" id="sec-1">
+    <div class="sec-head">
+      <h2>1. 30 秒看懂主旨、題名與諷刺金句</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec1" onchange="toggleSec(this)"> 已讀懂</label>
+    </div>
+    <div class="callout">
+      <strong>一句話主旨：</strong>透過<strong>刻劃納粹統治者的凡俗日常生活</strong>（愛家、買花園、讀書聽古典樂），推究極端罪惡如何在「去人性化」與體制分工中形成的深層原因。
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>重點概念</th><th>深層意涵（必考！）</th></tr></thead>
+        <tbody>
+          <tr><td><b>題名「草莓與灰燼」</b></td><td class="maskable hl" onclick="reveal(this)"><b>被珍視和被輕賤的生命對比</b>：統治階層甜美生活（草莓）vs 集中營囚徒微不足道的存在（灰燼），象徵純淨與骯髒的二元劃分。</td></tr>
+          <tr><td><b>「越高階者越不用（實質上）弄髒雙手」</b></td><td class="maskable hl" onclick="reveal(this)">深刻諷刺「<b>假他人之手</b>」行凶的罪孽深重！高階領導者看似潔淨高貴，卻是大屠殺的頂端決策者。</td></tr>
+          <tr><td><b>「把人變成物件／害蟲」</b>（延伸〈太初有字〉）</td><td class="maskable" onclick="reveal(this)">屠殺前先透過語言醜化：性格缺陷 → 醜陋外表 → 猶太小人 → 害蟲疫鼠 → 待「結清」的物件，讓執行者不再視其為有靈魂的人。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="card" id="sec-2">
+    <div class="sec-head">
+      <h2>2. 翰林版四組必考「形音拆解」</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec2" onchange="toggleSec(this)"> 已讀懂</label>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>偏旁組</th><th>必考字形、讀音與詞義（點擊自測）</th></tr></thead>
+        <tbody>
+          <tr><td><b>1. 厥旁</b></td><td class="maskable" onclick="reveal(this)"><b>厥</b>(ㄐㄩㄝˊ，昏厥、大放厥詞＝誇張言詞)、<b>蕨</b>(ㄐㄩㄝˊ，蕨類)、<b>蹶</b>(ㄐㄩㄝˊ，一蹶不振)、<span class="hl">噘(ㄐㄩㄝ，噘嘴)</span></td></tr>
+          <tr><td><b>2. 韋旁</b></td><td class="maskable" onclick="reveal(this)"><span class="hl">諱(ㄏㄨㄟˋ，諱莫如深、直言不諱)</span>、<span class="hl">韙(ㄨㄟˇ，甘冒大不韙)</span>、<b>瑋</b>(ㄨㄟˇ，瑰瑋＝珍貴奇異)、<b>偉</b>(ㄨㄟˇ，魁梧奇偉)、<b>韋</b>(ㄨㄟˊ，韋編三絕)、<b>幃</b>(ㄨㄟˊ，羅幃＝帳幕)</td></tr>
+          <tr><td><b>3. 戠旁</b></td><td class="maskable" onclick="reveal(this)"><b>織</b>(ㄓ，遊客如織)、<span class="hl">幟(ㄓˋ，獨樹一幟)</span>、<span class="hl">識(ㄓˋ，博聞強識＝通「誌」，記住)</span>、<span class="hl">熾(ㄔˋ，熾熱、熾烈)</span></td></tr>
+          <tr><td><b>4. 曾旁</b></td><td class="maskable" onclick="reveal(this)"><b>曾</b>(ㄘㄥˊ，曾幾何時)、<span class="hl">嶒(ㄘㄥˊ，崚嶒＝山勢高峻，崚音ㄌㄥˊ)</span>、<span class="hl">蹭(ㄘㄥˋ，蹭蹬＝失勢不得意)</span>、<span class="hl">甑(ㄗㄥˋ，甑塵釜魚)</span>、<b>噌</b>(ㄘㄥ，味噌湯)、<b>僧</b>(ㄙㄥ，老僧入定)、<span class="hl">憎(ㄗㄥ，面目可憎)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="card" id="sec-3">
+    <div class="sec-head">
+      <h2>3. 必考表現手法：蒙太奇（Montage）與層遞</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec3" onchange="toggleSec(this)"> 已讀懂</label>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>蒙太奇類型</th><th>課文實例</th><th>效果與考點</th></tr></thead>
+        <tbody>
+          <tr><td><b>1. 拼接不連貫畫面</b></td><td>希姆萊下令「豐收節大屠殺」＋同一時間女兒日記寫爸媽買大花園、「囚犯」來整理、湖邊莊園翻修更寬敞明亮。</td><td class="maskable hl" onclick="reveal(this)">把殘酷大屠殺與溫馨家庭日常並置拼接，產生強烈<b>對比與諷刺</b>。</td></tr>
+          <tr><td><b>2. 將漫長時間壓縮為一瞬間（＋層遞倒推）</b></td><td>草莓上的灰燼 → 煙囪 → 焚化爐 → 毒氣室 → 脫光衣服 → 下火車 → 八天七夜 → 隔離區 → 鄰居書櫃暗門 → 「最後回到，一個完整的人」。</td><td class="maskable hl" onclick="reveal(this)">透過倒敘層遞，把被害者漫長苦難壓縮在草莓灰燼的一瞬間，最終回歸「<b>以人為本（回到人的角度）</b>」！</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="card" id="sec-4">
+    <div class="sec-head">
+      <h2>4. 必考人物辨析與本課成語</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec4" onchange="toggleSec(this)"> 已讀懂</label>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>人物</th><th>正確事蹟（⚠️ 段考最愛移花接木！）</th></tr></thead>
+        <tbody>
+          <tr><td><b>魯道夫・霍斯</b></td><td class="maskable hl" onclick="reveal(this)">奧斯威辛集中營的<b>建造者與指揮官</b>，二戰後被判處死刑。（❌ 不是萊納・霍斯！萊納是他孫子）</td></tr>
+          <tr><td><b>海因里希・希姆萊</b></td><td class="maskable" onclick="reveal(this)">納粹內政部長、「最終解決方案」頂端決策者，與妻子<b>瑪佳</b>育有一女，住湖畔莊園。（❌《我的奮鬥》是希特勒寫的！）</td></tr>
+          <tr><td><b>安妮・法蘭克</b></td><td class="maskable" onclick="reveal(this)">戰時躲藏在暗門後寫下日記，成為納粹迫害猶太人的歷史見證。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>必考成語</th><th>白話意思</th></tr></thead>
+        <tbody>
+          <tr><td><b>諱莫如深</b></td><td class="maskable" onclick="reveal(this)">隱瞞得非常嚴密，不讓外人得知。</td></tr>
+          <tr><td><b>令人髮指</b></td><td class="maskable" onclick="reveal(this)">形容使人憤慨到了極點，頭髮都豎了起來。</td></tr>
+          <tr><td><b>深入骨髓</b></td><td class="maskable" onclick="reveal(this)">形容感受極為深刻（如仇恨或影響）。</td></tr>
+          <tr><td><b>其來有自</b></td><td class="maskable" onclick="reveal(this)">事物的形成或發生，有其根源。</td></tr>
+          <tr><td><b>安家落戶 / 推己及人</b></td><td class="maskable" onclick="reveal(this)">在異鄉定居 ／ 將心比心，設身處地替別人著想。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="card" id="sec-5">
+    <div class="sec-head">
+      <h2>5. 考前 3 分鐘避雷針（4 大必殺陷阱）</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec5" onchange="toggleSec(this)"> 已讀懂</label>
+    </div>
+    <div class="warn-box">
+      <ol>
+        <li><b>多選題陷阱（有沒有對比「加害者 vs 被害者」？）：</b>
+          <br>✅ 有對比：集中營少女謊報年齡逃死劫 vs 指揮官兒子拿彈弓攻擊囚犯；湖畔莊園不虞匱乏 vs 囚犯吞食棉花球充飢。
+          <br>❌ 沒對比（只寫加害者一面）：指揮官回家抱小孩、指揮官妻子穿戴遺物、父親期望女兒善良同時決策屠殺——這三句只寫加害者內部的矛盾，未對比被害者！</li>
+        <li><b>讀音大魔王：</b>博聞強「<b>識</b>」讀 <b>ㄓˋ</b>（通「誌」）；甘冒大不「<b>韙</b>」讀 <b>ㄨㄟˇ</b>；面目可「<b>憎</b>」讀 <b>ㄗㄥ</b>；「<b>蹭</b>」蹬讀 <b>ㄘㄥˋ ㄉㄥˋ</b>！</li>
+        <li><b>人物配對陷阱：</b>集中營指揮官是「<b>魯道夫・霍斯</b>」（不是萊納）；《我的奮鬥》是「<b>希特勒</b>」寫的（不是希姆萊）；瑪佳是「<b>希姆萊</b>」的妻子（不是霍斯）！</li>
+        <li><b>末段層遞的最終歸宿：</b>從灰燼倒推回血肉骨架心跳呼吸，最終要喚醒的核心觀念就是「<b>以人為本（回到人的角度）</b>」。</li>
+      </ol>
+    </div>
+  </section>
+
+    <!-- 學生專屬備註與待加強區 -->
+  <section class="card" id="sec-note">
+    <div class="sec-head">
+      <h2>✍️ 我的學習筆記與待加強備註</h2>
+      <span class="sync-badge" id="note-status">自動儲存並同步雲端</span>
+    </div>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:10px">
+      可以在這裡記下老師補充的重點、看不懂的字詞，或註記需要再加強補充的地方（會自動同步至 Google 試算表，方便日後更新筆記）。
+    </p>
+    <div class="note-tools">
+      <button type="button" class="note-chip" onclick="insertNoteTag('❓ 這裡看不懂：')">＋ ❓ 這裡看不懂</button>
+      <button type="button" class="note-chip" onclick="insertNoteTag('⭐ 老師說必考：')">＋ ⭐ 老師說必考</button>
+      <button type="button" class="note-chip" onclick="insertNoteTag('🔁 需要多背／加強：')">＋ 🔁 需要多背</button>
+    </div>
+    <textarea id="student-note" class="note-area" maxlength="2000" placeholder="寫下你的筆記、疑問或想請家長／老師補充的重點……" oninput="onNoteInput()"></textarea>
+    <div class="note-foot">
+      <span class="note-hint" id="note-count">0 / 2000 字</span>
+      <button type="button" class="note-save-btn" onclick="saveNoteNow()">💾 儲存並同步備註</button>
+    </div>
+  </section>
+
+  <div class="bottom-cta">
+    <h3>讀完 B3L10 筆記了嗎？馬上用 25 題刷題＋16 張閃卡驗收！</h3>
+    <p>答錯會自動存進雲端錯題本，手機跟電腦都能隨時接著練</p>
+    <a class="cta-btn" href="./高二上_L10_草莓與灰燼_互動測驗.html">📝 進入 B3L10 互動測驗 →</a>
+  </div>
+</div>
+
+<div class="modal-bg" id="student-modal">
+  <div class="modal-box">
+    <h3>👤 跨裝置閱讀進度同步</h3>
+    <p style="font-size:14px;color:var(--muted)">輸入與「讀書計畫」相同的姓名或座號（例：<b>Nico</b>），已讀進度會自動同步到 Google 試算表。</p>
+    <input id="student-input" type="text" maxlength="30" placeholder="請輸入學生姓名或座號" onkeydown="if(event.key==='Enter')confirmStudent()">
+    <button onclick="confirmStudent()">確認並同步雲端</button>
+  </div>
+</div>
+
+<script>
+const CLOUD_API = "https://script.google.com/macros/s/AKfycbxtLSvq9YSI6ap7M7HOgCYKHvzV3hCNrb-sm6vZs8sX6MTIN6fvoPbH7dJVAUydqadK/exec";
+const CLOUD_READY = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(CLOUD_API);
+const STUDENT_KEY = "eng_b3_l7_l9_current_student_v2";
+const QUIZ_ID = "chinese_b3_l10_strawberry_notes";
+const QUIZ_TITLE = "高二上 L10 草莓與灰燼（救星筆記）";
+const STORAGE_PREFIX = "nico_quiz_" + QUIZ_ID + "_v1_";
+const TOTAL_SECS = 5;
+
+let currentStudent = "", state = emptyState(), syncDirty = false, syncTimer = null, syncInFlight = false, syncQueued = false;
+function emptyState() { return { totalDone: 0, bestScore: null, wrongMap: {}, flashKnown: {}, note: "", noteAt: 0, resetAt: 0 }; }
+function cleanStudentName(s) { return String(s == null ? "" : s).trim().replace(/\s+/g, " ").replace(/^[=+\-@]+/, "").trim().slice(0, 30); }
+function storageKeyFor(student) { return STORAGE_PREFIX + encodeURIComponent(student); }
+function normalizeState(raw) {
+  const out = emptyState();
+  if (!raw || typeof raw !== "object") return out;
+  out.resetAt = Math.max(0, Number(raw.resetAt) || 0);
+  out.totalDone = Math.max(0, Math.floor(Number(raw.totalDone) || 0));
+  if (raw.bestScore !== null && raw.bestScore !== undefined && raw.bestScore !== "" && !isNaN(Number(raw.bestScore))) out.bestScore = Math.max(0, Math.min(100, Math.round(Number(raw.bestScore))));
+  if (raw.flashKnown && typeof raw.flashKnown === "object") Object.keys(raw.flashKnown).forEach(k => { const v = raw.flashKnown[k]; if (v && typeof v === "object") out.flashKnown[k] = { known: !!v.known, at: Number(v.at) || 1 }; });
+  if (typeof raw.note === "string") { out.note = raw.note.slice(0, 2000); out.noteAt = Math.max(0, Number(raw.noteAt) || 0); }
+  return out;
+}
+function mergeMap(a, b, resetAt) {
+  const out = {};
+  new Set([...Object.keys(a || {}), ...Object.keys(b || {})]).forEach(k => {
+    const x = a && a[k], y = b && b[k], xOk = x && (x.at || 0) >= resetAt, yOk = y && (y.at || 0) >= resetAt;
+    if (!xOk && !yOk) return;
+    out[k] = (xOk && !yOk) ? x : (!xOk && yOk) ? y : (y.at > x.at ? y : x);
+  });
+  return out;
+}
+function countDone(fk) { let c = 0; for (let i = 1; i <= TOTAL_SECS; i++) if (fk["sec" + i] && fk["sec" + i].known) c++; return c; }
+function mergeStates(a, b) {
+  const resetAt = Math.max(a.resetAt || 0, b.resetAt || 0), flashKnown = mergeMap(a.flashKnown, b.flashKnown, resetAt), done = countDone(flashKnown);
+  const sNoteOk = (a.noteAt || 0) >= resetAt, cNoteOk = (b.noteAt || 0) >= resetAt; let note = "", noteAt = 0; if (sNoteOk && cNoteOk) { if ((b.noteAt || 0) >= (a.noteAt || 0)) { note = b.note || ""; noteAt = b.noteAt || 0; } else { note = a.note || ""; noteAt = a.noteAt || 0; } } else if (cNoteOk) { note = b.note || ""; noteAt = b.noteAt || 0; } else if (sNoteOk) { note = a.note || ""; noteAt = a.noteAt || 0; }
+  return { totalDone: done, bestScore: Math.round((done / TOTAL_SECS) * 100), wrongMap: {}, flashKnown, note, noteAt, resetAt };
+}
+function loadLocal(s) { try { const r = localStorage.getItem(storageKeyFor(s)); if (r) return normalizeState(JSON.parse(r)); } catch {} return emptyState(); }
+function saveLocal() { if (!currentStudent) return; try { localStorage.setItem(storageKeyFor(currentStudent), JSON.stringify(state)); } catch {} }
+function setStatus(txt, cls) { const el = document.getElementById("sync-status"); el.textContent = txt; el.className = "sync-badge" + (cls ? " " + cls : ""); }
+function stamp() { return new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" }); }
+function applyUI() {
+  document.querySelectorAll("input[data-sec]").forEach(cb => {
+    const rec = state.flashKnown[cb.dataset.sec], checked = !!(rec && rec.known);
+    cb.checked = checked; cb.closest(".read-check").classList.toggle("checked", checked);
+  });
+  const done = countDone(state.flashKnown), pct = Math.round((done / TOTAL_SECS) * 100);
+  document.getElementById("prog-txt").textContent = `精讀進度 ${done} / ${TOTAL_SECS} 區（${pct}%）`;
+  document.getElementById("prog-fill").style.width = pct + "%";
+  applyNoteUI();
+}
+function toggleSec(cb) {
+  if (!currentStudent) { openStudentModal(); cb.checked = false; return; }
+  state.flashKnown[cb.dataset.sec] = { known: cb.checked, at: Date.now() };
+  const done = countDone(state.flashKnown); state.totalDone = done; state.bestScore = Math.round((done / TOTAL_SECS) * 100);
+  saveLocal(); applyUI(); syncDirty = true; clearTimeout(syncTimer); setStatus("☁️ 待同步…", "");
+  syncTimer = setTimeout(() => syncNow(false), 700);
+}
+async function callCloud(payload) { const res = await fetch(CLOUD_API, { method: "POST", redirect: "follow", body: JSON.stringify(payload) }); const out = await res.json(); if (!out.ok) throw new Error(out.error || "同步失敗"); return out.data; }
+async function syncNow(manual = false) {
+  if (!currentStudent || !CLOUD_READY) return;
+  if (syncInFlight) { syncQueued = true; return; }
+  clearTimeout(syncTimer); syncTimer = null; syncInFlight = true;
+  const studentAtStart = currentStudent, shouldPush = syncDirty || manual || (countDone(state.flashKnown) > 0 || !!(state.note && state.note.trim()));
+  setStatus("☁️ 同步中…", "");
+  try {
+    let data = shouldPush
+      ? (syncDirty = false, await callCloud({ action: "quiz_sync", student: studentAtStart, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state }))
+      : await callCloud({ action: "quiz_get", student: studentAtStart, quizId: QUIZ_ID });
+    if (currentStudent === studentAtStart && data && data.state) {
+      state = mergeStates(state, normalizeState(data.state)); saveLocal(); applyUI(); setStatus(`✅ 已同步（${stamp()}）`, "ok");
+      const ns = document.getElementById("note-status"); if (ns) { ns.textContent = "✅ 已同步（" + stamp() + "）"; ns.className = "sync-badge ok"; }
+    }
+  } catch { if (shouldPush) syncDirty = true; setStatus("⚠️ 離線暫存", "warn"); }
+  finally { syncInFlight = false; if (syncQueued) { syncQueued = false; syncNow(false); } }
+}
+function flushBeacon() {
+  if (!syncDirty || !CLOUD_READY || !currentStudent || !navigator.sendBeacon) return;
+  try { navigator.sendBeacon(CLOUD_API, new Blob([JSON.stringify({ action: "quiz_sync", student: currentStudent, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state })], { type: "text/plain;charset=UTF-8" })); syncDirty = false; } catch {}
+}
+function openStudentModal() { document.getElementById("student-input").value = currentStudent || ""; document.getElementById("student-modal").classList.add("open"); setTimeout(() => document.getElementById("student-input").focus(), 50); }
+function confirmStudent() {
+  const name = cleanStudentName(document.getElementById("student-input").value);
+  if (!name) { alert("請輸入學生姓名或座號！"); return; }
+  currentStudent = name; try { localStorage.setItem(STUDENT_KEY, name); } catch {}
+  document.getElementById("student-label").textContent = name;
+  document.getElementById("student-modal").classList.remove("open");
+  state = loadLocal(name); applyUI(); syncNow(false);
+}
+function onNoteInput() {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  document.getElementById("note-count").textContent = ta.value.length + " / 2000 字";
+  if (!currentStudent) return;
+  state.note = ta.value;
+  state.noteAt = Date.now();
+  saveLocal();
+  syncDirty = true;
+  document.getElementById("note-status").textContent = "✏️ 編輯中（待同步…）";
+  document.getElementById("note-status").className = "sync-badge";
+  clearTimeout(syncTimer);
+  setStatus("☁️ 待同步…", "");
+  syncTimer = setTimeout(() => syncNow(false), 1000);
+}
+function insertNoteTag(prefix) {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  const sep = ta.value && !ta.value.endsWith("\n") ? "\n" : "";
+  ta.value = (ta.value + sep + prefix).slice(0, 2000);
+  ta.focus();
+  onNoteInput();
+}
+function saveNoteNow() {
+  if (!currentStudent) { openStudentModal(); return; }
+  const ta = document.getElementById("student-note");
+  if (ta) {
+    state.note = ta.value;
+    state.noteAt = Date.now();
+    saveLocal();
+    syncDirty = true;
+  }
+  syncNow(true);
+}
+function applyNoteUI() {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  if (document.activeElement !== ta) ta.value = state.note || "";
+  document.getElementById("note-count").textContent = ta.value.length + " / 2000 字";
+}
+function toggleMaskMode() {
+  const on = document.body.classList.toggle("mask-mode"), btn = document.getElementById("btn-mask");
+  btn.classList.toggle("active", on); btn.textContent = on ? "👁️ 顯示全部解答" : "🙈 遮住解答自測";
+  if (on) document.querySelectorAll(".maskable.revealed").forEach(el => el.classList.remove("revealed"));
+}
+function reveal(el) { if (document.body.classList.contains("mask-mode")) el.classList.toggle("revealed"); }
+(function init() {
+  let saved = ""; try { saved = cleanStudentName(localStorage.getItem(STUDENT_KEY) || ""); } catch {}
+  if (saved) { currentStudent = saved; document.getElementById("student-label").textContent = saved; state = loadLocal(saved); applyUI(); syncNow(false); }
+  else { applyUI(); setStatus("☁️ 請先設定學生", "warn"); openStudentModal(); }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushBeacon(); else if (currentStudent && CLOUD_READY) syncNow(false); });
+  window.addEventListener("pagehide", flushBeacon);
+})();
+</script>
+</body>
+</html>
