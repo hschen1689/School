@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高中國文｜互動刷題與複習導覽</title>
+<style>
+:root {
+  --bg: #f6f4f0;
+  --card: #ffffff;
+  --header-bg: linear-gradient(135deg, #5a0a0a 0%, #8b1a1a 60%, #a82a2a 100%);
+  --primary: #8b1a1a;
+  --primary-light: #fef2f2;
+  --gold: #b07d2b;
+  --ink: #1e293b;
+  --ink-muted: #64748b;
+  --border: #e5ded2;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+header {
+  background: var(--header-bg);
+  border-bottom: 5px solid #d4a44a;
+  color: #ffffff;
+  padding: 40px 20px;
+  text-align: center;
+}
+.back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fde8d7;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+  transition: background 0.15s ease;
+}
+.back-home:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+header .badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fde68a;
+  border: 1px solid rgba(253, 230, 138, 0.45);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+header h1 {
+  font-size: 1.9rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+header p {
+  color: #fde8d7;
+  font-size: 1rem;
+}
+main {
+  max-width: 900px;
+  width: 100%;
+  margin: 36px auto;
+  padding: 0 20px;
+  flex: 1;
+}
+.section-title {
+  font-size: 1.25rem;
+  color: var(--primary);
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+  font-weight: 700;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  margin-bottom: 32px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(139, 26, 26, 0.14);
+  border-color: var(--primary);
+}
+.tag-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--primary-light);
+  color: var(--primary);
+}
+.tag.cloud {
+  background: #ecfdf5;
+  color: #047857;
+}
+.card h3 {
+  font-size: 1.22rem;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+.card p {
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+  margin-bottom: 18px;
+}
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--primary);
+}
+footer {
+  text-align: center;
+  padding: 22px 20px;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border);
+  background: #ffffff;
+}
+</style>
+</head>
+<body>
+<header>
+  <div><a class="back-home" href="../index.html">← 返回高中各科總覽</a></div>
+  <div class="badge">Nico 高中國文數位學習區</div>
+  <h1>高中國文｜互動刷題與複習導覽</h1>
+  <p>核心古文字音字義速殺、隨身閃卡與文意理解，跨裝置自動同步至 Google 試算表</p>
+</header>
+
+<main>
+  <h2 class="section-title">第三冊（高二上）L11《赤壁賦》救星專區</h2>
+  <div class="grid">
+    <a class="card" href="./高二上_L11_赤壁賦_白話救星筆記.html">
+      <div>
+        <div class="tag-row">
+          <span class="tag">Step 1・先讀筆記</span>
+          <span class="tag cloud">☁️ 已讀進度同步</span>
+        </div>
+        <h3>《赤壁賦》白話救星筆記</h3>
+        <p>30 秒情緒三轉折、5 段超白話對照、翰林版必考破音字與形近字、修辭文法、賦體流變與考前避雷針，支援「遮住解答自測」與跨裝置打勾記錄。</p>
+      </div>
+      <div class="card-footer">
+        <span>開啟白話救星筆記</span>
+        <span>→</span>
+      </div>
+    </a>
+
+    <a class="card" href="./高二上_L11_赤壁賦_互動測驗.html">
+      <div>
+        <div class="tag-row">
+          <span class="tag">Step 2・馬上刷題</span>
+          <span class="tag cloud">☁️ 跨裝置雲端同步</span>
+        </div>
+        <h3>《赤壁賦》字音字義＋文意互動刷題</h3>
+        <p>40 題翰林版高頻考題（字音、一詞多義、形近字、成語、水月哲理、修辭與國學），內建自動錯題本、20 張隨身閃卡與考前 30 秒速查表。</p>
+      </div>
+      <div class="card-footer">
+        <span>進入刷題與閃卡</span>
+        <span>→</span>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer>
+  Nico 高中數位學習網 · 高中國文專區（/School/chinese/）
+</footer>
+</body>
+</html>

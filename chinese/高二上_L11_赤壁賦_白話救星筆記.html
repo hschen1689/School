@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高二上 L11《赤壁賦》白話救星筆記</title>
+<style>
+  :root {
+    --bg: #f5f1e8;
+    --card: #fffdf8;
+    --ink: #1f2429;
+    --muted: #64707d;
+    --primary: #8b1a1a;
+    --primary-dark: #631111;
+    --primary-bg: #fef2f2;
+    --gold: #a67422;
+    --gold-bg: #fdf6e6;
+    --jade: #1e6b4a;
+    --jade-bg: #eaf7f0;
+    --blue: #1d5b79;
+    --blue-bg: #eaf4fa;
+    --line: #e4dac7;
+    --shadow: 0 4px 16px rgba(28, 16, 8, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+    padding-bottom: 64px;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #4f0a0a 0%, #8b1a1a 60%, #a52a2a 100%);
+    color: #fff;
+    padding: 28px 18px 30px;
+    text-align: center;
+    border-bottom: 4px solid #d4a44a;
+  }
+  .top-links {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .pill-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.32);
+    transition: background .15s;
+  }
+  .pill-link:hover { background: rgba(255,255,255,0.25); }
+  .pill-link.cta {
+    background: #d4a44a;
+    color: #2b1600;
+    border-color: #f3d285;
+  }
+  .pill-link.cta:hover { background: #e3b75c; }
+  header h1 {
+    font-size: 26px;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+  }
+  header p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+  }
+  .meta-tags {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .meta-tag {
+    font-size: 12px;
+    background: rgba(0,0,0,0.22);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #fde8d7;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+
+  /* Container */
+  .wrap { max-width: 860px; margin: 20px auto 0; padding: 0 14px; }
+
+  /* Sticky Control Bar */
+  .toolbar {
+    position: sticky;
+    top: 8px;
+    z-index: 100;
+    background: rgba(255, 253, 248, 0.96);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    margin-bottom: 18px;
+  }
+  .toolbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sync-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .sync-student { font-weight: 800; color: var(--primary-dark); }
+  .sync-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #eef2f6;
+    color: #475569;
+  }
+  .sync-badge.ok { background: var(--jade-bg); color: var(--jade); }
+  .sync-badge.warn { background: #fef3c7; color: #b45309; }
+  .tool-btns {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tbtn {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: .15s;
+  }
+  .tbtn:hover { border-color: var(--primary); color: var(--primary); }
+  .tbtn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .toc {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 9px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--line);
+  }
+  .toc a {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue);
+    background: var(--blue-bg);
+    text-decoration: none;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .toc a:hover { background: var(--blue); color: #fff; }
+
+  /* Progress Strip */
+  .prog-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .prog-track {
+    flex: 1;
+    height: 7px;
+    background: #e6dfd1;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), #d4a44a);
+    transition: width .3s;
+  }
+
+  /* Section Cards */
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 125px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary-bg);
+  }
+  .sec-head h2 {
+    font-size: 19px;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .read-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .read-check input { width: 16px; height: 16px; accent-color: var(--jade); cursor: pointer; }
+  .read-check.checked {
+    background: var(--jade-bg);
+    border-color: rgba(30,107,74,0.35);
+    color: var(--jade);
+  }
+
+  /* Callout */
+  .callout {
+    background: var(--gold-bg);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 15px;
+    margin-bottom: 14px;
+    font-size: 15px;
+  }
+  .callout strong { color: #6e480a; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 10px 0 14px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f3ecdd;
+    color: #4a3514;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  tr:nth-child(even) td { background: #fdfbf6; }
+
+  /* Paragraph Blocks */
+  .para-box {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 16px;
+    background: #fff;
+  }
+  .para-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--blue);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .emo-pill {
+    font-size: 12px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-weight: 800;
+  }
+  .emo-joy { background: #e7f6ed; color: #1e6b4a; }
+  .emo-sad { background: #fdecec; color: #b83232; }
+  .emo-zen { background: #eaf4fa; color: #1d5b79; }
+  .orig-text {
+    background: #faf6ed;
+    border-left: 3.5px solid var(--primary);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15.5px;
+    margin-bottom: 10px;
+    color: #2c1e10;
+  }
+  .orig-text b { color: var(--primary); }
+  .trans-text {
+    background: #f5f9fc;
+    border: 1px solid #d9e8f2;
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-size: 14.5px;
+    margin-bottom: 10px;
+  }
+  .trans-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--blue);
+    margin-bottom: 3px;
+  }
+
+  /* Quiz Mask Mode (遮住自測) */
+  body.mask-mode .maskable {
+    background: #d8ccb4 !important;
+    color: transparent !important;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+    transition: .15s;
+  }
+  body.mask-mode .maskable * { color: transparent !important; }
+  body.mask-mode .maskable.revealed,
+  body.mask-mode .maskable.revealed * {
+    background: transparent !important;
+    color: inherit !important;
+  }
+
+  /* Lists & Badges */
+  ul.clean { padding-left: 20px; margin: 8px 0; }
+  ul.clean li { margin-bottom: 7px; font-size: 15px; }
+  .warn-box {
+    background: var(--primary-bg);
+    border: 1px solid rgba(139,26,26,0.25);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .warn-box ol { padding-left: 20px; }
+  .warn-box li { margin-bottom: 8px; font-size: 15px; }
+  .hl { color: var(--primary); font-weight: 800; }
+
+  /* Bottom CTA */
+  .bottom-cta {
+    text-align: center;
+    background: linear-gradient(135deg, #134056 0%, #1d5b79 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 24px 18px;
+    margin-top: 12px;
+  }
+  .bottom-cta h3 { font-size: 18px; margin-bottom: 6px; }
+  .bottom-cta p { font-size: 14px; color: rgba(255,255,255,0.85); margin-bottom: 14px; }
+  .cta-btn {
+    display: inline-block;
+    background: #f3d285;
+    color: #241400;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 11px 26px;
+    border-radius: 12px;
+    font-size: 15px;
+  }
+  .cta-btn:hover { background: #fae0a2; }
+
+  /* Student Modal */
+  .modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 20, 28, 0.72);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-box {
+    background: var(--card);
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 20px;
+    max-width: 400px;
+    width: 100%;
+  }
+  .modal-box h3 { color: var(--primary); margin-bottom: 8px; }
+  .modal-box input {
+    width: 100%;
+    padding: 11px 12px;
+    font-size: 16px;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    margin: 12px 0;
+    font-family: inherit;
+  }
+  .modal-box button {
+    width: 100%;
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 22px; }
+    section.card { padding: 16px 14px; }
+    th, td { font-size: 13.5px; padding: 7px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-links">
+    <a class="pill-link" href="./index.html">← 返回高中國文首頁</a>
+    <a class="pill-link cta" href="./高二上_L11_赤壁賦_互動測驗.html">📝 馬上刷《赤壁賦》互動測驗 →</a>
+  </div>
+  <h1>《赤壁賦》白話救星筆記</h1>
+  <p>專為 50→75+ 分設計：先懂情緒故事，再殺必考字音字義，最後秒懂哲理與修辭</p>
+  <div class="meta-tags">
+    <span class="meta-tag">作者：蘇軾（東坡居士）</span>
+    <span class="meta-tag">背景：烏臺詩案後貶謫黃州</span>
+    <span class="meta-tag">文體：宋代文賦（散賦）</span>
+    <span class="meta-tag">翰林版 高二上 L11</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- 置頂工具列 -->
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <div class="sync-info">
+        <span>👤 <span class="sync-student" id="student-label">未設定</span></span>
+        <span class="sync-badge" id="sync-status">☁️ 準備同步</span>
+      </div>
+      <div class="tool-btns">
+        <button class="tbtn" id="btn-mask" onclick="toggleMaskMode()">🙈 遮住解答自測</button>
+        <button class="tbtn" onclick="syncNow(true)">🔄 同步</button>
+        <button class="tbtn" onclick="openStudentModal(false)">切換學生</button>
+      </div>
+    </div>
+    <div class="prog-row">
+      <span id="prog-txt">精讀進度 0 / 6 區</span>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    </div>
+    <div class="toc">
+      <a href="#sec-1">1. 30秒情緒線</a>
+      <a href="#sec-2">2. 逐段白話對照</a>
+      <a href="#sec-3">3. 音義與形近字</a>
+      <a href="#sec-4">4. 修辭與文法</a>
+      <a href="#sec-5">5. 國學與成語</a>
+      <a href="#sec-6">6. 考前避雷針</a>
+    </div>
+  </div>
+
+  <!-- 第 1 區：30 秒看懂整課 -->
+  <section class="card" id="sec-1">
+    <div class="sec-head">
+      <h2>1. 30 秒看懂整課（情緒三轉折）</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec1" onchange="toggleSec(this)"> 已讀懂</label>
+    </div>
+    <div class="callout">
+      <strong>一句話主旨：</strong>蘇軾被貶黃州後，藉著與客人在月夜泛舟赤壁的「主客問答」，從<strong>遊江之樂 → 感嘆人生短暫之悲 → 悟出「變與不變」的曠達之喜</strong>，完成一場自我療癒。
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>段落</th><th>情緒</th><th>核心事件（白話記憶）</th><th>必考關鍵詞</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>第一段</b></td><td><span class="emo-pill emo-joy">樂</span></td><td>秋夜泛舟赤壁，清風徐來、喝酒誦詩，開心到像要飛昇成仙</td><td>既望、屬客、水光接天、憑虛御風、羽化登僊</td></tr>
+          <tr><td><b>第二段</b></td><td><span class="emo-pill emo-sad">樂→悲</span></td><td>蘇軾唱歌，客人吹洞簫伴奏，簫聲卻淒涼到讓蛟龍起舞、寡婦落淚</td><td>桂棹蘭槳、溯流光、如怨如慕、舞潛蛟、泣嫠婦</td></tr>
+          <tr><td><b>第三段</b></td><td><span class="emo-pill emo-sad">悲（極點）</span></td><td>客嘆：當年霸氣的曹操如今安在？人生像蜉蝣渺小短暫，只能羨慕長江無窮</td><td>愀然、舳艫千里、釃酒臨江、橫槊賦詩、寄蜉蝣於天地</td></tr>
+          <tr><td><b>第四段</b></td><td><span class="emo-pill emo-zen">轉折悟理</span></td><td>蘇軾以「水與月」開導：從「變」看萬物瞬息；從「不變」看物與我皆無盡；清風明月免費享用</td><td>逝者如斯、盈虛、變與不變、取之無禁、用之不竭</td></tr>
+          <tr><td><b>第五段</b></td><td><span class="emo-pill emo-joy">喜（達觀）</span></td><td>客人聽完笑著釋懷，兩人重新乾杯，喝到菜肴吃光，在船上互枕睡到天亮</td><td>洗盞更酌、肴核既盡、杯盤狼籍、相與枕藉、東方既白</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 第 2 區：逐段白話對照 -->
+  <section class="card" id="sec-2">
+    <div class="sec-head">
+      <h2>2. 逐段白話救星對照（原文＋翻譯＋生難字）</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec2" onchange="toggleSec(this)"> 已讀懂</label>
+    </div>
+
+    <!-- 第一段 -->
+    <div class="para-box">
+      <div class="para-title">第一段：月夜泛舟之樂 <span class="emo-pill emo-joy">樂</span></div>
+      <div class="orig-text">壬戌之秋，七月<b>既望</b>，蘇子與客泛舟，遊於赤壁之下。清風徐來，水波不興。舉酒<b>屬</b>客，誦明月之詩，歌<b>窈窕</b>之章。少焉，月出於東山之上，<b>徘徊</b>於斗牛之間。白露橫江，水光接天。縱<b>一葦</b>之所<b>如</b>，凌萬頃之茫然。浩浩乎如<b>憑虛御風</b>，而不知其所止；飄飄乎如遺世獨立，羽化而登<b>僊</b>。</div>
+      <div class="trans-text">
+        <div class="trans-label">💡 超白話翻譯</div>
+        <div class="maskable" onclick="reveal(this)">壬戌年秋天，農曆七月十六日，蘇軾和客人划船遊赤壁。微風慢慢吹來，水面平靜無波。他舉杯勸客喝酒，朗誦《詩經》裡的〈月出〉篇。不久月亮升起，在星宿間緩緩移動；白茫茫的水氣籠罩江面，水光與天相連。任由像蘆葦一樣的小船隨意漂流，越過無邊江面，心胸開闊得像乘風飛在空中，輕飄飄得像離開塵世、長出翅膀變成神仙一樣暢快！</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>字詞</th><th>讀音</th><th>意思</th><th>避雷提醒</th></tr></thead>
+          <tbody>
+            <tr><td><b>既望</b></td><td class="maskable" onclick="reveal(this)">ㄐㄧˋ ㄨㄤˋ</td><td class="maskable" onclick="reveal(this)">農曆十六日</td><td>朔＝初一；望＝十五；既望＝十六；晦＝月底</td></tr>
+            <tr><td>舉酒<b>屬</b>客</td><td class="maskable hl" onclick="reveal(this)">ㄓㄨˇ</td><td class="maskable" onclick="reveal(this)">勸酒、致意</td><td>極高頻考題！不可讀 ㄕㄨˇ</td></tr>
+            <tr><td><b>窈窕</b></td><td class="maskable" onclick="reveal(this)">ㄧㄠˇ ㄊㄧㄠˇ</td><td class="maskable" onclick="reveal(this)">幽靜美好的樣子</td><td>指《詩經・陳風・月出》首章</td></tr>
+            <tr><td><b>一葦</b> / <b>如</b></td><td class="maskable" onclick="reveal(this)">ㄧ ㄨㄟˇ / ㄖㄨˊ</td><td class="maskable" onclick="reveal(this)">借喻小船 / 往、去</td><td>「一葦」是<b>借喻</b>；「如」當動詞解作「去」</td></tr>
+            <tr><td><b>憑</b>虛御風 / 登<b>僊</b></td><td class="maskable" onclick="reveal(this)">ㄆㄧㄥˊ / ㄒㄧㄢ</td><td class="maskable" onclick="reveal(this)">乘著太空 / 同「仙」</td><td>他本亦作「馮（ㄆㄧㄥˊ）虛御風」</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 第二段 -->
+    <div class="para-box">
+      <div class="para-title">第二段：樂極生悲，洞簫淒涼 <span class="emo-pill emo-sad">樂→悲</span></div>
+      <div class="orig-text">於是飲酒樂甚，扣<b>舷</b>而歌之。歌曰：「桂<b>棹</b>兮蘭槳，擊空明兮<b>溯</b>流光。渺渺兮予懷，望<b>美人</b>兮天一方。」客有吹洞簫者，倚歌而<b>和</b>之。其聲嗚嗚然，如怨、如慕、如泣、如訴，餘音<b>嫋嫋</b>，不絕如縷。<b>舞</b>幽壑之潛蛟，<b>泣</b>孤舟之<b>嫠婦</b>。</div>
+      <div class="trans-text">
+        <div class="trans-label">💡 超白話翻譯</div>
+        <div class="maskable" onclick="reveal(this)">喝酒喝得很開心，敲著船邊唱歌：「桂木做的船棹、木蘭做的船槳啊，划開清澈的江水，逆流迎著水上的月光。我的心懷多麼悠遠啊，遙望著遠方的君王（或理想）！」有位客人吹洞簫替歌聲伴奏，簫聲低沉哀傷，像埋怨、像思念、像哭泣、像傾訴，尾音細長不斷，好聽又淒涼到讓深谷裡的蛟龍都起舞、讓孤船上的寡婦都掉淚。</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>字詞</th><th>讀音</th><th>意思</th><th>避雷提醒</th></tr></thead>
+          <tbody>
+            <tr><td>扣<b>舷</b> / 桂<b>棹</b></td><td class="maskable hl" onclick="reveal(this)">ㄒㄧㄢˊ / ㄓㄠˋ</td><td class="maskable" onclick="reveal(this)">船邊 / 船槳</td><td>棹易與悼、淖、踔、綽混淆</td></tr>
+            <tr><td><b>溯</b>流光 / 倚歌而<b>和</b></td><td class="maskable" onclick="reveal(this)">ㄙㄨˋ / ㄏㄜˋ</td><td class="maskable" onclick="reveal(this)">逆流而上 / 應和伴奏</td><td>「和」讀四聲 ㄏㄜˋ</td></tr>
+            <tr><td>餘音<b>嫋嫋</b></td><td class="maskable" onclick="reveal(this)">ㄋㄧㄠˇ ㄋㄧㄠˇ</td><td class="maskable" onclick="reveal(this)">聲音細長婉轉不絕</td><td>形容簫聲綿延不絕</td></tr>
+            <tr><td><b>舞</b>潛蛟 / <b>泣</b><b>嫠婦</b></td><td class="maskable hl" onclick="reveal(this)">ㄌㄧˊ ㄈㄨˋ</td><td class="maskable" onclick="reveal(this)">使潛蛟起舞 / 使寡婦哭泣</td><td><b>使動用法</b>！嫠婦＝寡婦</td></tr>
+            <tr><td>望<b>美人</b>兮天一方</td><td>—</td><td class="maskable" onclick="reveal(this)">象徵君王或政治理想</td><td>承襲《楚辭》香草美人傳統</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 第三段 -->
+    <div class="para-box">
+      <div class="para-title">第三段：客之悲嘆（英雄已逝、人生短暫） <span class="emo-pill emo-sad">悲</span></div>
+      <div class="orig-text">蘇子<b>愀然</b>，正襟<b>危坐</b>，而問客曰：「何為其然也？」客曰：「……方其破荊州，下江陵，順流而東也，<b>舳艫</b>千里，旌旗蔽空，<b>釃</b>酒臨江，橫<b>槊</b>賦詩，<b>固</b>一世之雄也，而今安在哉？況吾與子<b>漁樵</b>於江渚之上，<b>侶</b>魚蝦而<b>友</b>麋鹿，駕一葉之<b>扁舟</b>，舉<b>匏</b>樽以相<b>屬</b>。寄<b>蜉蝣</b>於天地，渺滄海之一粟。哀吾生之<b>須臾</b>，羨長江之無窮。……」</div>
+      <div class="trans-text">
+        <div class="trans-label">💡 超白話翻譯</div>
+        <div class="maskable" onclick="reveal(this)">蘇軾臉色立刻變得嚴肅憂愁，整理衣服坐端正，問客人為什麼吹得這麼悲傷？客人說：「想想曹操當年攻破荊州、戰船綿延千里、旗幟遮天，對著長江斟酒、橫拿長矛寫詩，確實是一代大英雄啊！但現在他在哪裡呢？（早就化為塵土了！）何況你我只是在江邊打魚砍柴、跟魚蝦麋鹿作伴的普通人，划著小船、舉起葫蘆酒杯互勸喝酒。我們寄身天地間像只活一天的蜉蝣、渺小得像大海裡一粒米。我悲哀人生這麼短暫，羨慕長江永無止盡啊！」</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>字詞</th><th>讀音</th><th>意思</th><th>避雷提醒</th></tr></thead>
+          <tbody>
+            <tr><td><b>愀</b>然 / <b>危坐</b></td><td class="maskable hl" onclick="reveal(this)">ㄑㄧㄠˇ</td><td class="maskable" onclick="reveal(this)">憂愁變色 / 端正坐好</td><td>愀≠瞅(ㄔㄡˇ)；危＝端正，非危險</td></tr>
+            <tr><td><b>舳艫</b>千里</td><td class="maskable hl" onclick="reveal(this)">ㄓㄨˊ ㄌㄨˊ</td><td class="maskable" onclick="reveal(this)">船尾與船頭（借代船隻）</td><td>形容戰船極多</td></tr>
+            <tr><td><b>釃</b>酒 / 橫<b>槊</b></td><td class="maskable hl" onclick="reveal(this)">ㄕ / ㄕㄨㄛˋ</td><td class="maskable" onclick="reveal(this)">斟酒 / 長矛</td><td>「橫槊賦詩」喻允文允武</td></tr>
+            <tr><td><b>固</b>一世之雄</td><td class="maskable" onclick="reveal(this)">ㄍㄨˋ</td><td class="maskable" onclick="reveal(this)">本來、確實</td><td>非「堅固」</td></tr>
+            <tr><td><b>侶</b>魚蝦而<b>友</b>麋鹿</td><td>—</td><td class="maskable" onclick="reveal(this)">以魚蝦為侶、以麋鹿為友</td><td><b>意動用法</b>＋名詞轉動詞</td></tr>
+            <tr><td><b>扁</b>舟 / <b>匏</b>樽 / <b>蜉蝣</b></td><td class="maskable hl" onclick="reveal(this)">ㄆㄧㄢ / ㄆㄠˊ / ㄈㄨˊ ㄧㄡˊ</td><td class="maskable" onclick="reveal(this)">小船 / 葫蘆酒杯 / 朝生暮死小蟲</td><td>扁舟讀 ㄆㄧㄢ，不讀 ㄅㄧㄢˇ！</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 第四段 -->
+    <div class="para-box">
+      <div class="para-title">第四段：蘇軾開導（水月之變與不變） <span class="emo-pill emo-zen">悟理</span></div>
+      <div class="orig-text">蘇子曰：「客亦知夫水與月乎？<b>逝者如斯</b>，而未嘗往也；<b>盈虛</b>者如彼，而<b>卒</b>莫消長也。蓋將自其<b>變</b>者而觀之，則天地<b>曾</b>不能以一瞬；自其<b>不變</b>者而觀之，則物與我皆無盡也，而又何羨乎？且夫天地之間，物各有主，苟非吾之所有，雖一毫而莫取。惟江上之清風，與山間之明月，耳得之而為聲，目遇之而成色，取之無禁，用之不竭，是造物者之無盡<b>藏</b>也，而吾與子之所共<b>適</b>。」</div>
+      <div class="trans-text">
+        <div class="trans-label">💡 超白話翻譯</div>
+        <div class="maskable" onclick="reveal(this)">蘇軾說：「你也知道江水和月亮吧？江水一直流走，但『長江』其實從沒消失過；月亮有圓有缺，但『月亮本身』其實從沒變大或變小過。如果從<b>變動</b>的角度看，連天地都沒辦法維持一眨眼不變；但如果從<b>不變</b>的角度看，萬物和我們都是永恆無盡的，那還有什麼好羨慕長江的呢？況且世間萬物各有主人，不是我的我連一絲一毫都不貪取；只有江上清風、山間明月，耳朵聽就是音樂、眼睛看就是美景，怎麼拿都沒人管、怎麼用都用不完，這才是大自然最棒的寶藏，也是你我現在能一起享有的啊！」</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>字詞</th><th>讀音</th><th>意思</th><th>避雷提醒</th></tr></thead>
+          <tbody>
+            <tr><td><b>盈虛</b> / <b>卒</b>莫消長</td><td class="maskable" onclick="reveal(this)">ㄧㄥˊ ㄒㄩ / ㄗㄨˊ</td><td class="maskable" onclick="reveal(this)">月圓月缺 / 終究、始終</td><td>消長（ㄓㄤˇ）＝減少與增加</td></tr>
+            <tr><td><b>曾</b>不能以一瞬</td><td class="maskable hl" onclick="reveal(this)">ㄗㄥ</td><td class="maskable" onclick="reveal(this)">竟然、連……都</td><td>超愛考破音字！不可讀 ㄘㄥˊ</td></tr>
+            <tr><td>無盡<b>藏</b> / 共<b>適</b></td><td class="maskable hl" onclick="reveal(this)">ㄗㄤˋ / ㄕˋ</td><td class="maskable" onclick="reveal(this)">寶庫 / 享有、安適自得</td><td>「藏」讀四聲 ㄗㄤˋ（佛家語）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 第五段 -->
+    <div class="para-box">
+      <div class="para-title">第五段：轉悲為喜，物我兩忘 <span class="emo-pill emo-joy">喜</span></div>
+      <div class="orig-text">客喜而笑，洗盞<b>更酌</b>。<b>肴核</b>既盡，杯盤<b>狼籍</b>。相與<b>枕藉</b>乎舟中，不知東方之<b>既白</b>。</div>
+      <div class="trans-text">
+        <div class="trans-label">💡 超白話翻譯</div>
+        <div class="maskable" onclick="reveal(this)">客人聽完開心地笑了，洗好酒杯再重新斟酒。菜和水果都吃光了，杯盤散亂一地。兩人就在船裡互相靠著睡著了，完全不知道東方已經天亮了。</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>字詞</th><th>讀音</th><th>意思</th><th>避雷提醒</th></tr></thead>
+          <tbody>
+            <tr><td><b>更</b>酌 / <b>肴核</b></td><td class="maskable hl" onclick="reveal(this)">ㄍㄥ / ㄧㄠˊ ㄏㄜˊ</td><td class="maskable" onclick="reveal(this)">重新斟酒 / 菜肴與果品</td><td>「更」讀一聲 ㄍㄥ（重新）</td></tr>
+            <tr><td>狼<b>籍</b> vs 枕<b>藉</b></td><td class="maskable hl" onclick="reveal(this)">ㄐㄧˊ vs ㄐㄧㄝˋ</td><td class="maskable" onclick="reveal(this)">散亂 vs 倚臥墊靠</td><td>段考最愛放一起對比考讀音！</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第 3 區：音義精辨與形音拆解 -->
+  <section class="card" id="sec-3">
+    <div class="sec-head">
+      <h2>3. 翰林版必考「音義精辨」與「形近字」</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec3" onchange="toggleSec(this)"> 已讀懂</label>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>字</th><th>讀音</th><th>意思</th><th>課內／大考例句</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="4"><b>屬</b></td><td class="maskable hl" onclick="reveal(this)">ㄓㄨˇ</td><td class="maskable" onclick="reveal(this)">勸飲</td><td>舉酒「屬」客、舉匏樽以相「屬」（赤壁賦）</td></tr>
+          <tr><td class="maskable" onclick="reveal(this)">ㄓㄨˇ</td><td class="maskable" onclick="reveal(this)">請託、囑付</td><td>「屬」予作文以記之（岳陽樓記）</td></tr>
+          <tr><td class="maskable" onclick="reveal(this)">ㄓㄨˇ</td><td class="maskable" onclick="reveal(this)">連綴、寫作</td><td>武仲以能「屬」文（典論・論文）</td></tr>
+          <tr><td class="maskable hl" onclick="reveal(this)">ㄕㄨˇ</td><td class="maskable" onclick="reveal(this)">歸屬 / 類別</td><td>名「屬」教坊第一部（琵琶行）/ 桑竹之「屬」（桃花源記）</td></tr>
+          <tr><td rowspan="3"><b>曾</b></td><td class="maskable hl" onclick="reveal(this)">ㄗㄥ</td><td class="maskable" onclick="reveal(this)">竟</td><td>則天地「曾」不能以一瞬（赤壁賦）</td></tr>
+          <tr><td class="maskable" onclick="reveal(this)">ㄗㄥ</td><td class="maskable" onclick="reveal(this)">增加（通增）</td><td>「曾」益其所不能（孟子）</td></tr>
+          <tr><td class="maskable" onclick="reveal(this)">ㄘㄥˊ</td><td class="maskable" onclick="reveal(this)">曾經</td><td>相逢何必「曾」相識（琵琶行）</td></tr>
+          <tr><td rowspan="3"><b>藉</b></td><td class="maskable hl" onclick="reveal(this)">ㄐㄧㄝˋ</td><td class="maskable" onclick="reveal(this)">倚臥在某物上</td><td>相與枕「藉」乎舟中（赤壁賦）</td></tr>
+          <tr><td class="maskable" onclick="reveal(this)">ㄐㄧㄝˋ</td><td class="maskable" onclick="reveal(this)">借予、借助</td><td>「藉」寇兵而齎盜糧（諫逐客書）</td></tr>
+          <tr><td class="maskable hl" onclick="reveal(this)">ㄐㄧˊ</td><td class="maskable" onclick="reveal(this)">散亂的樣子</td><td>杯盤狼「藉」</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="clean">
+      <li><b>愀 / 瞅</b>：<span class="hl">愀（ㄑㄧㄠˇ）</span>蘇子愀然 vs <b>瞅（ㄔㄡˇ）</b>瞅了一眼（看）。</li>
+      <li><b>棹 / 悼 / 淖 / 踔 / 綽</b>：<span class="hl">棹（ㄓㄠˋ）</span>桂棹、<b>悼（ㄉㄠˋ）</b>悼念、<b>淖（ㄋㄠˋ）</b>泥淖、<b>踔（ㄓㄨㄛˊ）</b>踔厲風發、<b>綽（ㄔㄨㄛˋ）</b>風姿綽約。</li>
+      <li><b>匏 / 瓠 / 袴 / 刳 / 夸 / 胯</b>：<span class="hl">匏（ㄆㄠˊ）</span>匏樽、<b>瓠（ㄏㄨˋ）</b>瓠巴鼓瑟、<b>袴（ㄎㄨˋ）</b>紈袴子弟、<b>刳（ㄎㄨ）</b>刳木、<b>夸（ㄎㄨㄚ）</b>夸父逐日、<b>胯（ㄎㄨㄚˋ）</b>胯下之辱。</li>
+    </ul>
+  </section>
+
+  <!-- 第 4 區：修辭與文法 -->
+  <section class="card" id="sec-4">
+    <div class="sec-head">
+      <h2>4. 必考修辭與文法（認出這 6 句就穩拿分）</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec4" onchange="toggleSec(this)"> 已讀懂</label>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>課文原句</th><th>修辭／文法</th><th>白話秒懂</th></tr></thead>
+        <tbody>
+          <tr><td>縱「<b>一葦</b>」之所如</td><td class="maskable hl" onclick="reveal(this)">借喻</td><td>直接用「一片蘆葦」代替「小船」</td></tr>
+          <tr><td>月出於東山之上，<b>徘徊</b>於斗牛之間</td><td class="maskable hl" onclick="reveal(this)">擬人（轉化）</td><td>把月亮當人寫，好像在天空散步徘徊</td></tr>
+          <tr><td>駕<b>一葉</b>之扁舟</td><td class="maskable hl" onclick="reveal(this)">轉品</td><td>「葉」由名詞轉為量詞（⚠️ 不是轉化！）</td></tr>
+          <tr><td><b>舞</b>幽壑之潛蛟，<b>泣</b>孤舟之嫠婦</td><td class="maskable hl" onclick="reveal(this)">使動用法＋誇飾</td><td>「使」潛蛟起舞、「使」寡婦哭泣</td></tr>
+          <tr><td>漁樵於江渚之上，<b>侶魚蝦而友麋鹿</b></td><td class="maskable hl" onclick="reveal(this)">意動用法＋錯綜</td><td>原為「漁於江、樵於渚」交錯寫＝錯綜；以魚蝦為侶＝意動</td></tr>
+          <tr><td><b>哀</b>吾生之<b>須臾</b>，<b>羨</b>長江之<b>無窮</b></td><td class="maskable hl" onclick="reveal(this)">映襯＋對偶</td><td>短暫 vs 無窮，強烈對比</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 第 5 區：國學常識與成語 -->
+  <section class="card" id="sec-5">
+    <div class="sec-head">
+      <h2>5. 國學常識（賦的流變＋蘇軾生平）與成語</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec5" onchange="toggleSec(this)"> 已讀懂</label>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>時代</th><th>賦的類型</th><th>特色</th><th>代表作家與作品</th></tr></thead>
+        <tbody>
+          <tr><td>戰國</td><td>騷賦／短賦</td><td>《楚辭》確立<b>問答</b>形式；荀況首以賦名篇</td><td>屈原、荀況</td></tr>
+          <tr><td>兩漢</td><td>古賦／大賦</td><td>黃金時代：篇幅長、誇飾鋪張、勸百諷一</td><td>司馬相如〈子虛賦〉〈上林賦〉、班固〈兩都賦〉</td></tr>
+          <tr><td>魏晉南北朝</td><td>駢賦／俳賦</td><td>篇幅短、重抒情、講究對仗聲律</td><td>左思〈三都賦〉（洛陽紙貴）、曹植〈洛神賦〉</td></tr>
+          <tr><td>唐</td><td>律賦</td><td>科舉取士，對仗平仄字數押韻極嚴格</td><td>杜甫〈三大禮賦〉</td></tr>
+          <tr><td><b>晚唐～宋</b></td><td><span class="hl">文賦／散賦</span></td><td><b>受古文運動影響，駢散相間、流暢如散文</b></td><td>杜牧〈阿房宮賦〉、歐陽脩〈秋聲賦〉、<b>蘇軾前後〈赤壁賦〉</b></td></tr>
+          <tr><td>明、清</td><td>股賦</td><td>受八股文影響，缺乏名作</td><td>洪亮吉</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <strong>蘇軾四大關鍵時期作品秒記：</strong>
+      杭州〈飲湖上初晴後雨〉（西湖比西子）→ 密州〈江城子〉（老夫聊發少年狂／十年生死兩茫茫）→ <span class="hl">黃州〈定風波〉（一蓑煙雨任平生）＋前後〈赤壁賦〉</span> → 惠州〈惠州一絕〉（日啖荔枝三百顆）→ 儋州北歸〈自題金山畫像〉（黃州惠州儋州）。
+    </div>
+    <ul class="clean">
+      <li><b>汪洋宏肆</b>：文章深厚雄健、宏大舒展（常形容蘇軾文章）。</li>
+      <li><b>行雲流水</b>：文章或處事飄逸自然、無拘無束。</li>
+      <li><b>舳艫千里</b>：戰船相接綿延千里，形容船隻極多。</li>
+      <li><b>橫槊賦詩</b>：橫握長矛吟詩，形容人允文允武、意氣自得。</li>
+      <li><b>蜉蝣在世 / 滄海一粟</b>：比喻生命短促 / 比喻極為渺小。</li>
+    </ul>
+  </section>
+
+  <!-- 第 6 區：考前避雷針 -->
+  <section class="card" id="sec-6">
+    <div class="sec-head">
+      <h2>6. 考前 3 分鐘避雷針（段考最愛挖的 4 個坑）</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec6" onchange="toggleSec(this)"> 已讀懂</label>
+    </div>
+    <div class="warn-box">
+      <ol>
+        <li><b>「七月既望」是農曆七月十六日（初秋），不是「深秋」！</b> 選項寫「深秋月夜」必錯。</li>
+        <li><b>本文沒有分析赤壁之戰的勝敗原因！</b> 提曹操只是感嘆「一代英雄如今已逝，人生短暫」。</li>
+        <li><b>「主客問答」是蘇軾的自我開導：</b>「客」就是蘇軾內心悲觀、執著的那一面，「蘇子」則是豁達的那一面。</li>
+        <li><b>「赤壁」其實是黃州的「赤鼻磯」（文赤壁）</b>，並非三國赤壁之戰真戰場（武赤壁），蘇軾只是借地名抒懷。</li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="bottom-cta">
+    <h3>讀完筆記了嗎？馬上用 40 題刷題＋20 張閃卡驗收！</h3>
+    <p>答錯會自動存進雲端錯題本，手機跟電腦都能隨時接著練</p>
+    <a class="cta-btn" href="./高二上_L11_赤壁賦_互動測驗.html">📝 進入《赤壁賦》互動測驗 →</a>
+  </div>
+</div>
+
+<!-- 學生登入彈窗 -->
+<div class="modal-bg" id="student-modal">
+  <div class="modal-box">
+    <h3>👤 跨裝置閱讀進度同步</h3>
+    <p style="font-size:14px;color:var(--muted)">輸入與「讀書計畫」相同的姓名或座號（例：<b>Nico</b>），打勾的已讀進度會自動同步到 Google 試算表。</p>
+    <input id="student-input" type="text" maxlength="30" placeholder="請輸入學生姓名或座號" onkeydown="if(event.key==='Enter')confirmStudent()">
+    <button onclick="confirmStudent()">確認並同步雲端</button>
+  </div>
+</div>
+
+<script>
+const CLOUD_API = "https://script.google.com/macros/s/AKfycbxtLSvq9YSI6ap7M7HOgCYKHvzV3hCNrb-sm6vZs8sX6MTIN6fvoPbH7dJVAUydqadK/exec";
+const CLOUD_READY = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(CLOUD_API);
+const STUDENT_KEY = "eng_b3_l7_l9_current_student_v2";
+const QUIZ_ID = "chinese_b3_l11_chibi_notes";
+const QUIZ_TITLE = "高二上 L11 赤壁賦（救星筆記）";
+const STORAGE_PREFIX = "nico_quiz_" + QUIZ_ID + "_v1_";
+const TOTAL_SECS = 6;
+
+let currentStudent = "";
+let state = emptyState();
+let syncDirty = false;
+let syncTimer = null;
+let syncInFlight = false;
+let syncQueued = false;
+
+function emptyState() {
+  return { totalDone: 0, bestScore: null, wrongMap: {}, flashKnown: {}, resetAt: 0 };
+}
+function cleanStudentName(s) {
+  return String(s == null ? "" : s).trim().replace(/\s+/g, " ").replace(/^[=+\-@]+/, "").trim().slice(0, 30);
+}
+function storageKeyFor(student) {
+  return STORAGE_PREFIX + encodeURIComponent(student);
+}
+function normalizeState(raw) {
+  const out = emptyState();
+  if (!raw || typeof raw !== "object") return out;
+  out.resetAt = Math.max(0, Number(raw.resetAt) || 0);
+  out.totalDone = Math.max(0, Math.floor(Number(raw.totalDone) || 0));
+  if (raw.bestScore !== null && raw.bestScore !== undefined && raw.bestScore !== "" && !isNaN(Number(raw.bestScore))) {
+    out.bestScore = Math.max(0, Math.min(100, Math.round(Number(raw.bestScore))));
+  }
+  if (raw.flashKnown && typeof raw.flashKnown === "object") {
+    Object.keys(raw.flashKnown).forEach(k => {
+      const v = raw.flashKnown[k];
+      if (v && typeof v === "object") out.flashKnown[k] = { known: !!v.known, at: Number(v.at) || 1 };
+    });
+  }
+  return out;
+}
+function mergeMap(a, b, resetAt) {
+  const out = {};
+  const keys = new Set([...Object.keys(a || {}), ...Object.keys(b || {})]);
+  keys.forEach(k => {
+    const x = a && a[k], y = b && b[k];
+    const xOk = x && (x.at || 0) >= resetAt;
+    const yOk = y && (y.at || 0) >= resetAt;
+    if (!xOk && !yOk) return;
+    if (xOk && !yOk) out[k] = x;
+    else if (!xOk && yOk) out[k] = y;
+    else out[k] = (y.at > x.at) ? y : x;
+  });
+  return out;
+}
+function mergeStates(a, b) {
+  const resetAt = Math.max(a.resetAt || 0, b.resetAt || 0);
+  const flashKnown = mergeMap(a.flashKnown, b.flashKnown, resetAt);
+  const doneCount = countDone(flashKnown);
+  return {
+    totalDone: doneCount,
+    bestScore: Math.round((doneCount / TOTAL_SECS) * 100),
+    wrongMap: {},
+    flashKnown,
+    resetAt
+  };
+}
+function countDone(fk) {
+  let c = 0;
+  for (let i = 1; i <= TOTAL_SECS; i++) {
+    if (fk["sec" + i] && fk["sec" + i].known) c++;
+  }
+  return c;
+}
+function loadLocal(student) {
+  try {
+    const raw = localStorage.getItem(storageKeyFor(student));
+    if (raw) return normalizeState(JSON.parse(raw));
+  } catch {}
+  return emptyState();
+}
+function saveLocal() {
+  if (!currentStudent) return;
+  try { localStorage.setItem(storageKeyFor(currentStudent), JSON.stringify(state)); } catch {}
+}
+function setStatus(txt, cls) {
+  const el = document.getElementById("sync-status");
+  el.textContent = txt;
+  el.className = "sync-badge" + (cls ? " " + cls : "");
+}
+function stamp() {
+  return new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" });
+}
+function applyUI() {
+  document.querySelectorAll("input[data-sec]").forEach(cb => {
+    const rec = state.flashKnown[cb.dataset.sec];
+    const checked = !!(rec && rec.known);
+    cb.checked = checked;
+    cb.closest(".read-check").classList.toggle("checked", checked);
+  });
+  const done = countDone(state.flashKnown);
+  const pct = Math.round((done / TOTAL_SECS) * 100);
+  document.getElementById("prog-txt").textContent = `精讀進度 ${done} / ${TOTAL_SECS} 區（${pct}%）`;
+  document.getElementById("prog-fill").style.width = pct + "%";
+}
+function toggleSec(cb) {
+  if (!currentStudent) { openStudentModal(true); cb.checked = false; return; }
+  state.flashKnown[cb.dataset.sec] = { known: cb.checked, at: Date.now() };
+  const done = countDone(state.flashKnown);
+  state.totalDone = done;
+  state.bestScore = Math.round((done / TOTAL_SECS) * 100);
+  saveLocal();
+  applyUI();
+  syncDirty = true;
+  clearTimeout(syncTimer);
+  setStatus("☁️ 待同步…", "");
+  syncTimer = setTimeout(() => syncNow(false), 700);
+}
+async function callCloud(payload) {
+  const res = await fetch(CLOUD_API, { method: "POST", redirect: "follow", body: JSON.stringify(payload) });
+  const out = await res.json();
+  if (!out.ok) throw new Error(out.error || "同步失敗");
+  return out.data;
+}
+async function syncNow(manual = false) {
+  if (!currentStudent || !CLOUD_READY) return;
+  if (syncInFlight) { syncQueued = true; return; }
+  clearTimeout(syncTimer);
+  syncTimer = null;
+  syncInFlight = true;
+  const studentAtStart = currentStudent;
+  const shouldPush = syncDirty || manual || countDone(state.flashKnown) > 0;
+  setStatus("☁️ 同步中…", "");
+  try {
+    let data;
+    if (shouldPush) {
+      syncDirty = false;
+      data = await callCloud({ action: "quiz_sync", student: studentAtStart, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state });
+    } else {
+      data = await callCloud({ action: "quiz_get", student: studentAtStart, quizId: QUIZ_ID });
+    }
+    if (currentStudent === studentAtStart && data && data.state) {
+      state = mergeStates(state, normalizeState(data.state));
+      saveLocal();
+      applyUI();
+      setStatus(`✅ 已同步（${stamp()}）`, "ok");
+    }
+  } catch (e) {
+    if (shouldPush) syncDirty = true;
+    setStatus("⚠️ 離線暫存", "warn");
+  } finally {
+    syncInFlight = false;
+    if (syncQueued) { syncQueued = false; syncNow(false); }
+  }
+}
+function flushBeacon() {
+  if (!syncDirty || !CLOUD_READY || !currentStudent || !navigator.sendBeacon) return;
+  try {
+    const payload = JSON.stringify({ action: "quiz_sync", student: currentStudent, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state });
+    navigator.sendBeacon(CLOUD_API, new Blob([payload], { type: "text/plain;charset=UTF-8" }));
+    syncDirty = false;
+  } catch {}
+}
+function openStudentModal() {
+  document.getElementById("student-input").value = currentStudent || "";
+  document.getElementById("student-modal").classList.add("open");
+  setTimeout(() => document.getElementById("student-input").focus(), 50);
+}
+function confirmStudent() {
+  const name = cleanStudentName(document.getElementById("student-input").value);
+  if (!name) { alert("請輸入學生姓名或座號！"); return; }
+  currentStudent = name;
+  try { localStorage.setItem(STUDENT_KEY, name); } catch {}
+  document.getElementById("student-label").textContent = name;
+  document.getElementById("student-modal").classList.remove("open");
+  state = loadLocal(name);
+  applyUI();
+  syncNow(false);
+}
+
+// 遮住解答自測模式
+function toggleMaskMode() {
+  const on = document.body.classList.toggle("mask-mode");
+  const btn = document.getElementById("btn-mask");
+  btn.classList.toggle("active", on);
+  btn.textContent = on ? "👁️ 顯示全部解答" : "🙈 遮住解答自測";
+  if (on) {
+    document.querySelectorAll(".maskable.revealed").forEach(el => el.classList.remove("revealed"));
+  }
+}
+function reveal(el) {
+  if (document.body.classList.contains("mask-mode")) {
+    el.classList.toggle("revealed");
+  }
+}
+
+(function init() {
+  let saved = "";
+  try { saved = cleanStudentName(localStorage.getItem(STUDENT_KEY) || ""); } catch {}
+  if (saved) {
+    currentStudent = saved;
+    document.getElementById("student-label").textContent = saved;
+    state = loadLocal(saved);
+    applyUI();
+    syncNow(false);
+  } else {
+    applyUI();
+    setStatus("☁️ 請先設定學生", "warn");
+    openStudentModal();
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") flushBeacon();
+    else if (currentStudent && CLOUD_READY) syncNow(false);
+  });
+  window.addEventListener("pagehide", flushBeacon);
+})();
+</script>
+</body>
+</html>
