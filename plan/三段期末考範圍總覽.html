@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>115-1 高二上三段（期末考）各科範圍總覽</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1e3a8a;
+      --accent: #2563eb;
+      --chi: #be185d; --chi-bg: #fdf2f8; --chi-bd: #fbcfe8;
+      --eng: #6d28d9; --eng-bg: #f5f3ff; --eng-bd: #ddd6fe;
+      --math: #1d4ed8; --math-bg: #eff6ff; --math-bd: #bfdbfe;
+      --geo: #047857; --geo-bg: #ecfdf5; --geo-bd: #a7f3d0;
+      --his: #b45309; --his-bg: #fffbeb; --his-bd: #fde68a;
+      --civ: #0f766e; --civ-bg: #f0fdfa; --civ-bd: #99f6e4;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #2563eb 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 26px 30px;
+      box-shadow: 0 10px 26px rgba(30, 58, 138, 0.22);
+      margin-bottom: 20px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .badge-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .badge.gold { background: #fef08a; color: #713f12; font-weight: 800; }
+
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-white { background: #fff; color: #1e3a8a; }
+    .btn-ghost { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+
+    header.hero h1 { margin: 4px 0 6px; font-size: 1.72rem; }
+    header.hero p { margin: 0; opacity: 0.92; font-size: 0.94rem; }
+
+    /* Overall Progress Strip */
+    .progress-bar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+    .prog-label { min-width: 240px; }
+    .prog-label strong { color: #1e3a8a; font-size: 0.98rem; }
+    .prog-cheer {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #059669;
+    }
+    .bar-wrap {
+      flex: 1;
+      min-width: 220px;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .reset-btn {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .reset-btn:hover { background: #e2e8f0; }
+
+    /* Cloud Sync Bar & Modal */
+    .sync-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      margin-top: 6px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 0.84rem;
+    }
+    .sync-left, .sync-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sync-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+    .sync-badge.ok { background: #dcfce7; color: #166534; }
+    .sync-badge.warn { background: #fef3c7; color: #92400e; }
+    .sync-badge.err { background: #fee2e2; color: #991b1b; }
+    .sync-btn {
+      background: #1e3a8a;
+      color: #fff;
+      border: none;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sync-btn:hover { background: #1d4ed8; }
+    .sync-btn-outline {
+      background: #fff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sync-btn-outline:hover { background: #f8fafc; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px 26px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.25);
+    }
+    .modal-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+    .modal-input:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
+    /* Subject Grid */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(470px, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 540px) {
+      .subject-grid { grid-template-columns: 1fr; }
+    }
+
+    .subj-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .subj-header {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .subj-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .subj-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pub-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .subj-prog {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.85);
+      color: #334155;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .chi .subj-header { background: var(--chi-bg); border-bottom-color: var(--chi-bd); }
+    .chi .subj-header h2 { color: var(--chi); }
+    .chi .pub-tag { background: #fce7f3; color: var(--chi); }
+
+    .eng .subj-header { background: var(--eng-bg); border-bottom-color: var(--eng-bd); }
+    .eng .subj-header h2 { color: var(--eng); }
+    .eng .pub-tag { background: #ede9fe; color: var(--eng); }
+
+    .math .subj-header { background: var(--math-bg); border-bottom-color: var(--math-bd); }
+    .math .subj-header h2 { color: var(--math); }
+    .math .pub-tag { background: #dbeafe; color: var(--math); }
+
+    .geo .subj-header { background: var(--geo-bg); border-bottom-color: var(--geo-bd); }
+    .geo .subj-header h2 { color: var(--geo); }
+    .geo .pub-tag { background: #d1fae5; color: var(--geo); }
+
+    .his .subj-header { background: var(--his-bg); border-bottom-color: var(--his-bd); }
+    .his .subj-header h2 { color: var(--his); }
+    .his .pub-tag { background: #fef3c7; color: var(--his); }
+
+    .civ .subj-header { background: var(--civ-bg); border-bottom-color: var(--civ-bd); }
+    .civ .subj-header h2 { color: var(--civ); }
+    .civ .pub-tag { background: #ccfbf1; color: var(--civ); }
+
+    .subj-body {
+      padding: 14px 18px 18px;
+      flex: 1;
+    }
+
+    .unit-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .unit-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .unit-item.done {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    .unit-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      cursor: pointer;
+    }
+    .parent-check {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: #059669;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .unit-title-wrap { flex: 1; }
+    .unit-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #0f172a;
+    }
+    .unit-item.done .unit-title {
+      color: #166534;
+      text-decoration: line-through;
+    }
+    .unit-sub {
+      font-size: 0.82rem;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .mini-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+    .tag-core { background: #fee2e2; color: #991b1b; }
+    .tag-read { background: #ede9fe; color: #5b21b6; }
+    .tag-opt  { background: #f1f5f9; color: #475569; }
+    .tag-page { background: #e2e8f0; color: #334155; font-weight: 600; }
+    .tag-cnt  { background: #dbeafe; color: #1e40af; font-weight: 800; }
+    .unit-item.done .tag-cnt { background: #bbf7d0; color: #166534; }
+
+    /* Sub-items checklist */
+    .sub-list {
+      list-style: none;
+      margin: 8px 0 0 24px;
+      padding: 8px 0 0 12px;
+      border-left: 2px solid #cbd5e1;
+      display: grid;
+      gap: 5px;
+    }
+    .sub-list.inline-grid {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 6px 10px;
+    }
+    .sub-item label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.85rem;
+      color: #334155;
+      cursor: pointer;
+      padding: 3px 6px;
+      border-radius: 7px;
+      transition: background 0.12s ease;
+    }
+    .sub-item label:hover { background: #eef2ff; }
+    .sub-check {
+      width: 15px;
+      height: 15px;
+      accent-color: #10b981;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sub-item.checked label {
+      color: #15803d;
+      text-decoration: line-through;
+      opacity: 0.78;
+    }
+
+    .score-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #f5f3ff;
+      border: 1px dashed #c4b5fd;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: #4c1d95;
+    }
+    .score-box strong { display: block; margin-bottom: 4px; }
+
+    .note-banner {
+      margin-top: 22px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 28px;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .hero-actions, .progress-bar-card { display: none; }
+      .subj-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="badge-group">
+          <span class="badge">115-1 高二上（高 203）</span>
+          <span class="badge gold">期末考日期：2027/1/18（一）～ 1/19（二）</span>
+          <span class="badge">共 6 科（無自然科）</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="../index.html">🏠 各科總首頁</a>
+          <a class="btn btn-white" href="./改良版讀書計畫.html">📅 改良版讀書計畫</a>
+          <a class="btn btn-white" href="https://hschen1689.github.io/School/english/%E8%8B%B17-9%E5%96%AE%E5%AD%9715%E5%88%86%E9%90%98%E8%83%8C%E8%AA%A6%E8%88%87%E8%A4%87%E7%BF%92%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener">🔤 英7-9單字系統</a>
+          <button class="btn btn-ghost" onclick="window.print()">🖨️ 列印範圍表</button>
+        </div>
+      </div>
+      <h1>高二上三段（期末考）各科範圍與小節檢核表</h1>
+      <p>每個小節與子項目都可單獨打勾！每完成一個小節就能立刻看到進度條往前推進，積少成多、更有成就感。</p>
+    </header>
+
+    <div class="progress-bar-card">
+      <div class="prog-label">
+        <strong>總完成進度</strong>
+        <span style="font-size: 0.86rem; color: var(--muted); margin-left: 6px;" id="progress-text">0 / 0 小節（0%）</span>
+        <span class="prog-cheer" id="progress-cheer"></span>
+      </div>
+      <div class="bar-wrap"><div class="bar-fill" id="bar-fill"></div></div>
+      <button class="reset-btn" onclick="resetChecks()">重設勾選</button>
+      <div class="sync-bar">
+        <div class="sync-left">
+          <span>👤 目前學生：</span>
+          <strong id="student-label">尚未設定</strong>
+          <button class="sync-btn-outline" onclick="openStudentModal(false)">🔄 切換學生</button>
+        </div>
+        <div class="sync-right">
+          <span id="sync-status" class="sync-badge">☁️ 準備中…</span>
+          <button class="sync-btn" onclick="syncNow(true)">☁️ 立即同步</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Student Entry Modal -->
+    <div id="student-modal" class="modal-backdrop" style="display:none;">
+      <div class="modal-card">
+        <h2 style="margin:0 0 6px; font-size:1.18rem; color:#1e3a8a;">👋 設定學生身分（跨裝置雲端同步）</h2>
+        <p style="margin:0 0 14px; font-size:0.88rem; color:#64748b;">
+          輸入與<strong>讀書計畫／英7-9單字系統</strong>相同的姓名或座號，小節勾選進度將自動同步至雲端，手機與電腦皆可即時查看！
+        </p>
+        <input type="text" id="student-input" class="modal-input" maxlength="30" placeholder="例如：Nico 或 20301" autocomplete="off" onkeydown="if(event.key==='Enter') confirmStudent()" />
+        <div id="student-err" style="color:#dc2626; font-size:0.82rem; min-height:20px; margin-top:6px;"></div>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
+          <button class="sync-btn-outline" id="btn-modal-cancel" onclick="closeStudentModal()" style="display:none; padding:8px 14px;">取消</button>
+          <button class="sync-btn" onclick="confirmStudent()" style="padding:8px 16px;">確認開始</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="subject-grid">
+
+      <!-- 國文 -->
+      <section class="subj-card chi" data-subj="chi">
+        <div class="subj-header">
+          <h2>📖 國文</h2>
+          <div class="subj-meta">
+            <span class="pub-tag">翰林｜高中國文（三）</span>
+            <span class="subj-prog" data-subj-prog="chi">0/0</span>
+          </div>
+        </div>
+        <div class="subj-body">
+          <ul class="unit-list">
+            <li class="unit-item" data-unit="chi-9">
+              <label class="unit-head">
+                <input type="checkbox" class="parent-check" />
+                <div class="unit-title-wrap">
+                  <div class="unit-title">第九課《一點六米寬的樓梯》 <span class="mini-tag tag-page">p.146</span> <span class="mini-tag tag-cnt"></span></div>
+                  <div class="unit-sub">顧玉玲（現代散文／移工與社會關懷）</div>
+                </div>
+              </label>
+              <ul class="sub-list inline-grid">
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="chi-9-a" />課文＆注釋重點</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="chi-9-b" />講義題目＆訂正</label></li>
+              </ul>
+            </li>
+
+            <li class="unit-item" data-unit="chi-10">
+              <label class="unit-head">
+                <input type="checkbox" class="parent-check" />
+                <div class="unit-title-wrap">
+                  <div class="unit-title">第十課《草莓與灰燼——加害者的日常》 <span class="mini-tag tag-page">p.168</span> <span class="mini-tag tag-cnt"></span></div>
+                  <div class="unit-sub">房慧真（報導文學／歷史記憶與反思）</div>
+                </div>
+              </label>
+              <ul class="sub-list inline-grid">
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="chi-10-a" />課文＆注釋重點</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="chi-10-b" />講義題目＆訂正</label></li>
+              </ul>
+            </li>
+
+            <li class="unit-item" data-unit="chi-11">
+              <label class="unit-head">
+                <input type="checkbox" class="parent-check" />
+                <div class="unit-title-wrap">
+                  <div class="unit-title">第十一課《赤壁賦》 <span class="mini-tag tag-core">核心15篇</span> <span class="mini-tag tag-page">p.188</span> <span class="mini-tag tag-cnt"></span></div>
+                  <div class="unit-sub">蘇軾（北宋文賦／主客問答與生命哲思）</div>
+                </div>
+              </label>
+              <ul class="sub-list inline-grid">
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="chi-11-a" />課文語譯＆注釋</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="chi-11-b" />講義題目＆訂正</label></li>
+              </ul>
+            </li>
+
+            <li class="unit-item" data-unit="chi-12">
+              <label class="unit-head">
+                <input type="checkbox" class="parent-check" />
+                <div class="unit-title-wrap">
+                  <div class="unit-title">第十二課／文化基本教材《墨韓選讀》 <span class="mini-tag tag-page">p.202</span> <span class="mini-tag tag-cnt"></span></div>
+                </div>
+              </label>
+              <ul class="sub-list">
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="chi-12-a" />（一）〈公輸〉（墨子，p.202）</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="chi-12-b" />（二）〈猛狗社鼠〉（韓非，p.212）</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="chi-12-c" />自學選文《廢墟裡的少年》（p.224，參考瀏覽）</label></li>
+              </ul>
+            </li>
+
+            <li class="unit-item" data-unit="chi-sup">
+              <label class="unit-head">
+                <input type="checkbox" class="parent-check" />
+                <div class="unit-title-wrap">
+                  <div class="unit-title">補充教材＆閱讀測驗 <span class="mini-tag tag-cnt"></span></div>
+                </div>
+              </label>
+              <ul class="sub-list inline-grid">
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="chi-sup-a" />國文補充講義（國補）</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="chi-sup-b" />《讀心閱情》5</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="chi-sup-c" />《讀心閱情》6</label></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 英文 -->
+      <section class="subj-card eng" data-subj="eng">
+        <div class="subj-header">
+          <h2>🔤 英文</h2>
+          <div class="subj-meta">
+            <span class="pub-tag">龍騰｜高中英文（三）</span>
+            <span class="subj-prog" data-subj-prog="eng">0/0</span>
+          </div>
+        </div>
+        <div class="subj-body">
+          <ul class="unit-list">
+            <li class="unit-item" data-unit="eng-7">
+              <label class="unit-head">
+                <input type="checkbox" class="parent-check" />
+                <div class="unit-title-wrap">
+                  <div class="unit-title">L7：Bodies Speak Louder Than Words <span class="mini-tag tag-read">精讀課</span> <span class="mini-tag tag-cnt"></span></div>
+                </div>
+              </label>
+              <ul class="sub-list inline-grid">
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="eng-7-text" />課文精讀</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="eng-7-voc" />單字＆片語</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="eng-7-gram" />課本文法</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="eng-7-trans" />四合一翻譯</label></li>
+              </ul>
+            </li>
+
+            <li class="unit-item" data-unit="eng-8">
+              <label class="unit-head">
+                <input type="checkbox" class="parent-check" />
+                <div class="unit-title-wrap">
+                  <div class="unit-title">L8：Elephant Abuse <span class="mini-tag tag-opt">非精讀課</span> <span class="mini-tag tag-cnt"></span></div>
+                </div>
+              </label>
+              <ul class="sub-list inline-grid">
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="eng-8-text" />課文瀏覽</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="eng-8-voc" />單字＆片語</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="eng-8-gram" />課本文法</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="eng-8-trans" />四合一翻譯</label></li>
+              </ul>
+            </li>
+
+            <li class="unit-item" data-unit="eng-9">
+              <label class="unit-head">
+                <input type="checkbox" class="parent-check" />
+                <div class="unit-title-wrap">
+                  <div class="unit-title">L9：Mazu Mania <span class="mini-tag tag-read">精讀課</span> <span class="mini-tag tag-cnt"></span></div>
+                </div>
+              </label>
+              <ul class="sub-list inline-grid">
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="eng-9-text" />課文精讀</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="eng-9-voc" />單字＆片語</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="eng-9-gram" />課本文法</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="eng-9-trans" />四合一翻譯</label></li>
+              </ul>
+            </li>
+
+            <li class="unit-item" data-unit="eng-ext">
+              <label class="unit-head">
+                <input type="checkbox" class="parent-check" />
+                <div class="unit-title-wrap">
+                  <div class="unit-title">文法總複習＆補充閱讀／英聽 <span class="mini-tag tag-cnt"></span></div>
+                </div>
+              </label>
+              <ul class="sub-list">
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="eng-ext-g" />文法總複習：CHAPTER 12 分詞</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="eng-ext-rh" />Reading Highlights 2（RH2）U9～12</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="eng-ext-all" />ALL+ 英聽 12 月</label></li>
+              </ul>
+            </li>
+          </ul>
+          <div class="score-box">
+            <strong>📊 英文段考題型配分（英文 80% ＋ 英聽 20%）</strong>
+            文法講義 10% ｜ 語法片語 10% ｜ 克漏字 15%（L7/L9精讀＋課外1篇）｜ 文意選填 15%（RH2）｜ 篇章結構 5% ｜ 閱讀測驗 20% ｜ 文意字彙 15% ｜ 翻譯 10%
+          </div>
+        </div>
+      </section>
+
+      <!-- 數學 -->
+      <section class="subj-card math" data-subj="math">
+        <div class="subj-header">
+          <h2>📐 數學 A</h2>
+          <div class="subj-meta">
+            <span class="pub-tag">龍騰｜高中數學（三）A</span>
+            <span class="subj-prog" data-subj-prog="math">0/0</span>
+          </div>
+        </div>
+        <div class="subj-body">
+          <ul class="unit-list">
+            <li class="unit-item" data-unit="math-8">
+              <label class="unit-head">
+                <input type="checkbox" class="parent-check" />
+                <div class="unit-title-wrap">
+                  <div class="unit-title">單元 08：平面向量 <span class="mini-tag tag-page">p.135</span> <span class="mini-tag tag-cnt"></span></div>
+                </div>
+              </label>
+              <ul class="sub-list inline-grid">
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="math-8-a" />數8 講義</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="math-8-b" />數8 習作</label></li>
+              </ul>
+            </li>
+
+            <li class="unit-item" data-unit="math-9">
+              <label class="unit-head">
+                <input type="checkbox" class="parent-check" />
+                <div class="unit-title-wrap">
+                  <div class="unit-title">單元 09：平面向量的運算 <span class="mini-tag tag-page">p.161</span> <span class="mini-tag tag-cnt"></span></div>
+                </div>
+              </label>
+              <ul class="sub-list inline-grid">
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="math-9-a" />數9 講義</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="math-9-b" />數9 習作</label></li>
+              </ul>
+            </li>
+
+            <li class="unit-item" data-unit="math-10">
+              <label class="unit-head">
+                <input type="checkbox" class="parent-check" />
+                <div class="unit-title-wrap">
+                  <div class="unit-title">單元 10：二元一次聯立方程式 <span class="mini-tag tag-page">p.186</span> <span class="mini-tag tag-cnt"></span></div>
+                </div>
+              </label>
+              <ul class="sub-list inline-grid">
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="math-10-a" />數10 講義</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="math-10-b" />數10 習作</label></li>
+              </ul>
+            </li>
+
+            <li class="unit-item" data-unit="math-all">
+              <label class="unit-head">
+                <input type="checkbox" class="parent-check" />
+                <div class="unit-title-wrap">
+                  <div class="unit-title">綜合練習：數 8–10 習 <span class="mini-tag tag-cnt"></span></div>
+                </div>
+              </label>
+              <ul class="sub-list inline-grid">
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="math-all-a" />數 8–10 總複習習作</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="math-all-b" />學校數學考卷錯題</label></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 地理 -->
+      <section class="subj-card geo" data-subj="geo">
+        <div class="subj-header">
+          <h2>🌍 地理</h2>
+          <div class="subj-meta">
+            <span class="pub-tag">龍騰｜高中地理（二）</span>
+            <span class="subj-prog" data-subj-prog="geo">0/0</span>
+          </div>
+        </div>
+        <div class="subj-body">
+          <ul class="unit-list">
+            <li class="unit-item" data-unit="geo-6">
+              <label class="unit-head">
+                <input type="checkbox" class="parent-check" />
+                <div class="unit-title-wrap">
+                  <div class="unit-title">第 6 章：世界舞臺中的臺灣 <span class="mini-tag tag-page">p.126</span> <span class="mini-tag tag-cnt"></span></div>
+                </div>
+              </label>
+              <ul class="sub-list">
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="geo-6-1" />6-1 臺灣自然環境的特殊性（p.129）</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="geo-6-2" />6-2 臺灣的多元族群（p.138）</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="geo-6-3" />6-3 移民文化兼容並蓄（p.143）</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="geo-6-4" />地理探究：臺灣經濟發展與世界的關聯（p.149）</label></li>
+              </ul>
+            </li>
+
+            <li class="unit-item" data-unit="geo-7">
+              <label class="unit-head">
+                <input type="checkbox" class="parent-check" />
+                <div class="unit-title-wrap">
+                  <div class="unit-title">第 7 章：東亞文化圈的形成與發展 <span class="mini-tag tag-page">p.154</span> <span class="mini-tag tag-cnt"></span></div>
+                </div>
+              </label>
+              <ul class="sub-list">
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="geo-7-1" />7-1 東亞文化圈形成的環境背景（p.157）</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="geo-7-2" />7-2 經濟崛起與轉型的歷程（p.163）</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="geo-7-3" />7-3 人口與環境問題（p.174）</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="geo-7-4" />地理探究：國家間的競爭與合作（p.179）</label></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 歷史 -->
+      <section class="subj-card his" data-subj="his">
+        <div class="subj-header">
+          <h2>🏛️ 歷史</h2>
+          <div class="subj-meta">
+            <span class="pub-tag">龍騰｜高中歷史（二）第三篇</span>
+            <span class="subj-prog" data-subj-prog="his">0/0</span>
+          </div>
+        </div>
+        <div class="subj-body">
+          <ul class="unit-list">
+            <li class="unit-item" data-unit="his-5">
+              <label class="unit-head">
+                <input type="checkbox" class="parent-check" />
+                <div class="unit-title-wrap">
+                  <div class="unit-title">第 5 章：邁向現代化的東亞 <span class="mini-tag tag-page">p.102</span> <span class="mini-tag tag-cnt"></span></div>
+                </div>
+              </label>
+              <ul class="sub-list">
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="his-5-1" />5-1 中國的危機與轉變（p.104）</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="his-5-2" />5-2 日本的蛻變（p.118）</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="his-5-3" />5-3 朝鮮與越南的因應（p.128）</label></li>
+              </ul>
+            </li>
+
+            <li class="unit-item" data-unit="his-6">
+              <label class="unit-head">
+                <input type="checkbox" class="parent-check" />
+                <div class="unit-title-wrap">
+                  <div class="unit-title">第 6 章：近代東亞局勢的發展 <span class="mini-tag tag-page">p.136</span> <span class="mini-tag tag-cnt"></span></div>
+                </div>
+              </label>
+              <ul class="sub-list">
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="his-6-1" />6-1 第二次世界大戰的東亞局勢（p.138）</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="his-6-2" />6-2 共產主義在東亞的發展（p.149）</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="his-6-3" />6-3 區域統合與未來展望（p.161）</label></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 公民 -->
+      <section class="subj-card civ" data-subj="civ">
+        <div class="subj-header">
+          <h2>⚖️ 公民與社會</h2>
+          <div class="subj-meta">
+            <span class="pub-tag">龍騰｜高中公民（二）</span>
+            <span class="subj-prog" data-subj-prog="civ">0/0</span>
+          </div>
+        </div>
+        <div class="subj-body">
+          <ul class="unit-list">
+            <li class="unit-item" data-unit="civ-4">
+              <label class="unit-head">
+                <input type="checkbox" class="parent-check" />
+                <div class="unit-title-wrap">
+                  <div class="unit-title">第 4 章（刑罰與犯罪追訴）4-4 <span class="mini-tag tag-page">p.110</span> <span class="mini-tag tag-cnt"></span></div>
+                </div>
+              </label>
+              <ul class="sub-list">
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="civ-4-4" />4-4 少年的刑事司法程序（p.110）</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="civ-4-r" />議起判讀：國民法官上路了！（p.117）</label></li>
+              </ul>
+            </li>
+
+            <li class="unit-item" data-unit="civ-5">
+              <label class="unit-head">
+                <input type="checkbox" class="parent-check" />
+                <div class="unit-title-wrap">
+                  <div class="unit-title">第 5 章：財產權保障與繼承制度 <span class="mini-tag tag-page">p.120</span> <span class="mini-tag tag-cnt"></span></div>
+                </div>
+              </label>
+              <ul class="sub-list">
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="civ-5-1" />5-1 所有權的物權特性與保障（p.120）</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="civ-5-2" />5-2 配偶財產制的合理性（p.128）</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="civ-5-3" />5-3 繼承制度的合理性（p.135）</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="civ-5-r" />議起判讀：還在傳子不傳女嗎？（p.143）</label></li>
+              </ul>
+            </li>
+
+            <li class="unit-item" data-unit="civ-6">
+              <label class="unit-head">
+                <input type="checkbox" class="parent-check" />
+                <div class="unit-title-wrap">
+                  <div class="unit-title">第 6 章：勞動參與的保障 <span class="mini-tag tag-page">p.146</span> <span class="mini-tag tag-cnt"></span></div>
+                </div>
+              </label>
+              <ul class="sub-list">
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="civ-6-1" />6-1 勞動參與及社會永續（p.146）</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="civ-6-2" />6-2 契約自由與勞動參與的保障（p.153）</label></li>
+                <li class="sub-item"><label><input type="checkbox" class="sub-check" data-id="civ-6-r" />議起判讀：勞動也要性別平等（p.165）</label></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="note-banner">
+      <strong>📌 使用小技巧：</strong>讀完任何一個小節就可以立刻打勾（上方進度條會即時前進）；勾滿整章所有小節時，大章節也會自動亮綠完成！也可直接勾選大章節一次全選／取消。本學期期末考（高 203）<strong>無自然科</strong>。
+    </div>
+
+    <footer>
+      115-1 高二上三段期末考範圍總覽（小節微進度版） ｜ 搭配：<a href="./改良版讀書計畫.html" style="color: #1e3a8a; text-decoration: none; font-weight: 600;">改良版讀書計畫.html</a> ｜ <a href="./讀書計畫健檢與建議.html" style="color: #1e3a8a; text-decoration: none; font-weight: 600;">讀書計畫健檢與建議.html</a>
+    </footer>
+  </div>
+
+  <script>
+    const CLOUD_API = "https://script.google.com/macros/s/AKfycbxtLSvq9YSI6ap7M7HOgCYKHvzV3hCNrb-sm6vZs8sX6MTIN6fvoPbH7dJVAUydqadK/exec";
+    const STUDENT_KEY = "eng_b3_l7_l9_current_student_v2";
+    const QUIZ_ID = "plan_115_1_final_scope";
+    const QUIZ_TITLE = "115-1高二上三段期末考範圍檢核";
+    const LOCAL_PREFIX = "nico_115_1_final_scope_v3_";
+
+    const subChecks = Array.from(document.querySelectorAll(".sub-check"));
+    const units = Array.from(document.querySelectorAll(".unit-item"));
+    const subjects = Array.from(document.querySelectorAll(".subj-card"));
+    const txt = document.getElementById("progress-text");
+    const cheer = document.getElementById("progress-cheer");
+    const fill = document.getElementById("bar-fill");
+    const studentLabel = document.getElementById("student-label");
+    const syncStatusEl = document.getElementById("sync-status");
+
+    let currentStudent = "";
+    let state = { totalDone: 0, bestScore: 0, wrongMap: {}, flashKnown: {}, note: "", noteAt: 0, resetAt: 0 };
+    let syncTimer = null;
+    let isSyncing = false;
+
+    function localKey(stu) {
+      return LOCAL_PREFIX + (stu || "_guest");
+    }
+
+    function loadLocal(stu) {
+      try {
+        const raw = localStorage.getItem(localKey(stu));
+        if (raw) return JSON.parse(raw);
+        // Migrate v2 local checks if present
+        const oldRaw = localStorage.getItem("nico_115_1_final_scope_sub_checks_v2");
+        if (oldRaw) {
+          const oldMap = JSON.parse(oldRaw);
+          const fk = {};
+          const now = Date.now();
+          Object.keys(oldMap).forEach(k => { if (oldMap[k]) fk[k] = { known: true, at: now }; });
+          return { totalDone: Object.keys(fk).length, bestScore: 0, wrongMap: {}, flashKnown: fk, note: "", noteAt: 0, resetAt: 0 };
+        }
+      } catch {}
+      return { totalDone: 0, bestScore: 0, wrongMap: {}, flashKnown: {}, note: "", noteAt: 0, resetAt: 0 };
+    }
+
+    function saveLocal() {
+      try { localStorage.setItem(localKey(currentStudent), JSON.stringify(state)); } catch {}
+    }
+
+    function setSyncBadge(text, cls) {
+      syncStatusEl.textContent = text;
+      syncStatusEl.className = "sync-badge" + (cls ? " " + cls : "");
+    }
+
+    function getCheer(pct) {
+      if (pct === 0) return "開始勾下第一格吧！";
+      if (pct < 25) return "好的開始，一步步累積！";
+      if (pct < 50) return "穩健推進中，加油！";
+      if (pct < 75) return "已經過半囉，超棒！";
+      if (pct < 100) return "快全部完成啦，最後衝刺！";
+      return "🎉 100% 全範圍達標！";
+    }
+
+    function applyStateToDOM() {
+      const fk = state.flashKnown || {};
+      const rAt = state.resetAt || 0;
+      subChecks.forEach(cb => {
+        const rec = fk[cb.dataset.id];
+        cb.checked = !!(rec && rec.known && (rec.at || 0) >= rAt);
+      });
+      syncUI();
+    }
+
+    function syncUI() {
+      units.forEach(unit => {
+        const parent = unit.querySelector(".parent-check");
+        const children = Array.from(unit.querySelectorAll(".sub-check"));
+        const cntTag = unit.querySelector(".tag-cnt");
+        let done = 0;
+        children.forEach(cb => {
+          const li = cb.closest(".sub-item");
+          if (cb.checked) {
+            done++;
+            li.classList.add("checked");
+          } else {
+            li.classList.remove("checked");
+          }
+        });
+        if (cntTag) cntTag.textContent = `${done}/${children.length}`;
+        if (done === children.length && children.length > 0) {
+          parent.checked = true;
+          parent.indeterminate = false;
+          unit.classList.add("done");
+        } else if (done > 0) {
+          parent.checked = false;
+          parent.indeterminate = true;
+          unit.classList.remove("done");
+        } else {
+          parent.checked = false;
+          parent.indeterminate = false;
+          unit.classList.remove("done");
+        }
+      });
+
+      subjects.forEach(sec => {
+        const code = sec.dataset.subj;
+        const cbs = Array.from(sec.querySelectorAll(".sub-check"));
+        const d = cbs.filter(c => c.checked).length;
+        const p = Math.round((d / cbs.length) * 100);
+        const pill = sec.querySelector(`[data-subj-prog="${code}"]`);
+        if (pill) pill.textContent = `${d}/${cbs.length}（${p}%）`;
+      });
+
+      const total = subChecks.length;
+      const totalDone = subChecks.filter(c => c.checked).length;
+      const pct = total ? Math.round((totalDone / total) * 100) : 0;
+      state.totalDone = totalDone;
+      state.bestScore = pct;
+      txt.textContent = `${totalDone} / ${total} 小節（${pct}%）`;
+      cheer.textContent = getCheer(pct);
+      fill.style.width = pct + "%";
+    }
+
+    function scheduleSync() {
+      saveLocal();
+      if (!currentStudent) return;
+      setSyncBadge("☁️ 等待同步…", "warn");
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => syncNow(false), 700);
+    }
+
+    async function cloudCall(payload) {
+      const res = await fetch(CLOUD_API, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (!json || !json.ok) throw new Error((json && json.error) || "雲端回應異常");
+      return json.data;
+    }
+
+    async function loadFromCloud() {
+      if (!currentStudent) return;
+      setSyncBadge("☁️ 載入雲端…", "warn");
+      try {
+        const data = await cloudCall({ action: "quiz_get", student: currentStudent, quizId: QUIZ_ID });
+        if (data && data.exists && data.state) {
+          // Merge local into cloud via quiz_sync so offline checks aren't lost
+          const synced = await cloudCall({
+            action: "quiz_sync",
+            student: currentStudent,
+            quizId: QUIZ_ID,
+            quizTitle: QUIZ_TITLE,
+            state: state
+          });
+          if (synced && synced.state) state = synced.state;
+          saveLocal();
+          applyStateToDOM();
+        } else if (Object.keys(state.flashKnown || {}).length > 0) {
+          await syncNow(false);
+        }
+        setSyncBadge("☁️ 已同步", "ok");
+      } catch (e) {
+        setSyncBadge("☁️ 離線模式（本機已存）", "warn");
+      }
+    }
+
+    async function syncNow(manual) {
+      if (!currentStudent) {
+        if (manual) openStudentModal(false);
+        return;
+      }
+      if (isSyncing) return;
+      isSyncing = true;
+      setSyncBadge("☁️ 同步中…", "warn");
+      try {
+        const data = await cloudCall({
+          action: "quiz_sync",
+          student: currentStudent,
+          quizId: QUIZ_ID,
+          quizTitle: QUIZ_TITLE,
+          state: state
+        });
+        if (data && data.state) {
+          state = data.state;
+          saveLocal();
+          applyStateToDOM();
+        }
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        setSyncBadge(`☁️ 已同步 ${hh}:${mm}`, "ok");
+      } catch (e) {
+        setSyncBadge("☁️ 同步失敗（本機已存）", "err");
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    function openStudentModal(isFirst) {
+      const modal = document.getElementById("student-modal");
+      const input = document.getElementById("student-input");
+      const cancelBtn = document.getElementById("btn-modal-cancel");
+      document.getElementById("student-err").textContent = "";
+      input.value = currentStudent || "";
+      cancelBtn.style.display = isFirst ? "none" : "inline-block";
+      modal.style.display = "flex";
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeStudentModal() {
+      document.getElementById("student-modal").style.display = "none";
+    }
+
+    function confirmStudent() {
+      const val = document.getElementById("student-input").value.trim().slice(0, 30);
+      if (!val) {
+        document.getElementById("student-err").textContent = "請輸入姓名或座號。";
+        return;
+      }
+      currentStudent = val;
+      try { localStorage.setItem(STUDENT_KEY, val); } catch {}
+      studentLabel.textContent = val;
+      closeStudentModal();
+      state = loadLocal(val);
+      applyStateToDOM();
+      loadFromCloud();
+    }
+
+    // Sub-checkbox events
+    subChecks.forEach(cb => {
+      cb.addEventListener("change", () => {
+        if (!state.flashKnown) state.flashKnown = {};
+        state.flashKnown[cb.dataset.id] = { known: cb.checked, at: Date.now() };
+        syncUI();
+        scheduleSync();
+      });
+    });
+
+    // Parent checkbox toggles all its sub-checks
+    units.forEach(unit => {
+      const parent = unit.querySelector(".parent-check");
+      const children = Array.from(unit.querySelectorAll(".sub-check"));
+      parent.addEventListener("change", () => {
+        const now = Date.now();
+        if (!state.flashKnown) state.flashKnown = {};
+        children.forEach(cb => {
+          cb.checked = parent.checked;
+          state.flashKnown[cb.dataset.id] = { known: parent.checked, at: now };
+        });
+        syncUI();
+        scheduleSync();
+      });
+    });
+
+    function resetChecks() {
+      if (!confirm("確定要重設所有小節的勾選紀錄嗎？（雲端也會同步清空）")) return;
+      const now = Date.now();
+      state = { totalDone: 0, bestScore: 0, wrongMap: {}, flashKnown: {}, note: "", noteAt: 0, resetAt: now };
+      applyStateToDOM();
+      scheduleSync();
+    }
+
+    // Init
+    (function init() {
+      let stu = "";
+      try { stu = (localStorage.getItem(STUDENT_KEY) || "").trim(); } catch {}
+      if (stu) {
+        currentStudent = stu;
+        studentLabel.textContent = stu;
+        state = loadLocal(stu);
+        applyStateToDOM();
+        loadFromCloud();
+      } else {
+        state = loadLocal("");
+        applyStateToDOM();
+        setSyncBadge("☁️ 尚未設定學生", "warn");
+        openStudentModal(true);
+      }
+    })();
+  </script>
+</body>
+</html>
