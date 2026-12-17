@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>考前衝刺｜5.1 所有權（SVG板書簡要版）</title>
+<style>
+:root {
+  --bg: #f3f6fa;
+  --card: #ffffff;
+  --primary: #1a3d6e;
+  --teal: #0f766e;
+  --danger: #b91c1c;
+  --ink: #1e293b;
+  --border: #e2e8f0;
+  --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.65; padding-bottom: 50px;
+}
+.top-nav {
+  background: #142a4a; color: #fff; padding: 10px 20px;
+  position: sticky; top: 0; z-index: 100;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.brand { font-weight: 900; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+.badge-fast { background: #ffe066; color: #1a2a3a; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; font-weight: 900; }
+.nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.nav-links a {
+  color: #fff; text-decoration: none; font-size: 0.84rem; padding: 5px 11px;
+  border-radius: 7px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+}
+.nav-links a.active, .nav-links a:hover { background: #fff; color: #142a4a; font-weight: 800; }
+.btn-quiz {
+  background: #facc15; color: #1e293b; border: none; padding: 5px 12px;
+  border-radius: 7px; font-size: 0.84rem; font-weight: 800; cursor: pointer;
+}
+.btn-quiz.active { background: #ef4444; color: #fff; }
+.container { max-width: 1060px; margin: 22px auto; padding: 0 16px; }
+.banner {
+  background: linear-gradient(135deg, #1e352f 0%, #1e3a8a 100%);
+  color: #fff; border-radius: 14px; padding: 22px 26px; margin-bottom: 22px;
+  border-left: 6px solid #ffe066;
+}
+.banner h1 { font-size: 1.5rem; font-weight: 900; margin-bottom: 6px; }
+.banner p { font-size: 0.92rem; opacity: 0.92; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 22px; margin-bottom: 24px; box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 1.2rem; font-weight: 900; color: var(--primary);
+  margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.src-tag { background: #1e352f; color: #ffe066; font-size: 0.74rem; padding: 3px 10px; border-radius: 6px; font-weight: 700; }
+.svg-wrap { width: 100%; overflow-x: auto; margin-bottom: 14px; }
+svg.board {
+  width: 100%; min-width: 780px; height: auto; display: block;
+  border-radius: 12px; border: 6px solid #8c6239; background: #1e352f;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+}
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; }
+th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; color: var(--primary); font-weight: 800; }
+.k { background: #fef08a; color: #854d0e; padding: 1px 5px; border-radius: 4px; font-weight: 800; }
+body.quiz .k { background: #334155; color: transparent; cursor: pointer; user-select: none; }
+body.quiz .k.rev { background: #dcfce7; color: #166534; }
+.trap-box {
+  background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid var(--danger);
+  border-radius: 10px; padding: 12px 16px; margin-top: 12px; font-size: 0.92rem;
+}
+details.qa {
+  border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px;
+  margin-bottom: 8px; background: #fafcff;
+}
+details.qa summary { font-weight: 800; cursor: pointer; color: var(--primary); }
+details.qa p { margin-top: 6px; color: var(--teal); font-weight: 700; font-size: 0.93rem; }
+@media print { .top-nav { display: none; } body { background: #fff; } .card { box-shadow: none; page-break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="brand">
+    <span class="badge-fast">⚡ 考前衝刺（SVG板書簡要版）</span>
+    <span>Ch5 民法與日常生活</span>
+  </div>
+  <div class="nav-links">
+    <a href="L2_5_1(簡要版).html" class="active">📘 5.1 衝刺簡要版</a>
+    <a href="L2_5_1.html">📄 5.1 完整版</a>
+    <a href="L2_5_1(流程圖填空講義).html">📐 5.1 填空講義</a>
+    <a href="L2_5_1(條列背誦版).html">📋 5.1 條列背誦</a>
+    <a href="L2_5_1(手寫筆記右側手抄補充版).html">✍️ 右側手抄補充版</a>
+    <button class="btn-quiz" id="qBtn" onclick="toggleQ()">🎯 遮罩自測</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="banner">
+    <h1>5.1 所有權（SVG 黑板衝刺版）</h1>
+    <p>1:1 還原手寫筆記 5-1-1 ＆ 5-1-2 結構，將財產權體系、所有權定義、四大特性（含一屋二賣 vs. 買賣不破租賃）與物上請求權三種類型一次秒殺！</p>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>壹、5-1 所有權全景圖（SVG 黑板速覽）</span>
+      <span class="src-tag">手寫來源：公民5-1-1.HEIC ＆ 5-1-2.HEIC</span>
+    </div>
+    <div class="svg-wrap">
+      <svg class="board" viewBox="0 0 980 370" xmlns="http://www.w3.org/2000/svg">
+        <text x="24" y="34" fill="#ffe066" font-size="20" font-weight="900">5-1 所有權（財產權 ➔ 物權・債權・智慧財產權｜☆ 物權法定主義 §757）</text>
+        <line x1="20" y1="46" x2="960" y2="46" stroke="rgba(255,255,255,0.28)" stroke-dasharray="6,4"/>
+
+        <!-- Col 1: 一、定義 -->
+        <rect x="20" y="60" width="295" height="290" rx="10" fill="rgba(255,255,255,0.06)" stroke="#ffe066"/>
+        <text x="34" y="88" fill="#ffe066" font-size="16" font-weight="800">一、定義（民法 §765）</text>
+        <text x="34" y="114" fill="#8ce99a" font-size="13.5" font-weight="700">物權＝1.完全物權(所有權) / 2.定限物權(抵押權)</text>
+        <text x="34" y="142" fill="#fff" font-size="14" font-weight="800">☺ 所有權人權能：</text>
+        <text x="42" y="166" fill="#e2e8f0" font-size="13">• 使用（自己／借人用） ┐</text>
+        <text x="42" y="186" fill="#e2e8f0" font-size="13">• 收益（出租收租金）　 ├ 積極權能</text>
+        <text x="42" y="206" fill="#e2e8f0" font-size="13">• 處分（賣掉、送人）　 ┘</text>
+        <text x="42" y="228" fill="#ff99ac" font-size="13" font-weight="700">• 排除他人干涉 ｝ 消極權能</text>
+        <text x="34" y="260" fill="#fff" font-size="14" font-weight="800">☺ 標的物（變動生效要件）：</text>
+        <text x="42" y="284" fill="#8ce99a" font-size="13">• 動產 ➔ 交付生效</text>
+        <text x="42" y="306" fill="#8ce99a" font-size="13">• 不動產（土地＆定著物）➔ 登記生效</text>
+        <text x="34" y="334" fill="#ffe066" font-size="12">*須於「法令限制範圍內」行使(社會化)</text>
+
+        <!-- Col 2: 二、四大特性 -->
+        <rect x="330" y="60" width="335" height="290" rx="10" fill="rgba(255,255,255,0.06)" stroke="#8ce99a"/>
+        <text x="344" y="88" fill="#8ce99a" font-size="16" font-weight="800">二、所有權四大特性</text>
+        <text x="344" y="118" fill="#ffe066" font-size="14" font-weight="800">(一) 直接支配性</text>
+        <text x="356" y="138" fill="#e2e8f0" font-size="12.5">依自由意志決定，無須他人同意</text>
+
+        <text x="344" y="168" fill="#ffe066" font-size="14" font-weight="800">(二) 保護絕對性（☆對世性）</text>
+        <text x="356" y="188" fill="#e2e8f0" font-size="12.5">得對任何人主張（補：債權＝相對性）</text>
+
+        <text x="344" y="218" fill="#ffe066" font-size="14" font-weight="800">(三) 排他性（一物一權）</text>
+        <text x="356" y="238" fill="#e2e8f0" font-size="12.5">一標的物僅一所有權（共有≠違反！）</text>
+
+        <text x="344" y="268" fill="#ffe066" font-size="14" font-weight="800">(四) 優先性</text>
+        <text x="356" y="288" fill="#ff99ac" font-size="13" font-weight="800">所有權（後取得） ＞ 債權（先成立）</text>
+        <text x="356" y="310" fill="#e2e8f0" font-size="12">ex 一屋二賣：已過戶者勝出</text>
+        <text x="356" y="332" fill="#8ce99a" font-size="12.5" font-weight="700">★例外：買賣不破租賃（民法 §425）</text>
+
+        <!-- Col 3: 三、保障 -->
+        <rect x="680" y="60" width="280" height="290" rx="10" fill="rgba(255,255,255,0.06)" stroke="#ff99ac"/>
+        <text x="694" y="88" fill="#ff99ac" font-size="16" font-weight="800">三、保障：物上請求權 §767</text>
+        <text x="694" y="114" fill="#ffe066" font-size="12.5" font-weight="700">（不問對方有無故意或過失！）</text>
+
+        <rect x="694" y="128" width="252" height="54" rx="6" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.3)"/>
+        <text x="704" y="150" fill="#fff" font-size="14" font-weight="800">1. 所有物返還請求權</text>
+        <text x="704" y="170" fill="#8ce99a" font-size="12">無權占有 ➔ ex 機車被偷、土地被占</text>
+
+        <rect x="694" y="192" width="252" height="54" rx="6" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.3)"/>
+        <text x="704" y="214" fill="#fff" font-size="14" font-weight="800">2. 所有權妨害防止請求權</text>
+        <text x="704" y="234" fill="#ffe066" font-size="12">尚未發生(之虞) ➔ ex 鄰居危牆快倒</text>
+
+        <rect x="694" y="256" width="252" height="54" rx="6" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.3)"/>
+        <text x="704" y="278" fill="#fff" font-size="14" font-weight="800">3. 所有權妨害除去請求權</text>
+        <text x="704" y="298" fill="#ff99ac" font-size="12">已經發生 ➔ ex 違建越界、冷氣滴水</text>
+
+        <text x="694" y="336" fill="#cbd5e1" font-size="12">＊東西毀損賠錢 ➔ 侵權 §184(須故意過失)</text>
+      </svg>
+    </div>
+
+    <div class="trap-box">
+      ⚠️ <strong>三大段考陷阱秒殺</strong>：① <strong>共有</strong>（多人合買 1 房）仍屬 1 個所有權，<strong>不違反一物一權</strong>！② <strong>一屋二賣</strong>看誰完成「<strong>過戶登記</strong>」，但若房屋已出租，依「<strong>買賣不破租賃</strong>」新屋主不得趕走房客！③ <strong>物上請求權</strong>不須對方有故意過失；<strong>侵權損害賠償</strong>才須故意或過失！
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>✅ 考前 30 秒自我檢測（點擊展開答案）</span></div>
+    <details class="qa">
+      <summary>1. 「物權」與「債權」在效力對象上有何最大差異？</summary>
+      <p>答：物權具有「保護絕對性（對世性）」，可對世上任何人主張；債權僅具「相對性」，只能向特定債務人請求。</p>
+    </details>
+    <details class="qa">
+      <summary>2. 買賣手機（動產）與買賣房屋（不動產），分別在何時發生所有權移轉效力？</summary>
+      <p>答：動產（手機）於「交付」時生效；不動產（房屋）須經「書面＋地政登記」才生效。</p>
+    </details>
+    <details class="qa">
+      <summary>3. 甲先簽約將房子賣給乙，隔天又加價賣給丙並完成過戶登記，誰取得房屋所有權？依據哪一特性？</summary>
+      <p>答：丙取得所有權！依據所有權的「優先性」（後取得之所有權 ＞ 先成立之債權）；乙只能向甲請求債務不履行損害賠償。</p>
+    </details>
+    <details class="qa">
+      <summary>4. 鄰居冷氣管線持續滴水到我家陽台，以及鄰居老舊圍牆傾斜快倒向我家，分別應主張哪一種物上請求權？</summary>
+      <p>答：冷氣已持續滴水（已發生）➔「所有權妨害除去請求權」；危牆快倒（尚未發生，有之虞）➔「所有權妨害防止請求權」。</p>
+    </details>
+  </section>
+</main>
+
+<script>
+function toggleQ() {
+  const b = document.body, btn = document.getElementById('qBtn');
+  b.classList.toggle('quiz');
+  btn.classList.toggle('active');
+  btn.textContent = b.classList.contains('quiz') ? '👁 顯示答案' : '🎯 遮罩自測';
+  if (b.classList.contains('quiz')) document.querySelectorAll('.k').forEach(e => e.classList.remove('rev'));
+}
+document.addEventListener('click', e => {
+  if (document.body.classList.contains('quiz') && e.target.classList.contains('k')) e.target.classList.toggle('rev');
+});
+</script>
+</body>
+</html>

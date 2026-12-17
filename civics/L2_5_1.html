@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L2_5_1｜5.1 所有權 — 公民與社會筆記</title>
+<style>
+:root {
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --board-bg: #1e352f;
+  --board-border: #8c6239;
+  --board-text: #f5f7f0;
+  --chalk-yellow: #ffe066;
+  --chalk-pink: #ff99ac;
+  --chalk-blue: #8ce99a;
+  --primary: #1a3d6e;
+  --accent: #2563eb;
+  --accent-light: #eff6ff;
+  --teal: #0f766e;
+  --teal-light: #f0fdfa;
+  --amber: #b45309;
+  --amber-light: #fffbeb;
+  --danger: #b91c1c;
+  --danger-light: #fef2f2;
+  --ink: #1e293b;
+  --ink-muted: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.7; padding-bottom: 60px;
+}
+.top-nav {
+  background: var(--primary); color: #fff; padding: 12px 24px;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; }
+.brand-badge {
+  background: var(--chalk-yellow); color: #1a2a3a; font-size: 0.75rem;
+  padding: 2px 8px; border-radius: 999px; font-weight: 900;
+}
+.nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nav-link {
+  color: #fff; text-decoration: none; font-size: 0.86rem; padding: 6px 12px;
+  border-radius: 8px; background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25); transition: all 0.15s;
+}
+.nav-link:hover, .nav-link.active { background: #fff; color: var(--primary); font-weight: 700; }
+.btn-quiz-mode {
+  background: #eab308; color: #1e293b; border: none; padding: 6px 14px;
+  border-radius: 8px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+}
+.btn-quiz-mode.active { background: #ef4444; color: #fff; }
+.container { max-width: 1040px; margin: 28px auto; padding: 0 18px; }
+.hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+  color: #fff; border-radius: 16px; padding: 28px 32px; margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.hero-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.tag { font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.18); font-weight: 600; }
+.hero h1 { font-size: 1.75rem; font-weight: 900; margin-bottom: 8px; }
+.hero p { font-size: 0.95rem; opacity: 0.92; }
+.toc-bar {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 20px; margin-bottom: 24px; display: flex; align-items: center;
+  gap: 10px; flex-wrap: wrap; box-shadow: var(--shadow);
+}
+.toc-label { font-weight: 800; font-size: 0.88rem; color: var(--primary); }
+.toc-chip {
+  text-decoration: none; font-size: 0.85rem; color: var(--ink); background: var(--bg);
+  padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border);
+}
+.toc-chip:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.section-card {
+  background: var(--card); border-radius: 16px; border: 1px solid var(--border);
+  padding: 28px; margin-bottom: 28px; box-shadow: var(--shadow);
+}
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px; border-bottom: 2px solid var(--border);
+  padding-bottom: 14px; margin-bottom: 20px;
+}
+.section-title { font-size: 1.35rem; font-weight: 900; color: var(--primary); }
+.badge-board {
+  background: #1e352f; color: var(--chalk-yellow); font-size: 0.76rem;
+  padding: 3px 10px; border-radius: 6px; font-weight: 700; border: 1px solid var(--board-border);
+}
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin: 14px 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 14px 0; }
+.info-card {
+  background: #f8fafc; border: 1px solid var(--border);
+  border-left: 5px solid var(--primary); border-radius: 10px; padding: 16px 18px;
+}
+.info-card.warn { border-left-color: var(--danger); background: var(--danger-light); }
+.info-card.ok { border-left-color: var(--teal); background: var(--teal-light); }
+.info-card.amber { border-left-color: var(--amber); background: var(--amber-light); }
+.info-card h4 { font-size: 1.04rem; margin-bottom: 8px; color: var(--primary); }
+.info-card.warn h4 { color: var(--danger); }
+.info-card.ok h4 { color: var(--teal); }
+.info-card.amber h4 { color: var(--amber); }
+.info-card ul, .info-card ol { padding-left: 18px; font-size: 0.93rem; }
+.info-card li { margin-bottom: 6px; }
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+th, td { border: 1px solid var(--border); padding: 11px 14px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; color: var(--primary); font-weight: 800; }
+tr:nth-child(even) td { background: #fafcff; }
+.key-term {
+  background: #fef08a; color: #854d0e; padding: 1px 6px; border-radius: 4px;
+  font-weight: 800; transition: all 0.2s;
+}
+body.quiz-mode .key-term {
+  background: #334155; color: transparent; cursor: pointer; user-select: none;
+  border-bottom: 2px dashed #94a3b8;
+}
+body.quiz-mode .key-term.revealed { background: #dcfce7; color: #166534; }
+h3.sub-title {
+  font-size: 1.12rem; font-weight: 800; color: var(--ink);
+  margin: 22px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent);
+}
+.callout {
+  background: var(--accent-light); border: 1px solid #bfdbfe; border-radius: 10px;
+  padding: 14px 18px; margin: 14px 0; font-size: 0.93rem;
+}
+.callout-title { font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+@media print {
+  .top-nav, .toc-bar, .btn-quiz-mode { display: none !important; }
+  body { background: #fff; padding: 0; }
+  .section-card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="brand">
+    <span class="brand-badge">高中公民 第二冊</span>
+    <span>Ch.5 民法與日常生活（5-1 所有權）</span>
+  </div>
+  <div class="nav-actions">
+    <a href="L2_5_1.html" class="nav-link active">📘 5.1 完整版</a>
+    <a href="L2_5_1(簡要版).html" class="nav-link">⚡ 5.1 簡要版</a>
+    <a href="L2_5_1(流程圖填空講義).html" class="nav-link">📐 5.1 填空講義</a>
+    <a href="L2_5_1(條列背誦版).html" class="nav-link">📋 5.1 條列背誦</a>
+    <a href="L2_5_1(手寫筆記右側手抄補充版).html" class="nav-link">✍️ 右側手抄補充版</a>
+    <button class="btn-quiz-mode" id="quizBtn" onclick="toggleQuizMode()">🎯 開啟遮罩自測模式</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="hero-meta">
+      <span class="tag">✍️ 手寫筆記來源：公民5-1-1.HEIC ＆ 5-1-2.HEIC</span>
+      <span class="tag">📚 整合《民法》物權編核心條文與必考案例</span>
+    </div>
+    <h1>5.1 所有權（財產權分類、所有權定義、四大特性與物上請求權）</h1>
+    <p>從手寫課堂筆記出發，完整掌握「財產權三大分類與物權法定主義」、「所有權積極／消極權能與動產／不動產變動要件」、「所有權四大特性（直接支配、保護絕對／對世性、排他／一物一權、優先性與買賣不破租賃）」及「物上請求權三種類型」。</p>
+  </section>
+
+  <nav class="toc-bar">
+    <span class="toc-label">⚡ 快速跳轉：</span>
+    <a href="#sec-1" class="toc-chip">壹、財產權體系與物權法定主義</a>
+    <a href="#sec-2" class="toc-chip">貳、所有權定義（權能＆標的物）</a>
+    <a href="#sec-3" class="toc-chip">參、所有權四大特性（含債權比較）</a>
+    <a href="#sec-4" class="toc-chip">肆、所有權的保障（物上請求權＆侵權賠償）</a>
+  </nav>
+
+  <!-- ==================== 壹、財產權體系 ==================== -->
+  <section class="section-card" id="sec-1">
+    <div class="section-header">
+      <h2 class="section-title">壹、財產權分類、物權類型與物權法定主義</h2>
+      <span class="badge-board">手寫筆記 5-1-1 上半</span>
+    </div>
+
+    <div class="grid-3">
+      <div class="info-card">
+        <h4>① <span class="key-term">物權</span>（對「物」直接支配）</h4>
+        <ul>
+          <li><strong>1. <span class="key-term">完全物權</span></strong>：<strong><span class="key-term">所有權</span></strong>（對物享有最完整之使用、收益、處分與排除干涉權能）。</li>
+          <li><strong>2. <span class="key-term">定限物權</span></strong>：僅支配標的物之部分權能，分為：
+            <ul>
+              <li><strong>擔保物權</strong>：<strong><span class="key-term">抵押權</span></strong>（如房屋貸款設抵押）、質權、留置權。</li>
+              <li><strong>用益物權</strong>：地上權、農育權等。</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="info-card ok">
+        <h4>② <span class="key-term">債權</span>（對「特定人」請求）</h4>
+        <p style="font-size:0.93rem;">債權人向特定債務人請求為一定給付（作為或不作為）之權利，例如：買賣契約請求交貨／付錢、借貸契約請求還錢、租賃契約。具「<strong><span class="key-term">相對性</span></strong>」。</p>
+      </div>
+
+      <div class="info-card amber">
+        <h4>③ <span class="key-term">智慧財產權</span>（無體財產）</h4>
+        <p style="font-size:0.93rem;">保護人類精神創作成果之權利，如<strong>著作權</strong>、<strong>專利權</strong>、<strong>商標權</strong>、營業祕密。</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">⭐ 筆記重點：什麼是「<span class="key-term">物權法定主義</span>」（《民法》第 757 條）？</div>
+      <p>「物權除依<strong>法律或習慣</strong>外，不得創設。」因為物權具有「對世效力」（會影響不特定第三人與交易安全），所以種類與內容必須由法律或習慣明定，當事人<strong>不得透過契約自行發明新的物權</strong>（對照：債權契約採「契約自由原則」，可自由約定內容）。</p>
+    </div>
+  </section>
+
+  <!-- ==================== 貳、所有權定義 ==================== -->
+  <section class="section-card" id="sec-2">
+    <div class="section-header">
+      <h2 class="section-title">貳、一、所有權的定義（權能 ＆ 標的物）</h2>
+      <span class="badge-board">手寫筆記 5-1-1 中段｜民法 §765</span>
+    </div>
+
+    <p style="margin-bottom:12px;">《民法》第 765 條：「所有人，於<strong><span class="key-term">法令限制之範圍內</span></strong>，得自由使用、收益、處分其所有物，並排除他人之干涉。」</p>
+
+    <div class="grid-2">
+      <div class="info-card">
+        <h4>🔑 所有權人的四大權能（積極 vs. 消極）</h4>
+        <ul>
+          <li><strong><span class="key-term">積極權能</span>（主動利用與處置）</strong>：
+            <ol>
+              <li><strong><span class="key-term">使用</span></strong>：依物之性質加以利用（自己用／借人用）。</li>
+              <li><strong><span class="key-term">收益</span></strong>：收取標的物所生之孳息（如出租房屋收租金、果樹採收果實）。</li>
+              <li><strong><span class="key-term">處分</span></strong>：事實上處分（拆毀、吃掉）或法律上處分（賣掉、送人、設定抵押權）。</li>
+            </ol>
+          </li>
+          <li><strong><span class="key-term">消極權能</span></strong>：<strong><span class="key-term">排除他人干涉</span></strong>（阻止他人無權占有、侵入或妨害）。</li>
+        </ul>
+      </div>
+
+      <div class="info-card ok">
+        <h4>📦 標的物分類：動產 vs. 不動產（變動生效要件必考！）</h4>
+        <ul>
+          <li><strong><span class="key-term">不動產</span></strong>：指<strong><span class="key-term">土地及其定著物</span></strong>（固定於土地上、不易移動且具獨立經濟價值，如房屋、橋樑；⚠️ 露營帳篷、違章流動攤車非定著物）。
+            <br>➔ 移轉生效要件：<strong>書面 ＋ <span class="key-term">地政登記生效</span></strong>（民法 §758）。</li>
+          <li><strong><span class="key-term">動產</span></strong>：不動產以外之一切物（如手機、機車、書包、現金）。
+            <br>➔ 移轉生效要件：<strong><span class="key-term">交付生效</span></strong>（民法 §761）。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 參、所有權四大特性 ==================== -->
+  <section class="section-card" id="sec-3">
+    <div class="section-header">
+      <h2 class="section-title">參、二、所有權的四大特性（含與債權對照）</h2>
+      <span class="badge-board">手寫筆記 5-1-1 下半 ＆ 5-1-2 上半</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">特性名稱</th>
+            <th style="width:32%;">手寫筆記核心內涵</th>
+            <th style="width:48%;">考題實例與必考陷阱</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>(一) <span class="key-term">直接支配性</span></strong></td>
+            <td>所有權人依自由意志決定，<strong>無須他人同意</strong>或協助即可直接支配標的物。</td>
+            <td>想把自己的手機賣掉、送人或借同學用，自己決定即可（對照債權：須透過債務人履行才能實現）。</td>
+          </tr>
+          <tr>
+            <td><strong>(二) <span class="key-term">保護絕對性</span></strong><br>（<span class="key-term">對世性</span>）</td>
+            <td>所有權人得對<strong>世上任何不特定人</strong>主張權利。</td>
+            <td>手機被偷後轉賣多次，原主人原則上可向現在拿著手機的任何人主張權利。<br>⚠️ <strong>對照債權</strong>：債權僅具「<strong><span class="key-term">相對性</span></strong>」（甲借錢給乙，甲只能向乙討債，不能向乙的父母或朋友討）。</td>
+          </tr>
+          <tr>
+            <td><strong>(三) <span class="key-term">排他性</span></strong><br>（<span class="key-term">一物一權</span>）</td>
+            <td>一個標的物上，<strong>只能有一個所有權</strong>（不得並存兩個互相排斥的同類物權）。</td>
+            <td>⚠️ <strong>必考陷阱</strong>：「<strong><span class="key-term">共有</span></strong>」（例如兄弟合買一棟房子）<strong>不違反一物一權</strong>！因為這棟房子依然只有「1 個所有權」，只是由多人共同享有「應有部分（持分）」。</td>
+          </tr>
+          <tr>
+            <td><strong>(四) <span class="key-term">優先性</span></strong><br>（物權優先於債權）</td>
+            <td>同一標的物上同時存在物權與債權時：<strong><span class="key-term">所有權（後取得）＞ 債權（先成立）</span></strong>。</td>
+            <td>• <strong>經典「一屋二賣」</strong>：甲先與乙簽約賣房（乙僅有債權），甲又賣給丙並完成<strong>過戶登記</strong>（丙取得所有權）➔ <strong>丙優先取得房屋所有權</strong>，乙只能向甲請求債務不履行損害賠償。<br>
+            • ⚠️ <strong>重大例外：「<span class="key-term">買賣不破租賃</span>」（民法 §425）</strong>：房東將已出租的房屋賣給新屋主，房客原有的租賃權（債權物權化）仍對新屋主繼續有效！</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== 肆、所有權的保障 ==================== -->
+  <section class="section-card" id="sec-4">
+    <div class="section-header">
+      <h2 class="section-title">肆、三、所有權的保障：物上請求權 ＆ 侵權賠償</h2>
+      <span class="badge-board">手寫筆記 5-1-2 下半｜民法 §767</span>
+    </div>
+
+    <h3 class="sub-title">1. (一) <span class="key-term">物上請求權</span>（《民法》第 767 條｜不問對方有無故意或過失！）</h3>
+    <div class="grid-3">
+      <div class="info-card">
+        <h4>1. <span class="key-term">所有物返還請求權</span></h4>
+        <p style="font-size:0.92rem;"><strong>適用情況</strong>：東西遭他人<strong>無權占有</strong>或侵奪。<br><strong>生活實例</strong>：機車被偷、土地遭鄰居無權占用 ➔ 請求對方把東西還回來。</p>
+      </div>
+      <div class="info-card amber">
+        <h4>2. <span class="key-term">所有權妨害防止請求權</span></h4>
+        <p style="font-size:0.92rem;"><strong>適用情況</strong>：妨害<strong>尚未發生</strong>，但客觀上有發生之危險（有妨害之虞）。<br><strong>生活實例</strong>：鄰居危牆傾斜快倒向我家、大樹樹根快侵入地基 ➔ 請求事前預防加固。</p>
+      </div>
+      <div class="info-card warn">
+        <h4>3. <span class="key-term">所有權妨害除去請求權</span></h4>
+        <p style="font-size:0.92rem;"><strong>適用情況</strong>：以無權占有以外的方法，<strong>已經正在妨害</strong>所有權。<br><strong>生活實例</strong>：鄰居違建越界、冷氣持續滴水、廢棄物堆在我家車道 ➔ 請求拆除或移除。</p>
+      </div>
+    </div>
+
+    <h3 class="sub-title">2. 延伸對照：侵權行為損害賠償 ＆ 所有權社會化</h3>
+    <div class="grid-2">
+      <div class="info-card ok">
+        <h4>💰 物上請求權 vs. 侵權行為損害賠償（民法 §184）</h4>
+        <ul>
+          <li><strong>物上請求權</strong>：恢復物的完滿支配狀態（還東西／移除／預防），<strong>不以對方有故意過失為要件</strong>。</li>
+          <li><strong>侵權損害賠償</strong>：若所有物已經<strong>毀損滅失（如車被撞爛）</strong>，請求金錢賠償，<strong>須對方有「故意或過失」</strong>。</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h4>🏙️ 所有權的限制（所有權社會化）</h4>
+        <ul>
+          <li><strong>私法限制</strong>：禁止權利濫用（民法 §148）、相鄰關係（袋地通行權、越界建築容忍）。</li>
+          <li><strong>公法限制</strong>：土地徵收（須合公益＋合理補償）、都市計畫、古蹟保存。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+function toggleQuizMode() {
+  const body = document.body, btn = document.getElementById('quizBtn');
+  body.classList.toggle('quiz-mode');
+  if (body.classList.contains('quiz-mode')) {
+    btn.classList.add('active');
+    btn.textContent = '👁️ 結束自測（顯示全部答案）';
+    document.querySelectorAll('.key-term').forEach(el => el.classList.remove('revealed'));
+  } else {
+    btn.classList.remove('active');
+    btn.textContent = '🎯 開啟遮罩自測模式';
+  }
+}
+document.addEventListener('click', e => {
+  if (document.body.classList.contains('quiz-mode') && e.target.classList.contains('key-term')) {
+    e.target.classList.toggle('revealed');
+  }
+});
+</script>
+</body>
+</html>

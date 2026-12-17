@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2 CH5｜5-1 所有權 條列式考前背誦筆記</title>
+<style>
+  :root {
+    --bg: #f5f7fb; --card: #ffffff; --primary: #1a3d6e; --accent: #2563eb;
+    --teal: #0f766e; --amber: #b45309; --danger: #b91c1c; --ink: #1e293b;
+    --muted: #64748b; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.75; font-size: 15.5px; padding-bottom: 48px;
+  }
+  .toolbar {
+    position: sticky; top: 0; z-index: 100; background: var(--primary); color: #fff;
+    padding: 10px 20px; display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .toolbar-left { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+  .badge-top { background: #ffe066; color: #1e293b; font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; font-weight: 900; }
+  .toolbar-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.12);
+    color: #fff; padding: 5px 12px; border-radius: 7px; font-size: 0.86rem;
+    font-weight: 700; cursor: pointer; text-decoration: none;
+  }
+  .btn-mask { background: #eab308; color: #1e293b; border-color: #eab308; }
+  .btn-mask.active { background: #ef4444; color: #fff; border-color: #ef4444; }
+  .container { max-width: 920px; margin: 24px auto; padding: 0 16px; }
+  .part {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px 28px; margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(15,23,42,0.05);
+  }
+  .part-title {
+    font-size: 1.28rem; font-weight: 900; color: var(--primary);
+    border-bottom: 3px solid var(--primary); padding-bottom: 8px; margin-bottom: 16px;
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+  }
+  .part-title small { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+  h3 {
+    font-size: 1.06rem; font-weight: 800; color: #0f172a; background: #f1f5f9;
+    border-left: 5px solid var(--primary); padding: 6px 12px;
+    border-radius: 0 6px 6px 0; margin: 18px 0 10px;
+  }
+  h3:first-of-type { margin-top: 6px; }
+  ol.lv1, ul.lv1 { padding-left: 22px; margin-bottom: 8px; }
+  ol.lv1 > li, ul.lv1 > li { margin-bottom: 8px; }
+  ul.lv2 { padding-left: 22px; margin-top: 4px; }
+  .k {
+    background: #fef08a; color: #713f12; padding: 1px 6px; border-radius: 4px;
+    font-weight: 800; border-bottom: 2px solid #eab308; transition: all 0.15s;
+  }
+  body.mask .k { background: #334155; color: transparent; border-bottom: 2px dashed #64748b; cursor: pointer; user-select: none; }
+  body.mask .k.show { background: #dcfce7; color: #166534; border-bottom: 2px solid #22c55e; }
+  body.blank-print .k { background: transparent !important; color: transparent !important; border-bottom: 1.5px solid #1e293b !important; border-radius: 0; padding: 0 8px; }
+  .formula { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid var(--accent); padding: 10px 14px; border-radius: 8px; margin: 8px 0; font-weight: 700; }
+  @media print {
+    @page { size: A4 portrait; margin: 12mm 14mm; }
+    body { background: #fff; font-size: 10.5pt; line-height: 1.55; padding: 0; }
+    .toolbar { display: none !important; }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+    .part { box-shadow: none; border: 1px solid #bbb; padding: 14px 18px; margin-bottom: 14px; break-inside: avoid; }
+    h3 { background: #eee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .k { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-left">
+    <span class="badge-top">條列背誦版</span>
+    <span>B2 CH5｜5-1 所有權（財產權・定義・四大特性・物上請求權）</span>
+  </div>
+  <div class="toolbar-btns">
+    <button class="btn btn-mask" id="maskBtn" onclick="toggleMask()">🎯 開啟遮罩背誦</button>
+    <button class="btn" onclick="printBlank()">🖨 列印手寫填空卷</button>
+    <button class="btn" onclick="window.print()">🖨 列印完整背誦版</button>
+    <a class="btn" href="L2_5_1(手寫筆記右側手抄補充版).html">✍️ 右側手抄補充版</a>
+    <a class="btn" href="L2_5_1(流程圖填空講義).html">📐 5.1 填空講義</a>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="part">
+    <div class="part-title">
+      <span>壹、財產權體系與所有權定義</span>
+      <small>手寫筆記 5-1-1｜民法 §757、§758、§761、§765</small>
+    </div>
+    <h3>一、財產權分類與物權法定主義</h3>
+    <ol class="lv1">
+      <li><strong>財產權三大類</strong>：<span class="k">物權</span>（對物直接支配）、<span class="k">債權</span>（向特定人請求）、<span class="k">智慧財產權</span>（著作權、專利權、商標權）。</li>
+      <li><strong>物權兩大類</strong>：① <span class="k">完全物權</span>（<span class="k">所有權</span>）；② <span class="k">定限物權</span>（擔保物權如<span class="k">抵押權</span>、質權、留置權；用益物權如地上權）。</li>
+      <li><strong><span class="k">物權法定主義</span>（§757）</strong>：物權非依<span class="k">法律或習慣</span>，不得自行創設。</li>
+    </ol>
+
+    <h3>二、所有權定義（§765）：權能 ＆ 標的物</h3>
+    <ul class="lv1">
+      <li><strong>積極權能（3 項）</strong>：<span class="k">使用</span>（自己／借人用）、<span class="k">收益</span>（出租收租金）、<span class="k">處分</span>（賣掉、送人）。</li>
+      <li><strong>消極權能（1 項）</strong>：<span class="k">排除他人干涉</span>。（⚠️ 皆須於「<span class="k">法令限制範圍內</span>」行使＝所有權社會化）</li>
+      <li><strong>標的物變動要件</strong>：<span class="k">動產</span>（手機、機車）➔ <span class="k">交付生效</span>；<span class="k">不動產</span>（<span class="k">土地及其定著物</span>）➔ <span class="k">書面＋登記生效</span>。</li>
+    </ul>
+  </section>
+
+  <section class="part">
+    <div class="part-title">
+      <span>貳、所有權四大特性 ＆ 保障（物上請求權）</span>
+      <small>手寫筆記 5-1-1 下半 ＆ 5-1-2｜民法 §767、§425</small>
+    </div>
+    <h3>一、所有權四大特性</h3>
+    <ol class="lv1">
+      <li><strong>(一) <span class="k">直接支配性</span></strong>：所有權人依自由意志決定，<strong>無須他人同意</strong>。</li>
+      <li><strong>(二) <span class="k">保護絕對性</span>（<span class="k">對世性</span>）</strong>：得對<strong>任何人</strong>主張（對照：債權為<span class="k">相對性</span>，只能向特定債務人主張）。</li>
+      <li><strong>(三) <span class="k">排他性</span>（<span class="k">一物一權</span>）</strong>：一個標的物僅有一個所有權。（⚠️ <span class="k">共有</span>多人持分仍為 1 個所有權，<strong>不違反</strong>一物一權）</li>
+      <li><strong>(四) <span class="k">優先性</span></strong>：同一標的物上，<span class="k">所有權（後取得）＞ 債權（先成立）</span>（例：一屋二賣，已過戶者勝出；⚠️ 重大例外：<span class="k">買賣不破租賃</span> §425）。</li>
+    </ol>
+
+    <h3>二、所有權的保障：<span class="k">物上請求權</span>（民法 §767，不問對方有無故意過失）</h3>
+    <ol class="lv1">
+      <li><strong><span class="k">所有物返還請求權</span></strong>：東西遭<strong>無權占有</strong>（ex 機車被偷、土地被占）➔ 請求還來。</li>
+      <li><strong><span class="k">所有權妨害防止請求權</span></strong>：妨害<strong>尚未發生</strong>（有之虞，ex 鄰居危牆快倒、樹根快侵入）➔ 事前預防。</li>
+      <li><strong><span class="k">所有權妨害除去請求權</span></strong>：妨害<strong>已經發生</strong>（ex 違建越界、冷氣滴水、雜物堆門口）➔ 拆除移除。</li>
+    </ol>
+    <div class="formula">💰 延伸對照：若東西已遭毀損滅失要「賠錢」➔ 依<span class="k">侵權行為損害賠償（§184）</span>，須對方有<span class="k">故意或過失</span>！</div>
+  </section>
+
+  <section class="part">
+    <div class="part-title">
+      <span>參、考前 30 秒：5-1 所有權 6 句秒殺金句</span>
+    </div>
+    <ol class="lv1">
+      <li>物權採<span class="k">物權法定主義</span>（§757）；動產移轉<span class="k">交付生效</span>、不動產移轉<span class="k">書面＋登記生效</span>。</li>
+      <li>所有權積極權能＝<span class="k">使用、收益、處分</span>；消極權能＝<span class="k">排除他人干涉</span>。</li>
+      <li>物權具<span class="k">對世性</span>（可對任何人主張）；債權具<span class="k">相對性</span>（只能對特定債務人主張）。</li>
+      <li><span class="k">一物一權</span>＝排他性；多人<span class="k">共有</span>仍為單一所有權，<strong>不違反</strong>一物一權。</li>
+      <li>一屋二賣看<span class="k">優先性</span>（後取得所有權 ＞ 先成立債權），重大例外為<span class="k">買賣不破租賃</span>（§425）。</li>
+      <li><span class="k">物上請求權</span>（返還／妨害防止／妨害除去）<strong>不問故意過失</strong>；<span class="k">侵權賠錢</span>才須故意過失。</li>
+    </ol>
+  </section>
+
+</main>
+
+<script>
+function toggleMask() {
+  document.body.classList.remove('blank-print');
+  const isMask = document.body.classList.toggle('mask');
+  const btn = document.getElementById('maskBtn');
+  btn.classList.toggle('active', isMask);
+  btn.textContent = isMask ? '👁 顯示全部答案' : '🎯 開啟遮罩背誦';
+  if (isMask) document.querySelectorAll('.k').forEach(el => el.classList.remove('show'));
+}
+document.addEventListener('click', e => {
+  if (document.body.classList.contains('mask') && e.target.classList.contains('k')) e.target.classList.toggle('show');
+});
+function printBlank() {
+  document.body.classList.remove('mask');
+  document.body.classList.add('blank-print');
+  window.print();
+  setTimeout(() => document.body.classList.remove('blank-print'), 500);
+}
+</script>
+</body>
+</html>

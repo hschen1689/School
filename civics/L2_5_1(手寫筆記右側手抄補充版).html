@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5-1 所有權｜手寫筆記「左邊不動・右邊空白手抄補充版」</title>
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #d8dce3;
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    color: #1e293b;
+    padding-bottom: 40px;
+  }
+  .toolbar {
+    position: sticky; top: 0; z-index: 100;
+    background: #1a3d6e; color: #fff; padding: 10px 18px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  .toolbar strong { font-size: 1rem; }
+  .toolbar-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.14);
+    color: #fff; padding: 5px 12px; border-radius: 6px; font-size: 0.86rem;
+    font-weight: 700; cursor: pointer; text-decoration: none;
+  }
+  .btn.primary { background: #eab308; color: #1e293b; border-color: #eab308; }
+  .legend {
+    max-width: 210mm; margin: 14px auto 0; background: #fffbeb;
+    border: 1px solid #fde68a; border-left: 5px solid #d97706;
+    border-radius: 8px; padding: 10px 16px; font-size: 0.9rem; line-height: 1.6;
+  }
+  .sheet {
+    width: 210mm; min-height: 297mm; margin: 12px auto;
+    background: #fffdf8;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+    padding: 12mm 12mm 12mm 18mm;
+    position: relative;
+    page-break-after: always;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      #cbd5e1 31px,
+      #cbd5e1 32px
+    );
+    background-position: 0 24mm;
+  }
+  /* 活頁紙左側打孔視覺 */
+  .sheet::before {
+    content: "";
+    position: absolute; left: 5mm; top: 14mm; bottom: 14mm; width: 7mm;
+    background-image: radial-gradient(circle, #cbd5e1 3.2mm, transparent 3.5mm);
+    background-size: 7mm 13mm;
+    background-repeat: repeat-y;
+  }
+  .sheet-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 2px solid #64748b; padding-bottom: 6px; margin-bottom: 10px;
+    background: #fffdf8;
+  }
+  .sheet-head h1 { font-size: 1.25rem; color: #0f172a; font-weight: 900; }
+  .sheet-head .meta { font-size: 0.85rem; color: #64748b; font-weight: 700; }
+
+  .col-labels {
+    display: grid; grid-template-columns: 44% 56%; gap: 14px;
+    margin-bottom: 8px; background: #fffdf8;
+  }
+  .col-tag-l {
+    background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1;
+    padding: 4px 10px; border-radius: 6px; font-size: 0.82rem; font-weight: 800;
+  }
+  .col-tag-r {
+    background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd;
+    padding: 4px 10px; border-radius: 6px; font-size: 0.82rem; font-weight: 800;
+  }
+
+  .pair {
+    display: grid; grid-template-columns: 44% 56%; gap: 14px;
+    padding: 7px 0;
+    border-bottom: 1px dashed rgba(148,163,184,0.55);
+    align-items: start;
+  }
+  .left {
+    color: #475569;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    padding-right: 8px;
+    border-right: 2px dotted #94a3b8;
+  }
+  .left .hd { color: #0f172a; font-weight: 900; font-size: 1.02rem; }
+  .left .blue-orig { color: #0369a1; font-weight: 700; }
+
+  .right {
+    font-family: "DFKai-SB", "標楷體", "BiauKai", "Noto Sans TC", serif;
+    color: #1d4ed8;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    background: rgba(239, 246, 255, 0.55);
+    padding: 5px 10px;
+    border-radius: 6px;
+    border-left: 3px solid #2563eb;
+  }
+  .right .red { color: #b91c1c; font-weight: 800; }
+  .right .green { color: #0f766e; font-weight: 800; }
+  .right .tag {
+    display: inline-block; font-family: "Noto Sans TC", sans-serif;
+    font-size: 0.72rem; font-weight: 800; padding: 0 5px; border-radius: 4px;
+    background: #dbeafe; color: #1e40af; margin-right: 4px; vertical-align: 1px;
+  }
+  .right .tag.r { background: #fee2e2; color: #991b1b; }
+  .right .tag.g { background: #ccfbf1; color: #115e59; }
+
+  .extra-bottom {
+    margin-top: 12px;
+    border: 2px dashed #2563eb;
+    background: rgba(239, 246, 255, 0.7);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: "DFKai-SB", "標楷體", "BiauKai", "Noto Sans TC", serif;
+    color: #1d4ed8;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .extra-bottom h3 {
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 0.92rem; color: #1e3a8a; margin-bottom: 6px;
+  }
+  .extra-bottom .red { color: #b91c1c; font-weight: 800; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar, .legend { display: none !important; }
+    .sheet { margin: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <strong>✍️ 5-1 所有權｜手寫筆記「左邊不動・右邊空白手抄補充版」</strong>
+  <div class="toolbar-btns">
+    <button class="btn primary" onclick="window.print()">🖨 列印對照（A4 直式）</button>
+    <a class="btn" href="L2_5_1.html">📘 5.1 完整版</a>
+    <a class="btn" href="L2_5_1(簡要版).html">⚡ 5.1 簡要版</a>
+    <a class="btn" href="L2_5_1(流程圖填空講義).html">📐 5.1 填空講義</a>
+    <a class="btn" href="L2_5_1(條列背誦版).html">📋 5.1 條列背誦版</a>
+  </div>
+</div>
+
+<div class="legend">
+  💡 <strong>使用方式</strong>：左半邊為您原本手寫在活頁紙上的內容（<strong>完全不動</strong>），右半邊為對齊每一行高度設計的「<strong>手抄補充</strong>」：<br>
+  ‧ <span style="color:#1d4ed8; font-weight:800;">藍字</span>＝建議用藍筆抄在右邊的法條與生活舉例　｜　
+  <span style="color:#b91c1c; font-weight:800;">紅字</span>＝段考最愛考的陷阱與例外（建議用紅筆畫星號 ★）
+</div>
+
+<!-- ==================================== PAGE 1 (對應 公民5-1-1.HEIC) ==================================== -->
+<section class="sheet">
+  <div class="sheet-head">
+    <h1>Page 1｜5-1 所有權（對應 公民5-1-1.HEIC）</h1>
+    <span class="meta">左邊原本手寫不動 ➔ 右邊空白處照抄補充</span>
+  </div>
+
+  <div class="col-labels">
+    <div class="col-tag-l">📄 左邊：你原本的手寫筆記（不動）</div>
+    <div class="col-tag-r">✍️ 右邊：空白處建議手抄補充（對齊高度）</div>
+  </div>
+
+  <div class="pair">
+    <div class="left">
+      <div class="hd">5-1 所有權</div>
+      財產權 ➔ 物權 ｜ 債權 ｜ 智慧財產權
+    </div>
+    <div class="right">
+      <span class="tag">對照</span><b>債權</b>：向特定人請求（買賣、借貸契約）<br>
+      <span class="tag">舉例</span><b>智財權</b>：著作權、專利權、商標權
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="left">
+      <b>1. 完全物權</b> ➔ <span class="blue-orig">所有權</span><br>
+      <b>2. 定限物權</b> ➔ <span class="blue-orig">ex. 抵押權</span><br>
+      <span class="blue-orig">☆ 物權法定主義</span>
+    </div>
+    <div class="right">
+      <span class="tag">細分</span>定限物權分 2 種：<br>
+      ① <b>擔保物權</b>：抵押權、質權、留置權<br>
+      ② <b>用益物權</b>：地上權、農育權<br>
+      <span class="tag r">必背</span><span class="red">★民法§757</span>：物權非依<b>法律或習慣</b>，不得創設（不能自己發明新物權！）
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="left">
+      <div class="hd">一、定義</div>
+      ☺ 所有權人<br>
+      ・使用：自己／借人用 ┐<br>
+      ・收益：出租收租金　 ├ <span class="blue-orig">積極</span><br>
+      ・處分：賣掉、送人　 ┘<br>
+      ・排除他人干涉　　　 ｝ <span class="blue-orig">消極</span>
+    </div>
+    <div class="right">
+      <span class="tag">法條</span><b>民法§765</b>：於<span class="red">法令限制範圍內</span>，得自由使用、收益、處分，並排除他人干涉。<br>
+      <span class="tag r">陷阱</span><span class="red">★所有權非絕對無限制！</span>（所有權社會化）<br>
+      ex：土地徵收、建築法規、相鄰關係、不能任意燃燒垃圾污染鄰居
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="left">
+      ↓<br>
+      ☺ <b>標的物</b><br>
+      ┌ 動產<br>
+      └ 不動產：土地＆其定著物
+    </div>
+    <div class="right">
+      <span class="tag g">關鍵區分</span><b>物權變動生效要件（必考！）</b><br>
+      ・<b>動產</b>（手機、機車、書包）：<span class="red">交付生效</span><br>
+      ・<b>不動產</b>（土地、房屋、橋樑）：<span class="red">書面＋登記生效</span><br>
+      <span class="green">※ 定著物＝固定於土地、不易移動且具獨立經濟價值（ex 房屋；帳篷≠定著物）</span>
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="left">
+      <div class="hd">二、特性</div>
+      <b>(一) 直接支配性</b><br>
+      → 所有權人依自由意志決定，無須他人同意
+    </div>
+    <div class="right">
+      <span class="tag">舉例</span>想把自己的手機賣掉或丟掉，自己決定即可，不必經過別人同意。<br>
+      <span class="green">（對照債權：須透過債務人履行才能實現）</span>
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="left">
+      <b>(二) 保護絕對性</b><br>
+      → 所有權人得對任何人主張<br>
+      <span class="blue-orig">☆ 對世性</span>（補：債權－相對性）
+    </div>
+    <div class="right">
+      <span class="tag">對世效</span>ex：手機被偷，不論轉手給誰，都能向現占有人要回！<br>
+      <span class="tag">相對性</span>ex：甲借錢給乙，甲只能向「乙」討債，不能向乙的父母或朋友討。
+    </div>
+  </div>
+</section>
+
+<!-- ==================================== PAGE 2 (對應 公民5-1-2.HEIC) ==================================== -->
+<section class="sheet">
+  <div class="sheet-head">
+    <h1>Page 2｜5-1 所有權 續（對應 公民5-1-2.HEIC）</h1>
+    <span class="meta">左邊原本手寫不動 ➔ 右邊＆下方空白處照抄補充</span>
+  </div>
+
+  <div class="col-labels">
+    <div class="col-tag-l">📄 左邊：你原本的手寫筆記（不動）</div>
+    <div class="col-tag-r">✍️ 右邊：空白處建議手抄補充（對齊高度）</div>
+  </div>
+
+  <div class="pair">
+    <div class="left">
+      <b>(三) 排他性</b><br>
+      一物一權<br>
+      （一個標的物，只有一個所有權）
+    </div>
+    <div class="right">
+      <span class="tag r">考題陷阱</span><span class="red">★「共有」不違反一物一權！</span><br>
+      ex：兄弟合買 1 間房，仍是「1 個所有權」，只是由多人共同享有「<b>應有部分</b>（持分）」。<br>
+      ※ 同一物上可並存「所有權＋抵押權」（性質不相容才互斥）。
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="left">
+      <b>(四) 優先性</b><br>
+      同一標的物同時存在<br>
+      所有權（後取得） ＞ 債權（先成立）
+    </div>
+    <div class="right">
+      <span class="tag">經典考題</span><b>「一屋二賣」</b>：甲先簽約賣乙（債權），後賣並過戶給丙（所有權）➔ <span class="red">丙取得房子！</span>乙只能向甲請求<b>債務不履行損害賠償</b>。<br>
+      <span class="tag r">重大例外</span><span class="red">★買賣不破租賃（民法§425）</span>：<br>
+      房東賣房過戶給新屋主，房客原有租約（債權物權化）仍繼續有效！
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="left">
+      <div class="hd">三、保障</div>
+      <b>(一) 物上請求權</b><br>
+      1. 所有物返還<br><br>
+      2. 所有權妨害防止<br><br>
+      3. 所有權妨害除去
+    </div>
+    <div class="right">
+      <span class="tag">法條</span><b>民法§767</b>（<span class="red">不以對方有故意過失為要件！</span>）<br>
+      <b>1. 返還（無權占有）</b>：ex 機車被偷、土地被無權占蓋 ➔ 要求<b>還回來</b>。<br>
+      <b>2. 妨害防止（還沒發生，有之虞）</b>：ex 鄰居危牆快倒、樹根快侵入 ➔ 事前要求<b>預防</b>。<br>
+      <b>3. 妨害除去（已經發生）</b>：ex 鄰居違建越界、冷氣滴水、雜物堆門口 ➔ 要求<b>拆掉／移除</b>。
+    </div>
+  </div>
+
+  <!-- 第 2 頁下半部有超大片空白，剛好可以補 (二) 損害賠償 & 四、限制 -->
+  <div class="extra-bottom">
+    <h3>✨ 第 2 頁下方空白處建議加抄（課本後半必考延伸）</h3>
+    <b>(二) 侵權行為損害賠償（民法§184）</b>：<br>
+    ・物上請求權只能「要回／移除」，若東西已經<b>被撞壞、燒毀</b> ➔ 須依侵權行為請求<b>賠錢（損害賠償）</b>，但<span class="red">★須對方有「故意或過失」</span>！<br>
+    <b>(三) 善意取得制度（民法§801、§948，保護交易安全）</b>：<br>
+    ・限<b>動產</b>！買受人不知賣家是無權處分（善意）且已交付 ➔ 買受人取得所有權（<span class="red">★但盜贓物／遺失物，原屋主 2 年內可請求回復</span>）。<br>
+    <b>四、所有權的限制（所有權社會化）</b>：<br>
+    ・<b>私法限制</b>：禁止權利濫用（民法§148）、相鄰關係（袋地通行權、越界建築）。<br>
+    ・<b>公法限制</b>：土地徵收（須合公益＋合理補償）、都市計畫分區管制、古蹟保存。
+  </div>
+</section>
+
+</body>
+</html>
