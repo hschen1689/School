@@ -3,17 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>高中英文｜教材與學習進度導覽</title>
+<title>高中英文｜高頻字彙循序學習與刷題導覽</title>
 <style>
 :root {
-  --bg: #f4f6fb;
+  --bg: #f4f6f9;
   --card: #ffffff;
-  --header-bg: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
-  --primary: #1d4ed8;
-  --primary-light: #eff6ff;
+  --header-bg: linear-gradient(135deg, #0f2c3f 0%, #1a5676 58%, #257399 100%);
+  --primary: #1a5676;
+  --primary-dark: #103b52;
+  --primary-light: #eaf4fa;
+  --adv: #3730a3;
+  --adv-light: #eef2ff;
+  --gold: #e6a832;
   --ink: #1e293b;
   --ink-muted: #64748b;
-  --border: #e2e8f0;
+  --border: #dde4ec;
   --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,7 +32,7 @@ body {
 }
 header {
   background: var(--header-bg);
-  border-bottom: 5px solid #60a5fa;
+  border-bottom: 5px solid var(--gold);
   color: #ffffff;
   padding: 40px 20px;
   text-align: center;
@@ -37,7 +41,7 @@ header {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #e2e8f0;
+  color: #e0f2fe;
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 600;
@@ -48,14 +52,12 @@ header {
   margin-bottom: 14px;
   transition: background 0.15s ease;
 }
-.back-home:hover {
-  background: rgba(255, 255, 255, 0.25);
-}
+.back-home:hover { background: rgba(255, 255, 255, 0.25); }
 header .badge {
   display: inline-block;
-  background: rgba(255, 255, 255, 0.18);
-  color: #dbeafe;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.16);
+  color: #fde68a;
+  border: 1px solid rgba(253, 230, 138, 0.45);
   border-radius: 999px;
   padding: 4px 14px;
   font-size: 0.88rem;
@@ -64,39 +66,55 @@ header .badge {
 }
 header h1 {
   font-size: 1.9rem;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
   margin-bottom: 8px;
 }
 header p {
   color: #dbeafe;
-  font-size: 1rem;
+  font-size: 0.98rem;
+  max-width: 660px;
+  margin: 0 auto;
 }
 main {
-  max-width: 900px;
+  max-width: 960px;
   width: 100%;
-  margin: 36px auto;
+  margin: 34px auto;
   padding: 0 20px;
   flex: 1;
 }
 .section-title {
-  font-size: 1.25rem;
-  color: var(--primary);
+  font-size: 1.22rem;
+  color: var(--primary-dark);
   margin-bottom: 16px;
   padding-left: 12px;
   border-left: 5px solid var(--primary);
-  font-weight: 700;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.section-title.adv {
+  color: var(--adv);
+  border-left-color: var(--adv);
+}
+.section-title span {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-muted);
 }
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 18px;
-  margin-bottom: 32px;
+  margin-bottom: 36px;
 }
 .card {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 24px;
+  padding: 22px;
   box-shadow: var(--shadow);
   text-decoration: none;
   color: inherit;
@@ -106,94 +124,213 @@ main {
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 .card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.14);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(26, 86, 118, 0.14);
   border-color: var(--primary);
 }
+.card.adv:hover {
+  box-shadow: 0 12px 24px rgba(55, 48, 163, 0.14);
+  border-color: var(--adv);
+}
+.tag-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
 .tag {
-  display: inline-block;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 700;
   padding: 3px 10px;
-  border-radius: 6px;
-  margin-bottom: 12px;
-  width: fit-content;
+  border-radius: 999px;
   background: var(--primary-light);
-  color: var(--primary);
+  color: var(--primary-dark);
 }
-.card h2 {
-  font-size: 1.2rem;
-  margin-bottom: 8px;
+.tag.adv {
+  background: var(--adv-light);
+  color: var(--adv);
+}
+.tag.cloud {
+  background: #ecfdf5;
+  color: #047857;
+}
+.card h3 {
+  font-size: 1.16rem;
+  margin-bottom: 6px;
   color: var(--ink);
 }
-.card p {
-  font-size: 0.93rem;
-  color: var(--ink-muted);
-  margin-bottom: 18px;
-}
-.card .go {
-  font-size: 0.92rem;
+.card .en-sub {
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--primary);
+  margin-bottom: 8px;
 }
+.card.adv .en-sub { color: var(--adv); }
+.card p {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  margin-bottom: 16px;
+}
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--primary);
+}
+.card.adv .card-footer { color: var(--adv); }
 footer {
   text-align: center;
-  padding: 20px;
+  padding: 22px 20px;
   font-size: 0.85rem;
   color: var(--ink-muted);
+  border-top: 1px solid var(--border);
+  background: #ffffff;
 }
 </style>
 </head>
 <body>
+
 <header>
-  <div><a class="back-home" href="../index.html">← 返回各科總首頁</a></div>
-  <span class="badge">高中英文知識庫</span>
-  <h1>高中英文｜學習進度與教材導覽</h1>
-  <p>請選擇下方項目開始檢視學習進度摘要與英文教材</p>
+  <div><a class="back-home" href="../index.html">← 返回高中各科總覽</a></div>
+  <div class="badge">Nico 高中英文數位學習區</div>
+  <h1>高中英文｜高頻字彙循序學習與刷題</h1>
+  <p>《高頻字彙 Level 3–6》4 階段攻略（課文語境 × 搭配詞用法 × 實戰刷題 × 中譯英輸出），跨裝置自動同步至 Google 試算表</p>
 </header>
+
 <main>
-  <div class="section-title">學習進度與成果紀錄</div>
+  <h2 class="section-title">
+    Part 1 Basic｜核心基礎篇（Unit 9–12）
+    <span>共 4 單元 · 74 個核心單字 · 80 題實戰測驗</span>
+  </h2>
   <div class="grid">
-    <a class="card" href="./Nico英文學習進度摘要.html">
+    <a class="card" href="./英文-高頻L3L6-Basic-U9-循序學習與刷題.html">
       <div>
-        <span class="tag">進度與檢討摘要</span>
-        <h2>Nico × Joe 英文：學習進度與成果摘要</h2>
-        <p>涵蓋主題式翻譯 1-1～7-2 常見錯誤統計、文法書與龍騰課本進度、一字多義抽考成果與近期作業提醒。</p>
+        <div class="tag-row">
+          <span class="tag">Basic · Unit 9</span>
+          <span class="tag">Culture 文化</span>
+          <span class="tag cloud">☁️ 雲端同步</span>
+        </div>
+        <h3>日本國花</h3>
+        <div class="en-sub">Japan's National Flowers (p.56–61)</div>
+        <p>19 個核心高頻字（refer to / stem from / convey 等 5 動詞攻略）、20 題實戰（含秦始皇文意選填）與 5 題翻譯。</p>
       </div>
-      <span class="go">開啟學習進度摘要 →</span>
+      <div class="card-footer"><span>19 字 · 20 題</span><span>開始學習 →</span></div>
     </a>
-    <a class="card" href="./英文-主題式翻譯錯題本-複習與練習.html">
+
+    <a class="card" href="./英文-高頻L3L6-Basic-U10-循序學習與刷題.html">
       <div>
-        <span class="tag">連貫翻譯專題（T_1-1 ～ T_8-1）</span>
-        <h2>主題式翻譯：錯題本與互動訂正練習（63 題逐句訂正＋163 則分類）</h2>
-        <p>完整收錄老師紅藍刪除線批改、錯誤原因詳解與自我檢查表；支援「抓錯改錯模式（看當時寫的錯句修正）」、「重新中翻英模式」、「隨機抽 5 題特訓」與「依錯誤類型（單複數、時態、連接詞…）分類複習」。</p>
+        <div class="tag-row">
+          <span class="tag">Basic · Unit 10</span>
+          <span class="tag">Health 健康</span>
+          <span class="tag cloud">☁️ 雲端同步</span>
+        </div>
+        <h3>狗醫生</h3>
+        <div class="en-sub">Therapy Dogs (p.62–67)</div>
+        <p>18 個核心高頻字（transform / relieve / be senior to 用法與 elderly 辨析）、20 題實戰與 5 題翻譯。</p>
       </div>
-      <span class="go">開啟翻譯錯題本與練習 →</span>
+      <div class="card-footer"><span>18 字 · 20 題</span><span>開始學習 →</span></div>
+    </a>
+
+    <a class="card" href="./英文-高頻L3L6-Basic-U11-循序學習與刷題.html">
+      <div>
+        <div class="tag-row">
+          <span class="tag">Basic · Unit 11</span>
+          <span class="tag">Leisure 休閒</span>
+          <span class="tag cloud">☁️ 雲端同步</span>
+        </div>
+        <h3>浪漫摩天輪</h3>
+        <div class="en-sub">The First Ferris Wheel (p.68–73)</div>
+        <p>20 個核心高頻字、感官與結構搭配詞攻略、20 題實戰（含奧斯卡克漏字）與 5 題翻譯。</p>
+      </div>
+      <div class="card-footer"><span>20 字 · 20 題</span><span>開始學習 →</span></div>
+    </a>
+
+    <a class="card" href="./英文-高頻L3L6-Basic-U12-循序學習與刷題.html">
+      <div>
+        <div class="tag-row">
+          <span class="tag">Basic · Unit 12</span>
+          <span class="tag">Food 飲食</span>
+          <span class="tag cloud">☁️ 雲端同步</span>
+        </div>
+        <h3>蟲蟲大餐成為未來趨勢？</h3>
+        <div class="en-sub">Insects: The Future of Food? (p.74–79)</div>
+        <p>17 個核心高頻字（benefit vs. profit 辨析、永續飲食語彙）、20 題實戰（含紅肉文意選填）與 5 題翻譯。</p>
+      </div>
+      <div class="card-footer"><span>17 字 · 20 題</span><span>開始學習 →</span></div>
     </a>
   </div>
 
-  <div class="section-title">7000 單字與大考詞彙互動測驗</div>
+  <h2 class="section-title adv">
+    Part 2 Advanced｜高階衝刺篇（Unit 9–12）
+    <span>共 4 單元 · 90 個核心單字 · 75 題實戰測驗</span>
+  </h2>
   <div class="grid">
-    <a class="card" href="./英文-一字多義212筆-分週抽考測驗.html">
+    <a class="card adv" href="./英文-高頻L3L6-Advanced-U9-循序學習與刷題.html">
       <div>
-        <span class="tag">每週 30 筆作業（1115 最新）</span>
-        <h2>7000 單「一字多義」分週背誦與抽考測驗（1,673 筆＋212 筆）</h2>
-        <p>完整收錄第 1–2 級詳盡版（1,673 筆，每週 30 筆共 56 週，預設勾選 1115 作業第 1–30 筆）與原 212 筆精選版；支援「模擬上課抽考 3 題」、完整測驗、錯題重練與遮罩背誦表。</p>
+        <div class="tag-row">
+          <span class="tag adv">Advanced · Unit 9</span>
+          <span class="tag adv">Environment 環境</span>
+          <span class="tag cloud">☁️ 雲端同步</span>
+        </div>
+        <h3>省水好處多</h3>
+        <div class="en-sub">The Benefits of Conserving Water (p.172–179)</div>
+        <p>25 個進階高頻字（persist vs. insist、demand 假設語氣）、20 題實戰（含海洋塑膠克漏字）與 5 題翻譯。</p>
       </div>
-      <span class="go">開始一字多義測驗 →</span>
+      <div class="card-footer"><span>25 字 · 20 題</span><span>開始學習 →</span></div>
     </a>
-    <a class="card" href="./英文-學測詞彙題高頻單字-刷題測驗.html">
+
+    <a class="card adv" href="./英文-高頻L3L6-Advanced-U10-循序學習與刷題.html">
       <div>
-        <span class="tag">83–115 學測歷屆</span>
-        <h2>學測詞彙題高頻單字刷題與檢索（出現 2 次以上）</h2>
-        <p>收錄歷屆學測考過 2～6 次的 323 個核心高頻單字，可依出現頻率（4～6 次、3 次、2 次）分級刷題、檢視出題年份與遮罩記憶。</p>
+        <div class="tag-row">
+          <span class="tag adv">Advanced · Unit 10</span>
+          <span class="tag adv">Animals 動物</span>
+          <span class="tag cloud">☁️ 雲端同步</span>
+        </div>
+        <h3>糞金龜的超凡導航技巧</h3>
+        <div class="en-sub">Stellar Navigating Skills (p.180–186)</div>
+        <p>23 個進階高頻字（nutrient vs. nutrition、attribute 用法與字首 syn-）、20 題實戰（含鯊魚文意選填）與 5 題翻譯。</p>
       </div>
-      <span class="go">開始高頻單字刷題 →</span>
+      <div class="card-footer"><span>23 字 · 20 題</span><span>開始學習 →</span></div>
+    </a>
+
+    <a class="card adv" href="./英文-高頻L3L6-Advanced-U11-循序學習與刷題.html">
+      <div>
+        <div class="tag-row">
+          <span class="tag adv">Advanced · Unit 11</span>
+          <span class="tag adv">Education 教育</span>
+          <span class="tag cloud">☁️ 雲端同步</span>
+        </div>
+        <h3>幫助記憶的訣竅</h3>
+        <div class="en-sub">Tips for Remembering What You've Learned (p.187–193)</div>
+        <p>21 個進階高頻字（economic / economical、procedure / process、forgetful / forgettable）、19 題實戰與 5 題翻譯。</p>
+      </div>
+      <div class="card-footer"><span>21 字 · 19 題</span><span>開始學習 →</span></div>
+    </a>
+
+    <a class="card adv" href="./英文-高頻L3L6-Advanced-U12-循序學習與刷題.html">
+      <div>
+        <div class="tag-row">
+          <span class="tag adv">Advanced · Unit 12</span>
+          <span class="tag adv">Environment 環境</span>
+          <span class="tag cloud">☁️ 雲端同步</span>
+        </div>
+        <h3>終結剩食大作戰</h3>
+        <div class="en-sub">The War against Food Waste (p.194–199)</div>
+        <p>21 個進階高頻字（institute vs. institution、字首 dis- 與經濟語彙）、16 題實戰（含台灣垃圾管理克漏字）與 5 題翻譯。</p>
+      </div>
+      <div class="card-footer"><span>21 字 · 16 題</span><span>開始學習 →</span></div>
     </a>
   </div>
 </main>
+
 <footer>
-  高中英文知識庫 · GitHub Pages 線上導覽
+  高中英文高頻字彙學習站｜與高中國文、高中公民共用 Google 試算表跨裝置進度同步
 </footer>
+
 </body>
 </html>

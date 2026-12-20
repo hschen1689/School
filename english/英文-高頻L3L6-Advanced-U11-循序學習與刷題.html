@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高頻字彙 L3–L6｜Advanced Unit 11：Tips for Remembering What You've Learned 循序學習與刷題</title>
+<style>
+  :root {
+    --bg: #f4f6f9; --card: #ffffff; --ink: #1b2633; --muted: #607080;
+    --primary: #1a5676; --primary-dark: #103b52; --primary-bg: #eaf4fa;
+    --accent: #c27803; --accent-bg: #fef7e6;
+    --jade: #1b7348; --jade-bg: #e7f6ee;
+    --rose: #b83232; --rose-bg: #fdecec;
+    --line: #dde4ec; --shadow: 0 4px 16px rgba(16, 38, 58, 0.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.75; padding-bottom: 72px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f2c3f 0%, #1a5676 58%, #257399 100%);
+    color: #fff; padding: 26px 18px 28px; text-align: center;
+    border-bottom: 4px solid #e6a832;
+  }
+  header h1 { font-size: 24px; letter-spacing: 1px; margin-bottom: 6px; }
+  header p { font-size: 14px; color: rgba(255,255,255,0.88); }
+  .meta-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .meta-tag {
+    font-size: 12px; background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.25);
+    color: #eef7fc; padding: 3px 10px; border-radius: 999px;
+  }
+  .wrap { max-width: 900px; margin: 18px auto 0; padding: 0 14px; }
+
+  /* Sticky Toolbar */
+  .toolbar {
+    position: sticky; top: 8px; z-index: 100;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+    border: 1.5px solid var(--line); border-radius: 14px;
+    padding: 10px 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); margin-bottom: 18px;
+  }
+  .toolbar-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .sync-info { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+  .sync-student { font-weight: 800; color: var(--primary-dark); }
+  .sync-badge { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #eef2f6; color: #475569; }
+  .sync-badge.ok { background: var(--jade-bg); color: var(--jade); }
+  .sync-badge.warn { background: #fef3c7; color: #b45309; }
+  .tool-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tbtn {
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: .15s;
+  }
+  .tbtn:hover { background: #e8eef4; }
+  .tbtn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .prog-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+  .prog-track { flex: 1; min-width: 140px; height: 8px; background: #e3eaf0; border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #e6a832); transition: width .3s; }
+  .toc { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line); }
+  .toc a {
+    font-size: 12px; font-weight: 700; color: var(--primary); background: var(--primary-bg);
+    text-decoration: none; padding: 3px 10px; border-radius: 999px;
+  }
+  .toc a:hover { background: #d6eaf7; }
+
+  /* Sections */
+  section.card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 22px 20px; margin-bottom: 18px; box-shadow: var(--shadow); scroll-margin-top: 138px;
+  }
+  .sec-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--primary-bg);
+  }
+  .sec-head h2 { font-size: 19px; color: var(--primary-dark); }
+  .read-check {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700;
+    color: var(--muted); background: var(--bg); border: 1px solid var(--line);
+    padding: 5px 12px; border-radius: 999px; cursor: pointer; user-select: none;
+  }
+  .read-check input { width: 16px; height: 16px; accent-color: var(--jade); cursor: pointer; }
+  .read-check.checked { background: var(--jade-bg); border-color: rgba(27,115,72,0.35); color: var(--jade); }
+
+  .callout {
+    background: var(--accent-bg); border-left: 4px solid var(--accent);
+    border-radius: 0 10px 10px 0; padding: 11px 14px; margin-bottom: 14px; font-size: 14.5px;
+  }
+  .sub-title { font-size: 16px; font-weight: 800; color: var(--primary); margin: 16px 0 10px; }
+
+  /* Passage */
+  .passage {
+    background: #fafcff; border: 1px solid #d5e5f2; border-radius: 12px;
+    padding: 15px 16px; font-size: 15.5px; line-height: 1.85; margin-bottom: 14px;
+  }
+  .passage p { margin-bottom: 10px; text-indent: 1.5em; }
+  .passage p:last-child { margin-bottom: 0; }
+  .kw {
+    color: var(--primary-dark); font-weight: 800; background: #e3f1fb;
+    padding: 1px 5px; border-radius: 5px; cursor: pointer; border-bottom: 1.5px dotted var(--primary);
+  }
+  .kw:hover { background: #cde6f8; }
+  .kw-tip {
+    display: none; margin-top: 10px; padding: 10px 13px; border-radius: 10px;
+    background: var(--jade-bg); border: 1px solid rgba(27,115,72,0.3); font-size: 14px; color: #124d30;
+  }
+  .kw-tip.show { display: block; }
+
+  /* Filter Tabs */
+  .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
+  .fchip {
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .fchip.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Vocab Cards */
+  .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; }
+  .vcard {
+    border: 1.5px solid var(--line); border-radius: 13px; padding: 13px 14px; background: #fff;
+    display: flex; flex-direction: column; gap: 6px; transition: .15s;
+  }
+  .vcard.known { border-color: rgba(27,115,72,0.45); background: #f6fcf9; }
+  .vtop { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .vword { font-size: 18px; font-weight: 800; color: var(--primary-dark); }
+  .vkk { font-size: 12.5px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+  .vactions { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
+  .speak-btn {
+    border: 1px solid var(--line); background: var(--bg); border-radius: 8px;
+    padding: 3px 8px; font-size: 12px; cursor: pointer;
+  }
+  .know-btn {
+    border: 1.5px solid var(--line); background: #fff; color: var(--muted);
+    border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .know-btn.on { background: var(--jade); color: #fff; border-color: var(--jade); }
+  .vmeta { display: flex; flex-wrap: wrap; gap: 5px; font-size: 11.5px; }
+  .vtag { background: var(--primary-bg); color: var(--primary-dark); padding: 1px 7px; border-radius: 6px; font-weight: 700; }
+  .vtag.yr { background: var(--accent-bg); color: #8c5500; }
+  .vmean { font-size: 14.5px; font-weight: 700; color: #1e293b; }
+  .vcol { font-size: 13px; color: #334155; background: #f8fafc; border-left: 3px solid var(--primary); padding: 5px 8px; border-radius: 0 6px 6px 0; }
+  .vex { font-size: 13px; color: #475569; line-height: 1.55; }
+  .vex .zh { color: var(--muted); display: block; font-size: 12.5px; }
+
+  /* Mask mode */
+  body.mask-mode .maskable { background: #d4dfe9 !important; color: transparent !important; border-radius: 4px; cursor: pointer; user-select: none; }
+  body.mask-mode .maskable * { color: transparent !important; }
+  body.mask-mode .maskable.revealed, body.mask-mode .maskable.revealed * { background: transparent !important; color: inherit !important; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 10px 0 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
+  th, td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; vertical-align: top; }
+  th { background: #edf3f8; color: var(--primary-dark); font-weight: 800; white-space: nowrap; }
+  tr:nth-child(even) td { background: #fafcff; }
+  .bad-txt { color: var(--rose); font-weight: 700; }
+  .ok-txt { color: var(--jade); font-weight: 700; }
+
+  /* Quiz */
+  .quiz-bar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    background: var(--primary-bg); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px;
+  }
+  .q-card { border: 1.5px solid var(--line); border-radius: 13px; padding: 14px 15px; margin-bottom: 12px; background: #fff; }
+  .q-card.correct { border-color: rgba(27,115,72,0.5); background: #f7fdf9; }
+  .q-card.wrong { border-color: rgba(184,50,50,0.45); background: #fff9f9; }
+  .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+  .q-badge { background: #eef3f8; color: var(--primary-dark); padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+  .q-stem { font-size: 15px; font-weight: 700; margin-bottom: 10px; line-height: 1.65; }
+  .q-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+  .q-opt {
+    border: 1.5px solid var(--line); background: #fff; border-radius: 10px;
+    padding: 9px 12px; text-align: left; font-size: 14px; cursor: pointer; font-family: inherit; transition: .12s;
+  }
+  .q-opt:hover { border-color: var(--primary); background: var(--primary-bg); }
+  .q-opt.pick-ok { border-color: var(--jade); background: var(--jade-bg); color: #124d30; font-weight: 700; }
+  .q-opt.pick-bad { border-color: var(--rose); background: var(--rose-bg); color: #8c1d1d; font-weight: 700; }
+  .q-exp { display: none; margin-top: 9px; padding: 9px 12px; border-radius: 8px; font-size: 13.5px; background: #f6f9fc; border-left: 3.5px solid var(--primary); }
+  .q-exp.show { display: block; }
+  .cloze-box {
+    background: #fafcff; border: 1px solid #d5e5f2; border-radius: 12px;
+    padding: 13px 15px; font-size: 14.5px; line-height: 1.85; margin-bottom: 12px;
+  }
+  .cloze-bank {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line);
+  }
+  .cb-item { font-size: 13px; font-weight: 700; background: #fff; border: 1px solid var(--line); padding: 2px 9px; border-radius: 8px; }
+
+  /* Translation Practice */
+  .tr-card { border: 1.5px solid var(--line); border-radius: 12px; padding: 13px 14px; margin-bottom: 12px; background: #fff; }
+  .tr-zh { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .tr-hint { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+  .tr-in {
+    width: 100%; padding: 9px 11px; font-size: 14.5px; border: 1.5px solid var(--line);
+    border-radius: 9px; font-family: inherit; margin-bottom: 8px;
+  }
+  .tr-in:focus { outline: none; border-color: var(--primary); }
+  .tr-ans {
+    display: none; margin-top: 8px; padding: 10px 12px; border-radius: 9px;
+    background: var(--jade-bg); color: #124d30; font-size: 14px;
+  }
+  .tr-ans.show { display: block; }
+
+  /* Notes */
+  .note-tools { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .note-chip {
+    border: 1px solid var(--line); background: var(--accent-bg); color: #7a4b00;
+    border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .note-area {
+    width: 100%; min-height: 135px; padding: 12px 14px; font-size: 15px; line-height: 1.75;
+    border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font-family: inherit; resize: vertical;
+  }
+  .note-area:focus { outline: none; border-color: var(--primary); }
+  .note-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .note-hint { font-size: 12.5px; color: var(--muted); }
+  .btn-primary {
+    border: none; background: var(--primary); color: #fff; border-radius: 9px;
+    padding: 7px 15px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .btn-jade {
+    border: none; background: var(--jade); color: #fff; border-radius: 9px;
+    padding: 7px 16px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+
+  /* Modal */
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,20,28,0.72); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+  .modal-bg.open { display: flex; }
+  .modal-box { background: var(--card); border: 2px solid var(--primary); border-radius: 16px; padding: 20px; max-width: 400px; width: 100%; }
+  .modal-box h3 { color: var(--primary-dark); margin-bottom: 8px; }
+  .modal-box input { width: 100%; padding: 11px 12px; font-size: 16px; border: 2px solid var(--line); border-radius: 10px; margin: 12px 0; font-family: inherit; }
+  .modal-box button { width: 100%; border: none; background: var(--primary); color: #fff; padding: 12px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 20px; }
+    section.card { padding: 16px 14px; }
+    th, td { font-size: 13px; padding: 7px 8px; }
+    .vgrid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>高頻字彙 L3–L6｜Advanced Unit 11 循序學習站</h1>
+  <p>Tips for Remembering What You've Learned 幫助記憶的訣竅（p.187–193）｜21 核心單字 × 搭配詞辨析 × 19 題實戰 × 跨裝置雲端同步</p>
+  <div class="meta-tags">
+    <span class="meta-tag">Part 2 Advanced · Unit 11</span>
+    <span class="meta-tag">主題：Education 教育</span>
+    <span class="meta-tag">4 階段循序攻略</span>
+    <span class="meta-tag">☁️ 與國文／公民共用雲端紀錄</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <div class="sync-info">
+        <span>👤 <span class="sync-student" id="student-label">未設定</span></span>
+        <span class="sync-badge" id="sync-status">☁️ 準備同步</span>
+      </div>
+      <div class="tool-btns">
+        <button class="tbtn" id="btn-mask" onclick="toggleMaskMode()">🙈 遮住中譯自測</button>
+        <button class="tbtn" onclick="syncNow(true)">🔄 同步</button>
+        <button class="tbtn" onclick="openStudentModal()">切換學生</button>
+      </div>
+    </div>
+    <div class="prog-row">
+      <span id="prog-txt">總進度：階段 0/4｜背熟 0/21 字｜測驗最佳 -- 分</span>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    </div>
+    <div class="toc">
+      <a href="#sec-1">階段1 課文與21字</a>
+      <a href="#sec-2">階段2 用法與辨析</a>
+      <a href="#sec-3">階段3 19題實戰</a>
+      <a href="#sec-4">階段4 翻譯輸出</a>
+      <a href="#sec-note">✍️ 我的備註</a>
+    </div>
+  </div>
+
+  <!-- 階段一 -->
+  <section class="card" id="sec-1">
+    <div class="sec-head">
+      <h2>📘 階段一（Day 1）：語境輸入 ＋ 21 字四組記憶</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec1" onchange="toggleSec(this)"> 完成階段一</label>
+    </div>
+    <div class="callout">
+      <b>學習秘訣</b>：先讀一遍短文感受記憶策略的語境（點擊藍色高光字可即時看釋義），再用下方 <b>A～D 四組主題卡片</b> 逐字打卡「已背熟」，開啟頂部「🙈 遮住中譯自測」可自我抽考！
+    </div>
+
+    <div class="sub-title">📖 課文精讀：Tips for Remembering What You've Learned（p.187）</div>
+    <div class="passage" id="passage-box">
+      <p>When it's time to prepare for an exam, many students study by rereading their textbooks in <span class="kw" onclick="showTip(1)">earnest</span>. However, <span class="kw" onclick="showTip(2)">obediently</span> <span class="kw" onclick="showTip(3)">drilling</span> the same chapters over and over may not be the most <span class="kw" onclick="showTip(4)">economic</span> <span class="kw" onclick="showTip(5)">occupation</span> of time. You get most of the useful information from a text during your <span class="kw" onclick="showTip(6)">initial</span> reading. The second time around, your mind tells you that you know the information already. When the brain feels like it's just <span class="kw" onclick="showTip(7)">reciting</span> something it already knows, it can become more easily distracted.</p>
+      <p>A good strategy is to create questions about the material and then try to answer them. If you're learning about a war, ask yourself where and when it took place and how it started. This way, your strengths and weaknesses regarding the text will become evident. Even if you don't get all the answers right, the <span class="kw" onclick="showTip(8)">procedure</span> of asking and answering will make you less <span class="kw" onclick="showTip(9)">forgetful</span> of your material.</p>
+      <p>There are other good approaches to <span class="kw" onclick="showTip(10)">retaining</span> information. Drawing pictures to represent information works especially well for the sciences. For example, instead of reading over geography texts again, you can <span class="kw" onclick="showTip(11)">illustrate</span> the <span class="kw" onclick="showTip(12)">continents</span> and label them. Creating images helps you to picture things more <span class="kw" onclick="showTip(13)">vividly</span>, and <span class="kw" onclick="showTip(14)">clarify</span> how things are related. Flash cards are an active learning tool for learning vocabulary words. When we're using these, we should review both what we're not familiar with yet and what we already know. However, <span class="kw" onclick="showTip(15)">cramming</span> right before the <span class="kw" onclick="showTip(16)">deadline</span> is not an <span class="kw" onclick="showTip(17)">adequate</span> method. This style of study is sure to leave you with shortages in your knowledge <span class="kw" onclick="showTip(18)">foundation</span>. Instead, grant yourself enough time to have <span class="kw" onclick="showTip(19)">gaps</span> between study <span class="kw" onclick="showTip(20)">sessions</span>.</p>
+      <p>Like any part of the body, the brain needs to be trained with <span class="kw" onclick="showTip(21)">diligence</span>. Choose the right methods of exercise so you don't waste time and energy while studying.</p>
+      <div class="kw-tip" id="kw-tip"></div>
+    </div>
+
+    <div class="sub-title">🃏 21 個核心高頻字（點擊「已背熟」自動同步雲端）</div>
+    <div class="filter-bar" id="vfilters">
+      <button class="fchip on" data-f="all" onclick="setFilter('all',this)">全部 (21)</button>
+      <button class="fchip" data-f="unknown" onclick="setFilter('unknown',this)">只看未背熟</button>
+      <button class="fchip" data-f="D" onclick="setFilter('D',this)">🔥 D組 必考動詞 (6)</button>
+      <button class="fchip" data-f="A" onclick="setFilter('A',this)">A組 態度與狀態 (5)</button>
+      <button class="fchip" data-f="B" onclick="setFilter('B',this)">B組 結構與時間 (6)</button>
+      <button class="fchip" data-f="C" onclick="setFilter('C',this)">C組 經濟與範疇 (4)</button>
+    </div>
+    <div class="vgrid" id="vgrid"></div>
+  </section>
+
+  <!-- 階段二 -->
+  <section class="card" id="sec-2">
+    <div class="sec-head">
+      <h2>🛠️ 階段二（Day 2）：用法攻略 — 搭配詞 × 句型 × 易混淆辨析</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec2" onchange="toggleSec(this)"> 完成階段二</label>
+    </div>
+    <div class="callout">
+      <b>本階段目標</b>：掌握這 21 個進階高頻字的搭配詞、課本 3 大必考比較表（<code>economic / economical</code>、<code>procedure / process</code>、<code>forgetful / forgettable</code>）與寫作高分片語！
+    </div>
+
+    <div class="sub-title">1. D 組 6 個學測核心動詞「用法密碼」</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>單字</th><th>必背固定句型與語意</th><th>常見陷阱（避雷針）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>drill</b> (vt./vi./n.)</td>
+            <td class="maskable" onclick="reveal(this)">① 操練：<code>drill sb. in sth.</code><br>② 鑽探：<code>drill for oil</code><br>③ 講透：<code>drill home (+ 要點)</code></td>
+            <td>名詞可指「消防演習（fire drill）」或「電鑽（electric/power drill）」，一字多義常考！</td>
+          </tr>
+          <tr>
+            <td><b>recite</b> (vt./vi.)</td>
+            <td class="maskable" onclick="reveal(this)"><code>recite a poem / speech (to sb.)</code><br>（對眾人出聲背誦、朗誦）</td>
+            <td>強調「出聲朗誦／背出來」，與心裡記住（memorize / retain）不同；名詞為 <span class="ok-txt">recital</span></td>
+          </tr>
+          <tr>
+            <td><b>retain</b> (vt.)</td>
+            <td class="maskable" onclick="reveal(this)"><code>retain information / ownership / a foothold</code><br>（比 keep 正式：記住、保留、保有）</td>
+            <td>及物動詞，後面直接接受詞；常考於閱讀與文意選填</td>
+          </tr>
+          <tr>
+            <td><b>illustrate</b> (vt.)</td>
+            <td class="maskable" onclick="reveal(this)">① 畫插圖：<code>illustrate a book</code><br>② 舉例說明：<code>illustrate a point (with examples)</code></td>
+            <td>不只指「畫圖」，學測更常考「用例子或圖表說明」；名詞為 <span class="ok-txt">illustration</span></td>
+          </tr>
+          <tr>
+            <td><b>clarify</b> (vt.)</td>
+            <td class="maskable" onclick="reveal(this)"><code>clarify a point / one's position / a misunderstanding</code><br>（闡明、澄清、使純淨）</td>
+            <td>常與 falsify（偽造）、purify（淨化）、notify（通知）一起當學測形近字選項</td>
+          </tr>
+          <tr>
+            <td><b>cram</b> (vi./vt.)</td>
+            <td class="maskable" onclick="reveal(this)">① 臨時抱佛腳：<code>cram for a test</code><br>② 塞進／塞滿：<code>cram A into B</code>；<code>be crammed with</code></td>
+            <td>現在分詞與過去式須重複字尾 m：<span class="ok-txt">cramming / crammed</span>；補習班為 <code>cram school</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-title">2. 寫作與翻譯高分片語清單</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>高分片語</th><th>中文意義（遮罩可點開）</th><th>實用例句</th></tr></thead>
+        <tbody>
+          <tr><td><b>in earnest</b></td><td class="maskable" onclick="reveal(this)">認真地；鄭重地</td><td>When Bill learned he was moving to Japan, he started learning Japanese <b>in earnest</b>.</td></tr>
+          <tr><td><b>drill home</b></td><td class="maskable" onclick="reveal(this)">反覆講透（要點、想法等）</td><td>My father is constantly trying to <b>drill home</b> the importance of saving money to me.</td></tr>
+          <tr><td><b>retain a/one's foothold</b></td><td class="maskable" onclick="reveal(this)">維持立足點</td><td>It's becoming increasingly difficult for us to <b>retain a foothold</b> in the e-commerce sector.</td></tr>
+          <tr><td><b>be crammed with</b></td><td class="maskable" onclick="reveal(this)">塞滿……</td><td>The store is only small, but it <b>is crammed with</b> clothing.</td></tr>
+          <tr><td><b>meet the deadline</b></td><td class="maskable" onclick="reveal(this)">趕上截止期限</td><td>Jordan worked hard to <b>meet the project's deadline</b>.</td></tr>
+          <tr><td><b>lay the foundation(s) for sth.</b></td><td class="maskable" onclick="reveal(this)">（蓋房子時）打地基；為……奠定基礎</td><td>The research <b>laid the foundations for</b> major developments in this field.</td></tr>
+          <tr><td><b>due diligence</b></td><td class="maskable" onclick="reveal(this)">審慎調查；必要準備（商業投資風險評估）</td><td>Companies should conduct <b>due diligence</b> before investing in a new market.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-title">3. 課本必考易混淆辨析與衍生詞彙</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>比較組別</th><th>差異與使用時機（對照 p.189–192 課本表格）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>economic</b> vs. <b>economical</b></td>
+            <td class="maskable" onclick="reveal(this)"><b>economic</b>「經濟（學）的」，通常置於名詞前（<i>economic advisors / economic growth</i>）；<br><b>economical</b>「符合經濟效益的；節約的」（<i>It's more economical to have roommates than to live alone.</i>）。</td>
+          </tr>
+          <tr>
+            <td><b>procedure</b> vs. <b>process</b></td>
+            <td class="maskable" onclick="reveal(this)"><b>procedure</b> 常指書面、會議或工作上的「程序／步驟／手續」（<i>procedures to set up a business</i>）；<br><b>process</b> 常指步驟間的「過程」（<i>the process of making ice cream</i>）。</td>
+          </tr>
+          <tr>
+            <td><b>forgetful</b> vs. <b>forgettable</b></td>
+            <td class="maskable" onclick="reveal(this)"><b>forgetful</b> 形容人「健忘的」（<i>You are so forgetful!</i>）；<br><b>forgettable</b> 形容事物「易被忘記的」（<i>Most of the author's books are forgettable.</i>）。</td>
+          </tr>
+          <tr>
+            <td><b>字尾 -ful 與 gap 常見家族</b></td>
+            <td class="maskable" onclick="reveal(this)"><b>字尾 -ful</b> 表「……特質的」：meaningful（有意義的）、harmful（有害的）、useful（有用的）、beautiful（美麗的）。<br><b>gap 常見詞彙</b>：generation gap（代溝）、age gap（年齡差距）、pay gap（薪資差距）、education gap（教育差距）、information gap（資訊落差）、technology gap（科技落差）。</td>
+          </tr>
+          <tr>
+            <td><b>核心詞性轉換與同反義</b></td>
+            <td class="maskable" onclick="reveal(this)">earnest → <b>earnestly</b> (adv.)｜obediently → <b>obedient</b> (adj.) / <b>obedience</b> (n.)｜occupation → <b>occupy</b> (vt.) / <b>occupier</b> (n.)｜initial → <b>initially</b> (adv.)｜vividly → <b>vivid</b> (adj.)｜clarify → <b>clarification</b> (n.)｜adequate ↔ <b>inadequate</b>（同 <b>sufficient</b>）｜diligence → <b>diligent</b> (adj.) / <b>diligently</b> (adv.)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 階段三 -->
+  <section class="card" id="sec-3">
+    <div class="sec-head">
+      <h2>📝 階段三（Day 3）：19 題實戰測驗（自動記錄錯題本）</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec3" onchange="toggleSec(this)"> 完成階段三</label>
+    </div>
+    <div class="quiz-bar">
+      <div style="font-size:13.5px;font-weight:700;color:var(--primary-dark)" id="quiz-stat">本次答對 0 / 0 題｜錯題本：0 題</div>
+      <div class="tool-btns">
+        <button class="tbtn active" id="qmode-all" onclick="setQuizMode('all')">全部 19 題</button>
+        <button class="tbtn" id="qmode-wrong" onclick="setQuizMode('wrong')">只練錯題 (<span id="wrong-cnt">0</span>)</button>
+        <button class="tbtn" onclick="resetQuizSession()">重刷本輪</button>
+      </div>
+    </div>
+
+    <div class="cloze-box" id="cloze-ref">
+      <b>📌 第 10–17 題（p.193 地理國家測驗文意選填）全文對照：</b><br>
+      The <b>(10)</b> of any geography course at school is often to know which countries make up our world and where to find them. However, many people have <b>(11)</b> in their knowledge in this area. Most students are aware of all the continents, but can't remember the names of countries. Even when they <b>(12)</b> the names repeatedly, the knowledge doesn't stick. Now a website has come up with a fun way to learn and <b>(13)</b> country names. In the "Countries of the World" quiz by JetPunk, a map <b>(14)</b> the world and you have 15 minutes to type in as many country names as you can remember. The map is filled in as you type and once the <b>(15)</b> passes, you can see which countries you missed. Your <b>(16)</b> score may be quite low, but you will notice that you become less forgetful of names the more you play. This is a less <b>(17)</b> way to cram for a geography test than reading the chapters of a textbook, but it's still a great way to learn!
+      <div class="cloze-bank">
+        <span class="cb-item">(A) drill (v.)</span>
+        <span class="cb-item">(B) initial (adj.)</span>
+        <span class="cb-item">(C) retain (v.)</span>
+        <span class="cb-item">(D) earnest (adj.)</span>
+        <span class="cb-item">(E) illustrates (v.)</span>
+        <span class="cb-item">(F) gaps (n.)</span>
+        <span class="cb-item">(G) deadline (n.)</span>
+        <span class="cb-item">(H) foundation (n.)</span>
+      </div>
+    </div>
+
+    <div id="quiz-list"></div>
+  </section>
+
+  <!-- 階段四 -->
+  <section class="card" id="sec-4">
+    <div class="sec-head">
+      <h2>✍️ 階段四（Day 4）：主動輸出 — 學測風中譯英自評</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec4" onchange="toggleSec(this)"> 完成階段四</label>
+    </div>
+    <div class="callout">
+      <b>真正學會的標準</b>：把單字放進句子裡寫出來！試著在輸入框打完自己的英文翻譯，再點「核對參考譯文」比對搭配詞與時態。
+    </div>
+    <div id="tr-list"></div>
+  </section>
+
+  <!-- 個人備註 -->
+  <section class="card" id="sec-note">
+    <div class="sec-head">
+      <h2>🗒️ 我的學習備註與自造例句（跨裝置雲端同步）</h2>
+      <span class="sync-badge" id="note-status">☁️ 自動同步</span>
+    </div>
+    <div class="note-tools">
+      <button class="note-chip" onclick="insertNoteTag('📌 易錯搭配：')">＋ 易錯搭配</button>
+      <button class="note-chip" onclick="insertNoteTag('💡 自造例句：')">＋ 自造例句</button>
+      <button class="note-chip" onclick="insertNoteTag('❓ 待問老師：')">＋ 待問老師</button>
+    </div>
+    <textarea class="note-area" id="student-note" maxlength="2000" placeholder="在這裡記下你最常忘記的單字、自己造的句子，或第 7 / 14 天複習時要注意的重點……" oninput="onNoteInput()"></textarea>
+    <div class="note-foot">
+      <span class="note-hint" id="note-count">0 / 2000 字</span>
+      <button class="btn-jade" onclick="saveNoteNow()">💾 立即同步備註</button>
+    </div>
+  </section>
+</div>
+
+<div class="modal-bg" id="student-modal">
+  <div class="modal-box">
+    <h3>👤 跨裝置學習紀錄同步</h3>
+    <p style="font-size:14px;color:var(--muted)">輸入與「高中國文／高中公民／讀書計畫」相同的姓名（例：<b>Nico</b>），你的階段進度、21 字背熟狀態、錯題本與備註會自動同步到 Google 試算表。</p>
+    <input id="student-input" type="text" maxlength="30" placeholder="請輸入學生姓名或座號" onkeydown="if(event.key==='Enter')confirmStudent()">
+    <button onclick="confirmStudent()">確認並同步雲端</button>
+  </div>
+</div>
+
+<script>
+// === 21 個核心高頻字資料（完整對應 Advanced Unit 11 p.187–192） ===
+const VOCAB = [
+  { id:1, grp:"A", word:"earnest", kk:"[ˋɝnɪst]", pos:"adj.", mean:"認真的；真誠的", years:"105, 104", col:"片：in earnest 認真地；鄭重地｜衍：earnestly (adv.) 認真地；誠摯地 (110)", ex:"Marsha is an earnest student who is studying hard to become a lawyer.", zh:"瑪莎是個認真的學生，她努力唸書要成為律師。" },
+  { id:2, grp:"A", word:"obediently", kk:"[əˋbidɪəntlɪ]", pos:"adv.", mean:"服從地；順從地", years:"110(正解), 104", col:"衍：obedient (adj.) 服從的；obedience (n. [U]) 服從；順從", ex:"The dog sat obediently, looking at its owner in the hope of getting some food.", zh:"那隻狗順從地坐著，看著主人，希望能得到一些食物。" },
+  { id:3, grp:"D", word:"drill", kk:"[drɪl]", pos:"vt. / vi. / n. [C]", mean:"操練；訓練；鑽（孔）；鑽探 ／ 演習；鑽頭", years:"110試, 107, 99", col:"片：drill home 反覆講透｜搭：fire drill 消防演習；electric/power drill 電鑽；drill sergeant 教官", ex:"The teacher drilled the class in the new vocabulary they had to learn.", zh:"老師訓練學生牢記必須學習的生字。" },
+  { id:4, grp:"C", word:"economic", kk:"[͵ikəˋnɑmɪk]", pos:"adj.", mean:"經濟的；經濟學的", years:"110試, 107, 105, 101, 98", col:"辨：economic（經濟上的）vs. economical（節約的，104）｜衍：economy (n., 109)；economy class 經濟艙", ex:"The world is going through difficult economic times right now.", zh:"世界現正經歷著艱難的經濟時局。" },
+  { id:5, grp:"C", word:"occupation", kk:"[͵ɑkjəˋpeʃən]", pos:"n. [U, C]", mean:"占據；占用 ／ 職業；工作", years:"108, 101, 97", col:"衍：occupy (vt., 110) 占領；occupier (n.) 占領者｜同：possession (101)；holding", ex:"I only talked to the man briefly, so I never learned what his occupation was.", zh:"我只和那名男子短暫交談，所以我並不知道他的職業為何。" },
+  { id:6, grp:"B", word:"initial", kk:"[ɪˋnɪʃəl]", pos:"adj. / n. [P]", mean:"最初的；開始的 ／（姓名或組織名的）首字母", years:"108, 104, 100, 99", col:"衍：initially (adv., 106) 起初｜搭：initial minimum deposit 最低開戶金額；initial public offering (IPO)", ex:"The initial step of the game is to give each player five cards.", zh:"這個遊戲一開始的步驟是給每個玩家五張牌。" },
+  { id:7, grp:"D", word:"recite", kk:"[rɪˋsaɪt]", pos:"vt. / vi.", mean:"背誦；朗誦", years:"109(正解), 101", col:"衍：recital (n. [C]) 朗誦｜搭：recite a poem to the class 對全班朗誦一首詩", ex:"Each student stood up and recited a poem to the class.", zh:"每位學生起立對全班朗誦一首詩。" },
+  { id:8, grp:"B", word:"procedure", kk:"[prəˋsidʒɚ]", pos:"n. [U, C]", mean:"程序；步驟；手續；（手術）療程", years:"106, 104", col:"辨：procedure（工作／書面程序）vs. process（步驟間的過程）｜搭：customs procedure 報關手續", ex:"There are many steps in the procedure for applying for this job.", zh:"申請這份工作程序上有很多步驟。" },
+  { id:9, grp:"A", word:"forgetful", kk:"[fɚˋgɛtfəl]", pos:"adj.", mean:"健忘的", years:"課文核心", col:"辨：forgetful（健忘的）vs. forgettable（易被忘記的）｜衍：forgetfulness (n. [U]) 健忘；疏忽", ex:"My brother is very forgetful, and often leaves his keys at home.", zh:"我哥哥非常健忘，常常都把鑰匙留在家裡。" },
+  { id:10, grp:"D", word:"retain", kk:"[rɪˋten]", pos:"vt.", mean:"記住；保留；保有", years:"111, 110試, 100, 97", col:"搭：retain ownership 保留所有權｜片：retain a/one's foothold 維持立足點", ex:"I studied French for five years in school, but I retained barely any of what I learned.", zh:"我在學校學了五年法語，但所學的都沒有記住。" },
+  { id:11, grp:"D", word:"illustrate", kk:"[ˋɪləs͵tret]", pos:"vt.", mean:"（替書）加插圖；（用圖或例子等）說明", years:"110試, 102", col:"衍：illustration (n., 110試) 說明／插圖；illustrated (adj., 91) 有插畫的；illustrated book 繪本", ex:"I'll show you some examples to illustrate my point.", zh:"我會給你看一些例子來說明我的論點。" },
+  { id:12, grp:"C", word:"continent", kk:"[ˋkɑntənənt]", pos:"n. [C]", mean:"大陸；洲", years:"110試, 92, 91", col:"衍：continental (adj., 110試) 歐陸的；大陸的｜搭：continental breakfast 歐陸式早餐", ex:"Columbus sailed west in 1492 and found a new continent.", zh:"哥倫布一四九二年西航發現新大陸。" },
+  { id:13, grp:"A", word:"vividly", kk:"[ˋvɪvɪdlɪ]", pos:"adv.", mean:"生動地；鮮明地", years:"108(正解), 106", col:"衍：vivid (adj., 106, 92) 生動的；鮮明的（vivid colors 鮮明的顏色）", ex:"The painting vividly showed the sun setting on the ocean.", zh:"這幅畫生動地展現了落在海面上的夕陽。" },
+  { id:14, grp:"D", word:"clarify", kk:"[ˋklærə͵faɪ]", pos:"vt.", mean:"闡明；使清楚；使純淨", years:"91(正解)", col:"衍：clarification (n. [C, U]) 澄清；說明；（液體的）淨化｜搭：clarify one's position 闡明立場", ex:"The mayor gave a speech to clarify his position.", zh:"市長發表演說闡明他的立場。" },
+  { id:15, grp:"D", word:"cram", kk:"[kræm]", pos:"vi. / vt.", mean:"硬記；填鴨教學；把……塞進或塞滿", years:"課文核心", col:"搭：cram for a test 考前抱佛腳；cram school 補習班｜片：be crammed with 塞滿", ex:"I have to go home and cram for tomorrow's test.", zh:"我必須回家背書準備明天的考試。" },
+  { id:16, grp:"B", word:"deadline", kk:"[ˋdɛd͵laɪn]", pos:"n. [C]", mean:"截止期限", years:"107, 98", col:"搭：meet the deadline 趕上截止期限；miss the deadline 錯過期限", ex:"Jordan worked hard to meet the project's deadline.", zh:"喬登努力工作以趕上那項專案的截止期限。" },
+  { id:17, grp:"C", word:"adequate", kk:"[ˋædəkwɪt]", pos:"adj.", mean:"足夠的；合乎需求的；適當的", years:"109, 107", col:"同：sufficient (adj., 107) 足夠的；充分的｜反：inadequate (adj.) 不充分的；不足的", ex:"The company does not have adequate staff to do the work required.", zh:"那家公司沒有足夠的員工來做需要的工作。" },
+  { id:18, grp:"B", word:"foundation", kk:"[faʊnˋdeʃən]", pos:"n. [C]", mean:"基礎；根基；地基；基金會", years:"110試, 103, 96(正解), 92", col:"搭：foundation stone 基石｜片：lay the foundation(s) for sth. 打地基；為……奠定基礎", ex:"This course is designed to give students a strong foundation in Spanish grammar.", zh:"這門課是設計來讓學生打穩西班牙語的文法基礎。" },
+  { id:19, grp:"B", word:"gap", kk:"[gæp]", pos:"n. [C]", mean:"縫隙；缺口；欠缺", years:"106", col:"搭：generation gap 代溝；age gap 年齡差距；pay gap 薪資差距；information gap 資訊落差", ex:"My dog escaped from our yard through a small gap in the fence.", zh:"我的狗從院子圍欄的小縫隙逃跑了。" },
+  { id:20, grp:"B", word:"session", kk:"[ˋsɛʃən]", pos:"n. [C]", mean:"（從事某活動的）一段時間", years:"課文核心", col:"搭：study session 讀書時段；massage session 按摩時間；training session 訓練課程", ex:"Francine was looking forward to her weekly massage session.", zh:"弗朗辛期待她每週一次的按摩時間。" },
+  { id:21, grp:"A", word:"diligence", kk:"[ˋdɪlədʒəns]", pos:"n. [U]", mean:"勤奮；勤勉", years:"課文核心 (衍101, 98)", col:"搭：due diligence 審慎調查；必要準備｜衍：diligent (adj., 101) 勤勉的；diligently (adv., 98) 勤奮地", ex:"Completing the marathon took great diligence and mental strength.", zh:"馬拉松競賽需要強大的毅力和意志力。" }
+];
+
+// === 19 題實戰測驗（p.192 歷屆 5 題 + p.193 字彙 4 題 + p.193 文意選填 8 題 + p.188 閱讀理解 2 題） ===
+const QUESTIONS = [
+  // Part A: p.192 歷屆試題 (5 題)
+  { id:"q1", cat:"A. p.192 歷屆試題", stem:"[110 學測] Upon hearing its master's call, the dog wagged its tail, and followed her out of the room ______.", opts:["(A) obediently","(B) apparently","(C) logically","(D) thoroughly"], ans:0, exp:"句意「一聽到主人的呼喚，狗搖搖尾巴並『順從地』跟著她走出房間」。obediently 順從地；apparently 顯然地；logically 合邏輯地；thoroughly 徹底地。故選 (A)。" },
+  { id:"q2", cat:"A. p.192 歷屆試題", stem:"[109 學測] The students in Professor Smith's classical Chinese class are required to ______ poems by famous Chinese poets.", opts:["(A) construct","(B) expose","(C) recite","(D) install"], ans:2, exp:"句意「史密斯教授古文課的學生必須『背誦／朗誦』中國著名詩人的詩作」。construct 建造；expose 暴露；recite 背誦、朗誦；install 安裝。故選 (C)。" },
+  { id:"q3", cat:"A. p.192 歷屆試題", stem:"[108 學測] The snow-capped mountain is described so ______ in the book that the scene seems to come alive in front of the reader's eyes.", opts:["(A) distantly","(B) meaningfully","(C) cheerfully","(D) vividly"], ans:3, exp:"句意「書中把白雪覆蓋的山峰描繪得如此『生動』，彷彿在讀者眼前栩栩如生」。vividly 生動地；distantly 遙遠地；meaningfully 有意義地；cheerfully 愉快地。故選 (D)。" },
+  { id:"q4", cat:"A. p.192 歷屆試題", stem:"[91 學測] It is necessary for you to ______ this point. We simply cannot understand it.", opts:["(A) clarify","(B) falsify","(C) purify","(D) notify"], ans:0, exp:"句意「你有必要『闡明／澄清』這一點，我們實在無法理解」。clarify 闡明；falsify 偽造；purify 淨化；notify 通知。故選 (A)。" },
+  { id:"q5", cat:"A. p.192 歷屆試題", stem:"[96 學測] This course will provide students with a solid ______ for research. It is highly recommended for those who plan to go to graduate school.", opts:["(A) admission","(B) circulation","(C) foundation","(D) extension"], ans:2, exp:"句意「這門課將為學生提供穩固的研究『基礎』，強烈推薦給計畫讀研究所的人」。solid foundation 穩固的基礎；admission 准許進入；circulation 流通；extension 延伸。故選 (C)。" },
+
+  // Part B: p.193 字彙測驗 (4 題)
+  { id:"q6", cat:"B. p.193 字彙測驗", stem:"Without ______ funding, the public library will be forced to close.", opts:["(A) earnest","(B) forgetful","(C) adequate","(D) coarse"], ans:2, exp:"句意「沒有『足夠的』資金，這座公共圖書館將被迫關閉」。adequate 足夠的（同 sufficient），選 (C)。" },
+  { id:"q7", cat:"B. p.193 字彙測驗", stem:"The ______ growth of the country has slowed down in the last decade.", opts:["(A) illustrated","(B) forgettable","(C) sufficient","(D) economic"], ans:3, exp:"句意「該國的『經濟』成長在過去十年間已趨緩」。economic growth 經濟成長（經濟上的用 economic，節約的才用 economical），選 (D)。" },
+  { id:"q8", cat:"B. p.193 字彙測驗", stem:"It is very hard to become a successful actor, so you should consider a different ______.", opts:["(A) possession","(B) occupation","(C) clarification","(D) illustration"], ans:1, exp:"句意「要成為成功演員非常困難，所以你應該考慮別種『職業』」。occupation 職業，選 (B)。" },
+  { id:"q9", cat:"B. p.193 字彙測驗", stem:"Craig was very ______ and could never remember his appointments.", opts:["(A) economical","(B) forgetful","(C) continental","(D) adequate"], ans:1, exp:"句意「克雷格非常『健忘』，總是記不得他的約會」。形容人健忘用 forgetful（forgettable 則是事物易被忘記的），選 (B)。" },
+
+  // Part C: p.193 文意選填 (8 題)
+  { id:"q10", cat:"C. p.193 文意選填", stem:"(10) The ______ of any geography course at school is often to know which countries make up our world and where to find them.", opts:["(F) gaps","(G) deadline","(H) foundation","(B) initial"], ans:2, exp:"定冠詞 The 後接名詞單數，「任何學校地理課的『基礎』通常是認識組成世界的各國與位置」，選 (H) foundation。" },
+  { id:"q11", cat:"C. p.193 文意選填", stem:"(11) However, many people have ______ in their knowledge in this area.", opts:["(F) gaps","(G) deadline","(H) foundation","(A) drill"], ans:0, exp:"have 後接名詞，「許多人在這方面的知識都有『缺口／欠缺』」，選 (F) gaps。" },
+  { id:"q12", cat:"C. p.193 文意選填", stem:"(12) Even when they ______ the names repeatedly, the knowledge doesn't stick.", opts:["(A) drill","(C) retain","(E) illustrates","(D) earnest"], ans:0, exp:"主詞 they 後接原形動詞，「即使他們反覆『操練』這些名字，知識還是留不下來」，選 (A) drill。" },
+  { id:"q13", cat:"C. p.193 文意選填", stem:"(13) Now a website has come up with a fun way to learn and ______ country names.", opts:["(A) drill","(C) retain","(E) illustrates","(F) gaps"], ans:1, exp:"與 learn 並列的原形動詞，「一個有趣的方式來學習並『記住／保留』國家名稱」，選 (C) retain。" },
+  { id:"q14", cat:"C. p.193 文意選填", stem:"(14) In the \"Countries of the World\" quiz by JetPunk, a map ______ the world and you have 15 minutes to type in as many country names as you can remember.", opts:["(A) drill","(C) retain","(E) illustrates","(H) foundation"], ans:2, exp:"單數主詞 a map 後需接第三人稱單數動詞，「一張地圖『圖示／描繪』全世界」，選 (E) illustrates。" },
+  { id:"q15", cat:"C. p.193 文意選填", stem:"(15) The map is filled in as you type and once the ______ passes, you can see which countries you missed.", opts:["(F) gaps","(G) deadline","(H) foundation","(B) initial"], ans:1, exp:"the 後接單數名詞，搭配動詞 passes，「一旦『截止時間（15分鐘）』一過，你就能看到漏了哪些國家」，選 (G) deadline。" },
+  { id:"q16", cat:"C. p.193 文意選填", stem:"(16) Your ______ score may be quite low, but you will notice that you become less forgetful of names the more you play.", opts:["(B) initial","(D) earnest","(G) deadline","(H) foundation"], ans:0, exp:"Your 與名詞 score 之間需填形容詞，「你『最初的』分數可能頗低，但越玩會越不容易忘記」，選 (B) initial。" },
+  { id:"q17", cat:"C. p.193 文意選填", stem:"(17) This is a less ______ way to cram for a geography test than reading the chapters of a textbook, but it's still a great way to learn!", opts:["(B) initial","(D) earnest","(E) illustrates","(C) retain"], ans:1, exp:"a less 與名詞 way 之間需填形容詞，「相較於讀課本章節，這是較不『嚴肅認真／死板』的考前抱佛腳方式」，選 (D) earnest。" },
+
+  // Part D: p.188 課文閱讀理解 (2 題)
+  { id:"q18", cat:"D. p.188 閱讀理解", stem:"When does a student get most of the information from a text?", opts:["(A) On the first reading","(B) On the second or third reading","(C) While writing a summary","(D) While taking a test"], ans:0, exp:"課文第一段明言：You get most of the useful information from a text during your initial reading.（在初次閱讀時就能獲得大部分有用資訊），故選 (A)。" },
+  { id:"q19", cat:"D. p.188 閱讀理解", stem:"What is the recommended method for studying how human organs work?", opts:["(A) Ask yourself when human organs first developed and where they came from.","(B) Write down each organ's name on a piece of paper with a definition on the back.","(C) Draw a picture of the entire human body with the organs shown and then name them.","(D) Read your biology book as many times as possible on the night before the test."], ans:2, exp:"課文第三段指出：Drawing pictures to represent information works especially well for the sciences. ... illustrate ... and label them.（畫圖並標記名稱特別適合自然科學），故選 (C)。" }
+];
+
+// === 階段四：5 題學測風中譯英 ===
+const TRANS = [
+  { id:1, zh:"1. 為了趕上專案的截止期限，團隊成員們開始認真地工作。", hint:"提示：meet the project's deadline / in earnest", ans:"To meet the project's deadline, the team members began working in earnest.", point:"重點：趕上截止期限用 meet the deadline；認真地用片語 in earnest。" },
+  { id:2, zh:"2. 這門課程旨在為學生們在科學研究方面奠定穩固的基礎。", hint:"提示：be designed to / lay a solid foundation for / scientific research", ans:"This course is designed to lay a solid foundation for students in scientific research.", point:"重點：為……奠定基礎用 lay the foundation(s) / a solid foundation for sth.。" },
+  { id:3, zh:"3. 考試前臨時抱佛腳並不是一個能幫助你記住資訊的適當方法。", hint:"提示：cram for a test / adequate / retain information", ans:"Cramming right before a test is not an adequate method to help you retain information.", point:"重點：動名詞 Cramming 須重複字尾 m；記住資訊用 retain information。" },
+  { id:4, zh:"4. 這本書如此生動地描繪了這片大陸的歷史，以至於讀者彷彿身歷其境。", hint:"提示：so vividly ... that / illustrate / continent", ans:"The book illustrates the history of this continent so vividly that readers feel as if they were there.", point:"重點：so + adv. + that 句型；vividly 修飾動詞 illustrates。" },
+  { id:5, zh:"5. 雖然有室友比獨自居住更符合經濟效益，但你必須遵守清楚的溝通程序。", hint:"提示：economical / live alone / follow a clear procedure", ans:"Although it is more economical to have roommates than to live alone, you must follow a clear procedure for communication.", point:"重點：辨析陷阱！節約／划算用 economical（不是 economic）；工作或溝通步驟用 procedure。" }
+];
+
+// === 雲端同步引擎（與高中國文／高中公民共用同一個 GAS 後端與學生識別鍵） ===
+const CLOUD_API = "https://script.google.com/macros/s/AKfycbxtLSvq9YSI6ap7M7HOgCYKHvzV3hCNrb-sm6vZs8sX6MTIN6fvoPbH7dJVAUydqadK/exec";
+const CLOUD_READY = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(CLOUD_API);
+const STUDENT_KEY = "eng_b3_l7_l9_current_student_v2";
+const QUIZ_ID = "eng_highfreq_l3l6_adv_u11";
+const QUIZ_TITLE = "高頻字彙 L3-L6 Advanced Unit 11（Tips for Remembering What You've Learned）";
+const STORAGE_PREFIX = "nico_quiz_" + QUIZ_ID + "_v1_";
+const TOTAL_SECS = 4;
+
+let currentStudent = "", state = emptyState();
+let syncDirty = false, syncTimer = null, syncInFlight = false, syncQueued = false;
+let curFilter = "all", quizMode = "all", sessionAnswers = {};
+
+function emptyState() { return { totalDone: 0, bestScore: null, wrongMap: {}, flashKnown: {}, note: "", noteAt: 0, resetAt: 0 }; }
+function cleanStudentName(s) { return String(s == null ? "" : s).trim().replace(/\s+/g, " ").replace(/^[=+\-@]+/, "").trim().slice(0, 30); }
+function storageKeyFor(student) { return STORAGE_PREFIX + encodeURIComponent(student); }
+function escAttr(s) { return String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
+
+function normalizeState(raw) {
+  const out = emptyState();
+  if (!raw || typeof raw !== "object") return out;
+  out.resetAt = Math.max(0, Number(raw.resetAt) || 0);
+  out.totalDone = Math.max(0, Math.floor(Number(raw.totalDone) || 0));
+  if (raw.bestScore !== null && raw.bestScore !== undefined && raw.bestScore !== "" && !isNaN(Number(raw.bestScore))) {
+    out.bestScore = Math.max(0, Math.min(100, Math.round(Number(raw.bestScore))));
+  }
+  if (raw.flashKnown && typeof raw.flashKnown === "object") {
+    Object.keys(raw.flashKnown).forEach(k => {
+      const v = raw.flashKnown[k];
+      if (v && typeof v === "object") out.flashKnown[k] = { known: !!v.known, at: Number(v.at) || 1 };
+    });
+  }
+  if (raw.wrongMap && typeof raw.wrongMap === "object") {
+    Object.keys(raw.wrongMap).forEach(k => {
+      const v = raw.wrongMap[k];
+      if (v && typeof v === "object") out.wrongMap[k] = { wrong: !!v.wrong, at: Number(v.at) || 1 };
+    });
+  }
+  if (typeof raw.note === "string") {
+    out.note = raw.note.slice(0, 2000);
+    out.noteAt = Math.max(0, Number(raw.noteAt) || 0);
+  }
+  return out;
+}
+
+function mergeMap(a, b, resetAt) {
+  const out = {};
+  new Set([...Object.keys(a || {}), ...Object.keys(b || {})]).forEach(k => {
+    const x = a && a[k], y = b && b[k];
+    const xOk = x && (x.at || 0) >= resetAt, yOk = y && (y.at || 0) >= resetAt;
+    if (!xOk && !yOk) return;
+    out[k] = (xOk && !yOk) ? x : (!xOk && yOk) ? y : (y.at > x.at ? y : x);
+  });
+  return out;
+}
+
+function countSecs(fk) { let c = 0; for (let i = 1; i <= TOTAL_SECS; i++) if (fk["sec" + i] && fk["sec" + i].known) c++; return c; }
+function countWords(fk) { let c = 0; VOCAB.forEach(v => { if (fk["w" + v.id] && fk["w" + v.id].known) c++; }); return c; }
+function countWrongs(wm) { let c = 0; Object.keys(wm || {}).forEach(k => { if (wm[k] && wm[k].wrong) c++; }); return c; }
+
+function mergeStates(a, b) {
+  const resetAt = Math.max(a.resetAt || 0, b.resetAt || 0);
+  const flashKnown = mergeMap(a.flashKnown, b.flashKnown, resetAt);
+  const wrongMap = mergeMap(a.wrongMap, b.wrongMap, resetAt);
+  const sNoteOk = (a.noteAt || 0) >= resetAt, cNoteOk = (b.noteAt || 0) >= resetAt;
+  let note = "", noteAt = 0;
+  if (sNoteOk && cNoteOk) {
+    if ((b.noteAt || 0) >= (a.noteAt || 0)) { note = b.note || ""; noteAt = b.noteAt || 0; }
+    else { note = a.note || ""; noteAt = a.noteAt || 0; }
+  } else if (cNoteOk) { note = b.note || ""; noteAt = b.noteAt || 0; }
+  else if (sNoteOk) { note = a.note || ""; noteAt = a.noteAt || 0; }
+  const scores = [a.bestScore, b.bestScore].filter(s => s !== null && s !== undefined);
+  const bestScore = scores.length ? Math.max(...scores) : null;
+  const totalDone = countSecs(flashKnown) + countWords(flashKnown);
+  return { totalDone, bestScore, wrongMap, flashKnown, note, noteAt, resetAt };
+}
+
+function loadLocal(s) { try { const r = localStorage.getItem(storageKeyFor(s)); if (r) return normalizeState(JSON.parse(r)); } catch {} return emptyState(); }
+function saveLocal() { if (!currentStudent) return; try { localStorage.setItem(storageKeyFor(currentStudent), JSON.stringify(state)); } catch {} }
+function setStatus(txt, cls) { const el = document.getElementById("sync-status"); el.textContent = txt; el.className = "sync-badge" + (cls ? " " + cls : ""); }
+function stamp() { return new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" }); }
+
+function scheduleSync(delay = 700) {
+  saveLocal(); applyUI(); syncDirty = true; clearTimeout(syncTimer);
+  setStatus("☁️ 待同步…", "");
+  syncTimer = setTimeout(() => syncNow(false), delay);
+}
+
+async function callCloud(payload) {
+  const res = await fetch(CLOUD_API, { method: "POST", redirect: "follow", body: JSON.stringify(payload) });
+  const out = await res.json();
+  if (!out.ok) throw new Error(out.error || "同步失敗");
+  return out.data;
+}
+
+async function syncNow(manual = false) {
+  if (!currentStudent || !CLOUD_READY) return;
+  if (syncInFlight) { syncQueued = true; return; }
+  clearTimeout(syncTimer); syncTimer = null; syncInFlight = true;
+  const studentAtStart = currentStudent;
+  const hasLocal = countSecs(state.flashKnown) > 0 || countWords(state.flashKnown) > 0 || countWrongs(state.wrongMap) > 0 || state.bestScore !== null || !!(state.note && state.note.trim());
+  const shouldPush = syncDirty || manual || hasLocal;
+  setStatus("☁️ 同步中…", "");
+  try {
+    const data = shouldPush
+      ? (syncDirty = false, await callCloud({ action: "quiz_sync", student: studentAtStart, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state }))
+      : await callCloud({ action: "quiz_get", student: studentAtStart, quizId: QUIZ_ID });
+    if (currentStudent === studentAtStart && data && data.state) {
+      state = mergeStates(state, normalizeState(data.state));
+      saveLocal(); applyUI();
+      setStatus(`✅ 已同步（${stamp()}）`, "ok");
+      const ns = document.getElementById("note-status");
+      if (ns) { ns.textContent = "✅ 已同步（" + stamp() + "）"; ns.className = "sync-badge ok"; }
+    } else if (currentStudent === studentAtStart) {
+      setStatus(`✅ 已連線（${stamp()}）`, "ok");
+    }
+  } catch {
+    if (shouldPush) syncDirty = true;
+    setStatus("⚠️ 離線暫存", "warn");
+  } finally {
+    syncInFlight = false;
+    if (syncQueued) { syncQueued = false; syncNow(false); }
+  }
+}
+
+function flushBeacon() {
+  if (!syncDirty || !CLOUD_READY || !currentStudent || !navigator.sendBeacon) return;
+  try {
+    navigator.sendBeacon(CLOUD_API, new Blob([JSON.stringify({ action: "quiz_sync", student: currentStudent, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state })], { type: "text/plain;charset=UTF-8" }));
+    syncDirty = false;
+  } catch {}
+}
+
+// === UI 渲染與互動 ===
+function showTip(id) {
+  const v = VOCAB.find(x => x.id === id);
+  if (!v) return;
+  const box = document.getElementById("kw-tip");
+  box.innerHTML = `<b>#${v.id} ${v.word}</b> ${v.kk} <i>${v.pos}</i> — <b>${v.mean}</b><br><span style="font-size:13px">${v.col}</span> <button class="speak-btn" style="margin-left:6px" onclick="speak('${escAttr(v.word)}')">🔊 發音</button>`;
+  box.classList.add("show");
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll("#vfilters .fchip").forEach(b => b.classList.remove("on"));
+  if (btn) btn.classList.add("on");
+  renderVocab();
+}
+
+function renderVocab() {
+  const grid = document.getElementById("vgrid");
+  const list = VOCAB.filter(v => {
+    const known = !!(state.flashKnown["w" + v.id] && state.flashKnown["w" + v.id].known);
+    if (curFilter === "unknown") return !known;
+    if (["A","B","C","D"].includes(curFilter)) return v.grp === curFilter;
+    return true;
+  });
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--jade);font-weight:700">🎉 太棒了！所有單字都已經標記為「已背熟」囉！</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(v => {
+    const known = !!(state.flashKnown["w" + v.id] && state.flashKnown["w" + v.id].known);
+    return `<div class="vcard ${known ? "known" : ""}">
+      <div class="vtop">
+        <div><span class="vword">${v.id}. ${v.word}</span><span class="vkk">${v.kk}</span></div>
+        <div class="vactions">
+          <button class="speak-btn" onclick="speak('${escAttr(v.word)}')" title="朗讀發音">🔊</button>
+          <button class="know-btn ${known ? "on" : ""}" onclick="toggleWord(${v.id})">${known ? "✓ 已背熟" : "標記背熟"}</button>
+        </div>
+      </div>
+      <div class="vmeta">
+        <span class="vtag">${v.grp}組 · ${v.pos}</span>
+        <span class="vtag yr">學測：${v.years}</span>
+      </div>
+      <div class="vmean maskable" onclick="reveal(this)">${v.mean}</div>
+      <div class="vcol maskable" onclick="reveal(this)">${v.col}</div>
+      <div class="vex">${v.ex}<span class="zh maskable" onclick="reveal(this)">${v.zh}</span></div>
+    </div>`;
+  }).join("");
+}
+
+function toggleWord(id) {
+  if (!currentStudent) { openStudentModal(); return; }
+  const k = "w" + id;
+  const cur = !!(state.flashKnown[k] && state.flashKnown[k].known);
+  state.flashKnown[k] = { known: !cur, at: Date.now() };
+  state.totalDone = countSecs(state.flashKnown) + countWords(state.flashKnown);
+  scheduleSync(600);
+}
+
+function toggleSec(cb) {
+  if (!currentStudent) { openStudentModal(); cb.checked = false; return; }
+  state.flashKnown[cb.dataset.sec] = { known: cb.checked, at: Date.now() };
+  state.totalDone = countSecs(state.flashKnown) + countWords(state.flashKnown);
+  scheduleSync(600);
+}
+
+// === 階段三：互動測驗 ===
+function setQuizMode(m) {
+  quizMode = m;
+  document.getElementById("qmode-all").classList.toggle("active", m === "all");
+  document.getElementById("qmode-wrong").classList.toggle("active", m === "wrong");
+  renderQuiz();
+}
+
+function resetQuizSession() {
+  sessionAnswers = {};
+  renderQuiz();
+  updateQuizStat();
+}
+
+function renderQuiz() {
+  const box = document.getElementById("quiz-list");
+  const list = quizMode === "wrong"
+    ? QUESTIONS.filter(q => state.wrongMap[q.id] && state.wrongMap[q.id].wrong)
+    : QUESTIONS;
+  document.getElementById("cloze-ref").style.display = (quizMode === "all" || list.some(q => q.cat.includes("文意選填"))) ? "block" : "none";
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center;padding:24px;color:var(--jade);font-weight:700">🎉 目前錯題本是空的！切換回「全部 ${QUESTIONS.length} 題」挑戰滿分吧！</div>`;
+    return;
+  }
+  box.innerHTML = list.map((q, idx) => {
+    const picked = sessionAnswers[q.id];
+    const answered = picked !== undefined;
+    const isOk = answered && picked === q.ans;
+    const inWrong = !!(state.wrongMap[q.id] && state.wrongMap[q.id].wrong);
+    return `<div class="q-card ${answered ? (isOk ? "correct" : "wrong") : ""}">
+      <div class="q-head">
+        <span class="q-badge">${q.cat}</span>
+        <span>${inWrong ? '<span style="color:var(--rose);font-weight:700">📌 錯題本中</span>' : ''}</span>
+      </div>
+      <div class="q-stem">${idx + 1}. ${q.stem}</div>
+      <div class="q-opts">
+        ${q.opts.map((o, oi) => {
+          let cls = "";
+          if (answered) {
+            if (oi === q.ans) cls = "pick-ok";
+            else if (oi === picked) cls = "pick-bad";
+          }
+          return `<button class="q-opt ${cls}" onclick="answerQ('${q.id}', ${oi})">${o}</button>`;
+        }).join("")}
+      </div>
+      <div class="q-exp ${answered ? "show" : ""}">
+        ${isOk ? '<b class="ok-txt">✅ 答對了！</b>' : '<b class="bad-txt">❌ 答錯了，已加入錯題本。</b>'} ${q.exp}
+      </div>
+    </div>`;
+  }).join("");
+  updateQuizStat();
+}
+
+function answerQ(qid, oi) {
+  if (!currentStudent) { openStudentModal(); return; }
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  sessionAnswers[qid] = oi;
+  const ok = oi === q.ans;
+  state.wrongMap[qid] = { wrong: !ok, at: Date.now() };
+
+  const answeredIds = Object.keys(sessionAnswers);
+  const rightCount = answeredIds.filter(id => {
+    const item = QUESTIONS.find(x => x.id === id);
+    return item && sessionAnswers[id] === item.ans;
+  }).length;
+  if (answeredIds.length >= 5) {
+    const sc = Math.round((rightCount / answeredIds.length) * 100);
+    if (state.bestScore === null || sc > state.bestScore) state.bestScore = sc;
+  }
+  renderQuiz();
+  scheduleSync(800);
+}
+
+function updateQuizStat() {
+  const answeredIds = Object.keys(sessionAnswers);
+  const rightCount = answeredIds.filter(id => {
+    const item = QUESTIONS.find(x => x.id === id);
+    return item && sessionAnswers[id] === item.ans;
+  }).length;
+  const wCnt = countWrongs(state.wrongMap);
+  document.getElementById("wrong-cnt").textContent = wCnt;
+  document.getElementById("quiz-stat").textContent = `本次答對 ${rightCount} / ${answeredIds.length} 題｜雲端錯題本：${wCnt} 題`;
+}
+
+// === 階段四：翻譯渲染 ===
+function renderTrans() {
+  document.getElementById("tr-list").innerHTML = TRANS.map(t => `
+    <div class="tr-card">
+      <div class="tr-zh">${t.zh}</div>
+      <div class="tr-hint">${t.hint}</div>
+      <input class="tr-in" type="text" placeholder="試著在這裡打下你的英文翻譯……">
+      <button class="btn-primary" onclick="document.getElementById('tr-ans-${t.id}').classList.toggle('show')">👀 核對參考譯文與用法重點</button>
+      <div class="tr-ans" id="tr-ans-${t.id}">
+        <b>參考譯文：</b>${t.ans}<br>
+        <span style="font-size:13px">${t.point}</span>
+      </div>
+    </div>
+  `).join("");
+}
+
+// === 全域 UI 更新 ===
+function applyUI() {
+  document.querySelectorAll("input[data-sec]").forEach(cb => {
+    const rec = state.flashKnown[cb.dataset.sec], checked = !!(rec && rec.known);
+    cb.checked = checked;
+    cb.closest(".read-check").classList.toggle("checked", checked);
+  });
+  const secs = countSecs(state.flashKnown), words = countWords(state.flashKnown);
+  const pct = Math.round(((secs + words) / (TOTAL_SECS + VOCAB.length)) * 100);
+  const bestTxt = state.bestScore !== null ? state.bestScore + " 分" : "-- 分";
+  document.getElementById("prog-txt").textContent = `總進度 ${pct}%｜階段 ${secs}/${TOTAL_SECS}｜背熟 ${words}/${VOCAB.length} 字｜測驗最佳 ${bestTxt}`;
+  document.getElementById("prog-fill").style.width = pct + "%";
+  renderVocab();
+  renderQuiz();
+  applyNoteUI();
+}
+
+// === 備註功能 ===
+function onNoteInput() {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  document.getElementById("note-count").textContent = ta.value.length + " / 2000 字";
+  if (!currentStudent) return;
+  state.note = ta.value; state.noteAt = Date.now();
+  document.getElementById("note-status").textContent = "✏️ 編輯中（待同步…）";
+  document.getElementById("note-status").className = "sync-badge";
+  scheduleSync(1000);
+}
+function insertNoteTag(prefix) {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  const sep = ta.value && !ta.value.endsWith("\n") ? "\n" : "";
+  ta.value = (ta.value + sep + prefix).slice(0, 2000);
+  ta.focus(); onNoteInput();
+}
+function saveNoteNow() {
+  if (!currentStudent) { openStudentModal(); return; }
+  const ta = document.getElementById("student-note");
+  if (ta) { state.note = ta.value; state.noteAt = Date.now(); saveLocal(); syncDirty = true; }
+  syncNow(true);
+}
+function applyNoteUI() {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  if (document.activeElement !== ta) ta.value = state.note || "";
+  document.getElementById("note-count").textContent = ta.value.length + " / 2000 字";
+}
+
+// === 遮罩與學生切換 ===
+function toggleMaskMode() {
+  const on = document.body.classList.toggle("mask-mode");
+  const btn = document.getElementById("btn-mask");
+  btn.classList.toggle("active", on);
+  btn.textContent = on ? "👁️ 顯示全部中譯" : "🙈 遮住中譯自測";
+  if (on) document.querySelectorAll(".maskable.revealed").forEach(el => el.classList.remove("revealed"));
+}
+function reveal(el) { if (document.body.classList.contains("mask-mode")) el.classList.toggle("revealed"); }
+function openStudentModal() {
+  document.getElementById("student-input").value = currentStudent || "";
+  document.getElementById("student-modal").classList.add("open");
+  setTimeout(() => document.getElementById("student-input").focus(), 50);
+}
+function confirmStudent() {
+  const name = cleanStudentName(document.getElementById("student-input").value);
+  if (!name) { alert("請輸入學生姓名或座號！"); return; }
+  currentStudent = name;
+  try { localStorage.setItem(STUDENT_KEY, name); } catch {}
+  document.getElementById("student-label").textContent = name;
+  document.getElementById("student-modal").classList.remove("open");
+  state = loadLocal(name);
+  applyUI();
+  syncNow(false);
+}
+
+(function init() {
+  renderTrans();
+  let saved = "";
+  try { saved = cleanStudentName(localStorage.getItem(STUDENT_KEY) || ""); } catch {}
+  if (saved) {
+    currentStudent = saved;
+    document.getElementById("student-label").textContent = saved;
+    state = loadLocal(saved);
+    applyUI();
+    syncNow(false);
+  } else {
+    applyUI();
+    setStatus("☁️ 請先設定學生", "warn");
+    openStudentModal();
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") flushBeacon();
+    else if (currentStudent && CLOUD_READY) syncNow(false);
+  });
+  window.addEventListener("pagehide", flushBeacon);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高頻字彙 L3–L6｜Basic Unit 11：The First Ferris Wheel 循序學習與刷題</title>
+<style>
+  :root {
+    --bg: #f4f6f9; --card: #ffffff; --ink: #1b2633; --muted: #607080;
+    --primary: #1a5676; --primary-dark: #103b52; --primary-bg: #eaf4fa;
+    --accent: #c27803; --accent-bg: #fef7e6;
+    --jade: #1b7348; --jade-bg: #e7f6ee;
+    --rose: #b83232; --rose-bg: #fdecec;
+    --line: #dde4ec; --shadow: 0 4px 16px rgba(16, 38, 58, 0.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.75; padding-bottom: 72px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f2c3f 0%, #1a5676 58%, #257399 100%);
+    color: #fff; padding: 26px 18px 28px; text-align: center;
+    border-bottom: 4px solid #e6a832;
+  }
+  header h1 { font-size: 24px; letter-spacing: 1px; margin-bottom: 6px; }
+  header p { font-size: 14px; color: rgba(255,255,255,0.88); }
+  .meta-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .meta-tag {
+    font-size: 12px; background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.25);
+    color: #eef7fc; padding: 3px 10px; border-radius: 999px;
+  }
+  .wrap { max-width: 900px; margin: 18px auto 0; padding: 0 14px; }
+
+  /* Sticky Toolbar */
+  .toolbar {
+    position: sticky; top: 8px; z-index: 100;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+    border: 1.5px solid var(--line); border-radius: 14px;
+    padding: 10px 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); margin-bottom: 18px;
+  }
+  .toolbar-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .sync-info { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+  .sync-student { font-weight: 800; color: var(--primary-dark); }
+  .sync-badge { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #eef2f6; color: #475569; }
+  .sync-badge.ok { background: var(--jade-bg); color: var(--jade); }
+  .sync-badge.warn { background: #fef3c7; color: #b45309; }
+  .tool-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tbtn {
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: .15s;
+  }
+  .tbtn:hover { background: #e8eef4; }
+  .tbtn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .prog-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+  .prog-track { flex: 1; min-width: 140px; height: 8px; background: #e3eaf0; border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #e6a832); transition: width .3s; }
+  .toc { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line); }
+  .toc a {
+    font-size: 12px; font-weight: 700; color: var(--primary); background: var(--primary-bg);
+    text-decoration: none; padding: 3px 10px; border-radius: 999px;
+  }
+  .toc a:hover { background: #d6eaf7; }
+
+  /* Sections */
+  section.card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 22px 20px; margin-bottom: 18px; box-shadow: var(--shadow); scroll-margin-top: 138px;
+  }
+  .sec-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--primary-bg);
+  }
+  .sec-head h2 { font-size: 19px; color: var(--primary-dark); }
+  .read-check {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700;
+    color: var(--muted); background: var(--bg); border: 1px solid var(--line);
+    padding: 5px 12px; border-radius: 999px; cursor: pointer; user-select: none;
+  }
+  .read-check input { width: 16px; height: 16px; accent-color: var(--jade); cursor: pointer; }
+  .read-check.checked { background: var(--jade-bg); border-color: rgba(27,115,72,0.35); color: var(--jade); }
+
+  .callout {
+    background: var(--accent-bg); border-left: 4px solid var(--accent);
+    border-radius: 0 10px 10px 0; padding: 11px 14px; margin-bottom: 14px; font-size: 14.5px;
+  }
+  .sub-title { font-size: 16px; font-weight: 800; color: var(--primary); margin: 16px 0 10px; }
+
+  /* Passage */
+  .passage {
+    background: #fafcff; border: 1px solid #d5e5f2; border-radius: 12px;
+    padding: 15px 16px; font-size: 15.5px; line-height: 1.85; margin-bottom: 14px;
+  }
+  .passage p { margin-bottom: 10px; text-indent: 1.5em; }
+  .passage p:last-child { margin-bottom: 0; }
+  .kw {
+    color: var(--primary-dark); font-weight: 800; background: #e3f1fb;
+    padding: 1px 5px; border-radius: 5px; cursor: pointer; border-bottom: 1.5px dotted var(--primary);
+  }
+  .kw:hover { background: #cde6f8; }
+  .kw-tip {
+    display: none; margin-top: 10px; padding: 10px 13px; border-radius: 10px;
+    background: var(--jade-bg); border: 1px solid rgba(27,115,72,0.3); font-size: 14px; color: #124d30;
+  }
+  .kw-tip.show { display: block; }
+
+  /* Filter Tabs */
+  .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
+  .fchip {
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .fchip.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Vocab Cards */
+  .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; }
+  .vcard {
+    border: 1.5px solid var(--line); border-radius: 13px; padding: 13px 14px; background: #fff;
+    display: flex; flex-direction: column; gap: 6px; transition: .15s;
+  }
+  .vcard.known { border-color: rgba(27,115,72,0.45); background: #f6fcf9; }
+  .vtop { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .vword { font-size: 18px; font-weight: 800; color: var(--primary-dark); }
+  .vkk { font-size: 12.5px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+  .vactions { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
+  .speak-btn {
+    border: 1px solid var(--line); background: var(--bg); border-radius: 8px;
+    padding: 3px 8px; font-size: 12px; cursor: pointer;
+  }
+  .know-btn {
+    border: 1.5px solid var(--line); background: #fff; color: var(--muted);
+    border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .know-btn.on { background: var(--jade); color: #fff; border-color: var(--jade); }
+  .vmeta { display: flex; flex-wrap: wrap; gap: 5px; font-size: 11.5px; }
+  .vtag { background: var(--primary-bg); color: var(--primary-dark); padding: 1px 7px; border-radius: 6px; font-weight: 700; }
+  .vtag.yr { background: var(--accent-bg); color: #8c5500; }
+  .vmean { font-size: 14.5px; font-weight: 700; color: #1e293b; }
+  .vcol { font-size: 13px; color: #334155; background: #f8fafc; border-left: 3px solid var(--primary); padding: 5px 8px; border-radius: 0 6px 6px 0; }
+  .vex { font-size: 13px; color: #475569; line-height: 1.55; }
+  .vex .zh { color: var(--muted); display: block; font-size: 12.5px; }
+
+  /* Mask mode */
+  body.mask-mode .maskable { background: #d4dfe9 !important; color: transparent !important; border-radius: 4px; cursor: pointer; user-select: none; }
+  body.mask-mode .maskable * { color: transparent !important; }
+  body.mask-mode .maskable.revealed, body.mask-mode .maskable.revealed * { background: transparent !important; color: inherit !important; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 10px 0 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
+  th, td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; vertical-align: top; }
+  th { background: #edf3f8; color: var(--primary-dark); font-weight: 800; white-space: nowrap; }
+  tr:nth-child(even) td { background: #fafcff; }
+  .bad-txt { color: var(--rose); font-weight: 700; }
+  .ok-txt { color: var(--jade); font-weight: 700; }
+
+  /* Quiz */
+  .quiz-bar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    background: var(--primary-bg); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px;
+  }
+  .q-card { border: 1.5px solid var(--line); border-radius: 13px; padding: 14px 15px; margin-bottom: 12px; background: #fff; }
+  .q-card.correct { border-color: rgba(27,115,72,0.5); background: #f7fdf9; }
+  .q-card.wrong { border-color: rgba(184,50,50,0.45); background: #fff9f9; }
+  .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+  .q-badge { background: #eef3f8; color: var(--primary-dark); padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+  .q-stem { font-size: 15px; font-weight: 700; margin-bottom: 10px; line-height: 1.65; }
+  .q-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+  .q-opt {
+    border: 1.5px solid var(--line); background: #fff; border-radius: 10px;
+    padding: 9px 12px; text-align: left; font-size: 14px; cursor: pointer; font-family: inherit; transition: .12s;
+  }
+  .q-opt:hover { border-color: var(--primary); background: var(--primary-bg); }
+  .q-opt.pick-ok { border-color: var(--jade); background: var(--jade-bg); color: #124d30; font-weight: 700; }
+  .q-opt.pick-bad { border-color: var(--rose); background: var(--rose-bg); color: #8c1d1d; font-weight: 700; }
+  .q-exp { display: none; margin-top: 9px; padding: 9px 12px; border-radius: 8px; font-size: 13.5px; background: #f6f9fc; border-left: 3.5px solid var(--primary); }
+  .q-exp.show { display: block; }
+  .cloze-box {
+    background: #fafcff; border: 1px solid #d5e5f2; border-radius: 12px;
+    padding: 13px 15px; font-size: 14.5px; line-height: 1.85; margin-bottom: 12px;
+  }
+
+  /* Translation Practice */
+  .tr-card { border: 1.5px solid var(--line); border-radius: 12px; padding: 13px 14px; margin-bottom: 12px; background: #fff; }
+  .tr-zh { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .tr-hint { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+  .tr-in {
+    width: 100%; padding: 9px 11px; font-size: 14.5px; border: 1.5px solid var(--line);
+    border-radius: 9px; font-family: inherit; margin-bottom: 8px;
+  }
+  .tr-in:focus { outline: none; border-color: var(--primary); }
+  .tr-ans {
+    display: none; margin-top: 8px; padding: 10px 12px; border-radius: 9px;
+    background: var(--jade-bg); color: #124d30; font-size: 14px;
+  }
+  .tr-ans.show { display: block; }
+
+  /* Notes */
+  .note-tools { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .note-chip {
+    border: 1px solid var(--line); background: var(--accent-bg); color: #7a4b00;
+    border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .note-area {
+    width: 100%; min-height: 135px; padding: 12px 14px; font-size: 15px; line-height: 1.75;
+    border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font-family: inherit; resize: vertical;
+  }
+  .note-area:focus { outline: none; border-color: var(--primary); }
+  .note-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .note-hint { font-size: 12.5px; color: var(--muted); }
+  .btn-primary {
+    border: none; background: var(--primary); color: #fff; border-radius: 9px;
+    padding: 7px 15px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .btn-jade {
+    border: none; background: var(--jade); color: #fff; border-radius: 9px;
+    padding: 7px 16px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+
+  /* Modal */
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,20,28,0.72); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+  .modal-bg.open { display: flex; }
+  .modal-box { background: var(--card); border: 2px solid var(--primary); border-radius: 16px; padding: 20px; max-width: 400px; width: 100%; }
+  .modal-box h3 { color: var(--primary-dark); margin-bottom: 8px; }
+  .modal-box input { width: 100%; padding: 11px 12px; font-size: 16px; border: 2px solid var(--line); border-radius: 10px; margin: 12px 0; font-family: inherit; }
+  .modal-box button { width: 100%; border: none; background: var(--primary); color: #fff; padding: 12px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 20px; }
+    section.card { padding: 16px 14px; }
+    th, td { font-size: 13px; padding: 7px 8px; }
+    .vgrid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>高頻字彙 L3–L6｜Basic Unit 11 循序學習站</h1>
+  <p>The First Ferris Wheel 浪漫摩天輪（p.68–73）｜20 核心單字 × 搭配詞用法 × 20 題實戰 × 跨裝置雲端同步</p>
+  <div class="meta-tags">
+    <span class="meta-tag">Part 1 Basic · Unit 11</span>
+    <span class="meta-tag">主題：Leisure 休閒</span>
+    <span class="meta-tag">4 階段循序攻略</span>
+    <span class="meta-tag">☁️ 與國文／公民共用雲端紀錄</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <div class="sync-info">
+        <span>👤 <span class="sync-student" id="student-label">未設定</span></span>
+        <span class="sync-badge" id="sync-status">☁️ 準備同步</span>
+      </div>
+      <div class="tool-btns">
+        <button class="tbtn" id="btn-mask" onclick="toggleMaskMode()">🙈 遮住中譯自測</button>
+        <button class="tbtn" onclick="syncNow(true)">🔄 同步</button>
+        <button class="tbtn" onclick="openStudentModal()">切換學生</button>
+      </div>
+    </div>
+    <div class="prog-row">
+      <span id="prog-txt">總進度：階段 0/4｜背熟 0/20 字｜測驗最佳 -- 分</span>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    </div>
+    <div class="toc">
+      <a href="#sec-1">階段1 課文與20字</a>
+      <a href="#sec-2">階段2 用法與辨析</a>
+      <a href="#sec-3">階段3 20題實戰</a>
+      <a href="#sec-4">階段4 翻譯輸出</a>
+      <a href="#sec-note">✍️ 我的備註</a>
+    </div>
+  </div>
+
+  <!-- 階段一 -->
+  <section class="card" id="sec-1">
+    <div class="sec-head">
+      <h2>📘 階段一（Day 1）：語境輸入 ＋ 20 字四組記憶</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec1" onchange="toggleSec(this)"> 完成階段一</label>
+    </div>
+    <div class="callout">
+      <b>學習秘訣</b>：先讀一遍短文感受語境（點擊藍色高光字可即時看釋義），再用下方 <b>A～D 四組主題卡片</b> 逐字打卡「已背熟」，開啟頂部「🙈 遮住中譯自測」可自我抽考！
+    </div>
+
+    <div class="sub-title">📖 課文精讀：The First Ferris Wheel（p.68）</div>
+    <div class="passage" id="passage-box">
+      <p>At any amusement park, the Ferris wheel is the most popular ride for lovers of all ages. There is something romantic about the <span class="kw" onclick="showTip(1)">sensation</span> of <span class="kw" onclick="showTip(2)">drifting</span> so high up together. As the wheel turns, the noise from the ground <span class="kw" onclick="showTip(3)">fades</span> away into a <span class="kw" onclick="showTip(4)">murmur</span>, leaving the pair privately <span class="kw" onclick="showTip(5)">enclosed</span> in their passenger car to enjoy <span class="kw" onclick="showTip(6)">precious</span> quiet moments together.</p>
+      <p>At over eighty meters high and holding up to 2,160 passengers, the first Ferris wheel was an <span class="kw" onclick="showTip(7)">extraordinary</span> <span class="kw" onclick="showTip(8)">structural</span> <span class="kw" onclick="showTip(9)">endeavor</span>. It was <span class="kw" onclick="showTip(10)">erected</span> for the 1893 World's Fair in Chicago and meant to <span class="kw" onclick="showTip(11)">rival</span> the Eiffel Tower, which had been built for the 1889 Paris exposition. Though delayed construction caused it to miss the opening <span class="kw" onclick="showTip(12)">ceremony</span> in May, the giant wheel made a full <span class="kw" onclick="showTip(13)">revolution</span> without a <span class="kw" onclick="showTip(14)">creak</span> in June, in turn <span class="kw" onclick="showTip(15)">renewing</span> interest in the World's Fair that year.</p>
+      <p>On the night it was unveiled, the Ferris wheel met with a warm <span class="kw" onclick="showTip(16)">reception</span>. Ladies wore ball <span class="kw" onclick="showTip(17)">gowns</span>, and gentlemen smoked <span class="kw" onclick="showTip(18)">cigars</span>. Since then, the fascination with the Ferris wheel has <span class="kw" onclick="showTip(19)">lessened</span>, but <span class="kw" onclick="showTip(20)">nonetheless</span> the romance remains. It is a symbol of love from a time gone by.</p>
+      <div class="kw-tip" id="kw-tip"></div>
+    </div>
+
+    <div class="sub-title">🃏 20 個核心高頻字（點擊「已背熟」自動同步雲端）</div>
+    <div class="filter-bar" id="vfilters">
+      <button class="fchip on" data-f="all" onclick="setFilter('all',this)">全部 (20)</button>
+      <button class="fchip" data-f="unknown" onclick="setFilter('unknown',this)">只看未背熟</button>
+      <button class="fchip" data-f="D" onclick="setFilter('D',this)">🔥 D組 必考動詞 (6)</button>
+      <button class="fchip" data-f="A" onclick="setFilter('A',this)">A組 感官聲響 (4)</button>
+      <button class="fchip" data-f="B" onclick="setFilter('B',this)">B組 特質結構 (5)</button>
+      <button class="fchip" data-f="C" onclick="setFilter('C',this)">C組 典禮社交 (5)</button>
+    </div>
+    <div class="vgrid" id="vgrid"></div>
+  </section>
+
+  <!-- 階段二 -->
+  <section class="card" id="sec-2">
+    <div class="sec-head">
+      <h2>🛠️ 階段二（Day 2）：用法攻略 — 搭配詞 × 句型 × 易混淆辨析</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec2" onchange="toggleSec(this)"> 完成階段二</label>
+    </div>
+    <div class="callout">
+      <b>本階段目標</b>：搞懂這 20 個字「接什麼受詞與介系詞、一字多義怎麼分辨、學測愛考哪些語法陷阱」，讓單字不只看得懂，還寫得出來！
+    </div>
+
+    <div class="sub-title">1. D 組 6 個學測核心動詞「用法密碼」</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>單字</th><th>必背固定句型與搭配</th><th>常見陷阱（避雷針）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>fade</b> (vi./vt.)</td>
+            <td class="maskable" onclick="reveal(this)">① 褪色：<code>The paint faded to light brown.</code><br>② 消逝：<code>fade away</code>（逐漸消失）／<code>fade out</code>（淡出）</td>
+            <td>表顏色「褪色」或記憶「消逝」常作不及物動詞主動用（<span class="ok-txt">✅ had faded</span>）</td>
+          </tr>
+          <tr>
+            <td><b>enclose</b> (vt.)</td>
+            <td class="maskable" onclick="reveal(this)">① 圍住：<code>enclose A (with B)</code><br>② 附上／封入：<code>enclose money in a card</code></td>
+            <td>與 <span class="bad-txt">disclose</span>（揭露）字首不同、語意完全相反</td>
+          </tr>
+          <tr>
+            <td><b>erect</b> (vt.)</td>
+            <td class="maskable" onclick="reveal(this)"><code>erect + 紀念碑 / 雕像 / 建築物</code><br>（同義：<code>put up</code>, <code>construct</code>）</td>
+            <td>語氣比 build 正式，多用於大型結構、銅像或紀念碑</td>
+          </tr>
+          <tr>
+            <td><b>rival</b> (vt./n.)</td>
+            <td class="maskable" onclick="reveal(this)"><code>A rivals B (in sth.)</code>（A 可與 B 匹敵）<br>名詞：<code>a rival company / rival parties</code></td>
+            <td>作及物動詞時<span class="bad-txt">直接接受詞，不加 with</span>（❌ rivals with）</td>
+          </tr>
+          <tr>
+            <td><b>renew</b> (vt.)</td>
+            <td class="maskable" onclick="reveal(this)"><code>renew + interest / membership / passport</code><br>（重啟興趣／續約會籍／換發證件）</td>
+            <td>衍生詞 <code>renewable energy</code>（再生能源）為學測高頻必背詞</td>
+          </tr>
+          <tr>
+            <td><b>lessen</b> (vi./vt.)</td>
+            <td class="maskable" onclick="reveal(this)"><code>lessen the risk / pain / noise</code><br>不及物：<code>the sound began to lessen</code></td>
+            <td>由比較級 <code>less + -en</code> 構成動詞，表「使減少／減輕」；反義 <code>enlarge / expand</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-title">2. 寫作與翻譯高分片語清單</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>高分片語</th><th>中文意義（遮罩可點開）</th><th>實用例句</th></tr></thead>
+        <tbody>
+          <tr><td><b>drift off to sleep / drift in and out of sleep</b></td><td class="maskable" onclick="reveal(this)">逐漸入眠 ／ 忽醒忽睡</td><td>Nancy <b>drifted off to sleep</b> during the boring part of the movie.</td></tr>
+          <tr><td><b>drift through life</b></td><td class="maskable" onclick="reveal(this)">隨波逐流；渾渾噩噩度日</td><td>Arthur has just been <b>drifting through life</b> without a goal.</td></tr>
+          <tr><td><b>catch one's drift</b></td><td class="maskable" onclick="reveal(this)">明白某人的意思（大意）</td><td>Benny didn't clearly say it, but I could <b>catch his drift</b>.</td></tr>
+          <tr><td><b>fade away / fade out</b></td><td class="maskable" onclick="reveal(this)">逐漸消失 ／（聲音或影像）淡出</td><td>As the morning warmed up, the fog slowly <b>faded away</b>.</td></tr>
+          <tr><td><b>precious little</b></td><td class="maskable" onclick="reveal(this)">鳳毛麟角；少得可憐</td><td>There was <b>precious little</b> that made Steve stand out.</td></tr>
+          <tr><td><b>endeavor to + V.</b></td><td class="maskable" onclick="reveal(this)">力圖；極力去做……</td><td>You should <b>endeavor to avoid</b> grammar mistakes in this report.</td></tr>
+          <tr><td><b>stand on ceremony</b></td><td class="maskable" onclick="reveal(this)">拘泥於禮節</td><td>You don't have to <b>stand on ceremony</b> at the party—just relax.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-title">3. 課本必考易混淆辨析與一字多義</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>比較組別</th><th>差異與使用時機</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>priceless</b> vs. <b>worthless</b></td>
+            <td class="maskable" onclick="reveal(this)"><b>priceless</b> = <b>precious / valuable</b>（無價之寶＝極珍貴的）；<b>worthless</b> 才是「沒用的／無價值的」，切勿望文生義！</td>
+          </tr>
+          <tr>
+            <td><b>murmur</b> / <b>whisper</b> / <b>drone</b> / <b>babble</b></td>
+            <td class="maskable" onclick="reveal(this)">皆表人聲或低聲：<b>murmur</b> 低語、悄悄話；<b>whisper</b> 耳語、輕聲說；<b>drone</b> 持續單調的低音；<b>babble</b> 含糊不清地喋喋不休。</td>
+          </tr>
+          <tr>
+            <td><b>revolution</b> 一字多義</td>
+            <td class="maskable" onclick="reveal(this)">① <b>旋轉；迴轉</b>（<code>make a full revolution</code> 轉滿一圈）；② <b>革命；重大變革</b>（<code>create a revolution in communication</code>）。</td>
+          </tr>
+          <tr>
+            <td><b>reception</b> 一字多義</td>
+            <td class="maskable" onclick="reveal(this)">① <b>接待；歡迎</b>（<code>meet with a warm reception</code>）；② <b>接待處</b>（<code>reception desk</code>）；③ <b>歡迎會；招待會</b>（<code>hold a reception</code>）。</td>
+          </tr>
+          <tr>
+            <td><b>nonetheless</b> / <b>nevertheless</b> / <b>however</b></td>
+            <td class="maskable" onclick="reveal(this)">三者皆為轉折<b>副詞</b>（然而；儘管如此），並非對等連接詞！連接兩個完整子句時，前面需搭配 <code>but</code> 或分號 <code>;</code>（例：<code>..., but nonetheless, he continues to work.</code>）。</td>
+          </tr>
+          <tr>
+            <td><b>核心詞性轉換與參考詞彙</b></td>
+            <td class="maskable" onclick="reveal(this)">sensation → <b>sensational</b> (引起轟動的)｜structure → <b>structural</b> / <b>infrastructure</b> (基礎建設)｜rival → <b>rivalry</b> (競爭)｜ceremony → <b>ceremonial</b>｜revolution → <b>revolutionary</b> / <b>revolve</b>｜renew → <b>renewable</b> / <b>renewal</b>｜creak → <b>creaky</b>｜參考詞彙：<b>exposition</b> [͵ɛkspəˋzɪʃən] n. 博覽會。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 階段三 -->
+  <section class="card" id="sec-3">
+    <div class="sec-head">
+      <h2>📝 階段三（Day 3）：20 題實戰測驗（自動記錄錯題本）</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec3" onchange="toggleSec(this)"> 完成階段三</label>
+    </div>
+    <div class="quiz-bar">
+      <div style="font-size:13.5px;font-weight:700;color:var(--primary-dark)" id="quiz-stat">本次答對 0 / 0 題｜錯題本：0 題</div>
+      <div class="tool-btns">
+        <button class="tbtn active" id="qmode-all" onclick="setQuizMode('all')">全部 20 題</button>
+        <button class="tbtn" id="qmode-wrong" onclick="setQuizMode('wrong')">只練錯題 (<span id="wrong-cnt">0</span>)</button>
+        <button class="tbtn" onclick="resetQuizSession()">重刷本輪</button>
+      </div>
+    </div>
+
+    <div class="cloze-box" id="cloze-ref">
+      <b>📌 第 14–18 題（p.73 奧斯卡頒獎典禮克漏字）全文對照：</b><br>
+      Every year in Hollywood the famous Oscars ceremony is held to recognize the endeavors of talented people in the movie industry. A huge golden statue is <b>(14)</b> at the end of a long, red carpet. It is here that actresses parade their beautiful gowns and <b>(15)</b> jewels in front of fans and the media. A <b>(16)</b> will usually go through the watching crowd as the most sensational dresses appear. After the official Oscars ceremony, receptions and so-called "after parties" are held across town. <b>(17)</b> parties endeavor to attract the biggest names in Hollywood. Finally, after another successful night, as the rich and famous start to drift away and memories begin to <b>(18)</b>, party planners will already be turning their attention to the following year's event.
+    </div>
+
+    <div id="quiz-list"></div>
+  </section>
+
+  <!-- 階段四 -->
+  <section class="card" id="sec-4">
+    <div class="sec-head">
+      <h2>✍️ 階段四（Day 4）：主動輸出 — 學測風中譯英自評</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec4" onchange="toggleSec(this)"> 完成階段四</label>
+    </div>
+    <div class="callout">
+      <b>真正學會的標準</b>：把單字放進句子裡寫出來！試著在輸入框打完自己的英文翻譯，再點「核對參考譯文」比對搭配詞與時態。
+    </div>
+    <div id="tr-list"></div>
+  </section>
+
+  <!-- 個人備註 -->
+  <section class="card" id="sec-note">
+    <div class="sec-head">
+      <h2>🗒️ 我的學習備註與自造例句（跨裝置雲端同步）</h2>
+      <span class="sync-badge" id="note-status">☁️ 自動同步</span>
+    </div>
+    <div class="note-tools">
+      <button class="note-chip" onclick="insertNoteTag('📌 易錯搭配：')">＋ 易錯搭配</button>
+      <button class="note-chip" onclick="insertNoteTag('💡 自造例句：')">＋ 自造例句</button>
+      <button class="note-chip" onclick="insertNoteTag('❓ 待問老師：')">＋ 待問老師</button>
+    </div>
+    <textarea class="note-area" id="student-note" maxlength="2000" placeholder="在這裡記下你最常忘記的單字、自己造的句子，或第 7 / 14 天複習時要注意的重點……" oninput="onNoteInput()"></textarea>
+    <div class="note-foot">
+      <span class="note-hint" id="note-count">0 / 2000 字</span>
+      <button class="btn-jade" onclick="saveNoteNow()">💾 立即同步備註</button>
+    </div>
+  </section>
+</div>
+
+<div class="modal-bg" id="student-modal">
+  <div class="modal-box">
+    <h3>👤 跨裝置學習紀錄同步</h3>
+    <p style="font-size:14px;color:var(--muted)">輸入與「高中國文／高中公民／讀書計畫」相同的姓名（例：<b>Nico</b>），你的階段進度、20 字背熟狀態、錯題本與備註會自動同步到 Google 試算表。</p>
+    <input id="student-input" type="text" maxlength="30" placeholder="請輸入學生姓名或座號" onkeydown="if(event.key==='Enter')confirmStudent()">
+    <button onclick="confirmStudent()">確認並同步雲端</button>
+  </div>
+</div>
+
+<script>
+// === 20 個核心高頻字資料（完整對應 Basic Unit 11 p.68–72） ===
+const VOCAB = [
+  { id:1, grp:"A", word:"sensation", kk:"[sɛnˋseʃən]", pos:"n. [U, C]", mean:"感覺；知覺", years:"111, 109, 94", col:"衍：sensational (adj.) 引起轟動的；感官的", ex:"Being on a boat for the first time is a strange sensation.", zh:"第一次搭船有種奇怪的感覺。" },
+  { id:2, grp:"A", word:"drift", kk:"[drɪft]", pos:"vt./vi. / n. [S]", mean:"（使）漂流；（使）漂泊 ／ 漂流；大意", years:"104", col:"片：catch one's drift 明白大意；drift off to sleep 逐漸入眠；drift through life 渾渾噩噩度日", ex:"The raft drifted for days before it was spotted by a cargo ship.", zh:"那艘救生艇漂流了好幾天才被一艘貨船發現。" },
+  { id:3, grp:"D", word:"fade", kk:"[fed]", pos:"vi. / vt.", mean:"褪色；逐漸黯淡；減弱 ／ 使褪色；使黯淡", years:"110, 109, 104, 102, 100, 94", col:"同：vanish, disappear｜片：fade away 逐漸消失；fade out（聲音／影像）淡出", ex:"The paint on the car faded after years in the hot sun.", zh:"在經年累月的烈日照射下，車上的烤漆都褪色了。" },
+  { id:4, grp:"A", word:"murmur", kk:"[ˋmɝmɚ]", pos:"n. [C] / vt./vi.", mean:"低語；悄悄話 ／ 輕聲說；說悄悄話", years:"101", col:"同：whisper (低語), drone (持續低音), babble (模糊不清地說)", ex:"Before the movie started, the theater was filled with a low murmur from the audience.", zh:"在電影開演前，戲院充滿了觀眾的低語聲。" },
+  { id:5, grp:"D", word:"enclose", kk:"[ɪnˋkloz]", pos:"vt.", mean:"圍住；圈起；封閉；附上", years:"107, 106, 102", col:"反：disclose (揭露)｜衍：enclosure (n.) 圍欄；附函；enclosed (adj.) 附件的；密閉的", ex:"A metal fence enclosed the school.", zh:"這個學校被金屬柵欄包圍。" },
+  { id:6, grp:"B", word:"precious", kk:"[ˋprɛʃəs]", pos:"adj.", mean:"珍貴的；重要的", years:"105, 97, 95, 94, 93", col:"同：valuable, priceless｜反：worthless｜片：precious little 少得可憐｜搭：precious metal 貴重金屬", ex:"These old photos of your grandparents are precious, so take good care of them.", zh:"你祖父母的這些舊照片很珍貴，所以要好好保存它們。" },
+  { id:7, grp:"B", word:"extraordinary", kk:"[ɪkˋstrɔrdə͵nɛrɪ]", pos:"adj.", mean:"特別的；非凡的", years:"107, 106, 95, 90", col:"同：exceptional (卓越的), phenomenal (了不起的)｜反：ordinary (平凡的)", ex:"It took an extraordinary effort for Jenny to make her sales goal.", zh:"珍妮費了一番努力才達成銷售業績目標。" },
+  { id:8, grp:"B", word:"structural", kk:"[ˋstrʌktʃərəl]", pos:"adj.", mean:"建築上的；結構的", years:"111, 105", col:"衍：structure (n.) 結構；infrastructural (adj.) 基礎建設的；infrastructure (n.) 基礎建設", ex:"The building sustained structural damage during the earthquake.", zh:"那棟建築在地震期間受到結構性的損害。" },
+  { id:9, grp:"B", word:"endeavor", kk:"[ɪnˋdɛvɚ]", pos:"n. [U, C] / vi.", mean:"任務；盡力 ／ 力圖（+ to V.）", years:"106", col:"句：endeavor to V. 極力……（例：endeavor to avoid mistakes）", ex:"Climbing that mountain will be a difficult endeavor.", zh:"爬那座山會是件很困難的任務。" },
+  { id:10, grp:"D", word:"erect", kk:"[ɪˋrɛkt]", pos:"vt.", mean:"建立；豎立", years:"108, 104", col:"同：put up (v. phr.) 豎立；construct (vt.) 建立", ex:"The city erected a monument to honor its founder.", zh:"該市建立一座紀念碑來向其創建者致敬。" },
+  { id:11, grp:"D", word:"rival", kk:"[ˋraɪvəl]", pos:"vt. / n. [C]", mean:"與……匹敵；媲美 ／ 對手；競爭者", years:"105, 98", col:"同：competitor, opponent｜衍：rivalry (n.) 競爭；rivalrous (adj.) 敵對的", ex:"The quality of the camera in this cell phone rivals that of a regular camera.", zh:"這支手機的相機功能品質可與一般相機匹敵。" },
+  { id:12, grp:"C", word:"ceremony", kk:"[ˋsɛrə͵monɪ]", pos:"n. [C]", mean:"典禮；儀式", years:"110試, 109, 107, 106, 99, 90", col:"同：rite, ritual｜片：stand on ceremony 拘泥於禮節｜搭：opening ceremony｜衍：ceremonial", ex:"The women in the ceremony wore robes of pure white, and the men wore red ones.", zh:"典禮上女仕穿著純白色長袍，男仕穿著紅色長袍。" },
+  { id:13, grp:"C", word:"revolution", kk:"[͵rɛvəˋluʃən]", pos:"n. [C]", mean:"旋轉；迴轉；革命", years:"107, 95, 91, 90", col:"衍：revolutionary (adj.) 革命性的；revolutionize (vt.) 使革命化；revolve (v.) 旋轉；revolutionist 革命家", ex:"The wheel makes an odd sound every time it makes a revolution.", zh:"每當輪子運轉時都發出怪異的聲響。" },
+  { id:14, grp:"A", word:"creak", kk:"[krik]", pos:"n. [C] / vi.", mean:"嘎吱聲 ／ 發出咯吱咯吱聲", years:"課文核心", col:"衍：creaky (adj.) 嘎吱作響的", ex:"The creak of the door as I entered woke my parents up.", zh:"我進門時，門板發出的嘎吱聲吵醒了我父母。" },
+  { id:15, grp:"D", word:"renew", kk:"[rɪˋnju]", pos:"vt.", mean:"使恢復；使重建；使更新", years:"105, 92, 91", col:"同：resume, restore｜反：destroy｜衍：renewable (可再生的), renewed, renewal", ex:"The television show renewed my interest in boats.", zh:"這個電視節目重啟我對船的興趣。" },
+  { id:16, grp:"C", word:"reception", kk:"[rɪˋsɛpʃən]", pos:"n. [C]", mean:"接待；歡迎；接待處；歡迎會；招待會", years:"107", col:"搭：warm/grand reception 熱烈／盛大歡迎；reception desk 接待櫃台｜衍：receptionist 接待員", ex:"The king was given a grand reception upon arriving at the castle.", zh:"國王抵達城堡時受到盛大的歡迎。" },
+  { id:17, grp:"C", word:"gown", kk:"[gaʊn]", pos:"n. [C]", mean:"禮服；長袍", years:"99", col:"搭：ball gown 舞會禮服；wedding gown 結婚禮服；evening gown 晚禮服", ex:"My mother made my sister's wedding gown.", zh:"我姊姊的結婚禮服是我媽媽做的。" },
+  { id:18, grp:"C", word:"cigar", kk:"[sɪˋgɑr]", pos:"n. [C]", mean:"雪茄", years:"課文核心", col:"參：cigarette (n.) 香菸", ex:"Americans often give out cigars when a baby is born.", zh:"美國人通常會在新生兒出生時分送雪茄。" },
+  { id:19, grp:"D", word:"lessen", kk:"[ˋlɛsn]", pos:"vi. / vt.", mean:"（使）減少；（使）減輕", years:"94", col:"同：decrease, temper (使緩和)｜反：enlarge, expand｜衍：less (adj.) 較少的", ex:"Regular exercise lessens the risk of many illnesses.", zh:"規律的運動減少罹患許多疾病的風險。" },
+  { id:20, grp:"B", word:"nonetheless", kk:"[͵nʌnðəˋlɛs]", pos:"adv.", mean:"然而；儘管如此", years:"106", col:"同：nevertheless (然而；不過), however (然而；不過)", ex:"Mike is seriously ill with cancer, but nonetheless, he continues to work.", zh:"麥克癌症病情嚴重，然而他還是繼續工作。" }
+];
+
+// === 20 題實戰測驗（p.72 歷屆試題 3 題 + 核心用法 5 題 + p.73 單字填空 5 題 + p.73 克漏字 5 題 + p.68 閱讀理解 2 題） ===
+const QUESTIONS = [
+  // Part A: p.72 歷屆試題 & 核心用法
+  { id:"q1", cat:"A. 歷屆試題與用法", stem:"[100 學測] His dark brown jacket had holes in the elbows and had ______ to light brown, but he continued to wear it.", opts:["(A) cycled","(B) faded","(C) loosened","(D) divided"], ans:1, exp:"句意「深棕色夾克手肘處破了洞，且已經『褪色』成淺棕色」，fade to + 顏色表褪色成……，故選 (B)。" },
+  { id:"q2", cat:"A. 歷屆試題與用法", stem:"[101 學測] The chairperson of the meeting asked everyone to speak up instead of ______ their opinions among themselves.", opts:["(A) reciting","(B) giggling","(C) murmuring","(D) whistling"], ans:2, exp:"句意「會議主席請大家大聲說出意見，而不是在底下『竊竊私語／低聲說』」，故選 (C) murmuring。" },
+  { id:"q3", cat:"A. 歷屆試題與用法", stem:"[106 學測] Instead of a gift, Tim's grandmother always ______ some money in the birthday card she gave him.", opts:["(A) enclosed","(B) installed","(C) preserved","(D) rewarded"], ans:0, exp:"句意「奶奶總是在生日卡片裡『封入／附上』一些錢」，enclose A in B 為固定用法，故選 (A)。" },
+  { id:"q4", cat:"A. 歷屆試題與用法", stem:"The camera quality of this new smartphone easily ______ that of a professional digital camera.", opts:["(A) rivals","(B) rivals with","(C) erects","(D) endeavors"], ans:0, exp:"rival 作及物動詞「與……匹敵」時直接接受詞，不加介系詞 with，故選 (A)。" },
+  { id:"q5", cat:"A. 歷屆試題與用法", stem:"When writing an academic essay, students should ______ to avoid grammar and spelling mistakes.", opts:["(A) enclose","(B) lessen","(C) endeavor","(D) murmur"], ans:2, exp:"固定句型 endeavor to V.（力圖；極力去做……），故選 (C)。" },
+  { id:"q6", cat:"A. 歷屆試題與用法", stem:"You don't have to ______ on ceremony at my house—just wear comfortable clothes and relax.", opts:["(A) sit","(B) stand","(C) drift","(D) fade"], ans:1, exp:"課本 p.71 片語 stand on ceremony（拘泥於禮節），故選 (B)。" },
+  { id:"q7", cat:"A. 歷屆試題與用法", stem:"Nancy was so tired that she ______ off to sleep during the boring part of the movie.", opts:["(A) drifted","(B) creaked","(C) renewed","(D) erected"], ans:0, exp:"課本 p.69 片語 drift off to sleep（逐漸入眠），故選 (A)。" },
+  { id:"q8", cat:"A. 歷屆試題與用法", stem:"The storm caused severe ______ damage to the old bridge, so it had to be closed for repairs.", opts:["(A) sensational","(B) structural","(C) ceremonial","(D) rivalrous"], ans:1, exp:"句意「暴風雨對老橋造成嚴重的『結構性』損害」，sustain/cause structural damage 為高頻搭配，選 (B)。" },
+
+  // Part B: p.73 單字填空實戰
+  { id:"q9", cat:"B. p.73 單字填空", stem:"The princess wanted a white g______n to wear to the dance.", opts:["(A) grain","(B) gown","(C) groan","(D) guardian"], ans:1, exp:"句意「公主想要一件白色『禮服』去參加舞會」，gown (n.) 禮服、長袍，選 (B)。" },
+  { id:"q10", cat:"B. p.73 單字填空", stem:"As the two boys moved away from the crowd, the sound began to l______n.", opts:["(A) lengthen","(B) lighten","(C) lessen","(D) loosen"], ans:2, exp:"句意「隨著兩個男孩遠離人群，聲音開始『減弱／減少』」，lessen (vi.) 減少、減輕，選 (C)。" },
+  { id:"q11", cat:"B. p.73 單字填空", stem:"Jenny plans to have a small wedding c______y in a local church when she gets married.", opts:["(A) cemetery","(B) century","(C) ceremony","(D) category"], ans:2, exp:"句意「打算在當地教堂舉辦一場小型結婚『典禮』」，wedding ceremony，選 (C)。" },
+  { id:"q12", cat:"B. p.73 單字填空", stem:"Sam needed to r______w his membership at the gym every year.", opts:["(A) review","(B) renew","(C) redraw","(D) rainbow"], ans:1, exp:"句意「山姆每年都需要『續約／更新』他的健身房會籍」，renew one's membership，選 (B)。" },
+  { id:"q13", cat:"B. p.73 單字填空", stem:"A r______n will be held for all of the salesmen coming into town for the meeting.", opts:["(A) revolution","(B) reduction","(C) reception","(D) reflection"], ans:2, exp:"句意「將為所有進城開會的業務員舉辦一場『歡迎會／招待會』」，hold a reception，選 (C)。" },
+
+  // Part C: p.73 克漏字測驗（奧斯卡頒獎典禮）
+  { id:"q14", cat:"C. p.73 克漏字測驗", stem:"(14) A huge golden statue is ______ at the end of a long, red carpet.", opts:["(A) erected","(B) drifted","(C) enclosed","(D) renewed"], ans:0, exp:"句意「長長的紅毯盡頭『豎立』著一座巨大的金色雕像」，豎立雕像／紀念碑用 erect，選 (A)。" },
+  { id:"q15", cat:"C. p.73 克漏字測驗", stem:"(15) It is here that actresses parade their beautiful gowns and ______ jewels in front of fans and the media.", opts:["(A) structural","(B) ordinary","(C) creaky","(D) precious"], ans:3, exp:"與 beautiful gowns 並列，形容珠寶「珍貴的」選 (D) precious。" },
+  { id:"q16", cat:"C. p.73 克漏字測驗", stem:"(16) A ______ will usually go through the watching crowd as the most sensational dresses appear.", opts:["(A) sensation","(B) drift","(C) murmur","(D) ceremony"], ans:2, exp:"句意「當最令人驚豔的禮服登場時，圍觀人群中通常會傳出一陣『低語聲』」，a murmur goes through the crowd 為道地搭配，選 (C)。" },
+  { id:"q17", cat:"C. p.73 克漏字測驗", stem:"(17) ______ parties endeavor to attract the biggest names in Hollywood.", opts:["(A) Renewal","(B) Ritual","(C) Rival","(D) Revolution"], ans:2, exp:"前句提到全城各地都會舉辦會後派對，這裡指「互相競爭的（Rival）」派對都力圖吸引好萊塢最大咖明星，選 (C)。" },
+  { id:"q18", cat:"C. p.73 克漏字測驗", stem:"(18) Finally, after another successful night, as the rich and famous start to drift away and memories begin to ______, party planners will already be turning their attention to the following year's event.", opts:["(A) creak","(B) fade","(C) construct","(D) destroy"], ans:1, exp:"句意「隨著富豪名流漸漸離去、記憶開始『淡去／消逝』」，memories fade 為高頻搭配，選 (B)。" },
+
+  // Part D: p.68 課文閱讀理解
+  { id:"q19", cat:"D. p.68 閱讀理解", stem:"What was special about the Ferris wheel made for the Chicago World's Fair?", opts:["(A) It was made the same as the one in Paris.","(B) It was the first Ferris wheel ever made.","(C) It turned faster than the one in Paris.","(D) It was much larger than the one in Paris."], ans:1, exp:"課文第二段：the first Ferris wheel was an extraordinary structural endeavor. It was erected for the 1893 World's Fair in Chicago and meant to rival the Eiffel Tower...（巴黎的是艾菲爾鐵塔，芝加哥的是史上第一座摩天輪），故選 (B)。" },
+  { id:"q20", cat:"D. p.68 閱讀理解", stem:"What is true about today's Ferris wheels?", opts:["(A) They are more popular than they were in the past.","(B) They are much larger than the ones of the past.","(C) They are still as romantic as the ones of the past.","(D) They are noisier than the ones of the past."], ans:2, exp:"課文第三段：Since then, the fascination with the Ferris wheel has lessened, but nonetheless the romance remains. 雖然著迷程度減弱，但浪漫依然存在，故選 (C)。" }
+];
+
+// === 階段四：5 題學測風中譯英 ===
+const TRANS = [
+  { id:1, zh:"1. 隨著太陽升起，湖面上的濃霧逐漸消散。", hint:"提示：As the sun rises / thick fog / over the lake / fade away", ans:"As the sun rises, the thick fog over the lake slowly fades away.", point:"重點：fade away 為不及物片語（逐漸消失），不可寫成被動語態。" },
+  { id:2, zh:"2. 該市建立了一座紀念碑，向這項非凡的工程致敬。", hint:"提示：erect a monument / to honor / extraordinary / endeavor", ans:"The city erected a monument to honor this extraordinary endeavor.", point:"重點：豎立紀念碑用 erect；endeavor 指需投入許多努力的任務或工程。" },
+  { id:3, zh:"3. 這款新手機的電池續航力可與市面上最昂貴的機型匹敵。", hint:"提示：battery life / rival / that of / the most expensive model", ans:"The battery life of this new smartphone rivals that of the most expensive model on the market.", point:"重點：rival 作動詞直接接受詞，不可加 with；比較同類名詞用 that of 避免重複。" },
+  { id:4, zh:"4. 規律運動能大幅減輕壓力和罹患心臟病的風險。", hint:"提示：Regular exercise / greatly lessen / stress / the risk of heart disease", ans:"Regular exercise can greatly lessen stress and the risk of heart disease.", point:"重點：lessen 可接抽象名詞 stress / risk；「罹患……的風險」用 the risk of。" },
+  { id:5, zh:"5. 這項計畫面臨重重困難，但儘管如此，團隊仍力圖如期完成它。", hint:"提示：face many difficulties / but nonetheless / endeavor to / on schedule", ans:"The project faced many difficulties, but nonetheless, the team endeavored to complete it on schedule.", point:"重點：nonetheless 為副詞，連接兩子句須搭配 but 或分號；endeavor 後面接 to V.。" }
+];
+
+// === 雲端同步引擎（與高中國文／高中公民共用同一個 GAS 後端與學生識別鍵） ===
+const CLOUD_API = "https://script.google.com/macros/s/AKfycbxtLSvq9YSI6ap7M7HOgCYKHvzV3hCNrb-sm6vZs8sX6MTIN6fvoPbH7dJVAUydqadK/exec";
+const CLOUD_READY = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(CLOUD_API);
+const STUDENT_KEY = "eng_b3_l7_l9_current_student_v2";
+const QUIZ_ID = "eng_highfreq_l3l6_basic_u11";
+const QUIZ_TITLE = "高頻字彙 L3-L6 Basic Unit 11（The First Ferris Wheel）";
+const STORAGE_PREFIX = "nico_quiz_" + QUIZ_ID + "_v1_";
+const TOTAL_SECS = 4;
+
+let currentStudent = "", state = emptyState();
+let syncDirty = false, syncTimer = null, syncInFlight = false, syncQueued = false;
+let curFilter = "all", quizMode = "all", sessionAnswers = {};
+
+function emptyState() { return { totalDone: 0, bestScore: null, wrongMap: {}, flashKnown: {}, note: "", noteAt: 0, resetAt: 0 }; }
+function cleanStudentName(s) { return String(s == null ? "" : s).trim().replace(/\s+/g, " ").replace(/^[=+\-@]+/, "").trim().slice(0, 30); }
+function storageKeyFor(student) { return STORAGE_PREFIX + encodeURIComponent(student); }
+function escJsStr(s) { return String(s == null ? "" : s).replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
+
+function normalizeState(raw) {
+  const out = emptyState();
+  if (!raw || typeof raw !== "object") return out;
+  out.resetAt = Math.max(0, Number(raw.resetAt) || 0);
+  out.totalDone = Math.max(0, Math.floor(Number(raw.totalDone) || 0));
+  if (raw.bestScore !== null && raw.bestScore !== undefined && raw.bestScore !== "" && !isNaN(Number(raw.bestScore))) {
+    out.bestScore = Math.max(0, Math.min(100, Math.round(Number(raw.bestScore))));
+  }
+  if (raw.flashKnown && typeof raw.flashKnown === "object") {
+    Object.keys(raw.flashKnown).forEach(k => {
+      const v = raw.flashKnown[k];
+      if (v && typeof v === "object") out.flashKnown[k] = { known: !!v.known, at: Number(v.at) || 1 };
+    });
+  }
+  if (raw.wrongMap && typeof raw.wrongMap === "object") {
+    Object.keys(raw.wrongMap).forEach(k => {
+      const v = raw.wrongMap[k];
+      if (v && typeof v === "object") out.wrongMap[k] = { wrong: !!v.wrong, at: Number(v.at) || 1 };
+    });
+  }
+  if (typeof raw.note === "string") {
+    out.note = raw.note.slice(0, 2000);
+    out.noteAt = Math.max(0, Number(raw.noteAt) || 0);
+  }
+  return out;
+}
+
+function mergeMap(a, b, resetAt) {
+  const out = {};
+  new Set([...Object.keys(a || {}), ...Object.keys(b || {})]).forEach(k => {
+    const x = a && a[k], y = b && b[k];
+    const xOk = x && (x.at || 0) >= resetAt, yOk = y && (y.at || 0) >= resetAt;
+    if (!xOk && !yOk) return;
+    out[k] = (xOk && !yOk) ? x : (!xOk && yOk) ? y : (y.at > x.at ? y : x);
+  });
+  return out;
+}
+
+function countSecs(fk) { let c = 0; for (let i = 1; i <= TOTAL_SECS; i++) if (fk["sec" + i] && fk["sec" + i].known) c++; return c; }
+function countWords(fk) { let c = 0; VOCAB.forEach(v => { if (fk["w" + v.id] && fk["w" + v.id].known) c++; }); return c; }
+function countWrongs(wm) { let c = 0; Object.keys(wm || {}).forEach(k => { if (wm[k] && wm[k].wrong) c++; }); return c; }
+
+function mergeStates(a, b) {
+  const resetAt = Math.max(a.resetAt || 0, b.resetAt || 0);
+  const flashKnown = mergeMap(a.flashKnown, b.flashKnown, resetAt);
+  const wrongMap = mergeMap(a.wrongMap, b.wrongMap, resetAt);
+  const sNoteOk = (a.noteAt || 0) >= resetAt, cNoteOk = (b.noteAt || 0) >= resetAt;
+  let note = "", noteAt = 0;
+  if (sNoteOk && cNoteOk) {
+    if ((b.noteAt || 0) >= (a.noteAt || 0)) { note = b.note || ""; noteAt = b.noteAt || 0; }
+    else { note = a.note || ""; noteAt = a.noteAt || 0; }
+  } else if (cNoteOk) { note = b.note || ""; noteAt = b.noteAt || 0; }
+  else if (sNoteOk) { note = a.note || ""; noteAt = a.noteAt || 0; }
+  const scores = [a.bestScore, b.bestScore].filter(s => s !== null && s !== undefined);
+  const bestScore = scores.length ? Math.max(...scores) : null;
+  const totalDone = countSecs(flashKnown) + countWords(flashKnown);
+  return { totalDone, bestScore, wrongMap, flashKnown, note, noteAt, resetAt };
+}
+
+function loadLocal(s) { try { const r = localStorage.getItem(storageKeyFor(s)); if (r) return normalizeState(JSON.parse(r)); } catch {} return emptyState(); }
+function saveLocal() { if (!currentStudent) return; try { localStorage.setItem(storageKeyFor(currentStudent), JSON.stringify(state)); } catch {} }
+function setStatus(txt, cls) { const el = document.getElementById("sync-status"); el.textContent = txt; el.className = "sync-badge" + (cls ? " " + cls : ""); }
+function stamp() { return new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" }); }
+
+function scheduleSync(delay = 700) {
+  saveLocal(); applyUI(); syncDirty = true; clearTimeout(syncTimer);
+  setStatus("☁️ 待同步…", "");
+  syncTimer = setTimeout(() => syncNow(false), delay);
+}
+
+async function callCloud(payload) {
+  const res = await fetch(CLOUD_API, { method: "POST", redirect: "follow", body: JSON.stringify(payload) });
+  const out = await res.json();
+  if (!out.ok) throw new Error(out.error || "同步失敗");
+  return out.data;
+}
+
+async function syncNow(manual = false) {
+  if (!currentStudent || !CLOUD_READY) return;
+  if (syncInFlight) { syncQueued = true; return; }
+  clearTimeout(syncTimer); syncTimer = null; syncInFlight = true;
+  const studentAtStart = currentStudent;
+  const hasLocal = countSecs(state.flashKnown) > 0 || countWords(state.flashKnown) > 0 || countWrongs(state.wrongMap) > 0 || state.bestScore !== null || !!(state.note && state.note.trim());
+  const shouldPush = syncDirty || manual || hasLocal;
+  setStatus("☁️ 同步中…", "");
+  try {
+    const data = shouldPush
+      ? (syncDirty = false, await callCloud({ action: "quiz_sync", student: studentAtStart, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state }))
+      : await callCloud({ action: "quiz_get", student: studentAtStart, quizId: QUIZ_ID });
+    if (currentStudent === studentAtStart && data && data.state) {
+      state = mergeStates(state, normalizeState(data.state));
+      saveLocal(); applyUI();
+      setStatus(`✅ 已同步（${stamp()}）`, "ok");
+      const ns = document.getElementById("note-status");
+      if (ns) { ns.textContent = "✅ 已同步（" + stamp() + "）"; ns.className = "sync-badge ok"; }
+    } else if (currentStudent === studentAtStart) {
+      setStatus(`✅ 已連線（${stamp()}）`, "ok");
+    }
+  } catch {
+    if (shouldPush) syncDirty = true;
+    setStatus("⚠️ 離線暫存", "warn");
+  } finally {
+    syncInFlight = false;
+    if (syncQueued) { syncQueued = false; syncNow(false); }
+  }
+}
+
+function flushBeacon() {
+  if (!syncDirty || !CLOUD_READY || !currentStudent || !navigator.sendBeacon) return;
+  try {
+    navigator.sendBeacon(CLOUD_API, new Blob([JSON.stringify({ action: "quiz_sync", student: currentStudent, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state })], { type: "text/plain;charset=UTF-8" }));
+    syncDirty = false;
+  } catch {}
+}
+
+// === UI 渲染與互動 ===
+function showTip(id) {
+  const v = VOCAB.find(x => x.id === id);
+  if (!v) return;
+  const box = document.getElementById("kw-tip");
+  box.innerHTML = `<b>#${v.id} ${v.word}</b> ${v.kk} <i>${v.pos}</i> — <b>${v.mean}</b><br><span style="font-size:13px">${v.col}</span> <button class="speak-btn" style="margin-left:6px" onclick="speak('${escJsStr(v.word)}')">🔊 發音</button>`;
+  box.classList.add("show");
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll("#vfilters .fchip").forEach(b => b.classList.remove("on"));
+  if (btn) btn.classList.add("on");
+  renderVocab();
+}
+
+function renderVocab() {
+  const grid = document.getElementById("vgrid");
+  const list = VOCAB.filter(v => {
+    const known = !!(state.flashKnown["w" + v.id] && state.flashKnown["w" + v.id].known);
+    if (curFilter === "unknown") return !known;
+    if (["A","B","C","D"].includes(curFilter)) return v.grp === curFilter;
+    return true;
+  });
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--jade);font-weight:700">🎉 太棒了！所有單字都已經標記為「已背熟」囉！</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(v => {
+    const known = !!(state.flashKnown["w" + v.id] && state.flashKnown["w" + v.id].known);
+    return `<div class="vcard ${known ? "known" : ""}">
+      <div class="vtop">
+        <div><span class="vword">${v.id}. ${v.word}</span><span class="vkk">${v.kk}</span></div>
+        <div class="vactions">
+          <button class="speak-btn" onclick="speak('${escJsStr(v.word)}')" title="朗讀發音">🔊</button>
+          <button class="know-btn ${known ? "on" : ""}" onclick="toggleWord(${v.id})">${known ? "✓ 已背熟" : "標記背熟"}</button>
+        </div>
+      </div>
+      <div class="vmeta">
+        <span class="vtag">${v.grp}組 · ${v.pos}</span>
+        <span class="vtag yr">學測：${v.years}</span>
+      </div>
+      <div class="vmean maskable" onclick="reveal(this)">${v.mean}</div>
+      <div class="vcol maskable" onclick="reveal(this)">${v.col}</div>
+      <div class="vex">${v.ex}<span class="zh maskable" onclick="reveal(this)">${v.zh}</span></div>
+    </div>`;
+  }).join("");
+}
+
+function toggleWord(id) {
+  if (!currentStudent) { openStudentModal(); return; }
+  const k = "w" + id;
+  const cur = !!(state.flashKnown[k] && state.flashKnown[k].known);
+  state.flashKnown[k] = { known: !cur, at: Date.now() };
+  state.totalDone = countSecs(state.flashKnown) + countWords(state.flashKnown);
+  scheduleSync(600);
+}
+
+function toggleSec(cb) {
+  if (!currentStudent) { openStudentModal(); cb.checked = false; return; }
+  state.flashKnown[cb.dataset.sec] = { known: cb.checked, at: Date.now() };
+  state.totalDone = countSecs(state.flashKnown) + countWords(state.flashKnown);
+  scheduleSync(600);
+}
+
+// === 階段三：互動測驗 ===
+function setQuizMode(m) {
+  quizMode = m;
+  document.getElementById("qmode-all").classList.toggle("active", m === "all");
+  document.getElementById("qmode-wrong").classList.toggle("active", m === "wrong");
+  renderQuiz();
+}
+
+function resetQuizSession() {
+  sessionAnswers = {};
+  renderQuiz();
+  updateQuizStat();
+}
+
+function renderQuiz() {
+  const box = document.getElementById("quiz-list");
+  const list = quizMode === "wrong"
+    ? QUESTIONS.filter(q => state.wrongMap[q.id] && state.wrongMap[q.id].wrong)
+    : QUESTIONS;
+  document.getElementById("cloze-ref").style.display = (quizMode === "all" || list.some(q => q.cat.includes("克漏字"))) ? "block" : "none";
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center;padding:24px;color:var(--jade);font-weight:700">🎉 目前錯題本是空的！切換回「全部 20 題」挑戰滿分吧！</div>`;
+    return;
+  }
+  box.innerHTML = list.map((q, idx) => {
+    const picked = sessionAnswers[q.id];
+    const answered = picked !== undefined;
+    const isOk = answered && picked === q.ans;
+    const inWrong = !!(state.wrongMap[q.id] && state.wrongMap[q.id].wrong);
+    return `<div class="q-card ${answered ? (isOk ? "correct" : "wrong") : ""}">
+      <div class="q-head">
+        <span class="q-badge">${q.cat}</span>
+        <span>${inWrong ? '<span style="color:var(--rose);font-weight:700">📌 錯題本中</span>' : ''}</span>
+      </div>
+      <div class="q-stem">${idx + 1}. ${q.stem}</div>
+      <div class="q-opts">
+        ${q.opts.map((o, oi) => {
+          let cls = "";
+          if (answered) {
+            if (oi === q.ans) cls = "pick-ok";
+            else if (oi === picked) cls = "pick-bad";
+          }
+          return `<button class="q-opt ${cls}" onclick="answerQ('${q.id}', ${oi})">${o}</button>`;
+        }).join("")}
+      </div>
+      <div class="q-exp ${answered ? "show" : ""}">
+        ${isOk ? '<b class="ok-txt">✅ 答對了！</b>' : '<b class="bad-txt">❌ 答錯了，已加入錯題本。</b>'} ${q.exp}
+      </div>
+    </div>`;
+  }).join("");
+  updateQuizStat();
+}
+
+function answerQ(qid, oi) {
+  if (!currentStudent) { openStudentModal(); return; }
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  sessionAnswers[qid] = oi;
+  const ok = oi === q.ans;
+  state.wrongMap[qid] = { wrong: !ok, at: Date.now() };
+
+  // 計算已答題數與分數，更新最高分
+  const answeredIds = Object.keys(sessionAnswers);
+  const rightCount = answeredIds.filter(id => {
+    const item = QUESTIONS.find(x => x.id === id);
+    return item && sessionAnswers[id] === item.ans;
+  }).length;
+  if (answeredIds.length >= 5) {
+    const sc = Math.round((rightCount / answeredIds.length) * 100);
+    if (state.bestScore === null || sc > state.bestScore) state.bestScore = sc;
+  }
+  renderQuiz();
+  scheduleSync(800);
+}
+
+function updateQuizStat() {
+  const answeredIds = Object.keys(sessionAnswers);
+  const rightCount = answeredIds.filter(id => {
+    const item = QUESTIONS.find(x => x.id === id);
+    return item && sessionAnswers[id] === item.ans;
+  }).length;
+  const wCnt = countWrongs(state.wrongMap);
+  document.getElementById("wrong-cnt").textContent = wCnt;
+  document.getElementById("quiz-stat").textContent = `本次答對 ${rightCount} / ${answeredIds.length} 題｜雲端錯題本：${wCnt} 題`;
+}
+
+// === 階段四：翻譯渲染 ===
+function renderTrans() {
+  document.getElementById("tr-list").innerHTML = TRANS.map(t => `
+    <div class="tr-card">
+      <div class="tr-zh">${t.zh}</div>
+      <div class="tr-hint">${t.hint}</div>
+      <input class="tr-in" type="text" placeholder="試著在這裡打下你的英文翻譯……">
+      <button class="btn-primary" onclick="document.getElementById('tr-ans-${t.id}').classList.toggle('show')">👀 核對參考譯文與用法重點</button>
+      <div class="tr-ans" id="tr-ans-${t.id}">
+        <b>參考譯文：</b>${t.ans}<br>
+        <span style="font-size:13px">${t.point}</span>
+      </div>
+    </div>
+  `).join("");
+}
+
+// === 全域 UI 更新 ===
+function applyUI() {
+  document.querySelectorAll("input[data-sec]").forEach(cb => {
+    const rec = state.flashKnown[cb.dataset.sec], checked = !!(rec && rec.known);
+    cb.checked = checked;
+    cb.closest(".read-check").classList.toggle("checked", checked);
+  });
+  const secs = countSecs(state.flashKnown), words = countWords(state.flashKnown);
+  const pct = Math.round(((secs + words) / (TOTAL_SECS + VOCAB.length)) * 100);
+  const bestTxt = state.bestScore !== null ? state.bestScore + " 分" : "-- 分";
+  document.getElementById("prog-txt").textContent = `總進度 ${pct}%｜階段 ${secs}/${TOTAL_SECS}｜背熟 ${words}/${VOCAB.length} 字｜測驗最佳 ${bestTxt}`;
+  document.getElementById("prog-fill").style.width = pct + "%";
+  renderVocab();
+  renderQuiz();
+  applyNoteUI();
+}
+
+// === 備註功能 ===
+function onNoteInput() {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  document.getElementById("note-count").textContent = ta.value.length + " / 2000 字";
+  if (!currentStudent) return;
+  state.note = ta.value; state.noteAt = Date.now();
+  document.getElementById("note-status").textContent = "✏️ 編輯中（待同步…）";
+  document.getElementById("note-status").className = "sync-badge";
+  scheduleSync(1000);
+}
+function insertNoteTag(prefix) {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  const sep = ta.value && !ta.value.endsWith("\n") ? "\n" : "";
+  ta.value = (ta.value + sep + prefix).slice(0, 2000);
+  ta.focus(); onNoteInput();
+}
+function saveNoteNow() {
+  if (!currentStudent) { openStudentModal(); return; }
+  const ta = document.getElementById("student-note");
+  if (ta) { state.note = ta.value; state.noteAt = Date.now(); saveLocal(); syncDirty = true; }
+  syncNow(true);
+}
+function applyNoteUI() {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  if (document.activeElement !== ta) ta.value = state.note || "";
+  document.getElementById("note-count").textContent = ta.value.length + " / 2000 字";
+}
+
+// === 遮罩與學生切換 ===
+function toggleMaskMode() {
+  const on = document.body.classList.toggle("mask-mode");
+  const btn = document.getElementById("btn-mask");
+  btn.classList.toggle("active", on);
+  btn.textContent = on ? "👁️ 顯示全部中譯" : "🙈 遮住中譯自測";
+  if (on) document.querySelectorAll(".maskable.revealed").forEach(el => el.classList.remove("revealed"));
+}
+function reveal(el) { if (document.body.classList.contains("mask-mode")) el.classList.toggle("revealed"); }
+function openStudentModal() {
+  document.getElementById("student-input").value = currentStudent || "";
+  document.getElementById("student-modal").classList.add("open");
+  setTimeout(() => document.getElementById("student-input").focus(), 50);
+}
+function confirmStudent() {
+  const name = cleanStudentName(document.getElementById("student-input").value);
+  if (!name) { alert("請輸入學生姓名或座號！"); return; }
+  currentStudent = name;
+  try { localStorage.setItem(STUDENT_KEY, name); } catch {}
+  document.getElementById("student-label").textContent = name;
+  document.getElementById("student-modal").classList.remove("open");
+  state = loadLocal(name);
+  applyUI();
+  syncNow(false);
+}
+
+(function init() {
+  renderTrans();
+  let saved = "";
+  try { saved = cleanStudentName(localStorage.getItem(STUDENT_KEY) || ""); } catch {}
+  if (saved) {
+    currentStudent = saved;
+    document.getElementById("student-label").textContent = saved;
+    state = loadLocal(saved);
+    applyUI();
+    syncNow(false);
+  } else {
+    applyUI();
+    setStatus("☁️ 請先設定學生", "warn");
+    openStudentModal();
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") flushBeacon();
+    else if (currentStudent && CLOUD_READY) syncNow(false);
+  });
+  window.addEventListener("pagehide", flushBeacon);
+})();
+</script>
+</body>
+</html>

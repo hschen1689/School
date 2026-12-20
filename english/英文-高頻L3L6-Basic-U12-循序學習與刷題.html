@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高頻字彙 L3–L6｜Basic Unit 12：Insects: The Future of Food? 循序學習與刷題</title>
+<style>
+  :root {
+    --bg: #f4f6f9; --card: #ffffff; --ink: #1b2633; --muted: #607080;
+    --primary: #1a5676; --primary-dark: #103b52; --primary-bg: #eaf4fa;
+    --accent: #c27803; --accent-bg: #fef7e6;
+    --jade: #1b7348; --jade-bg: #e7f6ee;
+    --rose: #b83232; --rose-bg: #fdecec;
+    --line: #dde4ec; --shadow: 0 4px 16px rgba(16, 38, 58, 0.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.75; padding-bottom: 72px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f2c3f 0%, #1a5676 58%, #257399 100%);
+    color: #fff; padding: 26px 18px 28px; text-align: center;
+    border-bottom: 4px solid #e6a832;
+  }
+  header h1 { font-size: 24px; letter-spacing: 1px; margin-bottom: 6px; }
+  header p { font-size: 14px; color: rgba(255,255,255,0.88); }
+  .meta-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .meta-tag {
+    font-size: 12px; background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.25);
+    color: #eef7fc; padding: 3px 10px; border-radius: 999px;
+  }
+  .wrap { max-width: 900px; margin: 18px auto 0; padding: 0 14px; }
+
+  /* Sticky Toolbar */
+  .toolbar {
+    position: sticky; top: 8px; z-index: 100;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+    border: 1.5px solid var(--line); border-radius: 14px;
+    padding: 10px 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); margin-bottom: 18px;
+  }
+  .toolbar-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .sync-info { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+  .sync-student { font-weight: 800; color: var(--primary-dark); }
+  .sync-badge { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #eef2f6; color: #475569; }
+  .sync-badge.ok { background: var(--jade-bg); color: var(--jade); }
+  .sync-badge.warn { background: #fef3c7; color: #b45309; }
+  .tool-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tbtn {
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: .15s;
+  }
+  .tbtn:hover { background: #e8eef4; }
+  .tbtn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .prog-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+  .prog-track { flex: 1; min-width: 140px; height: 8px; background: #e3eaf0; border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #e6a832); transition: width .3s; }
+  .toc { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line); }
+  .toc a {
+    font-size: 12px; font-weight: 700; color: var(--primary); background: var(--primary-bg);
+    text-decoration: none; padding: 3px 10px; border-radius: 999px;
+  }
+  .toc a:hover { background: #d6eaf7; }
+
+  /* Sections */
+  section.card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 22px 20px; margin-bottom: 18px; box-shadow: var(--shadow); scroll-margin-top: 138px;
+  }
+  .sec-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--primary-bg);
+  }
+  .sec-head h2 { font-size: 19px; color: var(--primary-dark); }
+  .read-check {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700;
+    color: var(--muted); background: var(--bg); border: 1px solid var(--line);
+    padding: 5px 12px; border-radius: 999px; cursor: pointer; user-select: none;
+  }
+  .read-check input { width: 16px; height: 16px; accent-color: var(--jade); cursor: pointer; }
+  .read-check.checked { background: var(--jade-bg); border-color: rgba(27,115,72,0.35); color: var(--jade); }
+
+  .callout {
+    background: var(--accent-bg); border-left: 4px solid var(--accent);
+    border-radius: 0 10px 10px 0; padding: 11px 14px; margin-bottom: 14px; font-size: 14.5px;
+  }
+  .sub-title { font-size: 16px; font-weight: 800; color: var(--primary); margin: 16px 0 10px; }
+
+  /* Passage */
+  .passage {
+    background: #fafcff; border: 1px solid #d5e5f2; border-radius: 12px;
+    padding: 15px 16px; font-size: 15.5px; line-height: 1.85; margin-bottom: 14px;
+  }
+  .passage p { margin-bottom: 10px; text-indent: 1.5em; }
+  .passage p:last-child { margin-bottom: 0; }
+  .kw {
+    color: var(--primary-dark); font-weight: 800; background: #e3f1fb;
+    padding: 1px 5px; border-radius: 5px; cursor: pointer; border-bottom: 1.5px dotted var(--primary);
+  }
+  .kw:hover { background: #cde6f8; }
+  .kw-tip {
+    display: none; margin-top: 10px; padding: 10px 13px; border-radius: 10px;
+    background: var(--jade-bg); border: 1px solid rgba(27,115,72,0.3); font-size: 14px; color: #124d30;
+  }
+  .kw-tip.show { display: block; }
+
+  /* Filter Tabs */
+  .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
+  .fchip {
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .fchip.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Vocab Cards */
+  .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; }
+  .vcard {
+    border: 1.5px solid var(--line); border-radius: 13px; padding: 13px 14px; background: #fff;
+    display: flex; flex-direction: column; gap: 6px; transition: .15s;
+  }
+  .vcard.known { border-color: rgba(27,115,72,0.45); background: #f6fcf9; }
+  .vtop { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .vword { font-size: 18px; font-weight: 800; color: var(--primary-dark); }
+  .vkk { font-size: 12.5px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+  .vactions { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
+  .speak-btn {
+    border: 1px solid var(--line); background: var(--bg); border-radius: 8px;
+    padding: 3px 8px; font-size: 12px; cursor: pointer;
+  }
+  .know-btn {
+    border: 1.5px solid var(--line); background: #fff; color: var(--muted);
+    border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .know-btn.on { background: var(--jade); color: #fff; border-color: var(--jade); }
+  .vmeta { display: flex; flex-wrap: wrap; gap: 5px; font-size: 11.5px; }
+  .vtag { background: var(--primary-bg); color: var(--primary-dark); padding: 1px 7px; border-radius: 6px; font-weight: 700; }
+  .vtag.yr { background: var(--accent-bg); color: #8c5500; }
+  .vmean { font-size: 14.5px; font-weight: 700; color: #1e293b; }
+  .vcol { font-size: 13px; color: #334155; background: #f8fafc; border-left: 3px solid var(--primary); padding: 5px 8px; border-radius: 0 6px 6px 0; }
+  .vex { font-size: 13px; color: #475569; line-height: 1.55; }
+  .vex .zh { color: var(--muted); display: block; font-size: 12.5px; }
+
+  /* Mask mode */
+  body.mask-mode .maskable { background: #d4dfe9 !important; color: transparent !important; border-radius: 4px; cursor: pointer; user-select: none; }
+  body.mask-mode .maskable * { color: transparent !important; }
+  body.mask-mode .maskable.revealed, body.mask-mode .maskable.revealed * { background: transparent !important; color: inherit !important; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 10px 0 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
+  th, td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; vertical-align: top; }
+  th { background: #edf3f8; color: var(--primary-dark); font-weight: 800; white-space: nowrap; }
+  tr:nth-child(even) td { background: #fafcff; }
+  .bad-txt { color: var(--rose); font-weight: 700; }
+  .ok-txt { color: var(--jade); font-weight: 700; }
+
+  /* Quiz */
+  .quiz-bar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    background: var(--primary-bg); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px;
+  }
+  .q-card { border: 1.5px solid var(--line); border-radius: 13px; padding: 14px 15px; margin-bottom: 12px; background: #fff; }
+  .q-card.correct { border-color: rgba(27,115,72,0.5); background: #f7fdf9; }
+  .q-card.wrong { border-color: rgba(184,50,50,0.45); background: #fff9f9; }
+  .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+  .q-badge { background: #eef3f8; color: var(--primary-dark); padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+  .q-stem { font-size: 15px; font-weight: 700; margin-bottom: 10px; line-height: 1.65; }
+  .q-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+  .q-opt {
+    border: 1.5px solid var(--line); background: #fff; border-radius: 10px;
+    padding: 9px 12px; text-align: left; font-size: 14px; cursor: pointer; font-family: inherit; transition: .12s;
+  }
+  .q-opt:hover { border-color: var(--primary); background: var(--primary-bg); }
+  .q-opt.pick-ok { border-color: var(--jade); background: var(--jade-bg); color: #124d30; font-weight: 700; }
+  .q-opt.pick-bad { border-color: var(--rose); background: var(--rose-bg); color: #8c1d1d; font-weight: 700; }
+  .q-exp { display: none; margin-top: 9px; padding: 9px 12px; border-radius: 8px; font-size: 13.5px; background: #f6f9fc; border-left: 3.5px solid var(--primary); }
+  .q-exp.show { display: block; }
+  .cloze-box {
+    background: #fafcff; border: 1px solid #d5e5f2; border-radius: 12px;
+    padding: 13px 15px; font-size: 14.5px; line-height: 1.85; margin-bottom: 12px;
+  }
+  .cloze-box p { margin-bottom: 8px; text-indent: 1.2em; }
+  .cloze-box p:last-of-type { margin-bottom: 0; }
+  .cloze-bank {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line);
+  }
+  .cb-item { font-size: 13px; font-weight: 700; background: #fff; border: 1px solid var(--line); padding: 2px 9px; border-radius: 8px; }
+
+  /* Translation Practice */
+  .tr-card { border: 1.5px solid var(--line); border-radius: 12px; padding: 13px 14px; margin-bottom: 12px; background: #fff; }
+  .tr-zh { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .tr-hint { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+  .tr-in {
+    width: 100%; padding: 9px 11px; font-size: 14.5px; border: 1.5px solid var(--line);
+    border-radius: 9px; font-family: inherit; margin-bottom: 8px;
+  }
+  .tr-in:focus { outline: none; border-color: var(--primary); }
+  .tr-ans {
+    display: none; margin-top: 8px; padding: 10px 12px; border-radius: 9px;
+    background: var(--jade-bg); color: #124d30; font-size: 14px;
+  }
+  .tr-ans.show { display: block; }
+
+  /* Notes */
+  .note-tools { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .note-chip {
+    border: 1px solid var(--line); background: var(--accent-bg); color: #7a4b00;
+    border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .note-area {
+    width: 100%; min-height: 135px; padding: 12px 14px; font-size: 15px; line-height: 1.75;
+    border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font-family: inherit; resize: vertical;
+  }
+  .note-area:focus { outline: none; border-color: var(--primary); }
+  .note-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .note-hint { font-size: 12.5px; color: var(--muted); }
+  .btn-primary {
+    border: none; background: var(--primary); color: #fff; border-radius: 9px;
+    padding: 7px 15px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .btn-jade {
+    border: none; background: var(--jade); color: #fff; border-radius: 9px;
+    padding: 7px 16px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+
+  /* Modal */
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,20,28,0.72); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+  .modal-bg.open { display: flex; }
+  .modal-box { background: var(--card); border: 2px solid var(--primary); border-radius: 16px; padding: 20px; max-width: 400px; width: 100%; }
+  .modal-box h3 { color: var(--primary-dark); margin-bottom: 8px; }
+  .modal-box input { width: 100%; padding: 11px 12px; font-size: 16px; border: 2px solid var(--line); border-radius: 10px; margin: 12px 0; font-family: inherit; }
+  .modal-box button { width: 100%; border: none; background: var(--primary); color: #fff; padding: 12px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 20px; }
+    section.card { padding: 16px 14px; }
+    th, td { font-size: 13px; padding: 7px 8px; }
+    .vgrid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>高頻字彙 L3–L6｜Basic Unit 12 循序學習站</h1>
+  <p>Insects: The Future of Food? 蟲蟲大餐成為未來趨勢？（p.74–79）｜17 核心單字 × 搭配詞用法 × 20 題實戰 × 跨裝置雲端同步</p>
+  <div class="meta-tags">
+    <span class="meta-tag">Part 1 Basic · Unit 12</span>
+    <span class="meta-tag">主題：Food 食物</span>
+    <span class="meta-tag">4 階段循序攻略</span>
+    <span class="meta-tag">☁️ 與國文／公民共用雲端紀錄</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <div class="sync-info">
+        <span>👤 <span class="sync-student" id="student-label">未設定</span></span>
+        <span class="sync-badge" id="sync-status">☁️ 準備同步</span>
+      </div>
+      <div class="tool-btns">
+        <button class="tbtn" id="btn-mask" onclick="toggleMaskMode()">🙈 遮住中譯自測</button>
+        <button class="tbtn" onclick="syncNow(true)">🔄 同步</button>
+        <button class="tbtn" onclick="openStudentModal()">切換學生</button>
+      </div>
+    </div>
+    <div class="prog-row">
+      <span id="prog-txt">總進度：階段 0/4｜背熟 0/17 字｜測驗最佳 -- 分</span>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    </div>
+    <div class="toc">
+      <a href="#sec-1">階段1 課文與17字</a>
+      <a href="#sec-2">階段2 用法與辨析</a>
+      <a href="#sec-3">階段3 20題實戰</a>
+      <a href="#sec-4">階段4 翻譯輸出</a>
+      <a href="#sec-note">✍️ 我的備註</a>
+    </div>
+  </div>
+
+  <!-- 階段一 -->
+  <section class="card" id="sec-1">
+    <div class="sec-head">
+      <h2>📘 階段一（Day 1）：語境輸入 ＋ 17 字四組記憶</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec1" onchange="toggleSec(this)"> 完成階段一</label>
+    </div>
+    <div class="callout">
+      <b>學習秘訣</b>：先讀一遍短文感受語境（點擊藍色高光字可即時看釋義），再用下方 <b>A～D 四組主題卡片</b> 逐字打卡「已背熟」，開啟頂部「🙈 遮住中譯自測」可自我抽考！
+    </div>
+
+    <div class="sub-title">📖 課文精讀：Insects: The Future of Food?（p.74）</div>
+    <div class="passage" id="passage-box">
+      <p>Every year, the world's population grows by around 83 million people. It is becoming more <span class="kw" onclick="showTip(1)">apparent</span> that the way we live is not <span class="kw" onclick="showTip(2)">sustainable</span>. Keeping the masses fed is extremely challenging. There are more hungry mouths than there is food available, and shortages are happening more frequently. As a result, seemingly new sources of food are being promoted in the west. One of these is bugs.</p>
+      <p><u>Entomophagy</u> is the <span class="kw" onclick="showTip(3)">technical</span> term for eating insects. However, this is not as <span class="kw" onclick="showTip(4)">unconventional</span> as some may think. In fact, the practice has been <span class="kw" onclick="showTip(5)">documented</span> as dating back to ancient Greece. In northeast Africa, people are known to eat grasshoppers and other <span class="kw" onclick="showTip(6)">pests</span>. The Chinese view insects as a valuable element of traditional medicine and consume them for their health <span class="kw" onclick="showTip(7)">benefits</span>.</p>
+      <p>In western countries, a growing number of people are <span class="kw" onclick="showTip(8)">striving</span> to <span class="kw" onclick="showTip(9)">swap</span> meat for more <span class="kw" onclick="showTip(10)">ethical</span> <span class="kw" onclick="showTip(11)">alternatives</span>. <span class="kw" onclick="showTip(12)">Consequently</span>, insect protein is <span class="kw" onclick="showTip(13)">trending</span>. Raising insects is very <span class="kw" onclick="showTip(14)">profitable</span>, as they are low-cost. They're also quite <span class="kw" onclick="showTip(15)">versatile</span> and can be eaten in many different ways. They can be fried, <span class="kw" onclick="showTip(16)">roasted</span>, made into flour and baked into bread, and even covered in chocolate. There may be a lot more bug-eating <span class="kw" onclick="showTip(17)">on the horizon</span>.</p>
+      <div class="kw-tip" id="kw-tip"></div>
+    </div>
+
+    <div class="sub-title">🃏 17 個核心高頻字（點擊「已背熟」自動同步雲端）</div>
+    <div class="filter-bar" id="vfilters">
+      <button class="fchip on" data-f="all" onclick="setFilter('all',this)">全部 (17)</button>
+      <button class="fchip" data-f="unknown" onclick="setFilter('unknown',this)">只看未背熟</button>
+      <button class="fchip" data-f="D" onclick="setFilter('D',this)">🔥 D組 必考動詞 (5)</button>
+      <button class="fchip" data-f="A" onclick="setFilter('A',this)">A組 永續趨勢 (4)</button>
+      <button class="fchip" data-f="B" onclick="setFilter('B',this)">B組 食物商機 (4)</button>
+      <button class="fchip" data-f="C" onclick="setFilter('C',this)">C組 邏輯專業 (4)</button>
+    </div>
+    <div class="vgrid" id="vgrid"></div>
+  </section>
+
+  <!-- 階段二 -->
+  <section class="card" id="sec-2">
+    <div class="sec-head">
+      <h2>🛠️ 階段二（Day 2）：用法攻略 — 搭配詞 × 句型 × 易混淆辨析</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec2" onchange="toggleSec(this)"> 完成階段二</label>
+    </div>
+    <div class="callout">
+      <b>本階段目標</b>：搞懂這 17 個字「接什麼介系詞、及物／不及物怎麼分、課本比較表與字根延伸」，讓單字不只看得懂，還寫得出來！
+    </div>
+
+    <div class="sub-title">1. D 組 5 個學測核心動詞「用法密碼」</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>單字</th><th>必背固定句型</th><th>常見陷阱（避雷針）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>document</b> (vt. / n.)</td>
+            <td class="maskable" onclick="reveal(this)">① 記載：<code>document + 違規 / 事件</code><br>② 被動：<code>be documented as + V-ing / N.</code></td>
+            <td>也可當名詞「（正式或電腦）文件」；衍生 <b>documentary</b> 紀錄片</td>
+          </tr>
+          <tr>
+            <td><b>benefit</b> (vi. / vt. / n.)</td>
+            <td class="maskable" onclick="reveal(this)">① 獲益 (vi.)：<code>人 + benefit from + N.</code><br>② 有益 (vt.)：<code>事物 + benefit + 人/健康</code></td>
+            <td>主詞為「獲益者」時 <span class="bad-txt">必須加 from</span>（<span class="ok-txt">✅ benefit from the MRT</span>）</td>
+          </tr>
+          <tr>
+            <td><b>strive</b> (vi.)</td>
+            <td class="maskable" onclick="reveal(this)">① <code>strive to + V.</code>（努力做到……）<br>② <code>strive for + N.</code>（為……奮鬥）</td>
+            <td>不及物動詞，<span class="bad-txt">不能直接接名詞</span>；三態 <code>strive–strove–striven</code>（亦可規則 <code>strived</code>）</td>
+          </tr>
+          <tr>
+            <td><b>swap</b> (vt. / vi.)</td>
+            <td class="maskable" onclick="reveal(this)"><code>swap A for B</code>（把 A 換成 B）<br>（同義：<code>exchange A for B</code>）</td>
+            <td>介系詞固定用 <span class="ok-txt">for</span>（❌ swap A to B）</td>
+          </tr>
+          <tr>
+            <td><b>trend</b> (vi. / n.)</td>
+            <td class="maskable" onclick="reveal(this)">① 爆紅：<code>be trending (on YouTube)</code><br>② 趨向：<code>trend toward + N.</code></td>
+            <td>表「在網路上引起關注」常以現在分詞 <code>trending</code> 呈現；「時髦的」為 <b>trendy</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-title">2. 寫作與翻譯高分片語清單</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>高分片語</th><th>中文意義（遮罩可點開）</th><th>實用例句</th></tr></thead>
+        <tbody>
+          <tr><td><b>have no alternative but to V.</b><br>(= have no option / choice but to V.)</td><td class="maskable" onclick="reveal(this)">除……別無選擇；不得不……</td><td>It is terrible weather, so we <b>have no alternative but to</b> cancel the baseball game.</td></tr>
+          <tr><td><b>an alternative to + N.</b></td><td class="maskable" onclick="reveal(this)">……的替代選擇（介系詞用 to）</td><td>Frozen yogurt is a low-fat <b>alternative to</b> ice cream.</td></tr>
+          <tr><td><b>sustainable development / energy</b></td><td class="maskable" onclick="reveal(this)">永續發展 ／ 永續能源</td><td>Researchers are looking for <b>sustainable</b> methods of producing electricity.</td></tr>
+          <tr><td><b>on the horizon</b> (= around the corner)</td><td class="maskable" onclick="reveal(this)">即將到來；在地／海平面上</td><td>With the big math test <b>on the horizon</b>, Ralph started studying more.</td></tr>
+          <tr><td><b>broaden / expand one's horizons</b></td><td class="maskable" onclick="reveal(this)">增廣見聞；拓展視野</td><td>Michelle wanted to travel to Europe so she could <b>broaden her horizons</b>.</td></tr>
+          <tr><td><b>health benefits</b></td><td class="maskable" onclick="reveal(this)">健康益處</td><td>Scientists are doing research on the <b>health benefits</b> of coffee.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-title">3. 課本必考比較表、字根延伸與烹調字彙（p.75–78）</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>比較／延伸主題</th><th>差異與必記重點</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>benefit</b> vs. <b>profit</b><br>（p.76 課本比較表）</td>
+            <td class="maskable" onclick="reveal(this)"><b>benefit</b>：① 任何方面有形或無形的益處、好處（many benefits to living in a big city）；② 雇主提供的福利、津貼（常用複數 employee benefits）。<br><b>profit</b>：專指從物質、金錢或買賣方面獲得的利益、利潤（make a profit）。</td>
+          </tr>
+          <tr>
+            <td><b>字根 tain「保持」</b><br>（p.75 延伸）</td>
+            <td class="maskable" onclick="reveal(this)"><code>sus-</code> (下方) + <code>tain</code> + <code>-able</code> = <b>sustainable</b>（永續的，在底下支撐作為後盾）<br><code>de-</code> (離開) + <code>tain</code> = <b>detain</b>（拘留）｜<code>ob-</code> (朝向) + <code>tain</code> = <b>obtain</b>（得到）</td>
+          </tr>
+          <tr>
+            <td><b>常見烹調方式英語</b><br>（p.78 延伸）</td>
+            <td class="maskable" onclick="reveal(this)"><b>roast</b> 烘烤（肉類/蔬菜）｜<b>bake</b>（在烤箱中）烘烤蛋糕/餅乾/點心｜<b>boil</b> 煮沸｜<b>fry</b> 煎｜<b>deep-fry</b> 油炸｜<b>grill</b>（烤架上）燒烤｜<b>stew</b> 燉｜<b>stir-fry</b> 炒｜<b>steam</b> 蒸｜<b>smoke</b> 煙燻</td>
+          </tr>
+          <tr>
+            <td><b>核心詞性與反義轉換</b></td>
+            <td class="maskable" onclick="reveal(this)">apparent → <b>apparently</b> (adv.)｜sustainable ↔ <b>unsustainable</b> → <b>sustainability</b> (n.)｜unconventional ↔ <b>conventional</b> → <b>convention</b> (n.)｜ethical ↔ <b>unethical</b> → <b>ethic</b> (n.)｜consequently → <b>consequence</b> (n.)｜profitable (同 <b>lucrative</b>) → <b>profit</b>｜versatile → <b>versatility</b> (n.)｜pest → <b>pesticide</b> (殺蟲劑)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 階段三 -->
+  <section class="card" id="sec-3">
+    <div class="sec-head">
+      <h2>📝 階段三（Day 3）：20 題實戰測驗（自動記錄錯題本）</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec3" onchange="toggleSec(this)"> 完成階段三</label>
+    </div>
+    <div class="quiz-bar">
+      <div style="font-size:13.5px;font-weight:700;color:var(--primary-dark)" id="quiz-stat">本次答對 0 / 0 題｜錯題本：0 題</div>
+      <div class="tool-btns">
+        <button class="tbtn active" id="qmode-all" onclick="setQuizMode('all')">全部 20 題</button>
+        <button class="tbtn" id="qmode-wrong" onclick="setQuizMode('wrong')">只練錯題 (<span id="wrong-cnt">0</span>)</button>
+        <button class="tbtn" onclick="resetQuizSession()">重刷本輪</button>
+      </div>
+    </div>
+
+    <div class="cloze-box" id="cloze-ref">
+      <b>📌 第 11–18 題（p.79 少吃紅肉與永續飲食文意選填）全文對照：</b>
+      <p>The world is heating up at a rate which is not <b>(11)</b>. Indeed, the effects of this are evident in the rise of extreme weather disasters. If we don't change now, there will be even worse consequences <b>(12)</b>. The main offenders are big companies burning fossil fuels, and they are very unwilling to change their current, <b>(13)</b> systems. However, we should not underestimate the power that individuals have to make a difference.</p>
+      <p>Around 40 percent of greenhouse gases come from farming, deforestation and other human-driven changes in the land. Meat—especially beef—influences climate change in two ways: firstly, through cows releasing methane gas, and secondly, by destroying forests to accommodate farming. There's one simple answer: Stop eating beef. If everyone gave up red meat, it would make an immediate impact and <b>(14)</b>, this could create a "domino effect" by pressuring big companies to follow.</p>
+      <p>A lot of people love their burgers and their steaks, but more healthy and tasty <b>(15)</b> are being made available. The last few decades have seen a rise in <b>(16)</b> toward products such as soy, tempeh, and pea protein. Eating less red meat is not just a(n) <b>(17)</b> step for the environment. It also has the added <b>(18)</b> of being good for your health. So, it not only adds more healthy years onto the planet's lifespan, but your own, too.</p>
+      <div class="cloze-bank">
+        <span class="cb-item">(A) trends (n.)</span>
+        <span class="cb-item">(B) consequently (adv.)</span>
+        <span class="cb-item">(C) ethical (adj.)</span>
+        <span class="cb-item">(D) sustainable (adj.)</span>
+        <span class="cb-item">(E) alternatives (n.)</span>
+        <span class="cb-item">(F) profitable (adj.)</span>
+        <span class="cb-item">(G) on the horizon (adv. phr.)</span>
+        <span class="cb-item">(H) benefit (n.)</span>
+      </div>
+    </div>
+
+    <div id="quiz-list"></div>
+  </section>
+
+  <!-- 階段四 -->
+  <section class="card" id="sec-4">
+    <div class="sec-head">
+      <h2>✍️ 階段四（Day 4）：主動輸出 — 學測風中譯英自評</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec4" onchange="toggleSec(this)"> 完成階段四</label>
+    </div>
+    <div class="callout">
+      <b>真正學會的標準</b>：把單字放進句子裡寫出來！試著在輸入框打完自己的英文翻譯，再點「核對參考譯文」比對搭配詞與時態。
+    </div>
+    <div id="tr-list"></div>
+  </section>
+
+  <!-- 個人備註 -->
+  <section class="card" id="sec-note">
+    <div class="sec-head">
+      <h2>🗒️ 我的學習備註與自造例句（跨裝置雲端同步）</h2>
+      <span class="sync-badge" id="note-status">☁️ 自動同步</span>
+    </div>
+    <div class="note-tools">
+      <button class="note-chip" onclick="insertNoteTag('📌 易錯搭配：')">＋ 易錯搭配</button>
+      <button class="note-chip" onclick="insertNoteTag('💡 自造例句：')">＋ 自造例句</button>
+      <button class="note-chip" onclick="insertNoteTag('❓ 待問老師：')">＋ 待問老師</button>
+    </div>
+    <textarea class="note-area" id="student-note" maxlength="2000" placeholder="在這裡記下你最常忘記的單字、自己造的句子，或第 7 / 14 天複習時要注意的重點……" oninput="onNoteInput()"></textarea>
+    <div class="note-foot">
+      <span class="note-hint" id="note-count">0 / 2000 字</span>
+      <button class="btn-jade" onclick="saveNoteNow()">💾 立即同步備註</button>
+    </div>
+  </section>
+</div>
+
+<div class="modal-bg" id="student-modal">
+  <div class="modal-box">
+    <h3>👤 跨裝置學習紀錄同步</h3>
+    <p style="font-size:14px;color:var(--muted)">輸入與「高中國文／高中公民／讀書計畫」相同的姓名（例：<b>Nico</b>），你的階段進度、17 字背熟狀態、錯題本與備註會自動同步到 Google 試算表。</p>
+    <input id="student-input" type="text" maxlength="30" placeholder="請輸入學生姓名或座號" onkeydown="if(event.key==='Enter')confirmStudent()">
+    <button onclick="confirmStudent()">確認並同步雲端</button>
+  </div>
+</div>
+
+<script>
+// === 17 個核心高頻字資料（完整對應 Basic Unit 12 p.74–78） ===
+const VOCAB = [
+  { id:1, grp:"C", word:"apparent", kk:"[əˋpærənt]", pos:"adj.", mean:"明顯的；顯而易見的", years:"110, 99 (衍)", col:"同：obvious (adj.) 明顯的｜衍：apparently (adv.) 顯然地", ex:"It was apparent that someone had been sleeping on the bed because it was all messed up.", zh:"顯然有人睡過這張床，因為它被弄亂了。" },
+  { id:2, grp:"A", word:"sustainable", kk:"[səˋstenəb!]", pos:"adj.", mean:"永續的", years:"111, 100, 98", col:"反：unsustainable 無法維持的｜衍：sustainability (n.) 永續性；sustain (vt.) 維持｜搭：sustainable development/energy", ex:"Researchers are looking for sustainable methods of producing electricity.", zh:"研究人員正在尋找永續發電的方法。" },
+  { id:3, grp:"C", word:"technical", kk:"[ˋtɛknɪk!]", pos:"adj.", mean:"專門性的；技術的", years:"109, 104, 98", col:"搭：technical terms 專門術語；technical problems 技術性問題｜衍：technically (adv.) 嚴格來說；技術上", ex:"There were a lot of technical terms in the article that I didn't understand.", zh:"這篇文章裡有很多我不懂的專門術語。" },
+  { id:4, grp:"C", word:"unconventional", kk:"[͵ʌnkənˋvɛnʃən!]", pos:"adj.", mean:"非常規的；非慣例的；非一般的", years:"107, 110試, 109", col:"反：conventional (adj.) 慣例的；常見的｜衍：convention (n.) 慣例；習俗", ex:"Sometimes, unconventional solutions are the most effective.", zh:"有時候一反常規的解決方法是最有效的。" },
+  { id:5, grp:"D", word:"document", kk:"[ˋdɑkjəmənt]", pos:"vt. / n. [C]", mean:"記載；(以書面證據)證明 ／ (正式或電腦)文件", years:"110, 106, 104, 103, 96", col:"句：be documented as (dating back to...)｜衍：documentary (n.) 紀錄片", ex:"The safety inspector documented several violations at the factory.", zh:"那位安全稽查員在該工廠記下幾項違規。" },
+  { id:6, grp:"B", word:"pest", kk:"[pɛst]", pos:"n. [C]", mean:"害蟲", years:"108", col:"衍：pesticide (n. [C, U]) 殺蟲劑", ex:"This spray will keep mice and other pests from entering your home.", zh:"這種噴霧會防止老鼠和其他害蟲入侵你家。" },
+  { id:7, grp:"D", word:"benefit", kk:"[ˋbɛnə͵fɪt]", pos:"n. [C, U] / vi. / vt.", mean:"好處；益處；優勢 ／ 獲益 ／ 對……有益", years:"110, 108, 104, 103, 96, 92", col:"句：benefit from + N. (從……獲益)；benefit + N. (對……有益)｜衍：beneficial (adj.) 有益的｜辨：benefit vs. profit", ex:"People in Taipei benefit greatly from the MRT.", zh:"住在台北的人因捷運受惠良多。" },
+  { id:8, grp:"D", word:"strive", kk:"[straɪv]", pos:"vi.", mean:"努力；力求", years:"103", col:"三態：strive-strove/strived-striven/strived｜句：strive to V. / strive for N.｜同：endeavor (vi.) 努力", ex:"If you want to succeed, you must strive to do better.", zh:"如果你想成功，就必須努力做到更好。" },
+  { id:9, grp:"D", word:"swap", kk:"[swɑp]", pos:"vt. / vi.", mean:"替換；交換", years:"99", col:"句：swap A for B (把 A 換成 B)｜同：exchange (vt.) 交換；調換", ex:"Brad swapped his brown jacket for one in a brighter color.", zh:"布萊德把他的褐色夾克換成一件顏色較亮的了。" },
+  { id:10, grp:"A", word:"ethical", kk:"[ˋɛθɪkəl]", pos:"adj.", mean:"道德的；倫理的", years:"課文核心", col:"反：unethical (adj.) 不道德的｜衍：ethic (n. [C]) 道德準則", ex:"It would not be ethical for a company to share an employee's personal information.", zh:"公司把員工的個資分享出去是不道德的。" },
+  { id:11, grp:"A", word:"alternative", kk:"[ɔlˋtɝnətɪv]", pos:"n. [C] / adj.", mean:"其他選擇；替代方案 ／ 可替代的；非傳統的", years:"100, 99", col:"句：alternative to + N.｜片：have no alternative/option/choice but to V. 不得不……｜搭：alternative energy/fuel/therapy", ex:"Frozen yogurt is a low-fat alternative to ice cream.", zh:"優格冰淇淋是代替冰淇淋的一種低脂選擇。" },
+  { id:12, grp:"C", word:"consequently", kk:"[ˋkɑnsə͵kwɛntlɪ]", pos:"adv.", mean:"結果；因此", years:"94, 93", col:"同：therefore (adv.) 因此｜衍：consequence (n. [C]) 後果；結果", ex:"Jack broke his arm. Consequently, he had to drop out of the tournament.", zh:"傑克摔斷了手臂。因此，他不得不退出比賽。" },
+  { id:13, grp:"D", word:"trend", kk:"[trɛnd]", pos:"vi. / n. [C]", mean:"(在網路上)引起關注；呈現……的趨勢 ／ 趨勢；時尚", years:"111, 110試, 106", col:"句：be trending (on...)；trend toward + N.｜衍：trendy (adj.) 時髦的；跟得上時代的", ex:"American consumers have been trending toward healthy eating habits over the past two decades.", zh:"過去二十年來，美國的消費者已逐漸轉向養成健康的飲食習慣。" },
+  { id:14, grp:"B", word:"profitable", kk:"[ˋprɑfɪtəb!]", pos:"adj.", mean:"賺錢的；獲利的", years:"96, 95, 92", col:"同：lucrative (adj.) 有利可圖的｜衍：profit (vt./vi./n.) 獲利；利潤", ex:"We had a profitable afternoon selling our secondhand clothes at the flea market.", zh:"我們那天下午在跳蚤市場賣二手衣，結果獲利不錯。" },
+  { id:15, grp:"B", word:"versatile", kk:"[ˋvɝsətaɪl]", pos:"adj.", mean:"多功能的；有多種用途的；多才多藝的", years:"課文核心", col:"衍：versatility (n. [U]) 多才多藝；多功能", ex:"Plastic is a versatile material that is used to make many products.", zh:"塑膠是一種用來製造許多產品的多功能材料。" },
+  { id:16, grp:"B", word:"roast", kk:"[rost]", pos:"vt.", mean:"烘烤", years:"課文核心", col:"烹調延伸：bake 烘焙、boil 煮沸、fry 煎、deep-fry 油炸、grill 燒烤、stew 燉、stir-fry 炒、steam 蒸、smoke 煙燻", ex:"We roasted some chicken in the oven for dinner.", zh:"我們在烤箱裡烤了一些雞肉當晚餐吃。" },
+  { id:17, grp:"A", word:"on the horizon", kk:"[ɑn] [ðə] [həˋraɪzṇ]", pos:"adv. phr.", mean:"即將到來；在地／海平面上", years:"課文核心", col:"同：around the corner 即將到來｜片：broaden/expand one's horizons 增廣見聞", ex:"With the big math test on the horizon, Ralph started studying more.", zh:"隨著數學大考將近，洛夫開始更用功讀書。" }
+];
+
+// === 20 題實戰測驗（p.78 歷屆試題 2 題 + 核心用法 3 題 + p.78-79 字彙測驗 5 題 + p.79 文意選填 8 題 + p.74-75 閱讀理解 2 題） ===
+const QUESTIONS = [
+  // Part A: p.78 歷屆試題 & 核心用法
+  { id:"q1", cat:"A. 歷屆試題與用法", stem:"[96 學測] Many important legal ______ concerning the tragic incident have now been preserved in the museum.", opts:["(A) distributions","(B) formations","(C) documents","(D) constructions"], ans:2, exp:"句意「許多關於這起悲劇事件的重要法律『文件』現已保存在博物館中」，document (n.) 文件，故選 (C)。" },
+  { id:"q2", cat:"A. 歷屆試題與用法", stem:"[95 學測] Selling fried chicken at the night market doesn't seem to be a decent business, but it is actually quite ______.", opts:["(A) plentiful","(B) precious","(C) profitable","(D) productive"], ans:2, exp:"句意「在夜市賣炸雞似乎不是什麼體面的生意，但實際上相當『賺錢／有利可圖』」，profitable (adj.) 賺錢的，故選 (C)。" },
+  { id:"q3", cat:"A. 歷屆試題與用法", stem:"Because of the severe typhoon, the organizers had no alternative ______ the outdoor concert.", opts:["(A) to cancel","(B) but canceling","(C) but to cancel","(D) except cancel"], ans:2, exp:"固定片語 have no alternative/option/choice but to + V.（不得不……），but 後面必須接不定詞 to V.，故選 (C)。" },
+  { id:"q4", cat:"A. 歷屆試題與用法", stem:"Local farmers have ______ greatly from the government's new sustainable agriculture policy.", opts:["(A) profited to","(B) benefited","(C) strived","(D) swapped"], ans:1, exp:"句意「當地農民從政府新的永續農業政策中『獲益』良多」，固定搭配 benefit from + N.，故選 (B)。" },
+  { id:"q5", cat:"A. 歷屆試題與用法", stem:"Many nutritionists recommend plant-based milk as a healthy alternative ______ regular dairy milk.", opts:["(A) to","(B) for","(C) with","(D) of"], ans:0, exp:"名詞 alternative 表示「……的替代選擇」時，固定搭配介系詞 to（alternative to + N.），故選 (A)。" },
+
+  // Part B: p.78–79 課本字彙測驗
+  { id:"q6", cat:"B. p.78–79 字彙測驗", stem:"Many people are choosing to ______ meat for other protein-rich options such as chickpeas.", opts:["(A) sustain","(B) trend","(C) bake","(D) swap"], ans:3, exp:"固定搭配 swap A for B（把 A 換成 B），句意「許多人選擇把肉類替換成鷹嘴豆等富含蛋白質的選項」，選 (D)。" },
+  { id:"q7", cat:"B. p.78–79 字彙測驗", stem:"If the problem is a(n) ______ issue, we will have to call an engineer.", opts:["(A) technical","(B) ethical","(C) beneficial","(D) unsustainable"], ans:0, exp:"後文提到「必須請工程師來處理」，可知這是一個『技術性的』問題，technical (adj.) 技術的，選 (A)。" },
+  { id:"q8", cat:"B. p.78–79 字彙測驗", stem:"Able to adapt to a range of conditions, this is our most ______ model yet.", opts:["(A) extreme","(B) obvious","(C) versatile","(D) sustainable"], ans:2, exp:"前文提示「能適應各種條件」，可知這是迄今最『多功能的／用途廣泛的』型號，versatile (adj.) 多功能的，選 (C)。" },
+  { id:"q9", cat:"B. p.78–79 字彙測驗", stem:"It has become ______ that users are not happy with our product, so we must discuss changes.", opts:["(A) trendy","(B) alternative","(C) lucrative","(D) apparent"], ans:3, exp:"句型 It has become apparent that...（……已變得很明顯），句意「使用者對產品不滿意已顯而易見」，選 (D)。" },
+  { id:"q10", cat:"B. p.78–79 字彙測驗", stem:"Even though we've already achieved great success, we must still ______ to keep improving.", opts:["(A) profit","(B) strive","(C) roast","(D) document"], ans:1, exp:"固定搭配 strive to + V.（努力去做……），句意「即使已經獲得巨大成功，我們仍必須努力持續進步」，選 (B)。" },
+
+  // Part C: p.79 文意選填（少吃紅肉與永續飲食）
+  { id:"q11", cat:"C. p.79 文意選填", stem:"(11) The world is heating up at a rate which is not ______.", opts:["(C) ethical","(D) sustainable","(F) profitable","(H) benefit"], ans:1, exp:"空格在 be 動詞後，需填形容詞描述全球暖化的速率「不是『永續的』」，故選 (D) sustainable。" },
+  { id:"q12", cat:"C. p.79 文意選填", stem:"(12) If we don't change now, there will be even worse consequences ______.", opts:["(B) consequently","(D) sustainable","(G) on the horizon","(H) benefit"], ans:2, exp:"句意「如果我們現在不改變，將有更嚴重的後果『即將到來』」，選副詞片語 (G) on the horizon。" },
+  { id:"q13", cat:"C. p.79 文意選填", stem:"(13) ...they are very unwilling to change their current, ______ systems.", opts:["(A) trends","(C) ethical","(E) alternatives","(F) profitable"], ans:3, exp:"修飾名詞 systems，燃燒化石燃料的大企業不願改變目前『賺錢的／獲利的』系統，選 (F) profitable。" },
+  { id:"q14", cat:"C. p.79 文意選填", stem:"(14) If everyone gave up red meat, it would make an immediate impact and ______, this could create a \"domino effect\"...", opts:["(B) consequently","(C) ethical","(F) profitable","(G) on the horizon"], ans:0, exp:"空格位於逗號前、修飾整個子句，表示因果關係「結果；因此」，選副詞 (B) consequently。" },
+  { id:"q15", cat:"C. p.79 文意選填", stem:"(15) A lot of people love their burgers and their steaks, but more healthy and tasty ______ are being made available.", opts:["(A) trends","(D) sustainable","(E) alternatives","(H) benefit"], ans:2, exp:"空格為複數主詞（後接 are being），句意「越來越多健康又美味的『替代方案／替代品』正在推出」，選 (E) alternatives。" },
+  { id:"q16", cat:"C. p.79 文意選填", stem:"(16) The last few decades have seen a rise in ______ toward products such as soy, tempeh, and pea protein.", opts:["(A) trends","(B) consequently","(E) alternatives","(H) benefit"], ans:0, exp:"介系詞 in 後接名詞，搭配 toward 表示「朝向大豆、天貝與豌豆蛋白等產品的『趨勢』上升」，選 (A) trends。" },
+  { id:"q17", cat:"C. p.79 文意選填", stem:"(17) Eating less red meat is not just a(n) ______ step for the environment.", opts:["(C) ethical","(D) sustainable","(F) profitable","(G) on the horizon"], ans:0, exp:"空格在 a(n) 與名詞 step 之間，需填形容詞；少吃紅肉對環境而言不僅是『合乎道德／倫理的』一步，選 (C) ethical。" },
+  { id:"q18", cat:"C. p.79 文意選填", stem:"(18) It also has the added ______ of being good for your health.", opts:["(A) trends","(E) alternatives","(F) profitable","(H) benefit"], ans:3, exp:"the added 後接單數名詞，句意「它還有對健康有益的額外『好處』」，選 (H) benefit。" },
+
+  // Part D: p.74–75 課文閱讀理解
+  { id:"q19", cat:"D. p.74–75 閱讀理解", stem:"What does \"entomophagy\" refer to in the second paragraph?", opts:["(A) Pest control","(B) Knowledge of insects","(C) A cooking method","(D) A dietary style"], ans:3, exp:"課文第二段第一句：Entomophagy is the technical term for eating insects.（食蟲現象是吃昆蟲的專門術語），屬於一種「飲食方式（dietary style）」，故選 (D)。" },
+  { id:"q20", cat:"D. p.74–75 閱讀理解", stem:"Which of the following does NOT show a way, mentioned in the passage, that insects can be consumed?", opts:["(A) Chinese medicine","(B) Bread","(C) Fried food","(D) Juice"], ans:3, exp:"課文第二段提到中藥（traditional medicine），第三段提到油炸（fried）、烘烤（roasted）、磨成粉烤成麵包（baked into bread）與裹上巧克力，並未提及「果汁（Juice）」，故選 (D)。" }
+];
+
+// === 階段四：5 題學測風中譯英 ===
+const TRANS = [
+  { id:1, zh:"1. 顯然我們目前的飲食習慣對地球而言並非永續的。", hint:"提示：It is apparent that / current eating habits / sustainable", ans:"It is apparent that our current eating habits are not sustainable for the planet.", point:"重點：It is apparent that... 為虛主詞句型；sustainable 表示「永續的」。" },
+  { id:2, zh:"2. 隨著氣候變遷日益嚴重，人們不得不尋找替代能源。", hint:"提示：climate change / have no alternative but to / alternative energy", ans:"As climate change becomes more serious, people have no alternative but to look for alternative energy.", point:"重點：have no alternative but to V. 固定接原形動詞，不可漏掉 to。" },
+  { id:3, zh:"3. 許多消費者正努力以植物性蛋白質替換紅肉，並從中獲得健康益處。", hint:"提示：strive to / swap A for B / benefit from", ans:"Many consumers are striving to swap red meat for plant-based protein and benefit from it.", point:"重點：strive to V. 努力做……；swap A for B 以 B 替換 A；benefit from 從……獲益。" },
+  { id:4, zh:"4. 由於養殖昆蟲成本低且非常有利可圖，這項產業正逐漸成為一種趨勢。", hint:"提示：profitable / consequently / trend", ans:"Raising insects is low-cost and very profitable. Consequently, this industry is becoming a trend.", point:"重點：Consequently 為副詞，須另起新句或搭配分號使用，不可直接當連接詞連接兩句。" },
+  { id:5, zh:"5. 專家們認為出國旅遊能幫助年輕人增廣見聞，並接受非傳統的想法。", hint:"提示：broaden one's horizons / unconventional", ans:"Experts believe that traveling abroad can help young people broaden their horizons and accept unconventional ideas.", point:"重點：broaden/expand one's horizons 增廣見聞；unconventional 非常規的、非傳統的。" }
+];
+
+// === 雲端同步引擎（與高中國文／高中公民共用同一個 GAS 後端與學生識別鍵） ===
+const CLOUD_API = "https://script.google.com/macros/s/AKfycbxtLSvq9YSI6ap7M7HOgCYKHvzV3hCNrb-sm6vZs8sX6MTIN6fvoPbH7dJVAUydqadK/exec";
+const CLOUD_READY = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(CLOUD_API);
+const STUDENT_KEY = "eng_b3_l7_l9_current_student_v2";
+const QUIZ_ID = "eng_highfreq_l3l6_basic_u12";
+const QUIZ_TITLE = "高頻字彙 L3-L6 Basic Unit 12（Insects: The Future of Food?）";
+const STORAGE_PREFIX = "nico_quiz_" + QUIZ_ID + "_v1_";
+const TOTAL_SECS = 4;
+
+let currentStudent = "", state = emptyState();
+let syncDirty = false, syncTimer = null, syncInFlight = false, syncQueued = false;
+let curFilter = "all", quizMode = "all", sessionAnswers = {};
+
+function emptyState() { return { totalDone: 0, bestScore: null, wrongMap: {}, flashKnown: {}, note: "", noteAt: 0, resetAt: 0 }; }
+function cleanStudentName(s) { return String(s == null ? "" : s).trim().replace(/\s+/g, " ").replace(/^[=+\-@]+/, "").trim().slice(0, 30); }
+function storageKeyFor(student) { return STORAGE_PREFIX + encodeURIComponent(student); }
+function escJsStr(s) { return String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
+
+function normalizeState(raw) {
+  const out = emptyState();
+  if (!raw || typeof raw !== "object") return out;
+  out.resetAt = Math.max(0, Number(raw.resetAt) || 0);
+  out.totalDone = Math.max(0, Math.floor(Number(raw.totalDone) || 0));
+  if (raw.bestScore !== null && raw.bestScore !== undefined && raw.bestScore !== "" && !isNaN(Number(raw.bestScore))) {
+    out.bestScore = Math.max(0, Math.min(100, Math.round(Number(raw.bestScore))));
+  }
+  if (raw.flashKnown && typeof raw.flashKnown === "object") {
+    Object.keys(raw.flashKnown).forEach(k => {
+      const v = raw.flashKnown[k];
+      if (v && typeof v === "object") out.flashKnown[k] = { known: !!v.known, at: Number(v.at) || 1 };
+    });
+  }
+  if (raw.wrongMap && typeof raw.wrongMap === "object") {
+    Object.keys(raw.wrongMap).forEach(k => {
+      const v = raw.wrongMap[k];
+      if (v && typeof v === "object") out.wrongMap[k] = { wrong: !!v.wrong, at: Number(v.at) || 1 };
+    });
+  }
+  if (typeof raw.note === "string") {
+    out.note = raw.note.slice(0, 2000);
+    out.noteAt = Math.max(0, Number(raw.noteAt) || 0);
+  }
+  return out;
+}
+
+function mergeMap(a, b, resetAt) {
+  const out = {};
+  new Set([...Object.keys(a || {}), ...Object.keys(b || {})]).forEach(k => {
+    const x = a && a[k], y = b && b[k];
+    const xOk = x && (x.at || 0) >= resetAt, yOk = y && (y.at || 0) >= resetAt;
+    if (!xOk && !yOk) return;
+    out[k] = (xOk && !yOk) ? x : (!xOk && yOk) ? y : (y.at > x.at ? y : x);
+  });
+  return out;
+}
+
+function countSecs(fk) { let c = 0; for (let i = 1; i <= TOTAL_SECS; i++) if (fk["sec" + i] && fk["sec" + i].known) c++; return c; }
+function countWords(fk) { let c = 0; VOCAB.forEach(v => { if (fk["w" + v.id] && fk["w" + v.id].known) c++; }); return c; }
+function countWrongs(wm) { let c = 0; Object.keys(wm || {}).forEach(k => { if (wm[k] && wm[k].wrong) c++; }); return c; }
+
+function mergeStates(a, b) {
+  const resetAt = Math.max(a.resetAt || 0, b.resetAt || 0);
+  const flashKnown = mergeMap(a.flashKnown, b.flashKnown, resetAt);
+  const wrongMap = mergeMap(a.wrongMap, b.wrongMap, resetAt);
+  const sNoteOk = (a.noteAt || 0) >= resetAt, cNoteOk = (b.noteAt || 0) >= resetAt;
+  let note = "", noteAt = 0;
+  if (sNoteOk && cNoteOk) {
+    if ((b.noteAt || 0) >= (a.noteAt || 0)) { note = b.note || ""; noteAt = b.noteAt || 0; }
+    else { note = a.note || ""; noteAt = a.noteAt || 0; }
+  } else if (cNoteOk) { note = b.note || ""; noteAt = b.noteAt || 0; }
+  else if (sNoteOk) { note = a.note || ""; noteAt = a.noteAt || 0; }
+  const scores = [a.bestScore, b.bestScore].filter(s => s !== null && s !== undefined);
+  const bestScore = scores.length ? Math.max(...scores) : null;
+  const totalDone = countSecs(flashKnown) + countWords(flashKnown);
+  return { totalDone, bestScore, wrongMap, flashKnown, note, noteAt, resetAt };
+}
+
+function loadLocal(s) { try { const r = localStorage.getItem(storageKeyFor(s)); if (r) return normalizeState(JSON.parse(r)); } catch {} return emptyState(); }
+function saveLocal() { if (!currentStudent) return; try { localStorage.setItem(storageKeyFor(currentStudent), JSON.stringify(state)); } catch {} }
+function setStatus(txt, cls) { const el = document.getElementById("sync-status"); el.textContent = txt; el.className = "sync-badge" + (cls ? " " + cls : ""); }
+function stamp() { return new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" }); }
+
+function scheduleSync(delay = 700) {
+  saveLocal(); applyUI(); syncDirty = true; clearTimeout(syncTimer);
+  setStatus("☁️ 待同步…", "");
+  syncTimer = setTimeout(() => syncNow(false), delay);
+}
+
+async function callCloud(payload) {
+  const res = await fetch(CLOUD_API, { method: "POST", redirect: "follow", body: JSON.stringify(payload) });
+  const out = await res.json();
+  if (!out.ok) throw new Error(out.error || "同步失敗");
+  return out.data;
+}
+
+async function syncNow(manual = false) {
+  if (!currentStudent || !CLOUD_READY) return;
+  if (syncInFlight) { syncQueued = true; return; }
+  clearTimeout(syncTimer); syncTimer = null; syncInFlight = true;
+  const studentAtStart = currentStudent;
+  const hasLocal = countSecs(state.flashKnown) > 0 || countWords(state.flashKnown) > 0 || countWrongs(state.wrongMap) > 0 || state.bestScore !== null || !!(state.note && state.note.trim());
+  const shouldPush = syncDirty || manual || hasLocal;
+  setStatus("☁️ 同步中…", "");
+  try {
+    const data = shouldPush
+      ? (syncDirty = false, await callCloud({ action: "quiz_sync", student: studentAtStart, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state }))
+      : await callCloud({ action: "quiz_get", student: studentAtStart, quizId: QUIZ_ID });
+    if (currentStudent === studentAtStart && data && data.state) {
+      state = mergeStates(state, normalizeState(data.state));
+      saveLocal(); applyUI();
+      setStatus(`✅ 已同步（${stamp()}）`, "ok");
+      const ns = document.getElementById("note-status");
+      if (ns) { ns.textContent = "✅ 已同步（" + stamp() + "）"; ns.className = "sync-badge ok"; }
+    } else if (currentStudent === studentAtStart) {
+      setStatus(`✅ 已連線（${stamp()}）`, "ok");
+    }
+  } catch {
+    if (shouldPush) syncDirty = true;
+    setStatus("⚠️ 離線暫存", "warn");
+  } finally {
+    syncInFlight = false;
+    if (syncQueued) { syncQueued = false; syncNow(false); }
+  }
+}
+
+function flushBeacon() {
+  if (!syncDirty || !CLOUD_READY || !currentStudent || !navigator.sendBeacon) return;
+  try {
+    navigator.sendBeacon(CLOUD_API, new Blob([JSON.stringify({ action: "quiz_sync", student: currentStudent, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state })], { type: "text/plain;charset=UTF-8" }));
+    syncDirty = false;
+  } catch {}
+}
+
+// === UI 渲染與互動 ===
+function showTip(id) {
+  const v = VOCAB.find(x => x.id === id);
+  if (!v) return;
+  const box = document.getElementById("kw-tip");
+  box.innerHTML = `<b>#${v.id} ${v.word}</b> ${v.kk} <i>${v.pos}</i> — <b>${v.mean}</b><br><span style="font-size:13px">${v.col}</span> <button class="speak-btn" style="margin-left:6px" onclick="speak('${escJsStr(v.word)}')">🔊 發音</button>`;
+  box.classList.add("show");
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll("#vfilters .fchip").forEach(b => b.classList.remove("on"));
+  if (btn) btn.classList.add("on");
+  renderVocab();
+}
+
+function renderVocab() {
+  const grid = document.getElementById("vgrid");
+  const list = VOCAB.filter(v => {
+    const known = !!(state.flashKnown["w" + v.id] && state.flashKnown["w" + v.id].known);
+    if (curFilter === "unknown") return !known;
+    if (["A","B","C","D"].includes(curFilter)) return v.grp === curFilter;
+    return true;
+  });
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--jade);font-weight:700">🎉 太棒了！所有單字都已經標記為「已背熟」囉！</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(v => {
+    const known = !!(state.flashKnown["w" + v.id] && state.flashKnown["w" + v.id].known);
+    return `<div class="vcard ${known ? "known" : ""}">
+      <div class="vtop">
+        <div><span class="vword">${v.id}. ${v.word}</span><span class="vkk">${v.kk}</span></div>
+        <div class="vactions">
+          <button class="speak-btn" onclick="speak('${escJsStr(v.word)}')" title="朗讀發音">🔊</button>
+          <button class="know-btn ${known ? "on" : ""}" onclick="toggleWord(${v.id})">${known ? "✓ 已背熟" : "標記背熟"}</button>
+        </div>
+      </div>
+      <div class="vmeta">
+        <span class="vtag">${v.grp}組 · ${v.pos}</span>
+        <span class="vtag yr">學測：${v.years}</span>
+      </div>
+      <div class="vmean maskable" onclick="reveal(this)">${v.mean}</div>
+      <div class="vcol maskable" onclick="reveal(this)">${v.col}</div>
+      <div class="vex">${v.ex}<span class="zh maskable" onclick="reveal(this)">${v.zh}</span></div>
+    </div>`;
+  }).join("");
+}
+
+function toggleWord(id) {
+  if (!currentStudent) { openStudentModal(); return; }
+  const k = "w" + id;
+  const cur = !!(state.flashKnown[k] && state.flashKnown[k].known);
+  state.flashKnown[k] = { known: !cur, at: Date.now() };
+  state.totalDone = countSecs(state.flashKnown) + countWords(state.flashKnown);
+  scheduleSync(600);
+}
+
+function toggleSec(cb) {
+  if (!currentStudent) { openStudentModal(); cb.checked = false; return; }
+  state.flashKnown[cb.dataset.sec] = { known: cb.checked, at: Date.now() };
+  state.totalDone = countSecs(state.flashKnown) + countWords(state.flashKnown);
+  scheduleSync(600);
+}
+
+// === 階段三：互動測驗 ===
+function setQuizMode(m) {
+  quizMode = m;
+  document.getElementById("qmode-all").classList.toggle("active", m === "all");
+  document.getElementById("qmode-wrong").classList.toggle("active", m === "wrong");
+  renderQuiz();
+}
+
+function resetQuizSession() {
+  sessionAnswers = {};
+  renderQuiz();
+  updateQuizStat();
+}
+
+function renderQuiz() {
+  const box = document.getElementById("quiz-list");
+  const list = quizMode === "wrong"
+    ? QUESTIONS.filter(q => state.wrongMap[q.id] && state.wrongMap[q.id].wrong)
+    : QUESTIONS;
+  document.getElementById("cloze-ref").style.display = (quizMode === "all" || list.some(q => q.cat.includes("文意選填"))) ? "block" : "none";
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center;padding:24px;color:var(--jade);font-weight:700">🎉 目前錯題本是空的！切換回「全部 20 題」挑戰滿分吧！</div>`;
+    return;
+  }
+  box.innerHTML = list.map((q, idx) => {
+    const picked = sessionAnswers[q.id];
+    const answered = picked !== undefined;
+    const isOk = answered && picked === q.ans;
+    const inWrong = !!(state.wrongMap[q.id] && state.wrongMap[q.id].wrong);
+    return `<div class="q-card ${answered ? (isOk ? "correct" : "wrong") : ""}">
+      <div class="q-head">
+        <span class="q-badge">${q.cat}</span>
+        <span>${inWrong ? '<span style="color:var(--rose);font-weight:700">📌 錯題本中</span>' : ''}</span>
+      </div>
+      <div class="q-stem">${idx + 1}. ${q.stem}</div>
+      <div class="q-opts">
+        ${q.opts.map((o, oi) => {
+          let cls = "";
+          if (answered) {
+            if (oi === q.ans) cls = "pick-ok";
+            else if (oi === picked) cls = "pick-bad";
+          }
+          return `<button class="q-opt ${cls}" onclick="answerQ('${q.id}', ${oi})">${o}</button>`;
+        }).join("")}
+      </div>
+      <div class="q-exp ${answered ? "show" : ""}">
+        ${isOk ? '<b class="ok-txt">✅ 答對了！</b>' : '<b class="bad-txt">❌ 答錯了，已加入錯題本。</b>'} ${q.exp}
+      </div>
+    </div>`;
+  }).join("");
+  updateQuizStat();
+}
+
+function answerQ(qid, oi) {
+  if (!currentStudent) { openStudentModal(); return; }
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  sessionAnswers[qid] = oi;
+  const ok = oi === q.ans;
+  state.wrongMap[qid] = { wrong: !ok, at: Date.now() };
+
+  const answeredIds = Object.keys(sessionAnswers);
+  const rightCount = answeredIds.filter(id => {
+    const item = QUESTIONS.find(x => x.id === id);
+    return item && sessionAnswers[id] === item.ans;
+  }).length;
+  if (answeredIds.length >= 5) {
+    const sc = Math.round((rightCount / answeredIds.length) * 100);
+    if (state.bestScore === null || sc > state.bestScore) state.bestScore = sc;
+  }
+  renderQuiz();
+  scheduleSync(800);
+}
+
+function updateQuizStat() {
+  const answeredIds = Object.keys(sessionAnswers);
+  const rightCount = answeredIds.filter(id => {
+    const item = QUESTIONS.find(x => x.id === id);
+    return item && sessionAnswers[id] === item.ans;
+  }).length;
+  const wCnt = countWrongs(state.wrongMap);
+  document.getElementById("wrong-cnt").textContent = wCnt;
+  document.getElementById("quiz-stat").textContent = `本次答對 ${rightCount} / ${answeredIds.length} 題｜雲端錯題本：${wCnt} 題`;
+}
+
+// === 階段四：翻譯渲染 ===
+function renderTrans() {
+  document.getElementById("tr-list").innerHTML = TRANS.map(t => `
+    <div class="tr-card">
+      <div class="tr-zh">${t.zh}</div>
+      <div class="tr-hint">${t.hint}</div>
+      <input class="tr-in" type="text" placeholder="試著在這裡打下你的英文翻譯……">
+      <button class="btn-primary" onclick="document.getElementById('tr-ans-${t.id}').classList.toggle('show')">👀 核對參考譯文與用法重點</button>
+      <div class="tr-ans" id="tr-ans-${t.id}">
+        <b>參考譯文：</b>${t.ans}<br>
+        <span style="font-size:13px">${t.point}</span>
+      </div>
+    </div>
+  `).join("");
+}
+
+// === 全域 UI 更新 ===
+function applyUI() {
+  document.querySelectorAll("input[data-sec]").forEach(cb => {
+    const rec = state.flashKnown[cb.dataset.sec], checked = !!(rec && rec.known);
+    cb.checked = checked;
+    cb.closest(".read-check").classList.toggle("checked", checked);
+  });
+  const secs = countSecs(state.flashKnown), words = countWords(state.flashKnown);
+  const pct = Math.round(((secs + words) / (TOTAL_SECS + VOCAB.length)) * 100);
+  const bestTxt = state.bestScore !== null ? state.bestScore + " 分" : "-- 分";
+  document.getElementById("prog-txt").textContent = `總進度 ${pct}%｜階段 ${secs}/${TOTAL_SECS}｜背熟 ${words}/${VOCAB.length} 字｜測驗最佳 ${bestTxt}`;
+  document.getElementById("prog-fill").style.width = pct + "%";
+  renderVocab();
+  renderQuiz();
+  applyNoteUI();
+}
+
+// === 備註功能 ===
+function onNoteInput() {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  document.getElementById("note-count").textContent = ta.value.length + " / 2000 字";
+  if (!currentStudent) return;
+  state.note = ta.value; state.noteAt = Date.now();
+  document.getElementById("note-status").textContent = "✏️ 編輯中（待同步…）";
+  document.getElementById("note-status").className = "sync-badge";
+  scheduleSync(1000);
+}
+function insertNoteTag(prefix) {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  const sep = ta.value && !ta.value.endsWith("\n") ? "\n" : "";
+  ta.value = (ta.value + sep + prefix).slice(0, 2000);
+  ta.focus(); onNoteInput();
+}
+function saveNoteNow() {
+  if (!currentStudent) { openStudentModal(); return; }
+  const ta = document.getElementById("student-note");
+  if (ta) { state.note = ta.value; state.noteAt = Date.now(); saveLocal(); syncDirty = true; }
+  syncNow(true);
+}
+function applyNoteUI() {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  if (document.activeElement !== ta) ta.value = state.note || "";
+  document.getElementById("note-count").textContent = ta.value.length + " / 2000 字";
+}
+
+// === 遮罩與學生切換 ===
+function toggleMaskMode() {
+  const on = document.body.classList.toggle("mask-mode");
+  const btn = document.getElementById("btn-mask");
+  btn.classList.toggle("active", on);
+  btn.textContent = on ? "👁️ 顯示全部中譯" : "🙈 遮住中譯自測";
+  if (on) document.querySelectorAll(".maskable.revealed").forEach(el => el.classList.remove("revealed"));
+}
+function reveal(el) { if (document.body.classList.contains("mask-mode")) el.classList.toggle("revealed"); }
+function openStudentModal() {
+  document.getElementById("student-input").value = currentStudent || "";
+  document.getElementById("student-modal").classList.add("open");
+  setTimeout(() => document.getElementById("student-input").focus(), 50);
+}
+function confirmStudent() {
+  const name = cleanStudentName(document.getElementById("student-input").value);
+  if (!name) { alert("請輸入學生姓名或座號！"); return; }
+  currentStudent = name;
+  try { localStorage.setItem(STUDENT_KEY, name); } catch {}
+  document.getElementById("student-label").textContent = name;
+  document.getElementById("student-modal").classList.remove("open");
+  state = loadLocal(name);
+  applyUI();
+  syncNow(false);
+}
+
+(function init() {
+  renderTrans();
+  let saved = "";
+  try { saved = cleanStudentName(localStorage.getItem(STUDENT_KEY) || ""); } catch {}
+  if (saved) {
+    currentStudent = saved;
+    document.getElementById("student-label").textContent = saved;
+    state = loadLocal(saved);
+    applyUI();
+    syncNow(false);
+  } else {
+    applyUI();
+    setStatus("☁️ 請先設定學生", "warn");
+    openStudentModal();
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") flushBeacon();
+    else if (currentStudent && CLOUD_READY) syncNow(false);
+  });
+  window.addEventListener("pagehide", flushBeacon);
+})();
+</script>
+</body>
+</html>

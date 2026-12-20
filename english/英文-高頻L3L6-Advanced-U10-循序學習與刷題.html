@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高頻字彙 L3–L6｜Advanced Unit 10：Stellar Navigating Skills 循序學習與刷題</title>
+<style>
+  :root {
+    --bg: #f4f6f9; --card: #ffffff; --ink: #1b2633; --muted: #607080;
+    --primary: #1a5676; --primary-dark: #103b52; --primary-bg: #eaf4fa;
+    --accent: #c27803; --accent-bg: #fef7e6;
+    --jade: #1b7348; --jade-bg: #e7f6ee;
+    --rose: #b83232; --rose-bg: #fdecec;
+    --line: #dde4ec; --shadow: 0 4px 16px rgba(16, 38, 58, 0.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.75; padding-bottom: 72px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f2c3f 0%, #1a5676 58%, #257399 100%);
+    color: #fff; padding: 26px 18px 28px; text-align: center;
+    border-bottom: 4px solid #e6a832;
+  }
+  header h1 { font-size: 24px; letter-spacing: 1px; margin-bottom: 6px; }
+  header p { font-size: 14px; color: rgba(255,255,255,0.88); }
+  .meta-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .meta-tag {
+    font-size: 12px; background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.25);
+    color: #eef7fc; padding: 3px 10px; border-radius: 999px;
+  }
+  .wrap { max-width: 900px; margin: 18px auto 0; padding: 0 14px; }
+
+  /* Sticky Toolbar */
+  .toolbar {
+    position: sticky; top: 8px; z-index: 100;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+    border: 1.5px solid var(--line); border-radius: 14px;
+    padding: 10px 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); margin-bottom: 18px;
+  }
+  .toolbar-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .sync-info { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+  .sync-student { font-weight: 800; color: var(--primary-dark); }
+  .sync-badge { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #eef2f6; color: #475569; }
+  .sync-badge.ok { background: var(--jade-bg); color: var(--jade); }
+  .sync-badge.warn { background: #fef3c7; color: #b45309; }
+  .tool-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tbtn {
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: .15s;
+  }
+  .tbtn:hover { background: #e8eef4; }
+  .tbtn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .prog-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+  .prog-track { flex: 1; min-width: 140px; height: 8px; background: #e3eaf0; border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #e6a832); transition: width .3s; }
+  .toc { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line); }
+  .toc a {
+    font-size: 12px; font-weight: 700; color: var(--primary); background: var(--primary-bg);
+    text-decoration: none; padding: 3px 10px; border-radius: 999px;
+  }
+  .toc a:hover { background: #d6eaf7; }
+
+  /* Sections */
+  section.card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 22px 20px; margin-bottom: 18px; box-shadow: var(--shadow); scroll-margin-top: 138px;
+  }
+  .sec-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--primary-bg);
+  }
+  .sec-head h2 { font-size: 19px; color: var(--primary-dark); }
+  .read-check {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700;
+    color: var(--muted); background: var(--bg); border: 1px solid var(--line);
+    padding: 5px 12px; border-radius: 999px; cursor: pointer; user-select: none;
+  }
+  .read-check input { width: 16px; height: 16px; accent-color: var(--jade); cursor: pointer; }
+  .read-check.checked { background: var(--jade-bg); border-color: rgba(27,115,72,0.35); color: var(--jade); }
+
+  .callout {
+    background: var(--accent-bg); border-left: 4px solid var(--accent);
+    border-radius: 0 10px 10px 0; padding: 11px 14px; margin-bottom: 14px; font-size: 14.5px;
+  }
+  .sub-title { font-size: 16px; font-weight: 800; color: var(--primary); margin: 16px 0 10px; }
+
+  /* Passage */
+  .passage {
+    background: #fafcff; border: 1px solid #d5e5f2; border-radius: 12px;
+    padding: 15px 16px; font-size: 15.5px; line-height: 1.85; margin-bottom: 14px;
+  }
+  .passage p { margin-bottom: 10px; text-indent: 1.5em; }
+  .passage p:last-child { margin-bottom: 0; }
+  .kw {
+    color: var(--primary-dark); font-weight: 800; background: #e3f1fb;
+    padding: 1px 5px; border-radius: 5px; cursor: pointer; border-bottom: 1.5px dotted var(--primary);
+  }
+  .kw:hover { background: #cde6f8; }
+  .kw-tip {
+    display: none; margin-top: 10px; padding: 10px 13px; border-radius: 10px;
+    background: var(--jade-bg); border: 1px solid rgba(27,115,72,0.3); font-size: 14px; color: #124d30;
+  }
+  .kw-tip.show { display: block; }
+
+  /* Filter Tabs */
+  .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
+  .fchip {
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .fchip.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Vocab Cards */
+  .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; }
+  .vcard {
+    border: 1.5px solid var(--line); border-radius: 13px; padding: 13px 14px; background: #fff;
+    display: flex; flex-direction: column; gap: 6px; transition: .15s;
+  }
+  .vcard.known { border-color: rgba(27,115,72,0.45); background: #f6fcf9; }
+  .vtop { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .vword { font-size: 18px; font-weight: 800; color: var(--primary-dark); }
+  .vkk { font-size: 12.5px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+  .vactions { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
+  .speak-btn {
+    border: 1px solid var(--line); background: var(--bg); border-radius: 8px;
+    padding: 3px 8px; font-size: 12px; cursor: pointer;
+  }
+  .know-btn {
+    border: 1.5px solid var(--line); background: #fff; color: var(--muted);
+    border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .know-btn.on { background: var(--jade); color: #fff; border-color: var(--jade); }
+  .vmeta { display: flex; flex-wrap: wrap; gap: 5px; font-size: 11.5px; }
+  .vtag { background: var(--primary-bg); color: var(--primary-dark); padding: 1px 7px; border-radius: 6px; font-weight: 700; }
+  .vtag.yr { background: var(--accent-bg); color: #8c5500; }
+  .vmean { font-size: 14.5px; font-weight: 700; color: #1e293b; }
+  .vcol { font-size: 13px; color: #334155; background: #f8fafc; border-left: 3px solid var(--primary); padding: 5px 8px; border-radius: 0 6px 6px 0; }
+  .vex { font-size: 13px; color: #475569; line-height: 1.55; }
+  .vex .zh { color: var(--muted); display: block; font-size: 12.5px; }
+
+  /* Mask mode */
+  body.mask-mode .maskable { background: #d4dfe9 !important; color: transparent !important; border-radius: 4px; cursor: pointer; user-select: none; }
+  body.mask-mode .maskable * { color: transparent !important; }
+  body.mask-mode .maskable.revealed, body.mask-mode .maskable.revealed * { background: transparent !important; color: inherit !important; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 10px 0 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
+  th, td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; vertical-align: top; }
+  th { background: #edf3f8; color: var(--primary-dark); font-weight: 800; white-space: nowrap; }
+  tr:nth-child(even) td { background: #fafcff; }
+  .bad-txt { color: var(--rose); font-weight: 700; }
+  .ok-txt { color: var(--jade); font-weight: 700; }
+
+  /* Quiz */
+  .quiz-bar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    background: var(--primary-bg); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px;
+  }
+  .q-card { border: 1.5px solid var(--line); border-radius: 13px; padding: 14px 15px; margin-bottom: 12px; background: #fff; }
+  .q-card.correct { border-color: rgba(27,115,72,0.5); background: #f7fdf9; }
+  .q-card.wrong { border-color: rgba(184,50,50,0.45); background: #fff9f9; }
+  .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+  .q-badge { background: #eef3f8; color: var(--primary-dark); padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+  .q-stem { font-size: 15px; font-weight: 700; margin-bottom: 10px; line-height: 1.65; }
+  .q-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+  .q-opt {
+    border: 1.5px solid var(--line); background: #fff; border-radius: 10px;
+    padding: 9px 12px; text-align: left; font-size: 14px; cursor: pointer; font-family: inherit; transition: .12s;
+  }
+  .q-opt:hover { border-color: var(--primary); background: var(--primary-bg); }
+  .q-opt.pick-ok { border-color: var(--jade); background: var(--jade-bg); color: #124d30; font-weight: 700; }
+  .q-opt.pick-bad { border-color: var(--rose); background: var(--rose-bg); color: #8c1d1d; font-weight: 700; }
+  .q-exp { display: none; margin-top: 9px; padding: 9px 12px; border-radius: 8px; font-size: 13.5px; background: #f6f9fc; border-left: 3.5px solid var(--primary); }
+  .q-exp.show { display: block; }
+  .cloze-box {
+    background: #fafcff; border: 1px solid #d5e5f2; border-radius: 12px;
+    padding: 13px 15px; font-size: 14.5px; line-height: 1.85; margin-bottom: 12px;
+  }
+  .cloze-bank {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line);
+  }
+  .cb-item { font-size: 13px; font-weight: 700; background: #fff; border: 1px solid var(--line); padding: 2px 9px; border-radius: 8px; }
+
+  /* Translation Practice */
+  .tr-card { border: 1.5px solid var(--line); border-radius: 12px; padding: 13px 14px; margin-bottom: 12px; background: #fff; }
+  .tr-zh { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .tr-hint { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+  .tr-in {
+    width: 100%; padding: 9px 11px; font-size: 14.5px; border: 1.5px solid var(--line);
+    border-radius: 9px; font-family: inherit; margin-bottom: 8px;
+  }
+  .tr-in:focus { outline: none; border-color: var(--primary); }
+  .tr-ans {
+    display: none; margin-top: 8px; padding: 10px 12px; border-radius: 9px;
+    background: var(--jade-bg); color: #124d30; font-size: 14px;
+  }
+  .tr-ans.show { display: block; }
+
+  /* Notes */
+  .note-tools { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .note-chip {
+    border: 1px solid var(--line); background: var(--accent-bg); color: #7a4b00;
+    border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .note-area {
+    width: 100%; min-height: 135px; padding: 12px 14px; font-size: 15px; line-height: 1.75;
+    border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font-family: inherit; resize: vertical;
+  }
+  .note-area:focus { outline: none; border-color: var(--primary); }
+  .note-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .note-hint { font-size: 12.5px; color: var(--muted); }
+  .btn-primary {
+    border: none; background: var(--primary); color: #fff; border-radius: 9px;
+    padding: 7px 15px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .btn-jade {
+    border: none; background: var(--jade); color: #fff; border-radius: 9px;
+    padding: 7px 16px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+
+  /* Modal */
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,20,28,0.72); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+  .modal-bg.open { display: flex; }
+  .modal-box { background: var(--card); border: 2px solid var(--primary); border-radius: 16px; padding: 20px; max-width: 400px; width: 100%; }
+  .modal-box h3 { color: var(--primary-dark); margin-bottom: 8px; }
+  .modal-box input { width: 100%; padding: 11px 12px; font-size: 16px; border: 2px solid var(--line); border-radius: 10px; margin: 12px 0; font-family: inherit; }
+  .modal-box button { width: 100%; border: none; background: var(--primary); color: #fff; padding: 12px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 20px; }
+    section.card { padding: 16px 14px; }
+    th, td { font-size: 13px; padding: 7px 8px; }
+    .vgrid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>高頻字彙 L3–L6｜Advanced Unit 10 循序學習站</h1>
+  <p>Stellar Navigating Skills 糞金龜的超凡導航技巧（p.180–186）｜23 核心單字 × 搭配詞用法 × 20 題實戰 × 跨裝置雲端同步</p>
+  <div class="meta-tags">
+    <span class="meta-tag">Part 2 Advanced · Unit 10</span>
+    <span class="meta-tag">主題：Animals 動物</span>
+    <span class="meta-tag">4 階段循序攻略</span>
+    <span class="meta-tag">☁️ 與國文／公民共用雲端紀錄</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <div class="sync-info">
+        <span>👤 <span class="sync-student" id="student-label">未設定</span></span>
+        <span class="sync-badge" id="sync-status">☁️ 準備同步</span>
+      </div>
+      <div class="tool-btns">
+        <button class="tbtn" id="btn-mask" onclick="toggleMaskMode()">🙈 遮住中譯自測</button>
+        <button class="tbtn" onclick="syncNow(true)">🔄 同步</button>
+        <button class="tbtn" onclick="openStudentModal()">切換學生</button>
+      </div>
+    </div>
+    <div class="prog-row">
+      <span id="prog-txt">總進度：階段 0/4｜背熟 0/23 字｜測驗最佳 -- 分</span>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    </div>
+    <div class="toc">
+      <a href="#sec-1">階段1 課文與23字</a>
+      <a href="#sec-2">階段2 用法與辨析</a>
+      <a href="#sec-3">階段3 20題實戰</a>
+      <a href="#sec-4">階段4 翻譯輸出</a>
+      <a href="#sec-note">✍️ 我的備註</a>
+    </div>
+  </div>
+
+  <!-- 階段一 -->
+  <section class="card" id="sec-1">
+    <div class="sec-head">
+      <h2>📘 階段一（Day 1）：語境輸入 ＋ 23 字四組記憶</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec1" onchange="toggleSec(this)"> 完成階段一</label>
+    </div>
+    <div class="callout">
+      <b>學習秘訣</b>：先讀一遍短文感受語境（點擊藍色高光字可即時看釋義；標題參考詞彙 <b>stellar</b> <code>[ˋstɛlɚ]</code> adj. 優秀的；一流的；星光燦爛的），再用下方 <b>A～D 四組主題卡片</b> 逐字打卡「已背熟」，開啟頂部「🙈 遮住中譯自測」可自我抽考！
+    </div>
+
+    <div class="sub-title">📖 課文精讀：Stellar Navigating Skills（p.180）</div>
+    <div class="passage" id="passage-box">
+      <p>Before there were <span class="kw" onclick="showTip(2)">satellites</span> and the Global Positioning System (GPS), our <span class="kw" onclick="showTip(3)">primitive</span> <span class="kw" onclick="showTip(4)">ancestors</span> used landmarks, and the direction of the sun, moon and stars, to find their way. Animals, on the other hand, have always had an excess of navigational tools at their disposal. They've long <span class="kw" onclick="showTip(5)">relied</span> on their instincts and <span class="kw" onclick="showTip(6)">acute</span> sense of smell, and even make use of the Earth's <span class="kw" onclick="showTip(7)">magnetic</span> fields. There is one tiny insect, though, that <span class="kw" onclick="showTip(1)">navigates</span> like no other: the dung beetle.</p>
+      <p>This little black beetle, measuring less than two inches long, <span class="kw" onclick="showTip(8)">dedicates</span> its life to the <span class="kw" onclick="showTip(9)">pursuit</span> of dung—also known as poop. Although <u>this</u> would fill most people with <span class="kw" onclick="showTip(10)">disgust</span>, the dung beetle's role in cleaning up waste and recycling <span class="kw" onclick="showTip(11)">nutrients</span> in the soil make it <span class="kw" onclick="showTip(12)">indispensable</span> to nature. Dung beetles can pull along huge amounts of dung, and some can bury up to 250 times their body weight for food <span class="kw" onclick="showTip(13)">storage</span>. The beetle also has what is considered the best sense of smell in the animal kingdom. However, neither its <span class="kw" onclick="showTip(14)">expertise</span> as a poop <span class="kw" onclick="showTip(15)">collector</span> nor having a fantastic ability to pick up <span class="kw" onclick="showTip(16)">scents</span> is the dung beetle's most impressive <span class="kw" onclick="showTip(17)">attribute</span>.</p>
+      <p>During the day, dung beetles <span class="kw" onclick="showTip(18)">conduct</span> themselves in straight lines by <span class="kw" onclick="showTip(19)">detecting</span> the pattern of <span class="kw" onclick="showTip(20)">symmetry</span> made by the light around the sun. But how do dung beetles find their way around at night without sunlight? Well, whenever this dung-rolling little beetle needs to get somewhere at night, it <span class="kw" onclick="showTip(21)">consults</span> the Milky Way, otherwise known as the <span class="kw" onclick="showTip(22)">galaxy</span>. At night, it can be seen in the sky as a bright strip of light, and dung beetles move in a way that is relative to this. As long as there is no interference between the dung beetle's eyes and the Milky Way, it will not be <span class="kw" onclick="showTip(23)">diverted</span> from its path.</p>
+      <div class="kw-tip" id="kw-tip"></div>
+    </div>
+
+    <div class="sub-title">🃏 23 個核心高頻字（點擊「已背熟」自動同步雲端）</div>
+    <div class="filter-bar" id="vfilters">
+      <button class="fchip on" data-f="all" onclick="setFilter('all',this)">全部 (23)</button>
+      <button class="fchip" data-f="unknown" onclick="setFilter('unknown',this)">只看未背熟</button>
+      <button class="fchip" data-f="D" onclick="setFilter('D',this)">🔥 D組 必考動詞 (7)</button>
+      <button class="fchip" data-f="A" onclick="setFilter('A',this)">A組 天文導航 (6)</button>
+      <button class="fchip" data-f="B" onclick="setFilter('B',this)">B組 生態感官 (5)</button>
+      <button class="fchip" data-f="C" onclick="setFilter('C',this)">C組 特質價值 (5)</button>
+    </div>
+    <div class="vgrid" id="vgrid"></div>
+  </section>
+
+  <!-- 階段二 -->
+  <section class="card" id="sec-2">
+    <div class="sec-head">
+      <h2>🛠️ 階段二（Day 2）：用法攻略 — 搭配詞 × 句型 × 易混淆辨析</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec2" onchange="toggleSec(this)"> 完成階段二</label>
+    </div>
+    <div class="callout">
+      <b>本階段目標</b>：搞懂這 23 個字「接什麼介系詞、有哪些一字多義與字首規律、課本特別點名的 nutrient vs. nutrition 差異」，讓單字不只看得懂，還寫得出來！
+    </div>
+
+    <div class="sub-title">1. D 組 7 個學測核心動詞「用法密碼」</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>單字</th><th>必背固定句型與搭配</th><th>常見陷阱（避雷針）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>navigate</b> (vi./vt.)</td>
+            <td class="maskable" onclick="reveal(this)">① 導航：<code>navigate through the city / navigate the oceans</code><br>② 瀏覽：<code>navigate the catalogue / website</code></td>
+            <td>可及物也可不及物；衍：<code>navigation</code> (導航)、<code>navigator</code> (航海家)</td>
+          </tr>
+          <tr>
+            <td><b>rely</b> (vi.)</td>
+            <td class="maskable" onclick="reveal(this)"><code>rely on / upon + N. / V-ing</code>（依賴；依靠）<br>（同義：<code>depend on</code>）</td>
+            <td>不及物動詞，<span class="bad-txt">絕不能漏掉 on/upon</span>（❌ rely the GPS）</td>
+          </tr>
+          <tr>
+            <td><b>dedicate</b> (vt.)</td>
+            <td class="maskable" onclick="reveal(this)"><code>dedicate + 時間/一生/作品 + to + N. / V-ing</code><br>（同義：<code>devote ... to</code>）</td>
+            <td>此處 <b>to 是介系詞</b>，後接 <span class="ok-txt">V-ing</span>（✅ dedicated her life to helping）</td>
+          </tr>
+          <tr>
+            <td><b>conduct</b> (vt./vi.)</td>
+            <td class="maskable" onclick="reveal(this)">① 進行：<code>conduct a study / an investigation</code><br>② 傳導：<code>conduct electricity / heat</code><br>③ 舉止：<code>conduct oneself</code></td>
+            <td>表「舉止表現」時必接反身代名詞（<code>conduct themselves in straight lines</code>）</td>
+          </tr>
+          <tr>
+            <td><b>detect</b> (vt.)</td>
+            <td class="maskable" onclick="reveal(this)"><code>detect + 物質 / 訊號 / 犯罪者</code>（偵測；測出；察覺）</td>
+            <td>衍生三兄弟別混淆：<code>detective</code> (偵探) / <code>detector</code> (偵測器) / <code>detection</code> (偵查)</td>
+          </tr>
+          <tr>
+            <td><b>consult</b> (vt./vi.)</td>
+            <td class="maskable" onclick="reveal(this)">① 查詢：<code>consult a map / a dictionary</code><br>② 諮詢：<code>consult a doctor / one's parents</code></td>
+            <td>及物用法直接接對象（✅ consult them），表「互相商議」才加 <code>with</code></td>
+          </tr>
+          <tr>
+            <td><b>divert</b> (vt.)</td>
+            <td class="maskable" onclick="reveal(this)">① 改道：<code>divert traffic to another road</code><br>② 分散注意：<code>divert one's attention (away) from ...</code></td>
+            <td>被動常接 <code>from</code>（<code>be diverted from its path</code> 偏離路線）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-title">2. 寫作與翻譯高分片語清單</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>高分片語</th><th>中文意義（遮罩可點開）</th><th>實用例句</th></tr></thead>
+        <tbody>
+          <tr><td><b>via / by satellite</b></td><td class="maskable" onclick="reveal(this)">透過衛星</td><td>Cell phones communicate with each other <b>via satellites</b>.</td></tr>
+          <tr><td><b>in pursuit of sth.</b></td><td class="maskable" onclick="reveal(this)">追求……</td><td>Terry moved to New York <b>in pursuit of</b> her dream lifestyle and career.</td></tr>
+          <tr><td><b>in storage</b></td><td class="maskable" onclick="reveal(this)">存放著；貯藏中</td><td>Lisa put her winter coats <b>in storage</b> when she moved to Hawaii.</td></tr>
+          <tr><td><b>pick up scents</b></td><td class="maskable" onclick="reveal(this)">嗅出／察覺氣味</td><td>Sharks can <b>pick up the scent</b> of one drop of blood from afar.</td></tr>
+          <tr><td><b>attribute A to B</b></td><td class="maskable" onclick="reveal(this)">將 A 歸因於／歸功於 B</td><td>The businessman <b>attributed</b> his success <b>to</b> lots of hard work.</td></tr>
+          <tr><td><b>play an indispensable role in</b></td><td class="maskable" onclick="reveal(this)">在……中扮演不可或缺的角色</td><td>The Great White <b>plays an indispensable role in</b> maintaining ocean ecosystems.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-title">3. 課本必考比較辨析、字首延伸與一字多義</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>比較組別</th><th>差異與使用時機</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>nutrient</b> vs. <b>nutrition</b><br>（p.183 課本比較表）</td>
+            <td class="maskable" onclick="reveal(this)"><b>nutrient</b> 為<span class="ok-txt">可數名詞 [C]</span>，指促進動植物成長的具體「營養素」（如維他命、礦物質：several essential <b>nutrients</b>）；<b>nutrition</b> 為<span class="ok-txt">不可數名詞 [U]</span>，指「營養；攝取營養的過程」（proper <b>nutrition</b> and exercise）。</td>
+          </tr>
+          <tr>
+            <td><b>字首 syn- / sym-</b><br>（p.184 課本延伸）</td>
+            <td class="maskable" onclick="reveal(this)">字首 <b>syn-</b> 表「一起；同時；相同」，後接 b、m、p 時變形為 <b>sym-</b>：<br>• <b>symmetry</b> = sym-(相同) + metry(測量學) → 對稱<br>• <b>synonym</b> = syn-(相同) + onym(字/名) → 同義字<br>• <b>sympathy</b> = sym-(相同) + pathy(感受) → 同情</td>
+          </tr>
+          <tr>
+            <td><b>attribute</b> 詞性與重音</td>
+            <td class="maskable" onclick="reveal(this)">名詞重音在前 <code>[ˋætrə͵bjut]</code>「特徵；特質」（同 feature, quality）；動詞重音在後 <code>[əˋtrɪbjut]</code>「將……歸因於」（<code>attribute A to B</code>）。</td>
+          </tr>
+          <tr>
+            <td><b>一字多義 &amp; 關鍵反義</b></td>
+            <td class="maskable" onclick="reveal(this)">• <b>acute</b>：① 敏銳的（acute sense of smell，同 keen）；② 急性的／嚴重的（acute breathing problems，同 severe）<br>• <b>magnetic</b>：① 有磁性的（magnetic field）；② 有吸引力的（magnetic personality）<br>• <b>disgusted</b>（感到噁心的，人）vs. <b>disgusting</b>（令人作嘔的，物）<br>• 反義必背：<code>primitive</code> ↔ <b>developed</b>｜<code>ancestor</code> ↔ <b>descendant</b>｜<code>indispensable</code> ↔ <b>dispensable</b>｜<code>symmetry</code> ↔ <b>asymmetry</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 階段三 -->
+  <section class="card" id="sec-3">
+    <div class="sec-head">
+      <h2>📝 階段三（Day 3）：20 題實戰測驗（自動記錄錯題本）</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec3" onchange="toggleSec(this)"> 完成階段三</label>
+    </div>
+    <div class="quiz-bar">
+      <div style="font-size:13.5px;font-weight:700;color:var(--primary-dark)" id="quiz-stat">本次答對 0 / 0 題｜錯題本：0 題</div>
+      <div class="tool-btns">
+        <button class="tbtn active" id="qmode-all" onclick="setQuizMode('all')">全部 20 題</button>
+        <button class="tbtn" id="qmode-wrong" onclick="setQuizMode('wrong')">只練錯題 (<span id="wrong-cnt">0</span>)</button>
+        <button class="tbtn" onclick="resetQuizSession()">重刷本輪</button>
+      </div>
+    </div>
+
+    <div class="cloze-box" id="cloze-ref">
+      <b>📌 第 11–18 題（p.186 鯊魚文意選填）全文對照：</b><br>
+      We have a strange relationship with sharks. On the one hand, we are terrified by them; on the other, they provide endless fascination.<br>
+      You may not know that there are actually almost 500 species of shark. From the angel shark, to the bullhead, dogfish and even cat shark, they boast a range of unique <b>(11)</b>. Sharks are known for their acute sense of smell. They can pick up the <b>(12)</b> of one drop of blood within an area the size of an Olympic swimming pool! But this is not the only sense they <b>(13)</b> on. Sharks also use the earth's <b>(14)</b> field to map their surroundings. This is especially useful when they need to <b>(15)</b> long distances.<br>
+      The Great White Shark is known for its immensely powerful bite. It's 20 times greater than a human's. But the Great White also plays a(n) <b>(16)</b> role in maintaining ocean ecosystems by controlling fish populations.<br>
+      At 40 meters, whale sharks are the longest fish in the ocean. They're also the most easygoing shark, and have even been known to let swimmers ride them. As huge as some sharks might be, their <b>(17)</b> were even bigger. The ancient <i>Carcharodon megalodon</i> grew to 55 feet long and weighed 25 tons. But there is an even older shark which still exists to this day. The "Goblin Shark" is rarely seen, and is nicknamed "the living fossil". It has kept its <b>(18)</b> features for 120 million years!
+      <div class="cloze-bank">
+        <span class="cb-item">(A) indispensable (adj.)</span>
+        <span class="cb-item">(B) primitive (adj.)</span>
+        <span class="cb-item">(C) attributes (n.)</span>
+        <span class="cb-item">(D) magnetic (adj.)</span>
+        <span class="cb-item">(E) navigate (v.)</span>
+        <span class="cb-item">(F) ancestors (n.)</span>
+        <span class="cb-item">(G) rely (v.)</span>
+        <span class="cb-item">(H) scent (n.)</span>
+      </div>
+    </div>
+
+    <div id="quiz-list"></div>
+  </section>
+
+  <!-- 階段四 -->
+  <section class="card" id="sec-4">
+    <div class="sec-head">
+      <h2>✍️ 階段四（Day 4）：主動輸出 — 學測風中譯英自評</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec4" onchange="toggleSec(this)"> 完成階段四</label>
+    </div>
+    <div class="callout">
+      <b>真正學會的標準</b>：把單字放進句子裡寫出來！試著在輸入框打完自己的英文翻譯，再點「核對參考譯文」比對搭配詞與時態。
+    </div>
+    <div id="tr-list"></div>
+  </section>
+
+  <!-- 個人備註 -->
+  <section class="card" id="sec-note">
+    <div class="sec-head">
+      <h2>🗒️ 我的學習備註與自造例句（跨裝置雲端同步）</h2>
+      <span class="sync-badge" id="note-status">☁️ 自動同步</span>
+    </div>
+    <div class="note-tools">
+      <button class="note-chip" onclick="insertNoteTag('📌 易錯搭配：')">＋ 易錯搭配</button>
+      <button class="note-chip" onclick="insertNoteTag('💡 自造例句：')">＋ 自造例句</button>
+      <button class="note-chip" onclick="insertNoteTag('❓ 待問老師：')">＋ 待問老師</button>
+    </div>
+    <textarea class="note-area" id="student-note" maxlength="2000" placeholder="在這裡記下你最常忘記的單字、自己造的句子，或第 7 / 14 天複習時要注意的重點……" oninput="onNoteInput()"></textarea>
+    <div class="note-foot">
+      <span class="note-hint" id="note-count">0 / 2000 字</span>
+      <button class="btn-jade" onclick="saveNoteNow()">💾 立即同步備註</button>
+    </div>
+  </section>
+</div>
+
+<div class="modal-bg" id="student-modal">
+  <div class="modal-box">
+    <h3>👤 跨裝置學習紀錄同步</h3>
+    <p style="font-size:14px;color:var(--muted)">輸入與「高中國文／高中公民／讀書計畫」相同的姓名（例：<b>Nico</b>），你的階段進度、23 字背熟狀態、錯題本與備註會自動同步到 Google 試算表。</p>
+    <input id="student-input" type="text" maxlength="30" placeholder="請輸入學生姓名或座號" onkeydown="if(event.key==='Enter')confirmStudent()">
+    <button onclick="confirmStudent()">確認並同步雲端</button>
+  </div>
+</div>
+
+<script>
+// === 23 個核心高頻字資料（完整對應 Advanced Unit 10 p.180–185） ===
+const VOCAB = [
+  { id:1, grp:"D", word:"navigate", kk:"[ˋnævə͵get]", pos:"vi. / vt.", mean:"導航；辨識方位；瀏覽", years:"108, 98", col:"衍：navigation (n. 導航)；navigational (adj. 導航的)；navigator (n. 航海家)", ex:"A map can help you to navigate through the city.", zh:"地圖可以幫助你在城市中辨識方向。" },
+  { id:2, grp:"A", word:"satellite", kk:"[ˋsætə͵laɪt]", pos:"n. [C]", mean:"衛星；人造衛星", years:"102, 98, 96", col:"搭：satellite dish 衛星天線盤；satellite TV｜片：via/by satellite 透過衛星", ex:"These pictures of Mars came from a satellite.", zh:"這些火星照片是經由衛星傳過來的。" },
+  { id:3, grp:"A", word:"primitive", kk:"[ˋprɪmətɪv]", pos:"adj.", mean:"原始的；未開化的", years:"109, 105, 104, 103, 93", col:"同：ancient (古老的)｜反：developed (已開發的)", ex:"Millions of years ago, early humans made primitive tools from sticks and stones.", zh:"數百萬年前，早期人類用樹枝與石頭製作原始工具。" },
+  { id:4, grp:"A", word:"ancestor", kk:"[ˋænsɛstɚ]", pos:"n. [C]", mean:"祖先", years:"111, 110試, 104", col:"反：descendant [dɪˋsɛndənt] (n. 後裔；子孫)", ex:"My parents tell me my ancestors came to America from the Netherlands.", zh:"我父母告訴我我的祖先是從荷蘭來到美國的。" },
+  { id:5, grp:"D", word:"rely", kk:"[rɪˋlaɪ]", pos:"vi.", mean:"依賴；依靠；信賴（後須接 on / upon）", years:"106, 105, 102, 94, 92", col:"句：rely on / upon｜同：depend｜衍：reliable (可靠的)；reliance (依賴)", ex:"I rely on the Internet to communicate with faraway friends.", zh:"我靠網路來跟遠方的朋友聯繫。" },
+  { id:6, grp:"B", word:"acute", kk:"[əˋkjut]", pos:"adj.", mean:"敏銳的；嚴重的；急性的", years:"課文核心", col:"同：keen (敏銳的)；severe (嚴重的)｜搭：acute sense of smell；acute breathing problems", ex:"Owls have acute senses of hearing and eyesight.", zh:"貓頭鷹有敏銳的聽覺和視覺。" },
+  { id:7, grp:"A", word:"magnetic", kk:"[mægˋnɛtɪk]", pos:"adj.", mean:"磁力的；有磁性的；有吸引力的", years:"98, 95", col:"衍：magnet (磁鐵)；magnetism (磁性)｜搭：magnetic field 磁場；magnetic personality", ex:"This kitchen timer is magnetic, so you can stick it to your fridge.", zh:"這個廚房計時器是有磁性的，所以你可以把它吸在你的冰箱上。" },
+  { id:8, grp:"D", word:"dedicate", kk:"[ˋdɛdɪ͵ket]", pos:"vt.", mean:"奉獻；將（時間、心力）投注於", years:"111, 110, 99", col:"句：dedicate ... to + N./V-ing｜同：devote｜衍：dedicated (全心投入的)；dedication (奉獻)", ex:"The woman dedicated her life to helping poor people.", zh:"這名女子一生致力於幫助窮人。" },
+  { id:9, grp:"C", word:"pursuit", kk:"[pɚˋsut]", pos:"n. [U, C]", mean:"追尋；追求 ／ 愛好", years:"課文核心", col:"衍：pursue (vt. 追求；從事)｜片：in pursuit of sth. 追求……", ex:"I find the pursuit of happiness to be one of the most important things in my life.", zh:"我發現追求幸福是我生命中最重要的事情之一。" },
+  { id:10, grp:"C", word:"disgust", kk:"[dɪsˋgʌst]", pos:"n. [U] / vt.", mean:"厭惡；作嘔 ／ 使厭惡；使作嘔", years:"課文核心", col:"衍：disgusted (覺得噁心的)；disgusting (令人作嘔的)｜搭：fill sb. with disgust", ex:"The smell of rotting meat outside the restaurant disgusted me.", zh:"餐廳外面腐肉的味道使我作嘔。" },
+  { id:11, grp:"B", word:"nutrient", kk:"[ˋnjutrɪənt]", pos:"n. [C]", mean:"營養素；養分", years:"課文核心", col:"辨析：nutrient ([C] 營養素) vs. nutrition ([U] 營養；攝取營養的過程)", ex:"That fruit tastes great, and it is full of nutrients.", zh:"那個水果很好吃，而且充滿營養。" },
+  { id:12, grp:"C", word:"indispensable", kk:"[͵ɪndɪˋspɛnsəbl]", pos:"adj.", mean:"不可或缺的；必需的", years:"104", col:"同：essential (必要的)；fundamental (基本的)｜反：dispensable (非必要的)", ex:"People find smartphones indispensable in their lives.", zh:"人們發現智慧型手機在他們生活中是不可或缺的。" },
+  { id:13, grp:"B", word:"storage", kk:"[ˋstorɪdʒ]", pos:"n. [U]", mean:"儲存；貯藏", years:"109, 99", col:"衍：store (vt. 儲存)｜搭：storage space 儲藏空間；storage capacity｜片：in storage 存放著", ex:"My apartment is very small, so I don't have much room for storage.", zh:"我的公寓非常小，所以我沒有太多貯藏的空間。" },
+  { id:14, grp:"C", word:"expertise", kk:"[͵ɛkspɚˋtiz]", pos:"n. [U]", mean:"專業知識；專門技術", years:"107", col:"衍：expert (n. 專家)｜搭：expertise in (the area of) ... 在……領域的專業知識", ex:"I am impressed with Shari's expertise in the area of auto repair.", zh:"我對莎麗在汽車維修領域的專業知識印象深刻。" },
+  { id:15, grp:"B", word:"collector", kk:"[kəˋlɛktɚ]", pos:"n. [C]", mean:"收集者；收藏家", years:"102", col:"衍：collect (vt. 收集)；collection (n. 收集；收藏品)", ex:"My friend, Patrick, is a coin collector who has thousands of foreign coins.", zh:"我的朋友派翠克是一位硬幣收藏家，他擁有數千枚外國硬幣。" },
+  { id:16, grp:"B", word:"scent", kk:"[sɛnt]", pos:"n. [C] / vt.", mean:"氣味；香味 ／ 發出氣味", years:"108, 106, 100, 95", col:"搭：pick up scents 嗅出氣味；be scented by 充滿……的味道", ex:"The bakery was filled with the pleasant scent of freshly baked bread.", zh:"麵包店裡充滿了新鮮出爐的麵包香味。" },
+  { id:17, grp:"C", word:"attribute", kk:"[ˋætrə͵bjut] / [əˋtrɪbjut]", pos:"n. [C] / vt.", mean:"特徵；特質 ／ 將……歸因於 (+ to N.)", years:"110試, 103, 100", col:"句：attribute A to B｜同：feature；quality｜衍：attribution (n. 歸因)", ex:"The businessman attributed his success to lots of hard work.", zh:"這位商人將他的成功歸功於大量的努力。" },
+  { id:18, grp:"D", word:"conduct", kk:"[kənˋdʌkt]", pos:"vt. / vi.", mean:"進行；實施；傳導（電/熱）；指揮", years:"107, 105, 102, 95, 91", col:"搭：conduct an investigation / studies；conduct electricity｜片：conduct oneself 舉止｜衍：conductor", ex:"I plan to conduct an investigation into this matter.", zh:"我計畫對這件事進行調查。" },
+  { id:19, grp:"D", word:"detect", kk:"[dɪˋtɛkt]", pos:"vt.", mean:"偵測；測出；察覺", years:"108, 105, 102, 100, 96, 90", col:"衍：detective (偵探)；detector (偵測器)；detection (察覺；偵查)", ex:"The health worker detected high levels of iron in the town's drinking water.", zh:"公衛人員在此鎮的飲用水中測到很高的鐵質含量。" },
+  { id:20, grp:"A", word:"symmetry", kk:"[ˋsɪmɪtrɪ]", pos:"n. [U]", mean:"對稱（性）；勻稱", years:"課文核心", col:"衍：asymmetry (不對稱)；symmetric / symmetrical (對稱的)｜字首 sym-/syn- 表「相同」", ex:"The temple's architectural design features elegant symmetry.", zh:"這座廟宇的建築設計特色在於優雅的對稱性。" },
+  { id:21, grp:"D", word:"consult", kk:"[kənˋsʌlt]", pos:"vt. / vi.", mean:"查詢；諮詢；商議", years:"108, 104, 103", col:"搭：consult a map / a doctor / parents｜衍：consultant (顧問)；consultation (諮詢)", ex:"Consult a good map before you go hiking in this area.", zh:"開始在這個地區健行之前，先查看一張可信賴的地圖。" },
+  { id:22, grp:"A", word:"galaxy", kk:"[ˋgæləksɪ]", pos:"n. [C]", mean:"星系；銀河", years:"課文核心", col:"片：Milky Way (n. [S] 銀河)｜參考詞彙：stellar (adj. 一流的；星光燦爛的)", ex:"Many people wonder if there might be life in other galaxies.", zh:"許多人想知道其他星系中是否可能存在生命。" },
+  { id:23, grp:"D", word:"divert", kk:"[dəˋvɝt]", pos:"vt.", mean:"使轉向；轉移；改道；分散（注意力）", years:"課文核心", col:"句：divert traffic to ...；divert one's attention away from｜衍：diversion (改道；消遣)", ex:"The police diverted traffic to another road after there was an accident on the highway.", zh:"公路上發生事故後，警察將車流引導到另一條道路上。" }
+];
+
+// === 20 題實戰測驗（p.185 歷屆試題 & D組動詞 5 題 + p.186 單字填空 5 題 + p.186 鯊魚文意選填 8 題 + p.181 閱讀理解 2 題） ===
+const QUESTIONS = [
+  // Part A: p.185 歷屆試題 & D組核心動詞用法
+  { id:"q1", cat:"A. p.185 歷屆與動詞", stem:"[107 學測] Various studies have been ______ in this hospital to explore the link between a high-fat diet and cancer.", opts:["(A) conducted","(B) confirmed","(C) implied","(D) improved"], ans:0, exp:"句意「這家醫院已『進行』了各種研究來探討高脂飲食與癌症的關聯」，固定搭配 conduct studies，故選 (A)。" },
+  { id:"q2", cat:"A. p.185 歷屆與動詞", stem:"[103 學測] Mei-ling has a very close relationship with her parents. She always ______ them before she makes important decisions.", opts:["(A) impresses","(B) advises","(C) consults","(D) motivates"], ans:2, exp:"句意「在做重要決定前，她總是會『諮詢／請教』父母」，consult + 對象（及物），故選 (C)。" },
+  { id:"q3", cat:"A. p.185 歷屆與動詞", stem:"The dedicated scientist devoted and dedicated her entire career to ______ a cure for the rare disease.", opts:["(A) find","(B) finding","(C) found","(D) be found"], ans:1, exp:"句型 dedicate ... to + N./V-ing，此處 to 為介系詞，後面動詞必須改為動名詞 finding，故選 (B)。" },
+  { id:"q4", cat:"A. p.185 歷屆與動詞", stem:"The coach attributed the team's unexpected victory ______ months of disciplined practice.", opts:["(A) to","(B) with","(C) for","(D) on"], ans:0, exp:"固定句型 attribute A to B（將 A 歸因於／歸功於 B），介系詞固定用 to，故選 (A)。" },
+  { id:"q5", cat:"A. p.185 歷屆與動詞", stem:"To live a healthy life, people need both proper ______ and regular exercise, along with foods rich in essential ______.", opts:["(A) nutrient; nutrition","(B) nutrition; nutrients","(C) nutrients; nutrition","(D) nutrition; nutrient"], ans:1, exp:"p.183 比較表：nutrition [U] 指「營養（不可數）」；nutrient [C] 指「營養素（可數，此處用複數 nutrients）」，故選 (B)。" },
+
+  // Part B: p.186 單字填空實戰
+  { id:"q6", cat:"B. p.186 單字填空", stem:"The mountains were reflected clearly in the lake, which created a picture of perfect s______y.", opts:["(A) symmetry","(B) storage","(C) satellite","(D) scent"], ans:0, exp:"句意「群山清晰倒映在湖面上，形成一幅完美『對稱』的畫面」，symmetry (n. [U]) 對稱性，選 (A)。" },
+  { id:"q7", cat:"B. p.186 單字填空", stem:"The author d______ed his book to his mother who had passed away while he was writing it.", opts:["(A) detected","(B) dedicated","(C) diverted","(D) disgusted"], ans:1, exp:"句意「作者把他的書『獻給』在他寫作期間過世的母親」，dedicate A to B，選 (B)。" },
+  { id:"q8", cat:"B. p.186 單字填空", stem:"Scientists combine all their e______e to study animal behavior.", opts:["(A) existence","(B) evidence","(C) expertise","(D) exercise"], ans:2, exp:"句意「科學家結合他們所有的『專業知識』來研究動物行為」，expertise (n. [U]) 專業知識，選 (C)。" },
+  { id:"q9", cat:"B. p.186 單字填空", stem:"The alarm is able to d______t criminals who try to enter the building.", opts:["(A) divert","(B) disgust","(C) dedicate","(D) detect"], ans:3, exp:"句意「這個警報器能夠『偵測』試圖闖入大樓的罪犯」，detect (vt.) 偵測，選 (D)。" },
+  { id:"q10", cat:"B. p.186 單字填空", stem:"Students were asked to close their books and d______t their attention to a video.", opts:["(A) detect","(B) divert","(C) conduct","(D) consult"], ans:1, exp:"句意「學生被要求闔上書本，把注意力『轉移』到一段影片上」，divert one's attention to，選 (B)。" },
+
+  // Part C: p.186 文意選填（Sharks）
+  { id:"q11", cat:"C. p.186 文意選填", stem:"(11) From the angel shark, to the bullhead, dogfish and even cat shark, they boast a range of unique ______.", opts:["(C) attributes","(F) ancestors","(H) scent","(A) indispensable"], ans:0, exp:"a range of unique 後面需複數名詞，指不同種鯊魚擁有各種獨特的「特徵／特質」，選 (C) attributes。" },
+  { id:"q12", cat:"C. p.186 文意選填", stem:"(12) Sharks are known for their acute sense of smell. They can pick up the ______ of one drop of blood within an area the size of an Olympic swimming pool!", opts:["(C) attributes","(D) magnetic","(H) scent","(E) navigate"], ans:2, exp:"定冠詞 the 後面需名詞，前句提到敏銳的嗅覺，固定搭配 pick up the scent（嗅出氣味），選 (H) scent。" },
+  { id:"q13", cat:"C. p.186 文意選填", stem:"(13) But this is not the only sense they ______ on.", opts:["(E) navigate","(G) rely","(B) primitive","(F) ancestors"], ans:1, exp:"they 與介系詞 on 之間需不及物動詞，固定搭配 rely on（依賴／依靠），選 (G) rely。" },
+  { id:"q14", cat:"C. p.186 文意選填", stem:"(14) Sharks also use the earth's ______ field to map their surroundings.", opts:["(A) indispensable","(B) primitive","(D) magnetic","(H) scent"], ans:2, exp:"earth's 與 field 之間需形容詞，固定搭配 magnetic field（磁場），選 (D) magnetic。" },
+  { id:"q15", cat:"C. p.186 文意選填", stem:"(15) This is especially useful when they need to ______ long distances.", opts:["(E) navigate","(G) rely","(C) attributes","(D) magnetic"], ans:0, exp:"need to 後面需原形動詞，指長距離「導航／辨識方位」，選 (E) navigate。" },
+  { id:"q16", cat:"C. p.186 文意選填", stem:"(16) But the Great White also plays a(n) ______ role in maintaining ocean ecosystems by controlling fish populations.", opts:["(A) indispensable","(B) primitive","(D) magnetic","(F) ancestors"], ans:0, exp:"play a(n) ___ role in... 需要形容詞，指大白鯊在維持海洋生態系中扮演「不可或缺的」角色，選 (A) indispensable。" },
+  { id:"q17", cat:"C. p.186 文意選填", stem:"(17) As huge as some sharks might be, their ______ were even bigger. The ancient Carcharodon megalodon grew to 55 feet long...", opts:["(C) attributes","(F) ancestors","(H) scent","(G) rely"], ans:1, exp:"their 後面接複數名詞作主詞（配合 were），後句提到遠古巨齒鯊，可知指牠們的「祖先」，選 (F) ancestors。" },
+  { id:"q18", cat:"C. p.186 文意選填", stem:"(18) The \"Goblin Shark\" is rarely seen, and is nicknamed \"the living fossil\". It has kept its ______ features for 120 million years!", opts:["(A) indispensable","(B) primitive","(D) magnetic","(E) navigate"], ans:1, exp:"修飾名詞 features，前句稱其為「活化石」且保留了一億兩千萬年，指「原始的」特徵，選 (B) primitive。" },
+
+  // Part D: p.181 課文閱讀理解
+  { id:"q19", cat:"D. p.181 閱讀理解", stem:"What does \"this\" in paragraph 2, line 3 refer to? (\"This little black beetle... dedicates its life to the pursuit of dung—also known as poop. Although this would fill most people with disgust...\")", opts:["(A) The sight of a dung beetle navigating","(B) The dung beetle's strange eating habits","(C) The way the dung beetle gets rid of its poop","(D) The dung beetle's commitment to finding dung"], ans:3, exp:"第二段前句提到糞金龜「將一生奉獻給追尋糞便（dedicates its life to the pursuit of dung）」，緊接著用 Although this... 承接，故 this 指「致力於尋找糞便」，選 (D)。" },
+  { id:"q20", cat:"D. p.181 閱讀理解", stem:"Which two of the following five items indicate the means of navigation used by dung beetles? [(a) The Sun / (b) Magnetic Field / (c) The Moon / (d) Wind Direction / (e) Milky Way]", opts:["(A) a and d","(B) b and c","(C) a and e","(D) a and c"], ans:2, exp:"課文第三段：白天靠太陽周圍光線的對稱模式（the light around the sun），夜晚靠銀河（consults the Milky Way）導航，故選 (C) a and e。" }
+];
+
+// === 階段四：5 題學測風中譯英 ===
+const TRANS = [
+  { id:1, zh:"1. 為了在沒有陽光的情況下辨識方向，糞金龜在夜晚依靠銀河來導航。", hint:"提示：without sunlight / rely on / the Milky Way / navigate", ans:"To find their way without sunlight, dung beetles rely on the Milky Way to navigate at night.", point:"重點：rely on 不可漏掉 on；navigate 可作不及物動詞表「導航」。" },
+  { id:2, zh:"2. 這位科學家將她的一生奉獻於研究蜜蜂敏銳的嗅覺。", hint:"提示：dedicate one's life to + V-ing / acute sense of smell", ans:"The scientist dedicated her life to studying bees' acute sense of smell.", point:"重點：dedicate ... to 的 to 是介系詞，後面接動名詞 studying。" },
+  { id:3, zh:"3. 在這個地區展開健行前，你應該先查閱一張可靠的地圖。", hint:"提示：before going hiking / consult / reliable", ans:"Before going hiking in this area, you should consult a reliable map.", point:"重點：consult 直接接名詞 a reliable map，不需加介系詞；reliable 是 rely 的形容詞衍生字。" },
+  { id:4, zh:"4. 這位專家將團隊的成功歸功於成員們不可或缺的專業知識。", hint:"提示：attribute A to B / indispensable / expertise", ans:"The expert attributed the team's success to the members' indispensable expertise.", point:"重點：attribute A to B（將 A 歸功於 B）；expertise 為不可數名詞。" },
+  { id:5, zh:"5. 警方在公路發生意外後將車流改道，並對此事件進行了調查。", hint:"提示：divert traffic / conduct an investigation into", ans:"The police diverted traffic after the highway accident and conducted an investigation into the incident.", point:"重點：divert traffic（使車流改道）；conduct an investigation into...（對……進行調查）。" }
+];
+
+// === 雲端同步引擎（與高中國文／高中公民共用同一個 GAS 後端與學生識別鍵） ===
+const CLOUD_API = "https://script.google.com/macros/s/AKfycbxtLSvq9YSI6ap7M7HOgCYKHvzV3hCNrb-sm6vZs8sX6MTIN6fvoPbH7dJVAUydqadK/exec";
+const CLOUD_READY = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(CLOUD_API);
+const STUDENT_KEY = "eng_b3_l7_l9_current_student_v2";
+const QUIZ_ID = "eng_highfreq_l3l6_adv_u10";
+const QUIZ_TITLE = "高頻字彙 L3-L6 Advanced Unit 10（Stellar Navigating Skills）";
+const STORAGE_PREFIX = "nico_quiz_" + QUIZ_ID + "_v1_";
+const TOTAL_SECS = 4;
+
+let currentStudent = "", state = emptyState();
+let syncDirty = false, syncTimer = null, syncInFlight = false, syncQueued = false;
+let curFilter = "all", quizMode = "all", sessionAnswers = {};
+
+function emptyState() { return { totalDone: 0, bestScore: null, wrongMap: {}, flashKnown: {}, note: "", noteAt: 0, resetAt: 0 }; }
+function cleanStudentName(s) { return String(s == null ? "" : s).trim().replace(/\s+/g, " ").replace(/^[=+\-@]+/, "").trim().slice(0, 30); }
+function storageKeyFor(student) { return STORAGE_PREFIX + encodeURIComponent(student); }
+function escJs(s) { return String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
+
+function normalizeState(raw) {
+  const out = emptyState();
+  if (!raw || typeof raw !== "object") return out;
+  out.resetAt = Math.max(0, Number(raw.resetAt) || 0);
+  out.totalDone = Math.max(0, Math.floor(Number(raw.totalDone) || 0));
+  if (raw.bestScore !== null && raw.bestScore !== undefined && raw.bestScore !== "" && !isNaN(Number(raw.bestScore))) {
+    out.bestScore = Math.max(0, Math.min(100, Math.round(Number(raw.bestScore))));
+  }
+  if (raw.flashKnown && typeof raw.flashKnown === "object") {
+    Object.keys(raw.flashKnown).forEach(k => {
+      const v = raw.flashKnown[k];
+      if (v && typeof v === "object") out.flashKnown[k] = { known: !!v.known, at: Number(v.at) || 1 };
+    });
+  }
+  if (raw.wrongMap && typeof raw.wrongMap === "object") {
+    Object.keys(raw.wrongMap).forEach(k => {
+      const v = raw.wrongMap[k];
+      if (v && typeof v === "object") out.wrongMap[k] = { wrong: !!v.wrong, at: Number(v.at) || 1 };
+    });
+  }
+  if (typeof raw.note === "string") {
+    out.note = raw.note.slice(0, 2000);
+    out.noteAt = Math.max(0, Number(raw.noteAt) || 0);
+  }
+  return out;
+}
+
+function mergeMap(a, b, resetAt) {
+  const out = {};
+  new Set([...Object.keys(a || {}), ...Object.keys(b || {})]).forEach(k => {
+    const x = a && a[k], y = b && b[k];
+    const xOk = x && (x.at || 0) >= resetAt, yOk = y && (y.at || 0) >= resetAt;
+    if (!xOk && !yOk) return;
+    out[k] = (xOk && !yOk) ? x : (!xOk && yOk) ? y : (y.at > x.at ? y : x);
+  });
+  return out;
+}
+
+function countSecs(fk) { let c = 0; for (let i = 1; i <= TOTAL_SECS; i++) if (fk["sec" + i] && fk["sec" + i].known) c++; return c; }
+function countWords(fk) { let c = 0; VOCAB.forEach(v => { if (fk["w" + v.id] && fk["w" + v.id].known) c++; }); return c; }
+function countWrongs(wm) { let c = 0; Object.keys(wm || {}).forEach(k => { if (wm[k] && wm[k].wrong) c++; }); return c; }
+
+function mergeStates(a, b) {
+  const resetAt = Math.max(a.resetAt || 0, b.resetAt || 0);
+  const flashKnown = mergeMap(a.flashKnown, b.flashKnown, resetAt);
+  const wrongMap = mergeMap(a.wrongMap, b.wrongMap, resetAt);
+  const sNoteOk = (a.noteAt || 0) >= resetAt, cNoteOk = (b.noteAt || 0) >= resetAt;
+  let note = "", noteAt = 0;
+  if (sNoteOk && cNoteOk) {
+    if ((b.noteAt || 0) >= (a.noteAt || 0)) { note = b.note || ""; noteAt = b.noteAt || 0; }
+    else { note = a.note || ""; noteAt = a.noteAt || 0; }
+  } else if (cNoteOk) { note = b.note || ""; noteAt = b.noteAt || 0; }
+  else if (sNoteOk) { note = a.note || ""; noteAt = a.noteAt || 0; }
+  const scores = [a.bestScore, b.bestScore].filter(s => s !== null && s !== undefined);
+  const bestScore = scores.length ? Math.max(...scores) : null;
+  const totalDone = countSecs(flashKnown) + countWords(flashKnown);
+  return { totalDone, bestScore, wrongMap, flashKnown, note, noteAt, resetAt };
+}
+
+function loadLocal(s) { try { const r = localStorage.getItem(storageKeyFor(s)); if (r) return normalizeState(JSON.parse(r)); } catch {} return emptyState(); }
+function saveLocal() { if (!currentStudent) return; try { localStorage.setItem(storageKeyFor(currentStudent), JSON.stringify(state)); } catch {} }
+function setStatus(txt, cls) { const el = document.getElementById("sync-status"); el.textContent = txt; el.className = "sync-badge" + (cls ? " " + cls : ""); }
+function stamp() { return new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" }); }
+
+function scheduleSync(delay = 700) {
+  saveLocal(); applyUI(); syncDirty = true; clearTimeout(syncTimer);
+  setStatus("☁️ 待同步…", "");
+  syncTimer = setTimeout(() => syncNow(false), delay);
+}
+
+async function callCloud(payload) {
+  const res = await fetch(CLOUD_API, { method: "POST", redirect: "follow", body: JSON.stringify(payload) });
+  const out = await res.json();
+  if (!out.ok) throw new Error(out.error || "同步失敗");
+  return out.data;
+}
+
+async function syncNow(manual = false) {
+  if (!currentStudent || !CLOUD_READY) return;
+  if (syncInFlight) { syncQueued = true; return; }
+  clearTimeout(syncTimer); syncTimer = null; syncInFlight = true;
+  const studentAtStart = currentStudent;
+  const hasLocal = countSecs(state.flashKnown) > 0 || countWords(state.flashKnown) > 0 || countWrongs(state.wrongMap) > 0 || state.bestScore !== null || !!(state.note && state.note.trim());
+  const shouldPush = syncDirty || manual || hasLocal;
+  setStatus("☁️ 同步中…", "");
+  try {
+    const data = shouldPush
+      ? (syncDirty = false, await callCloud({ action: "quiz_sync", student: studentAtStart, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state }))
+      : await callCloud({ action: "quiz_get", student: studentAtStart, quizId: QUIZ_ID });
+    if (currentStudent === studentAtStart && data && data.state) {
+      state = mergeStates(state, normalizeState(data.state));
+      saveLocal(); applyUI();
+      setStatus(`✅ 已同步（${stamp()}）`, "ok");
+      const ns = document.getElementById("note-status");
+      if (ns) { ns.textContent = "✅ 已同步（" + stamp() + "）"; ns.className = "sync-badge ok"; }
+    } else if (currentStudent === studentAtStart) {
+      setStatus(`✅ 已連線（${stamp()}）`, "ok");
+    }
+  } catch {
+    if (shouldPush) syncDirty = true;
+    setStatus("⚠️ 離線暫存", "warn");
+  } finally {
+    syncInFlight = false;
+    if (syncQueued) { syncQueued = false; syncNow(false); }
+  }
+}
+
+function flushBeacon() {
+  if (!syncDirty || !CLOUD_READY || !currentStudent || !navigator.sendBeacon) return;
+  try {
+    navigator.sendBeacon(CLOUD_API, new Blob([JSON.stringify({ action: "quiz_sync", student: currentStudent, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state })], { type: "text/plain;charset=UTF-8" }));
+    syncDirty = false;
+  } catch {}
+}
+
+// === UI 渲染與互動 ===
+function showTip(id) {
+  const v = VOCAB.find(x => x.id === id);
+  if (!v) return;
+  const box = document.getElementById("kw-tip");
+  box.innerHTML = `<b>#${v.id} ${v.word}</b> ${v.kk} <i>${v.pos}</i> — <b>${v.mean}</b><br><span style="font-size:13px">${v.col}</span> <button class="speak-btn" style="margin-left:6px" onclick="speak('${escJs(v.word)}')">🔊 發音</button>`;
+  box.classList.add("show");
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll("#vfilters .fchip").forEach(b => b.classList.remove("on"));
+  if (btn) btn.classList.add("on");
+  renderVocab();
+}
+
+function renderVocab() {
+  const grid = document.getElementById("vgrid");
+  const list = VOCAB.filter(v => {
+    const known = !!(state.flashKnown["w" + v.id] && state.flashKnown["w" + v.id].known);
+    if (curFilter === "unknown") return !known;
+    if (["A","B","C","D"].includes(curFilter)) return v.grp === curFilter;
+    return true;
+  });
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--jade);font-weight:700">🎉 太棒了！所有單字都已經標記為「已背熟」囉！</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(v => {
+    const known = !!(state.flashKnown["w" + v.id] && state.flashKnown["w" + v.id].known);
+    return `<div class="vcard ${known ? "known" : ""}">
+      <div class="vtop">
+        <div><span class="vword">${v.id}. ${v.word}</span><span class="vkk">${v.kk}</span></div>
+        <div class="vactions">
+          <button class="speak-btn" onclick="speak('${escJs(v.word)}')" title="朗讀發音">🔊</button>
+          <button class="know-btn ${known ? "on" : ""}" onclick="toggleWord(${v.id})">${known ? "✓ 已背熟" : "標記背熟"}</button>
+        </div>
+      </div>
+      <div class="vmeta">
+        <span class="vtag">${v.grp}組 · ${v.pos}</span>
+        <span class="vtag yr">學測：${v.years}</span>
+      </div>
+      <div class="vmean maskable" onclick="reveal(this)">${v.mean}</div>
+      <div class="vcol maskable" onclick="reveal(this)">${v.col}</div>
+      <div class="vex">${v.ex}<span class="zh maskable" onclick="reveal(this)">${v.zh}</span></div>
+    </div>`;
+  }).join("");
+}
+
+function toggleWord(id) {
+  if (!currentStudent) { openStudentModal(); return; }
+  const k = "w" + id;
+  const cur = !!(state.flashKnown[k] && state.flashKnown[k].known);
+  state.flashKnown[k] = { known: !cur, at: Date.now() };
+  state.totalDone = countSecs(state.flashKnown) + countWords(state.flashKnown);
+  scheduleSync(600);
+}
+
+function toggleSec(cb) {
+  if (!currentStudent) { openStudentModal(); cb.checked = false; return; }
+  state.flashKnown[cb.dataset.sec] = { known: cb.checked, at: Date.now() };
+  state.totalDone = countSecs(state.flashKnown) + countWords(state.flashKnown);
+  scheduleSync(600);
+}
+
+// === 階段三：互動測驗 ===
+function setQuizMode(m) {
+  quizMode = m;
+  document.getElementById("qmode-all").classList.toggle("active", m === "all");
+  document.getElementById("qmode-wrong").classList.toggle("active", m === "wrong");
+  renderQuiz();
+}
+
+function resetQuizSession() {
+  sessionAnswers = {};
+  renderQuiz();
+  updateQuizStat();
+}
+
+function renderQuiz() {
+  const box = document.getElementById("quiz-list");
+  const list = quizMode === "wrong"
+    ? QUESTIONS.filter(q => state.wrongMap[q.id] && state.wrongMap[q.id].wrong)
+    : QUESTIONS;
+  document.getElementById("cloze-ref").style.display = (quizMode === "all" || list.some(q => q.cat.includes("文意選填"))) ? "block" : "none";
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center;padding:24px;color:var(--jade);font-weight:700">🎉 目前錯題本是空的！切換回「全部 20 題」挑戰滿分吧！</div>`;
+    return;
+  }
+  box.innerHTML = list.map((q, idx) => {
+    const picked = sessionAnswers[q.id];
+    const answered = picked !== undefined;
+    const isOk = answered && picked === q.ans;
+    const inWrong = !!(state.wrongMap[q.id] && state.wrongMap[q.id].wrong);
+    return `<div class="q-card ${answered ? (isOk ? "correct" : "wrong") : ""}">
+      <div class="q-head">
+        <span class="q-badge">${q.cat}</span>
+        <span>${inWrong ? '<span style="color:var(--rose);font-weight:700">📌 錯題本中</span>' : ''}</span>
+      </div>
+      <div class="q-stem">${idx + 1}. ${q.stem}</div>
+      <div class="q-opts">
+        ${q.opts.map((o, oi) => {
+          let cls = "";
+          if (answered) {
+            if (oi === q.ans) cls = "pick-ok";
+            else if (oi === picked) cls = "pick-bad";
+          }
+          return `<button class="q-opt ${cls}" onclick="answerQ('${q.id}', ${oi})">${o}</button>`;
+        }).join("")}
+      </div>
+      <div class="q-exp ${answered ? "show" : ""}">
+        ${isOk ? '<b class="ok-txt">✅ 答對了！</b>' : '<b class="bad-txt">❌ 答錯了，已加入錯題本。</b>'} ${q.exp}
+      </div>
+    </div>`;
+  }).join("");
+  updateQuizStat();
+}
+
+function answerQ(qid, oi) {
+  if (!currentStudent) { openStudentModal(); return; }
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  sessionAnswers[qid] = oi;
+  const ok = oi === q.ans;
+  state.wrongMap[qid] = { wrong: !ok, at: Date.now() };
+
+  const answeredIds = Object.keys(sessionAnswers);
+  const rightCount = answeredIds.filter(id => {
+    const item = QUESTIONS.find(x => x.id === id);
+    return item && sessionAnswers[id] === item.ans;
+  }).length;
+  if (answeredIds.length >= 5) {
+    const sc = Math.round((rightCount / answeredIds.length) * 100);
+    if (state.bestScore === null || sc > state.bestScore) state.bestScore = sc;
+  }
+  renderQuiz();
+  scheduleSync(800);
+}
+
+function updateQuizStat() {
+  const answeredIds = Object.keys(sessionAnswers);
+  const rightCount = answeredIds.filter(id => {
+    const item = QUESTIONS.find(x => x.id === id);
+    return item && sessionAnswers[id] === item.ans;
+  }).length;
+  const wCnt = countWrongs(state.wrongMap);
+  document.getElementById("wrong-cnt").textContent = wCnt;
+  document.getElementById("quiz-stat").textContent = `本次答對 ${rightCount} / ${answeredIds.length} 題｜雲端錯題本：${wCnt} 題`;
+}
+
+// === 階段四：翻譯渲染 ===
+function renderTrans() {
+  document.getElementById("tr-list").innerHTML = TRANS.map(t => `
+    <div class="tr-card">
+      <div class="tr-zh">${t.zh}</div>
+      <div class="tr-hint">${t.hint}</div>
+      <input class="tr-in" type="text" placeholder="試著在這裡打下你的英文翻譯……">
+      <button class="btn-primary" onclick="document.getElementById('tr-ans-${t.id}').classList.toggle('show')">👀 核對參考譯文與用法重點</button>
+      <div class="tr-ans" id="tr-ans-${t.id}">
+        <b>參考譯文：</b>${t.ans}<br>
+        <span style="font-size:13px">${t.point}</span>
+      </div>
+    </div>
+  `).join("");
+}
+
+// === 全域 UI 更新 ===
+function applyUI() {
+  document.querySelectorAll("input[data-sec]").forEach(cb => {
+    const rec = state.flashKnown[cb.dataset.sec], checked = !!(rec && rec.known);
+    cb.checked = checked;
+    cb.closest(".read-check").classList.toggle("checked", checked);
+  });
+  const secs = countSecs(state.flashKnown), words = countWords(state.flashKnown);
+  const pct = Math.round(((secs + words) / (TOTAL_SECS + VOCAB.length)) * 100);
+  const bestTxt = state.bestScore !== null ? state.bestScore + " 分" : "-- 分";
+  document.getElementById("prog-txt").textContent = `總進度 ${pct}%｜階段 ${secs}/${TOTAL_SECS}｜背熟 ${words}/${VOCAB.length} 字｜測驗最佳 ${bestTxt}`;
+  document.getElementById("prog-fill").style.width = pct + "%";
+  renderVocab();
+  renderQuiz();
+  applyNoteUI();
+}
+
+// === 備註功能 ===
+function onNoteInput() {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  document.getElementById("note-count").textContent = ta.value.length + " / 2000 字";
+  if (!currentStudent) return;
+  state.note = ta.value; state.noteAt = Date.now();
+  document.getElementById("note-status").textContent = "✏️ 編輯中（待同步…）";
+  document.getElementById("note-status").className = "sync-badge";
+  scheduleSync(1000);
+}
+function insertNoteTag(prefix) {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  const sep = ta.value && !ta.value.endsWith("\n") ? "\n" : "";
+  ta.value = (ta.value + sep + prefix).slice(0, 2000);
+  ta.focus(); onNoteInput();
+}
+function saveNoteNow() {
+  if (!currentStudent) { openStudentModal(); return; }
+  const ta = document.getElementById("student-note");
+  if (ta) { state.note = ta.value; state.noteAt = Date.now(); saveLocal(); syncDirty = true; }
+  syncNow(true);
+}
+function applyNoteUI() {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  if (document.activeElement !== ta) ta.value = state.note || "";
+  document.getElementById("note-count").textContent = ta.value.length + " / 2000 字";
+}
+
+// === 遮罩與學生切換 ===
+function toggleMaskMode() {
+  const on = document.body.classList.toggle("mask-mode");
+  const btn = document.getElementById("btn-mask");
+  btn.classList.toggle("active", on);
+  btn.textContent = on ? "👁️ 顯示全部中譯" : "🙈 遮住中譯自測";
+  if (on) document.querySelectorAll(".maskable.revealed").forEach(el => el.classList.remove("revealed"));
+}
+function reveal(el) { if (document.body.classList.contains("mask-mode")) el.classList.toggle("revealed"); }
+function openStudentModal() {
+  document.getElementById("student-input").value = currentStudent || "";
+  document.getElementById("student-modal").classList.add("open");
+  setTimeout(() => document.getElementById("student-input").focus(), 50);
+}
+function confirmStudent() {
+  const name = cleanStudentName(document.getElementById("student-input").value);
+  if (!name) { alert("請輸入學生姓名或座號！"); return; }
+  currentStudent = name;
+  try { localStorage.setItem(STUDENT_KEY, name); } catch {}
+  document.getElementById("student-label").textContent = name;
+  document.getElementById("student-modal").classList.remove("open");
+  state = loadLocal(name);
+  applyUI();
+  syncNow(false);
+}
+
+(function init() {
+  renderTrans();
+  let saved = "";
+  try { saved = cleanStudentName(localStorage.getItem(STUDENT_KEY) || ""); } catch {}
+  if (saved) {
+    currentStudent = saved;
+    document.getElementById("student-label").textContent = saved;
+    state = loadLocal(saved);
+    applyUI();
+    syncNow(false);
+  } else {
+    applyUI();
+    setStatus("☁️ 請先設定學生", "warn");
+    openStudentModal();
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") flushBeacon();
+    else if (currentStudent && CLOUD_READY) syncNow(false);
+  });
+  window.addEventListener("pagehide", flushBeacon);
+})();
+</script>
+</body>
+</html>

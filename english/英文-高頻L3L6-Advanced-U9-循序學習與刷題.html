@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高頻字彙 L3–L6｜Advanced Unit 9：The Benefits of Conserving Water 循序學習與刷題</title>
+<style>
+  :root {
+    --bg: #f3f5f9; --card: #ffffff; --ink: #1a2234; --muted: #5d6b80;
+    --primary: #3730a3; --primary-dark: #1e1b4b; --primary-bg: #eef2ff;
+    --teal: #0f766e; --teal-bg: #e6f7f5;
+    --accent: #b45309; --accent-bg: #fef7e6;
+    --jade: #15803d; --jade-bg: #e8f8ee;
+    --rose: #b91c1c; --rose-bg: #fdecec;
+    --line: #dbe2ee; --shadow: 0 4px 16px rgba(30, 27, 75, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.75; padding-bottom: 72px;
+  }
+  header {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 52%, #0f766e 100%);
+    color: #fff; padding: 26px 18px 28px; text-align: center;
+    border-bottom: 4px solid #14b8a6;
+  }
+  header h1 { font-size: 24px; letter-spacing: 1px; margin-bottom: 6px; }
+  header p { font-size: 14px; color: rgba(255,255,255,0.9); }
+  .meta-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .meta-tag {
+    font-size: 12px; background: rgba(0,0,0,0.24); border: 1px solid rgba(255,255,255,0.26);
+    color: #eef7fc; padding: 3px 10px; border-radius: 999px;
+  }
+  .wrap { max-width: 900px; margin: 18px auto 0; padding: 0 14px; }
+
+  /* Sticky Toolbar (同高中國文／公民跨裝置同步樣式) */
+  .toolbar {
+    position: sticky; top: 8px; z-index: 100;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+    border: 1.5px solid var(--line); border-radius: 14px;
+    padding: 10px 14px; box-shadow: 0 6px 20px rgba(30,27,75,0.09); margin-bottom: 18px;
+  }
+  .toolbar-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .sync-info { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+  .sync-student { font-weight: 800; color: var(--primary-dark); }
+  .sync-badge { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #eef2f6; color: #475569; }
+  .sync-badge.ok { background: var(--jade-bg); color: var(--jade); }
+  .sync-badge.warn { background: #fef3c7; color: #b45309; }
+  .tool-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tbtn {
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: .15s;
+  }
+  .tbtn:hover { background: #e6ebf5; }
+  .tbtn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .prog-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+  .prog-track { flex: 1; min-width: 140px; height: 8px; background: #e1e7f0; border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #14b8a6); transition: width .3s; }
+  .toc { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line); }
+  .toc a {
+    font-size: 12px; font-weight: 700; color: var(--primary); background: var(--primary-bg);
+    text-decoration: none; padding: 3px 10px; border-radius: 999px;
+  }
+  .toc a:hover { background: #dce4ff; }
+
+  /* Sections */
+  section.card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 22px 20px; margin-bottom: 18px; box-shadow: var(--shadow); scroll-margin-top: 138px;
+  }
+  .sec-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--primary-bg);
+  }
+  .sec-head h2 { font-size: 19px; color: var(--primary-dark); }
+  .read-check {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700;
+    color: var(--muted); background: var(--bg); border: 1px solid var(--line);
+    padding: 5px 12px; border-radius: 999px; cursor: pointer; user-select: none;
+  }
+  .read-check input { width: 16px; height: 16px; accent-color: var(--jade); cursor: pointer; }
+  .read-check.checked { background: var(--jade-bg); border-color: rgba(21,128,61,0.35); color: var(--jade); }
+
+  .callout {
+    background: var(--teal-bg); border-left: 4px solid var(--teal);
+    border-radius: 0 10px 10px 0; padding: 11px 14px; margin-bottom: 14px; font-size: 14.5px;
+  }
+  .sub-title { font-size: 16px; font-weight: 800; color: var(--primary); margin: 16px 0 10px; }
+
+  /* Passage */
+  .passage {
+    background: #fafbff; border: 1px solid #d5dcf5; border-radius: 12px;
+    padding: 15px 16px; font-size: 15.5px; line-height: 1.85; margin-bottom: 14px;
+  }
+  .passage p { margin-bottom: 10px; text-indent: 1.5em; }
+  .passage p:last-child { margin-bottom: 0; }
+  .kw {
+    color: var(--primary-dark); font-weight: 800; background: #e5e9ff;
+    padding: 1px 5px; border-radius: 5px; cursor: pointer; border-bottom: 1.5px dotted var(--primary);
+  }
+  .kw:hover { background: #d2dafd; }
+  .kw-tip {
+    display: none; margin-top: 10px; padding: 10px 13px; border-radius: 10px;
+    background: var(--teal-bg); border: 1px solid rgba(15,118,110,0.32); font-size: 14px; color: #114c47;
+  }
+  .kw-tip.show { display: block; }
+  .ref-note {
+    font-size: 13px; color: var(--muted); background: #f8fafc;
+    border: 1px dashed var(--line); border-radius: 9px; padding: 8px 12px; margin-bottom: 12px;
+  }
+
+  /* Filter Tabs */
+  .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
+  .fchip {
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .fchip.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Vocab Cards */
+  .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; }
+  .vcard {
+    border: 1.5px solid var(--line); border-radius: 13px; padding: 13px 14px; background: #fff;
+    display: flex; flex-direction: column; gap: 6px; transition: .15s;
+  }
+  .vcard.known { border-color: rgba(21,128,61,0.45); background: #f6fcf8; }
+  .vtop { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .vword { font-size: 18px; font-weight: 800; color: var(--primary-dark); }
+  .vkk { font-size: 12.5px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+  .vactions { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
+  .speak-btn {
+    border: 1px solid var(--line); background: var(--bg); border-radius: 8px;
+    padding: 3px 8px; font-size: 12px; cursor: pointer;
+  }
+  .know-btn {
+    border: 1.5px solid var(--line); background: #fff; color: var(--muted);
+    border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .know-btn.on { background: var(--jade); color: #fff; border-color: var(--jade); }
+  .vmeta { display: flex; flex-wrap: wrap; gap: 5px; font-size: 11.5px; }
+  .vtag { background: var(--primary-bg); color: var(--primary-dark); padding: 1px 7px; border-radius: 6px; font-weight: 700; }
+  .vtag.yr { background: var(--accent-bg); color: #8c5500; }
+  .vmean { font-size: 14.5px; font-weight: 700; color: #1e293b; }
+  .vcol { font-size: 13px; color: #334155; background: #f8fafc; border-left: 3px solid var(--teal); padding: 5px 8px; border-radius: 0 6px 6px 0; }
+  .vex { font-size: 13px; color: #475569; line-height: 1.55; }
+  .vex .zh { color: var(--muted); display: block; font-size: 12.5px; }
+
+  /* Mask mode */
+  body.mask-mode .maskable { background: #d5dce9 !important; color: transparent !important; border-radius: 4px; cursor: pointer; user-select: none; }
+  body.mask-mode .maskable * { color: transparent !important; }
+  body.mask-mode .maskable.revealed, body.mask-mode .maskable.revealed * { background: transparent !important; color: inherit !important; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 10px 0 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
+  th, td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; vertical-align: top; }
+  th { background: #eef1fa; color: var(--primary-dark); font-weight: 800; white-space: nowrap; }
+  tr:nth-child(even) td { background: #fafbff; }
+  .bad-txt { color: var(--rose); font-weight: 700; }
+  .ok-txt { color: var(--jade); font-weight: 700; }
+
+  /* Quiz */
+  .quiz-bar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    background: var(--primary-bg); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px;
+  }
+  .q-card { border: 1.5px solid var(--line); border-radius: 13px; padding: 14px 15px; margin-bottom: 12px; background: #fff; }
+  .q-card.correct { border-color: rgba(21,128,61,0.5); background: #f7fdf9; }
+  .q-card.wrong { border-color: rgba(185,28,28,0.45); background: #fff9f9; }
+  .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+  .q-badge { background: #eef1fa; color: var(--primary-dark); padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+  .q-stem { font-size: 15px; font-weight: 700; margin-bottom: 10px; line-height: 1.65; }
+  .q-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+  .q-opt {
+    border: 1.5px solid var(--line); background: #fff; border-radius: 10px;
+    padding: 9px 12px; text-align: left; font-size: 14px; cursor: pointer; font-family: inherit; transition: .12s;
+  }
+  .q-opt:hover { border-color: var(--primary); background: var(--primary-bg); }
+  .q-opt.pick-ok { border-color: var(--jade); background: var(--jade-bg); color: #124d30; font-weight: 700; }
+  .q-opt.pick-bad { border-color: var(--rose); background: var(--rose-bg); color: #8c1d1d; font-weight: 700; }
+  .q-exp { display: none; margin-top: 9px; padding: 9px 12px; border-radius: 8px; font-size: 13.5px; background: #f6f8fd; border-left: 3.5px solid var(--primary); }
+  .q-exp.show { display: block; }
+  .cloze-box {
+    background: #fafbff; border: 1px solid #d5dcf5; border-radius: 12px;
+    padding: 13px 15px; font-size: 14.5px; line-height: 1.85; margin-bottom: 12px;
+  }
+
+  /* Translation Practice */
+  .tr-card { border: 1.5px solid var(--line); border-radius: 12px; padding: 13px 14px; margin-bottom: 12px; background: #fff; }
+  .tr-zh { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .tr-hint { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+  .tr-in {
+    width: 100%; padding: 9px 11px; font-size: 14.5px; border: 1.5px solid var(--line);
+    border-radius: 9px; font-family: inherit; margin-bottom: 8px;
+  }
+  .tr-in:focus { outline: none; border-color: var(--primary); }
+  .tr-ans {
+    display: none; margin-top: 8px; padding: 10px 12px; border-radius: 9px;
+    background: var(--jade-bg); color: #124d30; font-size: 14px;
+  }
+  .tr-ans.show { display: block; }
+
+  /* Notes */
+  .note-tools { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .note-chip {
+    border: 1px solid var(--line); background: var(--accent-bg); color: #7a4b00;
+    border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .note-area {
+    width: 100%; min-height: 135px; padding: 12px 14px; font-size: 15px; line-height: 1.75;
+    border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font-family: inherit; resize: vertical;
+  }
+  .note-area:focus { outline: none; border-color: var(--primary); }
+  .note-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .note-hint { font-size: 12.5px; color: var(--muted); }
+  .btn-primary {
+    border: none; background: var(--primary); color: #fff; border-radius: 9px;
+    padding: 7px 15px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .btn-jade {
+    border: none; background: var(--teal); color: #fff; border-radius: 9px;
+    padding: 7px 16px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+
+  /* Modal */
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,20,28,0.72); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+  .modal-bg.open { display: flex; }
+  .modal-box { background: var(--card); border: 2px solid var(--primary); border-radius: 16px; padding: 20px; max-width: 400px; width: 100%; }
+  .modal-box h3 { color: var(--primary-dark); margin-bottom: 8px; }
+  .modal-box input { width: 100%; padding: 11px 12px; font-size: 16px; border: 2px solid var(--line); border-radius: 10px; margin: 12px 0; font-family: inherit; }
+  .modal-box button { width: 100%; border: none; background: var(--primary); color: #fff; padding: 12px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 20px; }
+    section.card { padding: 16px 14px; }
+    th, td { font-size: 13px; padding: 7px 8px; }
+    .vgrid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>高頻字彙 L3–L6｜Advanced Unit 9 循序學習站</h1>
+  <p>The Benefits of Conserving Water 省水好處多（p.172–179）｜25 核心單字 × 搭配詞辨析 × 20 題實戰 × 跨裝置雲端同步</p>
+  <div class="meta-tags">
+    <span class="meta-tag">Part 2 Advanced · Unit 9</span>
+    <span class="meta-tag">主題：Environment 環境保育</span>
+    <span class="meta-tag">4 階段循序攻略</span>
+    <span class="meta-tag">☁️ 與國文／公民共用雲端紀錄</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <div class="sync-info">
+        <span>👤 <span class="sync-student" id="student-label">未設定</span></span>
+        <span class="sync-badge" id="sync-status">☁️ 準備同步</span>
+      </div>
+      <div class="tool-btns">
+        <button class="tbtn" id="btn-mask" onclick="toggleMaskMode()">🙈 遮住中譯自測</button>
+        <button class="tbtn" onclick="syncNow(true)">🔄 同步</button>
+        <button class="tbtn" onclick="openStudentModal()">切換學生</button>
+      </div>
+    </div>
+    <div class="prog-row">
+      <span id="prog-txt">總進度：階段 0/4｜背熟 0/25 字｜測驗最佳 -- 分</span>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    </div>
+    <div class="toc">
+      <a href="#sec-1">階段1 課文與25字</a>
+      <a href="#sec-2">階段2 用法與辨析</a>
+      <a href="#sec-3">階段3 20題實戰</a>
+      <a href="#sec-4">階段4 翻譯輸出</a>
+      <a href="#sec-note">✍️ 我的備註</a>
+    </div>
+  </div>
+
+  <!-- 階段一 -->
+  <section class="card" id="sec-1">
+    <div class="sec-head">
+      <h2>📘 階段一（Day 1）：語境輸入 ＋ 25 字四組記憶</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec1" onchange="toggleSec(this)"> 完成階段一</label>
+    </div>
+    <div class="callout">
+      <b>學習秘訣</b>：先通讀短文掌握「水資源危機 → 個人與法規行動 → 農工業改進」的脈絡（點擊紫色高光字可即時看釋義與發音），再用下方 <b>A～D 四組主題卡片</b> 逐字打卡「已背熟」，開啟頂部「🙈 遮住中譯自測」可自我抽考！
+    </div>
+
+    <div class="sub-title">📖 課文精讀：The Benefits of Conserving Water（p.172）</div>
+    <div class="passage" id="passage-box">
+      <p>It is important to protect our environment, and one of the best ways to do this is to <span class="kw" onclick="showTip(1)">conserve</span> water. Water is one of the most valuable resources on our planet. Water is used for drinking, growing crops, and producing energy. Sadly, the world's supply of water is under <span class="kw" onclick="showTip(2)">threat</span>. People have <span class="kw" onclick="showTip(3)">persisted</span> in <span class="kw" onclick="showTip(4)">neglecting</span> water conservation, and changes in the global climate mean that droughts and water-usage <span class="kw" onclick="showTip(5)">restrictions</span> are becoming increasingly common.</p>
+      <p>Hope is not lost. You can take simple steps that will make a big difference. Using less water when showering and brushing your teeth should be <span class="kw" onclick="showTip(6)">routine</span>, even if only to be <span class="kw" onclick="showTip(7)">financially</span> sensible. To really make an impact environmentally, you can <span class="kw" onclick="showTip(8)">campaign</span> for government water conservation projects. Campaigns may <span class="kw" onclick="showTip(9)">urge</span> for a change to the <span class="kw" onclick="showTip(10)">framework</span> of conservation laws so that greater <span class="kw" onclick="showTip(11)">penalties</span> are set for <span class="kw" onclick="showTip(12)">violating</span> <span class="kw" onclick="showTip(13)">minimum</span> standards. The <span class="kw" onclick="showTip(14)">passage</span> of such <span class="kw" onclick="showTip(15)">regulations</span> would lead to changes in habits taking place at home and in industries more <span class="kw" onclick="showTip(16)">swiftly</span>.</p>
+      <p><span class="kw" onclick="showTip(17)">Agricultural</span> businesses put the greatest <span class="kw" onclick="showTip(18)">demands</span> on fresh water worldwide. It's <span class="kw" onclick="showTip(19)">vital</span> that this industry use this resource responsibly. Many farmers schedule daily, automatic irrigation of their crops. However, paying attention to <span class="kw" onclick="showTip(20)">rainfall</span> would make the watering of crops unnecessary occasionally. Farmers should also recover <span class="kw" onclick="showTip(21)">excess</span> water before it absorbs chemicals from the ground and <span class="kw" onclick="showTip(22)">drains</span> into public water systems. The water could be reused rather than being allowed to <span class="kw" onclick="showTip(23)">pollute</span> streams and rivers. <span class="kw" onclick="showTip(24)">Manufacturers</span> can also do their part by making farming machines that irrigate efficiently.</p>
+      <p>Conserving water benefits everyone. <span class="kw" onclick="showTip(25)">Simply put</span>, it is a smart thing to do. By conserving water, you can help save energy, money, and our planet.</p>
+      <div class="kw-tip" id="kw-tip"></div>
+    </div>
+    <div class="ref-note">
+      <b>📌 p.178 參考詞彙</b>：<b>irrigation</b> [͵ɪrəˋgeʃən] <i>n. [U]</i> 灌溉（動詞為 <b>irrigate</b> [ˋɪrə͵get] 灌溉）。
+    </div>
+
+    <div class="sub-title">🃏 25 個核心高頻字（點擊「已背熟」自動同步雲端）</div>
+    <div class="filter-bar" id="vfilters">
+      <button class="fchip on" data-f="all" onclick="setFilter('all',this)">全部 (25)</button>
+      <button class="fchip" data-f="unknown" onclick="setFilter('unknown',this)">只看未背熟</button>
+      <button class="fchip" data-f="D" onclick="setFilter('D',this)">🔥 D組 必考動詞 (6)</button>
+      <button class="fchip" data-f="A" onclick="setFilter('A',this)">A組 環境與農工 (6)</button>
+      <button class="fchip" data-f="B" onclick="setFilter('B',this)">B組 法規與行動 (6)</button>
+      <button class="fchip" data-f="C" onclick="setFilter('C',this)">C組 程度與轉承 (7)</button>
+    </div>
+    <div class="vgrid" id="vgrid"></div>
+  </section>
+
+  <!-- 階段二 -->
+  <section class="card" id="sec-2">
+    <div class="sec-head">
+      <h2>🛠️ 階段二（Day 2）：用法攻略 — 搭配詞 × 句型 × 易混淆辨析</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec2" onchange="toggleSec(this)"> 完成階段二</label>
+    </div>
+    <div class="callout">
+      <b>本階段目標</b>：掌握 Advanced Unit 9 最常考的 <b>6 個動詞句型</b>、課本 <b>persist vs. insist</b> 與 <b>demand vs. ask</b> 辨析，以及學測超高頻的 <b>假設語氣（vital / demand + that + 原形動詞）</b>！
+    </div>
+
+    <div class="sub-title">1. D 組 6 個學測核心動詞「用法密碼」</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>單字</th><th>必背固定句型</th><th>常見陷阱（避雷針）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>conserve</b> (vt.)</td>
+            <td class="maskable" onclick="reveal(this)"><code>conserve + water / energy / resources</code><br>（節省、節約自然資源或體力）</td>
+            <td>形容詞 <b>conservative</b> 是「保守的／守舊的」，<span class="bad-txt">不是</span>「環保的」（自然保育人士為 <b>conservationist</b>）</td>
+          </tr>
+          <tr>
+            <td><b>persist</b> (vi./vt.)</td>
+            <td class="maskable" onclick="reveal(this)"><code>persist in + N. / V-ing</code>（頑固持續做……）<br><code>persist with + N.</code>（持續某行為）</td>
+            <td>介系詞用 <span class="ok-txt">in / with</span>（❌ persist on）；區分 <code>insist on</code></td>
+          </tr>
+          <tr>
+            <td><b>neglect</b> (vt./n.)</td>
+            <td class="maskable" onclick="reveal(this)">① <code>neglect + N.</code>（忽略學業、職責）<br>② <code>neglect to + V.</code>（忘了去做某事）</td>
+            <td>接不定詞 <code>neglect to V.</code> 表示「疏忽而沒做」，<span class="bad-txt">非</span>主動拒絕</td>
+          </tr>
+          <tr>
+            <td><b>urge</b> (vi./vt./n.)</td>
+            <td class="maskable" onclick="reveal(this)">① <code>urge sb. to + V.</code>（力勸／催促某人做）<br>② <code>urge for + N.</code>（強烈要求）<br>③ <code>have the urge to + V.</code>（有……的衝動）</td>
+            <td>及物動詞後接 <span class="ok-txt">to V.</span>（❌ urge sb. doing）；<code>urge on</code> 表「激勵鼓舞」</td>
+          </tr>
+          <tr>
+            <td><b>violate</b> (vt.)</td>
+            <td class="maskable" onclick="reveal(this)"><code>violate + law / rule / privacy / standard</code><br>（違反法律／規定；侵犯隱私）</td>
+            <td>直接加受詞，不加介系詞；同義片語 <code>break the law</code></td>
+          </tr>
+          <tr>
+            <td><b>demand</b> (vt./n.)</td>
+            <td class="maskable" onclick="reveal(this)">① <code>demand that S. + (should) + 原形 V.</code><br>② <code>the demand for + N.</code>（對……的需求）</td>
+            <td>that 子句用<span class="ok-txt">原形動詞</span>（與課文 <code>It's vital that this industry use...</code> 相同！）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-title">2. 寫作與翻譯高分片語清單</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>高分片語</th><th>中文意義（遮罩可點開）</th><th>實用例句</th></tr></thead>
+        <tbody>
+          <tr><td><b>under threat (of sth.) / pose a threat to</b></td><td class="maskable" onclick="reveal(this)">受到……的威脅 ／ 對……造成威脅</td><td>The world's panda population is <b>under threat</b>. / The river <b>poses a threat to</b> your safety.</td></tr>
+          <tr><td><b>keep sth. to a minimum</b></td><td class="maskable" onclick="reveal(this)">將……維持在最低限度</td><td>Careful planning can <b>keep expenses to a minimum</b>.</td></tr>
+          <tr><td><b>put demands on / in high demand / on demand</b></td><td class="maskable" onclick="reveal(this)">向……要求 ／ 搶手的 ／ 一經要求即給予的</td><td>The tough deadline <b>put heavy demands on</b> the staff. / This phone is <b>in high demand</b>.</td></tr>
+          <tr><td><b>in excess of</b></td><td class="maskable" onclick="reveal(this)">多於；超過（= more than）</td><td>The large animal's weight was <b>in excess of</b> 300 kilograms.</td></tr>
+          <tr><td><b>brain drain / (go) down the drain</b></td><td class="maskable" onclick="reveal(this)">人才流失 ／ 白費、付諸東流</td><td>When the manager left, the company <b>went down the drain</b>.</td></tr>
+          <tr><td><b>rite of passage</b></td><td class="maskable" onclick="reveal(this)">人生重要過渡儀式（如成年禮）</td><td>Graduating from college is often seen as a <b>rite of passage</b>.</td></tr>
+          <tr><td><b>simply put (= to put it simply)</b></td><td class="maskable" onclick="reveal(this)">簡單來說（放句首作轉承語）</td><td><b>Simply put</b>, conserving water is a smart thing to do.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-title">3. 課本必考易混淆辨析、一字多義與延伸（p.174–177）</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>比較／延伸組別</th><th>差異與使用時機</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>persist</b> vs. <b>insist</b><br>（p.174 比較表）</td>
+            <td class="maskable" onclick="reveal(this)"><b>persist</b>：① 不顧反對與告誡仍頑固堅持（<code>S. + persist + in + N./V-ing</code>）；②（不好的事物）持續存在（The problem has persisted for a century.）。<br><b>insist</b>：堅持意見、主張或要求（<code>S. + insist + on/upon + N./V-ing</code> 或 <code>S1 + insist + that + S2 + V.</code>）。</td>
+          </tr>
+          <tr>
+            <td><b>demand</b> vs. <b>ask</b><br>（p.176–177 比較表）</td>
+            <td class="maskable" onclick="reveal(this)"><b>demand</b>：作為權利的「強求／強烈要求」（The upset customer demanded to see the manager.）。<br><b>ask</b>：一般尋求准許、幫助、忠告或資訊的「要求／請求」（We asked him politely to leave.）。</td>
+          </tr>
+          <tr>
+            <td><b>passage</b> 一字多義<br>（p.176 學測超高頻）</td>
+            <td class="maskable" onclick="reveal(this)">① [U] 法律／法規的「通過」（the passage of this new law）；② [U] 穿過（the passage through the tunnel）；③ [C] 通道（an underground passage）；④ [C] 文章／樂曲的一段（memorize a passage）。</td>
+          </tr>
+          <tr>
+            <td><b>-work 複合字延伸</b><br>（p.175 延伸欄）</td>
+            <td class="maskable" onclick="reveal(this)"><b>framework</b>（frame + work，架構）｜<b>firework</b> 煙火｜<b>homework</b> 家庭作業｜<b>housework</b> 家事｜<b>network</b> 網絡系統；網路。</td>
+          </tr>
+          <tr>
+            <td><b>核心詞性轉換與反義</b></td>
+            <td class="maskable" onclick="reveal(this)">conserve → <b>conservation</b> (n.) / <b>conservative</b> (adj. 保守的)｜restrict → <b>restriction</b> / <b>restricted</b> / <b>restrictive</b>｜finance → <b>financial</b> / <b>financially</b>｜minimum ↔ <b>maximum</b>（衍：<b>minimal</b> / <b>minimize</b>）｜regulate → <b>regulation</b>｜excess → <b>excessive</b>｜pollute → <b>pollution</b> / <b>pollutant</b>｜manufacture → <b>manufacturer</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 階段三 -->
+  <section class="card" id="sec-3">
+    <div class="sec-head">
+      <h2>📝 階段三（Day 3）：20 題實戰測驗（自動記錄錯題本）</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec3" onchange="toggleSec(this)"> 完成階段三</label>
+    </div>
+    <div class="quiz-bar">
+      <div style="font-size:13.5px;font-weight:700;color:var(--primary-dark)" id="quiz-stat">本次答對 0 / 0 題｜錯題本：0 題</div>
+      <div class="tool-btns">
+        <button class="tbtn active" id="qmode-all" onclick="setQuizMode('all')">全部 20 題</button>
+        <button class="tbtn" id="qmode-wrong" onclick="setQuizMode('wrong')">只練錯題 (<span id="wrong-cnt">0</span>)</button>
+        <button class="tbtn" onclick="resetQuizSession()">重刷本輪</button>
+      </div>
+    </div>
+
+    <div class="cloze-box" id="cloze-ref">
+      <b>📌 第 12–16 題（p.179 海洋塑膠汙染克漏字）全文對照：</b><br>
+      Many global campaigns have been started recently to try to <b>(12)</b> our oceans. One of the biggest <b>(13)</b> our oceans face is from plastic pollution. If people persist in the <b>(14)</b> use of plastics, the problem will not be solved. There should be more regulation on the use of plastics from governments, and manufacturers must be urged to look for other materials for their products and packaging. As well as using less plastic, people should try to recycle what they do use, and <b>(15)</b> could be introduced for not recycling. It is essential that we act swiftly to demand change, because if we continue to <b>(16)</b> our oceans, we will all regret it later.
+    </div>
+
+    <div id="quiz-list"></div>
+  </section>
+
+  <!-- 階段四 -->
+  <section class="card" id="sec-4">
+    <div class="sec-head">
+      <h2>✍️ 階段四（Day 4）：主動輸出 — 學測風中譯英自評</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec4" onchange="toggleSec(this)"> 完成階段四</label>
+    </div>
+    <div class="callout">
+      <b>真正學會的標準</b>：把高頻單字放進學測翻譯句型裡寫出來！先在輸入框打完自己的英文句子，再點「核對參考譯文」檢查介系詞、假設語氣與搭配詞。
+    </div>
+    <div id="tr-list"></div>
+  </section>
+
+  <!-- 個人備註 -->
+  <section class="card" id="sec-note">
+    <div class="sec-head">
+      <h2>🗒️ 我的學習備註與自造例句（跨裝置雲端同步）</h2>
+      <span class="sync-badge" id="note-status">☁️ 自動同步</span>
+    </div>
+    <div class="note-tools">
+      <button class="note-chip" onclick="insertNoteTag('📌 易錯搭配：')">＋ 易錯搭配</button>
+      <button class="note-chip" onclick="insertNoteTag('💡 自造例句：')">＋ 自造例句</button>
+      <button class="note-chip" onclick="insertNoteTag('❓ 待問老師：')">＋ 待問老師</button>
+    </div>
+    <textarea class="note-area" id="student-note" maxlength="2000" placeholder="在這裡記下你最常忘記的單字、自己造的句子，或第 7 / 14 天複習時要注意的重點……" oninput="onNoteInput()"></textarea>
+    <div class="note-foot">
+      <span class="note-hint" id="note-count">0 / 2000 字</span>
+      <button class="btn-jade" onclick="saveNoteNow()">💾 立即同步備註</button>
+    </div>
+  </section>
+</div>
+
+<div class="modal-bg" id="student-modal">
+  <div class="modal-box">
+    <h3>👤 跨裝置學習紀錄同步</h3>
+    <p style="font-size:14px;color:var(--muted)">輸入與「高中國文／高中公民／讀書計畫」相同的姓名（例：<b>Nico</b>），你的階段進度、25 字背熟狀態、錯題本與備註會自動同步到 Google 試算表。</p>
+    <input id="student-input" type="text" maxlength="30" placeholder="請輸入學生姓名或座號" onkeydown="if(event.key==='Enter')confirmStudent()">
+    <button onclick="confirmStudent()">確認並同步雲端</button>
+  </div>
+</div>
+
+<script>
+// === 25 個核心高頻字資料（完整對應 Advanced Unit 9 p.172–178） ===
+const VOCAB = [
+  { id:1, grp:"D", word:"conserve", kk:"[kənˋsɝv]", pos:"vt.", mean:"節省；保存", years:"107, 104, 91(衍)", col:"衍：conservation (n.) 保存；conservationist (n.) 自然保育人士；conservative (adj./n.) 保守的／保守派", ex:"Animals sleep much of the time in order to conserve energy.", zh:"為了保存體力，動物的睡眠時間很長。" },
+  { id:2, grp:"A", word:"threat", kk:"[θrɛt]", pos:"n. [C]", mean:"威脅；恐嚇", years:"110, 108, 104, 100, 99", col:"片：under threat (of sth.) 受到……的威脅｜pose a threat to 造成威脅", ex:"The barking dog is noisy, but it isn't a threat.", zh:"這隻吠叫的狗很吵，但牠不是個威脅。" },
+  { id:3, grp:"D", word:"persist", kk:"[pɚˋsɪst]", pos:"vi. / vt.", mean:"持續；堅持", years:"109, 100, 94", col:"句：persist in + N./V-ing｜辨：persist vs. insist｜衍：persistent (adj.) 持續的；persistence (n.) 堅忍不拔", ex:"Although the girl was told to stop talking in class, she persisted with her behavior.", zh:"雖然這個女孩被告知要停止在課堂上說話，她還是持續這樣的行為。" },
+  { id:4, grp:"D", word:"neglect", kk:"[nɪgˋlɛkt]", pos:"vt. / n. [U]", mean:"忽略；忽視", years:"105, 104, 96, 95", col:"片：neglect to + V. 忽略（而沒做）；忘了去……", ex:"If you neglect your studies, your test scores will be bad.", zh:"如果你忽略學業，你的考試成績就會不好。" },
+  { id:5, grp:"B", word:"restriction", kk:"[rɪˋstrɪkʃən]", pos:"n. [C, U]", mean:"限制（規定、法規）；約束", years:"108, 102", col:"衍：restrict (vt.) 限制 (105)；restricted (adj.) 受限制的；restrictive (adj.) 束縛的", ex:"There are many restrictions about what you can carry with you onto an airplane.", zh:"關於你可以帶什麼東西上飛機有很多限制。" },
+  { id:6, grp:"C", word:"routine", kk:"[ruˋtin]", pos:"adj. / n. [U, C]", mean:"例行的；平凡的 ／ 例行公事；慣例", years:"110試, 107, 99, 97", col:"搭：workout routine 規律的健身計畫｜衍：routinely (adv.) 慣常地", ex:"Police did a routine traffic stop to check drivers' documents.", zh:"警方進行例行交通攔檢來查看駕駛人的證件。" },
+  { id:7, grp:"C", word:"financially", kk:"[faɪˋnænʃəlɪ]", pos:"adv.", mean:"財務上；金錢上", years:"105", col:"衍：financial (adj.) 金融／財務的 (109)；finance (n./vt.) 財務；供資金給 (110, 96)", ex:"Veronica works hard to keep her family financially comfortable.", zh:"維拉妮卡努力工作使她的家人財務不虞匱乏。" },
+  { id:8, grp:"B", word:"campaign", kk:"[kæmˋpen]", pos:"vi. / n. [C]", mean:"從事／參加運動 ／（政治或社會的）活動；運動", years:"110試, 109, 98, 96, 94, 93", col:"搭：campaign for/against 為……發起運動／反對……｜ad campaign 廣告宣傳活動｜promotional campaign 促銷活動", ex:"The group campaigned against the bad treatment of animals.", zh:"那個團體發起活動，來反對以惡劣方式對待動物。" },
+  { id:9, grp:"D", word:"urge", kk:"[ɝdʒ]", pos:"vi. / vt. / n. [C]", mean:"極力主張；催促；力勸 ／ 衝動；強烈渴望", years:"111, 106, 94, 92", col:"句：urge for + N. / urge sb. to V.｜片：urge on 激勵鼓舞｜have the urge to V.", ex:"Everyone in my family urged Holly to follow her dream of becoming an actress.", zh:"我家每個人都力勸赫莉追逐成為女演員的夢想。" },
+  { id:10, grp:"B", word:"framework", kk:"[ˋfrem͵wɝk]", pos:"n. [C]", mean:"架構；組織", years:"課文核心", col:"延伸（-work 複合字）：firework 煙火、homework 作業、housework 家事、network 網路", ex:"The course provided a general framework for understanding recent history.", zh:"這堂課提供了一個概略的架構，可幫助理解近代歷史。" },
+  { id:11, grp:"B", word:"penalty", kk:"[ˋpɛn!tɪ]", pos:"n. [C, U]", mean:"（因違法或違反規定所受的）懲罰；罰款", years:"107", col:"搭：death penalty 死刑｜charge a fee as a penalty 收費作為罰款", ex:"The credit card company will charge you a late fee as a penalty if you don't pay your bills on time.", zh:"如果你沒有準時繳款，信用卡公司會收取一筆遲繳費作為罰款。" },
+  { id:12, grp:"D", word:"violate", kk:"[ˋvaɪə͵let]", pos:"vt.", mean:"違反；違背；侵犯", years:"100", col:"片：violate / break the law 違反法律｜衍：violation (n.) 違反；妨害 (110試)（traffic violation 交通違規）", ex:"Paul violated his girlfriend's privacy by reading her e-mail without asking.", zh:"保羅未經詢問就看他女友的電子郵件，侵犯了她的隱私。" },
+  { id:13, grp:"C", word:"minimum", kk:"[ˋmɪnəməm]", pos:"adj. / n. [C]", mean:"最低（限度）的 ／ 最小量；最低限度", years:"110, 103, 97", col:"片：keep sth. to a minimum 將……維持在最低限度｜反：maximum (104)｜衍：minimal (adj.)；minimize (vt.) (98)", ex:"The minimum wage in the United States is $7.25 an hour.", zh:"美國的最低工資是每小時七點二五美元。" },
+  { id:14, grp:"B", word:"passage", kk:"[ˋpæsɪdʒ]", pos:"n. [U, C]", mean:"（法律）通過；穿過；通道；（文章／樂曲的）一段", years:"111–101 全勤", col:"片：rite of passage 人生重要過渡儀式｜一字多義：法律通過／通道／文章段落", ex:"The passage of this new law will mean that some criminals will spend longer in jail.", zh:"新法的通過表示有些罪犯將得服刑更久。" },
+  { id:15, grp:"B", word:"regulation", kk:"[͵rɛgjəˋleʃən]", pos:"n. [C]", mean:"規章；規則", years:"104, 103", col:"搭：traffic regulations 交通規則｜衍：regulate (vt.) 規範；管控；調節 (110試)", ex:"According to regulations, everyone in the work area must wear a helmet.", zh:"根據規定，在工作區域的每個人都必須戴安全帽。" },
+  { id:16, grp:"C", word:"swiftly", kk:"[ˋswɪftli]", pos:"adv.", mean:"迅速地；快速地", years:"104", col:"衍：swift (adj.) 快速的", ex:"Jon walked swiftly down the hallway.", zh:"強迅速地沿著走廊走去。" },
+  { id:17, grp:"A", word:"agricultural", kk:"[͵ægrɪˋkʌltʃərəl]", pos:"adj.", mean:"農業的", years:"110, 103, 94", col:"搭：agricultural product 農產品｜衍：agriculture (n. [U]) 農業 (110)", ex:"Corn is an agricultural product that can be used to feed animals like cows and pigs.", zh:"玉米是一種可用來餵食牛或豬等動物的農產品。" },
+  { id:18, grp:"D", word:"demand", kk:"[dɪˋmænd]", pos:"n. [S, U] / vt.", mean:"需要；需求 ／ 要求；強求", years:"111, 110試, 106, 105, 102, 100, 97, 94, 90", col:"片：put demands on / in high demand 搶手的 / on demand｜辨：demand vs. ask｜衍：demanding (adj.) 費力的", ex:"The demand for new cars has decreased in recent years.", zh:"近年來，對於新車的需求已經下降。" },
+  { id:19, grp:"C", word:"vital", kk:"[ˋvaɪt!]", pos:"adj.", mean:"極其重要的；攸關生命的", years:"104, 100, 90", col:"句：be vital to + N. / It is vital that S. + (should) V.｜搭：vital sign 生命跡象｜衍：vitality (n.) 活力", ex:"Getting enough sleep is vital to our health.", zh:"睡眠充足對我們的健康相當重要。" },
+  { id:20, grp:"A", word:"rainfall", kk:"[ˋren͵fɔl]", pos:"n. [U, C]", mean:"降雨量；降雨", years:"105, 100, 98, 93", col:"搭：measure rainfall 測量降雨量｜annual rainfall 年降雨量", ex:"The scientist was measuring rainfall in this area to see if this year was drier than past years.", zh:"這個科學家測量了這個地區的降雨量，來查看今年是否比過去幾年乾燥。" },
+  { id:21, grp:"C", word:"excess", kk:"[ˋɛk͵sɛs] / [ɪkˋsɛs]", pos:"adj. / n. [S, U]", mean:"過量的；額外的 ／ 過多；過量", years:"105", col:"片：in excess of 多於；超過｜衍：excessive (adj.) 過度的；過量的 (109, 99)", ex:"If you are carrying excess luggage, the airline will charge you extra for it.", zh:"如果你攜帶過量的行李，航空公司會收取額外費用。" },
+  { id:22, grp:"A", word:"drain", kk:"[dren]", pos:"vi. / vt. / n. [C]", mean:"排出；耗盡 ／ 排水管；大量消耗", years:"107", col:"片：brain drain 人才流失｜(go) down the drain 白費；付諸東流｜a drain on + N.", ex:"If the pipe is blocked, it can't drain water from the sink.", zh:"如果水管堵塞的話就沒辦法將水排出水槽。" },
+  { id:23, grp:"A", word:"pollute", kk:"[pəˋlut]", pos:"vt.", mean:"汙染", years:"107, 102, 93", col:"衍：pollution (n. [U]) 汙染 (109)；pollutant (n. [C]) 汙染源；汙染物 (102)", ex:"Factories pollute the air when they burn coal to produce energy.", zh:"工廠燒煤產生能源時就會汙染空氣。" },
+  { id:24, grp:"A", word:"manufacturer", kk:"[͵mænjəˋfæktʃərɚ]", pos:"n. [C]", mean:"製造商", years:"110試, 109, 104, 103, 102, 94", col:"衍：manufacture (vt./vi.)（大量）製造 (104)", ex:"The toy manufacturer sold a lot of products during the holiday season.", zh:"這家玩具製造商在假期季節賣出很多產品。" },
+  { id:25, grp:"C", word:"simply put", kk:"[ˋsɪmplɪ] [pʊt]", pos:"phr.", mean:"簡單來說（= to put it simply）", years:"課文核心", col:"用法：放句首作轉承語，後接逗號（同義：to put it simply / in short）", ex:"Tom is not in good physical shape. Simply put, he should exercise more.", zh:"湯姆身體不好。簡單來說，他應該要多運動。" }
+];
+
+// === 20 題實戰測驗（p.178 歷屆 7 題 + p.179 單字填空 4 題 + p.179 克漏字 5 題 + p.173 閱讀理解 2 題 + 核心句型辨析 2 題） ===
+const QUESTIONS = [
+  // Part A: p.178 歷屆試題 (7題)
+  { id:"q1", cat:"A. p.178 歷屆試題", stem:"[100 學測] If you ______ a traffic law, such as drinking and driving, you may not drive for some time.", opts:["(A) destroy","(B) violate","(C) attack","(D) invade"], ans:1, exp:"句意「如果你『違反』交通法規（例如酒駕），你可能有一段時間不能開車」，固定搭配 violate a law，故選 (B)。" },
+  { id:"q2", cat:"A. p.178 歷屆試題", stem:"[103 學測] The restaurant has a ______ charge of NT$250 per person. So the four of us need to pay at least NT$1,000 to eat there.", opts:["(A) definite","(B) minimum","(C) flexible","(D) numerous"], ans:1, exp:"後句提示 at least NT$1,000，可知每人有 250 元的「最低」消費（minimum charge），故選 (B)。" },
+  { id:"q3", cat:"A. p.178 歷屆試題", stem:"[104 學測] The recent cooking oil scandals have led to calls for tougher ______ of sales of food products.", opts:["(A) tolerance","(B) guarantee","(C) regulation","(D) distribution"], ans:2, exp:"句意「近期的食用油醜聞引發大眾呼籲對食品銷售進行更嚴格的『管制／規範』」，故選 (C) regulation。" },
+  { id:"q4", cat:"A. p.178 歷屆試題", stem:"[104 學測] The moment the students felt the earthquake, they ran ______ out of the classroom to an open area outside.", opts:["(A) swiftly","(B) nearly","(C) loosely","(D) formally"], ans:0, exp:"句意「學生一感覺到地震，便『迅速地』跑出教室到戶外的空曠處」，故選 (A) swiftly。" },
+  { id:"q5", cat:"A. p.178 歷屆試題", stem:"[96 學測] Although Jeffery had to keep two part-time jobs to support his family, he never ______ his studies. In fact, he graduated with honors.", opts:["(A) neglected","(B) segmented","(C) financed","(D) diminished"], ans:0, exp:"雖然傑佛瑞要打兩份工養家，但他從未『忽略』學業，反而以優異成績畢業，故選 (A) neglected。" },
+  { id:"q6", cat:"A. p.178 歷屆試題", stem:"[106 學測] Shouting greetings and waving a big sign, Tony ______ the passing shoppers to visit his shop and buy the freshly baked bread.", opts:["(A) accessed","(B) edited","(C) imposed","(D) urged"], ans:3, exp:"固定句型 urge sb. to V.（力勸／催促某人做……），句意「東尼熱情招呼並催促路過顧客光臨」，故選 (D) urged。" },
+  { id:"q7", cat:"A. p.178 歷屆試題", stem:"[107 學測] At the beginning of the semester, the teacher told the students that late assignments would receive a low grade as a ______.", opts:["(A) hardship","(B) comment","(C) bargain","(D) penalty"], ans:3, exp:"句意「老師告訴學生遲交作業會得到低分作為『懲罰』」，as a penalty 作為懲罰，故選 (D)。" },
+
+  // Part B: p.179 單字填空 (4題)
+  { id:"q8", cat:"B. p.179 單字填空", stem:"John said he could eat a horse. S______ ______t, he is very hungry!", opts:["(A) Simply put","(B) Strictly put","(C) Shortly put","(D) Softly put"], ans:0, exp:"句意「約翰說他餓得能吃下一匹馬。『簡單來說』，他非常餓！」固定轉承片語 Simply put，故選 (A)。" },
+  { id:"q9", cat:"B. p.179 單字填空", stem:"A new r______n was introduced to stop illegal parking in the city.", opts:["(A) reputation","(B) regulation","(C) revolution","(D) relaxation"], ans:1, exp:"句意「一項新『法規／規定』被引進以遏止市內違規停車」，regulation (n.) 規章、規定，故選 (B)。" },
+  { id:"q10", cat:"B. p.179 單字填空", stem:"If you feel unwell, it is v______l that you see a doctor.", opts:["(A) visual","(B) vocal","(C) vital","(D) virtual"], ans:2, exp:"句型 It is vital that S. + (should) V.（……極其重要），句意「如果你身體不適，看醫生是非常重要的」，故選 (C) vital。" },
+  { id:"q11", cat:"B. p.179 單字填空", stem:"It doesn't make sense f______y for us to buy a new car.", opts:["(A) frequently","(B) formally","(C) financially","(D) favorably"], ans:2, exp:"句意「對我們來說買一輛新車在『財務上』並不合理」，financially (adv.) 財務上，故選 (C)。" },
+
+  // Part C: p.179 克漏字測驗 (5題)
+  { id:"q12", cat:"C. p.179 克漏字測驗", stem:"(12) Many global campaigns have been started recently to try to ______ our oceans.", opts:["(A) persist","(B) conserve","(C) violate","(D) drain"], ans:1, exp:"句意「近來發起了許多全球性活動，試圖『保育／保護』我們的海洋」，故選 (B) conserve。" },
+  { id:"q13", cat:"C. p.179 克漏字測驗", stem:"(13) One of the biggest ______ our oceans face is from plastic pollution.", opts:["(A) threats","(B) restrictions","(C) routines","(D) campaigns"], ans:0, exp:"句意「我們的海洋面臨的最大『威脅』之一來自塑膠汙染」，face a threat 面臨威脅，故選 (A) threats。" },
+  { id:"q14", cat:"C. p.179 克漏字測驗", stem:"(14) If people persist in the ______ use of plastics, the problem will not be solved.", opts:["(A) minimum","(B) routine","(C) restrictive","(D) financial"], ans:1, exp:"句意「如果人們持續『日常慣性地』使用塑膠，這個問題就不會解決」，routine (adj.) 例行的、日常的，故選 (B)。" },
+  { id:"q15", cat:"C. p.179 克漏字測驗", stem:"(15) ...people should try to recycle what they do use, and ______ could be introduced for not recycling.", opts:["(A) passages","(B) rainfalls","(C) penalties","(D) manufacturers"], ans:2, exp:"句意「並可以針對不回收的行為引入『罰則／懲罰』」，penalty for (doing) sth. 對……的懲罰，故選 (C) penalties。" },
+  { id:"q16", cat:"C. p.179 克漏字測驗", stem:"(16) It is essential that we act swiftly to demand change, because if we continue to ______ our oceans, we will all regret it later.", opts:["(A) insist","(B) urge","(C) neglect","(D) persist"], ans:2, exp:"句意「因為如果我們繼續『忽略／漠視』海洋，日後大家都會後悔」，neglect (vt.) 忽略，故選 (C)。" },
+
+  // Part D: p.173 閱讀理解 & 核心句型辨析 (4題)
+  { id:"q17", cat:"D. p.173 閱讀理解", stem:"Which paragraph discusses ways for the reader to conserve water?", opts:["(A) Paragraph one","(B) Paragraph two","(C) Paragraph three","(D) Paragraph four"], ans:1, exp:"課文第二段說明讀者個人可採取的省水步驟（You can take simple steps... showering and brushing your teeth... campaign for government water conservation projects），故選 (B)。" },
+  { id:"q18", cat:"D. p.173 閱讀理解", stem:"What is the purpose of the article?", opts:["(A) To ask readers to stop wasting water","(B) To explain how water is wasted","(C) To talk about why water is important","(D) To imagine a world without water"], ans:0, exp:"全文從水資源危機切入，提出個人、政府與農工業的省水做法，最後呼籲「Simply put, it is a smart thing to do.」，主旨為呼籲讀者停止浪費水、節約用水，故選 (A)。" },
+  { id:"q19", cat:"E. 核心句型辨析", stem:"Although everyone warned him about the risks, Mark still persisted ______ carrying out the dangerous plan.", opts:["(A) on","(B) in","(C) to","(D) at"], ans:1, exp:"辨析：persist 固定搭配介系詞 in（persist in + N./V-ing），insist 才搭配 on/upon，故選 (B)。" },
+  { id:"q20", cat:"E. 核心句型辨析", stem:"To protect our planet, it is vital that every agricultural industry ______ fresh water responsibly.", opts:["(A) uses","(B) used","(C) use","(D) using"], ans:2, exp:"課文第三段核心句型：It is vital / essential that S. + (should) + 原形動詞，此處省略 should，即使主詞是第三人稱單數仍用原形 use，故選 (C)。" }
+];
+
+// === 階段四：5 題學測風中譯英 ===
+const TRANS = [
+  { id:1, zh:"1. 由於氣候變遷，全球的水資源供應正受到嚴重威脅。", hint:"提示：due to / supply of water / under serious threat", ans:"Due to climate change, the world's supply of water is under serious threat.", point:"重點：under threat（受到威脅）不可加冠詞 a；也可用 climate change poses a serious threat to the world's water supply。" },
+  { id:2, zh:"2. 許多環保團體力勸政府對違反節水法規的工廠實施更嚴格的懲罰。", hint:"提示：environmental groups / urge sb. to V. / impose tougher penalties on / violate / water conservation regulations", ans:"Many environmental groups urge the government to impose tougher penalties on factories that violate water conservation regulations.", point:"重點：urge sb. to V. 後接不定詞；violate 直接接受詞 regulations，不加介系詞。" },
+  { id:3, zh:"3. 為了將開銷維持在最低限度，我們應該養成日常省水與省電的習慣。", hint:"提示：keep expenses to a minimum / make it a routine to / conserve water and electricity", ans:"To keep expenses to a minimum, we should make it a routine to conserve water and electricity.", point:"重點：keep sth. to a minimum（將……維持在最低限度）；conserve 搭配自然資源（water / electricity / energy）。" },
+  { id:4, zh:"4. 如果我們持續忽略塑膠汙染，我們的努力最終將會付諸東流。", hint:"提示：persist in + V-ing / neglect / plastic pollution / go down the drain", ans:"If we persist in neglecting plastic pollution, our efforts will eventually go down the drain.", point:"重點：persist in 後面動詞必改 V-ing（neglecting）；go down the drain 表「白費、付諸東流」。" },
+  { id:5, zh:"5. 簡單來說，每個製造商都必須負責任地減少過量廢水，這是極其重要的。", hint:"提示：Simply put / It is vital that + S. + (should) 原形 V. / manufacturer / excess wastewater", ans:"Simply put, it is vital that every manufacturer reduce excess wastewater responsibly.", point:"重點：Simply put 放句首加逗號；It is vital that 子句須用原形動詞 reduce（省略 should）。" }
+];
+
+// === 雲端同步引擎（與高中國文／高中公民共用同一個 GAS 後端與學生識別鍵） ===
+const CLOUD_API = "https://script.google.com/macros/s/AKfycbxtLSvq9YSI6ap7M7HOgCYKHvzV3hCNrb-sm6vZs8sX6MTIN6fvoPbH7dJVAUydqadK/exec";
+const CLOUD_READY = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(CLOUD_API);
+const STUDENT_KEY = "eng_b3_l7_l9_current_student_v2";
+const QUIZ_ID = "eng_highfreq_l3l6_adv_u9";
+const QUIZ_TITLE = "高頻字彙 L3-L6 Advanced Unit 9（The Benefits of Conserving Water）";
+const STORAGE_PREFIX = "nico_quiz_" + QUIZ_ID + "_v1_";
+const TOTAL_SECS = 4;
+
+let currentStudent = "", state = emptyState();
+let syncDirty = false, syncTimer = null, syncInFlight = false, syncQueued = false;
+let curFilter = "all", quizMode = "all", sessionAnswers = {};
+
+function emptyState() { return { totalDone: 0, bestScore: null, wrongMap: {}, flashKnown: {}, note: "", noteAt: 0, resetAt: 0 }; }
+function cleanStudentName(s) { return String(s == null ? "" : s).trim().replace(/\s+/g, " ").replace(/^[=+\-@]+/, "").trim().slice(0, 30); }
+function storageKeyFor(student) { return STORAGE_PREFIX + encodeURIComponent(student); }
+function escJs(s) { return String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
+
+function normalizeState(raw) {
+  const out = emptyState();
+  if (!raw || typeof raw !== "object") return out;
+  out.resetAt = Math.max(0, Number(raw.resetAt) || 0);
+  out.totalDone = Math.max(0, Math.floor(Number(raw.totalDone) || 0));
+  if (raw.bestScore !== null && raw.bestScore !== undefined && raw.bestScore !== "" && !isNaN(Number(raw.bestScore))) {
+    out.bestScore = Math.max(0, Math.min(100, Math.round(Number(raw.bestScore))));
+  }
+  if (raw.flashKnown && typeof raw.flashKnown === "object") {
+    Object.keys(raw.flashKnown).forEach(k => {
+      const v = raw.flashKnown[k];
+      if (v && typeof v === "object") out.flashKnown[k] = { known: !!v.known, at: Number(v.at) || 1 };
+    });
+  }
+  if (raw.wrongMap && typeof raw.wrongMap === "object") {
+    Object.keys(raw.wrongMap).forEach(k => {
+      const v = raw.wrongMap[k];
+      if (v && typeof v === "object") out.wrongMap[k] = { wrong: !!v.wrong, at: Number(v.at) || 1 };
+    });
+  }
+  if (typeof raw.note === "string") {
+    out.note = raw.note.slice(0, 2000);
+    out.noteAt = Math.max(0, Number(raw.noteAt) || 0);
+  }
+  return out;
+}
+
+function mergeMap(a, b, resetAt) {
+  const out = {};
+  new Set([...Object.keys(a || {}), ...Object.keys(b || {})]).forEach(k => {
+    const x = a && a[k], y = b && b[k];
+    const xOk = x && (x.at || 0) >= resetAt, yOk = y && (y.at || 0) >= resetAt;
+    if (!xOk && !yOk) return;
+    out[k] = (xOk && !yOk) ? x : (!xOk && yOk) ? y : (y.at > x.at ? y : x);
+  });
+  return out;
+}
+
+function countSecs(fk) { let c = 0; for (let i = 1; i <= TOTAL_SECS; i++) if (fk["sec" + i] && fk["sec" + i].known) c++; return c; }
+function countWords(fk) { let c = 0; VOCAB.forEach(v => { if (fk["w" + v.id] && fk["w" + v.id].known) c++; }); return c; }
+function countWrongs(wm) { let c = 0; Object.keys(wm || {}).forEach(k => { if (wm[k] && wm[k].wrong) c++; }); return c; }
+
+function mergeStates(a, b) {
+  const resetAt = Math.max(a.resetAt || 0, b.resetAt || 0);
+  const flashKnown = mergeMap(a.flashKnown, b.flashKnown, resetAt);
+  const wrongMap = mergeMap(a.wrongMap, b.wrongMap, resetAt);
+  const sNoteOk = (a.noteAt || 0) >= resetAt, cNoteOk = (b.noteAt || 0) >= resetAt;
+  let note = "", noteAt = 0;
+  if (sNoteOk && cNoteOk) {
+    if ((b.noteAt || 0) >= (a.noteAt || 0)) { note = b.note || ""; noteAt = b.noteAt || 0; }
+    else { note = a.note || ""; noteAt = a.noteAt || 0; }
+  } else if (cNoteOk) { note = b.note || ""; noteAt = b.noteAt || 0; }
+  else if (sNoteOk) { note = a.note || ""; noteAt = a.noteAt || 0; }
+  const scores = [a.bestScore, b.bestScore].filter(s => s !== null && s !== undefined);
+  const bestScore = scores.length ? Math.max(...scores) : null;
+  const totalDone = countSecs(flashKnown) + countWords(flashKnown);
+  return { totalDone, bestScore, wrongMap, flashKnown, note, noteAt, resetAt };
+}
+
+function loadLocal(s) { try { const r = localStorage.getItem(storageKeyFor(s)); if (r) return normalizeState(JSON.parse(r)); } catch {} return emptyState(); }
+function saveLocal() { if (!currentStudent) return; try { localStorage.setItem(storageKeyFor(currentStudent), JSON.stringify(state)); } catch {} }
+function setStatus(txt, cls) { const el = document.getElementById("sync-status"); el.textContent = txt; el.className = "sync-badge" + (cls ? " " + cls : ""); }
+function stamp() { return new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" }); }
+
+function scheduleSync(delay = 700) {
+  saveLocal(); applyUI(); syncDirty = true; clearTimeout(syncTimer);
+  setStatus("☁️ 待同步…", "");
+  syncTimer = setTimeout(() => syncNow(false), delay);
+}
+
+async function callCloud(payload) {
+  const res = await fetch(CLOUD_API, { method: "POST", redirect: "follow", body: JSON.stringify(payload) });
+  const out = await res.json();
+  if (!out.ok) throw new Error(out.error || "同步失敗");
+  return out.data;
+}
+
+async function syncNow(manual = false) {
+  if (!currentStudent || !CLOUD_READY) return;
+  if (syncInFlight) { syncQueued = true; return; }
+  clearTimeout(syncTimer); syncTimer = null; syncInFlight = true;
+  const studentAtStart = currentStudent;
+  const hasLocal = countSecs(state.flashKnown) > 0 || countWords(state.flashKnown) > 0 || countWrongs(state.wrongMap) > 0 || state.bestScore !== null || !!(state.note && state.note.trim());
+  const shouldPush = syncDirty || manual || hasLocal;
+  setStatus("☁️ 同步中…", "");
+  try {
+    const data = shouldPush
+      ? (syncDirty = false, await callCloud({ action: "quiz_sync", student: studentAtStart, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state }))
+      : await callCloud({ action: "quiz_get", student: studentAtStart, quizId: QUIZ_ID });
+    if (currentStudent === studentAtStart && data && data.state) {
+      state = mergeStates(state, normalizeState(data.state));
+      saveLocal(); applyUI();
+      setStatus(`✅ 已同步（${stamp()}）`, "ok");
+      const ns = document.getElementById("note-status");
+      if (ns) { ns.textContent = "✅ 已同步（" + stamp() + "）"; ns.className = "sync-badge ok"; }
+    } else if (currentStudent === studentAtStart) {
+      setStatus(`✅ 已連線（${stamp()}）`, "ok");
+    }
+  } catch {
+    if (shouldPush) syncDirty = true;
+    setStatus("⚠️ 離線暫存", "warn");
+  } finally {
+    syncInFlight = false;
+    if (syncQueued) { syncQueued = false; syncNow(false); }
+  }
+}
+
+function flushBeacon() {
+  if (!syncDirty || !CLOUD_READY || !currentStudent || !navigator.sendBeacon) return;
+  try {
+    navigator.sendBeacon(CLOUD_API, new Blob([JSON.stringify({ action: "quiz_sync", student: currentStudent, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state })], { type: "text/plain;charset=UTF-8" }));
+    syncDirty = false;
+  } catch {}
+}
+
+// === UI 渲染與互動 ===
+function showTip(id) {
+  const v = VOCAB.find(x => x.id === id);
+  if (!v) return;
+  const box = document.getElementById("kw-tip");
+  box.innerHTML = `<b>#${v.id} ${v.word}</b> ${v.kk} <i>${v.pos}</i> — <b>${v.mean}</b><br><span style="font-size:13px">${v.col}</span> <button class="speak-btn" style="margin-left:6px" onclick="speak('${escJs(v.word)}')">🔊 發音</button>`;
+  box.classList.add("show");
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll("#vfilters .fchip").forEach(b => b.classList.remove("on"));
+  if (btn) btn.classList.add("on");
+  renderVocab();
+}
+
+function renderVocab() {
+  const grid = document.getElementById("vgrid");
+  const list = VOCAB.filter(v => {
+    const known = !!(state.flashKnown["w" + v.id] && state.flashKnown["w" + v.id].known);
+    if (curFilter === "unknown") return !known;
+    if (["A","B","C","D"].includes(curFilter)) return v.grp === curFilter;
+    return true;
+  });
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--jade);font-weight:700">🎉 太棒了！所有單字都已經標記為「已背熟」囉！</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(v => {
+    const known = !!(state.flashKnown["w" + v.id] && state.flashKnown["w" + v.id].known);
+    return `<div class="vcard ${known ? "known" : ""}">
+      <div class="vtop">
+        <div><span class="vword">${v.id}. ${v.word}</span><span class="vkk">${v.kk}</span></div>
+        <div class="vactions">
+          <button class="speak-btn" onclick="speak('${escJs(v.word)}')" title="朗讀發音">🔊</button>
+          <button class="know-btn ${known ? "on" : ""}" onclick="toggleWord(${v.id})">${known ? "✓ 已背熟" : "標記背熟"}</button>
+        </div>
+      </div>
+      <div class="vmeta">
+        <span class="vtag">${v.grp}組 · ${v.pos}</span>
+        <span class="vtag yr">學測：${v.years}</span>
+      </div>
+      <div class="vmean maskable" onclick="reveal(this)">${v.mean}</div>
+      <div class="vcol maskable" onclick="reveal(this)">${v.col}</div>
+      <div class="vex">${v.ex}<span class="zh maskable" onclick="reveal(this)">${v.zh}</span></div>
+    </div>`;
+  }).join("");
+}
+
+function toggleWord(id) {
+  if (!currentStudent) { openStudentModal(); return; }
+  const k = "w" + id;
+  const cur = !!(state.flashKnown[k] && state.flashKnown[k].known);
+  state.flashKnown[k] = { known: !cur, at: Date.now() };
+  state.totalDone = countSecs(state.flashKnown) + countWords(state.flashKnown);
+  scheduleSync(600);
+}
+
+function toggleSec(cb) {
+  if (!currentStudent) { openStudentModal(); cb.checked = false; return; }
+  state.flashKnown[cb.dataset.sec] = { known: cb.checked, at: Date.now() };
+  state.totalDone = countSecs(state.flashKnown) + countWords(state.flashKnown);
+  scheduleSync(600);
+}
+
+// === 階段三：互動測驗 ===
+function setQuizMode(m) {
+  quizMode = m;
+  document.getElementById("qmode-all").classList.toggle("active", m === "all");
+  document.getElementById("qmode-wrong").classList.toggle("active", m === "wrong");
+  renderQuiz();
+}
+
+function resetQuizSession() {
+  sessionAnswers = {};
+  renderQuiz();
+  updateQuizStat();
+}
+
+function renderQuiz() {
+  const box = document.getElementById("quiz-list");
+  const list = quizMode === "wrong"
+    ? QUESTIONS.filter(q => state.wrongMap[q.id] && state.wrongMap[q.id].wrong)
+    : QUESTIONS;
+  document.getElementById("cloze-ref").style.display = (quizMode === "all" || list.some(q => q.cat.includes("克漏字"))) ? "block" : "none";
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center;padding:24px;color:var(--jade);font-weight:700">🎉 目前錯題本是空的！切換回「全部 20 題」挑戰滿分吧！</div>`;
+    return;
+  }
+  box.innerHTML = list.map((q, idx) => {
+    const picked = sessionAnswers[q.id];
+    const answered = picked !== undefined;
+    const isOk = answered && picked === q.ans;
+    const inWrong = !!(state.wrongMap[q.id] && state.wrongMap[q.id].wrong);
+    return `<div class="q-card ${answered ? (isOk ? "correct" : "wrong") : ""}">
+      <div class="q-head">
+        <span class="q-badge">${q.cat}</span>
+        <span>${inWrong ? '<span style="color:var(--rose);font-weight:700">📌 錯題本中</span>' : ''}</span>
+      </div>
+      <div class="q-stem">${idx + 1}. ${q.stem}</div>
+      <div class="q-opts">
+        ${q.opts.map((o, oi) => {
+          let cls = "";
+          if (answered) {
+            if (oi === q.ans) cls = "pick-ok";
+            else if (oi === picked) cls = "pick-bad";
+          }
+          return `<button class="q-opt ${cls}" onclick="answerQ('${q.id}', ${oi})">${o}</button>`;
+        }).join("")}
+      </div>
+      <div class="q-exp ${answered ? "show" : ""}">
+        ${isOk ? '<b class="ok-txt">✅ 答對了！</b>' : '<b class="bad-txt">❌ 答錯了，已加入錯題本。</b>'} ${q.exp}
+      </div>
+    </div>`;
+  }).join("");
+  updateQuizStat();
+}
+
+function answerQ(qid, oi) {
+  if (!currentStudent) { openStudentModal(); return; }
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  sessionAnswers[qid] = oi;
+  const ok = oi === q.ans;
+  state.wrongMap[qid] = { wrong: !ok, at: Date.now() };
+
+  const answeredIds = Object.keys(sessionAnswers);
+  const rightCount = answeredIds.filter(id => {
+    const item = QUESTIONS.find(x => x.id === id);
+    return item && sessionAnswers[id] === item.ans;
+  }).length;
+  if (answeredIds.length >= 5) {
+    const sc = Math.round((rightCount / answeredIds.length) * 100);
+    if (state.bestScore === null || sc > state.bestScore) state.bestScore = sc;
+  }
+  renderQuiz();
+  scheduleSync(800);
+}
+
+function updateQuizStat() {
+  const answeredIds = Object.keys(sessionAnswers);
+  const rightCount = answeredIds.filter(id => {
+    const item = QUESTIONS.find(x => x.id === id);
+    return item && sessionAnswers[id] === item.ans;
+  }).length;
+  const wCnt = countWrongs(state.wrongMap);
+  document.getElementById("wrong-cnt").textContent = wCnt;
+  document.getElementById("quiz-stat").textContent = `本次答對 ${rightCount} / ${answeredIds.length} 題｜雲端錯題本：${wCnt} 題`;
+}
+
+// === 階段四：翻譯渲染 ===
+function renderTrans() {
+  document.getElementById("tr-list").innerHTML = TRANS.map(t => `
+    <div class="tr-card">
+      <div class="tr-zh">${t.zh}</div>
+      <div class="tr-hint">${t.hint}</div>
+      <input class="tr-in" type="text" placeholder="試著在這裡打下你的英文翻譯……">
+      <button class="btn-primary" onclick="document.getElementById('tr-ans-${t.id}').classList.toggle('show')">👀 核對參考譯文與用法重點</button>
+      <div class="tr-ans" id="tr-ans-${t.id}">
+        <b>參考譯文：</b>${t.ans}<br>
+        <span style="font-size:13px">${t.point}</span>
+      </div>
+    </div>
+  `).join("");
+}
+
+// === 全域 UI 更新 ===
+function applyUI() {
+  document.querySelectorAll("input[data-sec]").forEach(cb => {
+    const rec = state.flashKnown[cb.dataset.sec], checked = !!(rec && rec.known);
+    cb.checked = checked;
+    cb.closest(".read-check").classList.toggle("checked", checked);
+  });
+  const secs = countSecs(state.flashKnown), words = countWords(state.flashKnown);
+  const pct = Math.round(((secs + words) / (TOTAL_SECS + VOCAB.length)) * 100);
+  const bestTxt = state.bestScore !== null ? state.bestScore + " 分" : "-- 分";
+  document.getElementById("prog-txt").textContent = `總進度 ${pct}%｜階段 ${secs}/${TOTAL_SECS}｜背熟 ${words}/${VOCAB.length} 字｜測驗最佳 ${bestTxt}`;
+  document.getElementById("prog-fill").style.width = pct + "%";
+  renderVocab();
+  renderQuiz();
+  applyNoteUI();
+}
+
+// === 備註功能 ===
+function onNoteInput() {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  document.getElementById("note-count").textContent = ta.value.length + " / 2000 字";
+  if (!currentStudent) return;
+  state.note = ta.value; state.noteAt = Date.now();
+  document.getElementById("note-status").textContent = "✏️ 編輯中（待同步…）";
+  document.getElementById("note-status").className = "sync-badge";
+  scheduleSync(1000);
+}
+function insertNoteTag(prefix) {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  const sep = ta.value && !ta.value.endsWith("\n") ? "\n" : "";
+  ta.value = (ta.value + sep + prefix).slice(0, 2000);
+  ta.focus(); onNoteInput();
+}
+function saveNoteNow() {
+  if (!currentStudent) { openStudentModal(); return; }
+  const ta = document.getElementById("student-note");
+  if (ta) { state.note = ta.value; state.noteAt = Date.now(); saveLocal(); syncDirty = true; }
+  syncNow(true);
+}
+function applyNoteUI() {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  if (document.activeElement !== ta) ta.value = state.note || "";
+  document.getElementById("note-count").textContent = ta.value.length + " / 2000 字";
+}
+
+// === 遮罩與學生切換 ===
+function toggleMaskMode() {
+  const on = document.body.classList.toggle("mask-mode");
+  const btn = document.getElementById("btn-mask");
+  btn.classList.toggle("active", on);
+  btn.textContent = on ? "👁️ 顯示全部中譯" : "🙈 遮住中譯自測";
+  if (on) document.querySelectorAll(".maskable.revealed").forEach(el => el.classList.remove("revealed"));
+}
+function reveal(el) { if (document.body.classList.contains("mask-mode")) el.classList.toggle("revealed"); }
+function openStudentModal() {
+  document.getElementById("student-input").value = currentStudent || "";
+  document.getElementById("student-modal").classList.add("open");
+  setTimeout(() => document.getElementById("student-input").focus(), 50);
+}
+function confirmStudent() {
+  const name = cleanStudentName(document.getElementById("student-input").value);
+  if (!name) { alert("請輸入學生姓名或座號！"); return; }
+  currentStudent = name;
+  try { localStorage.setItem(STUDENT_KEY, name); } catch {}
+  document.getElementById("student-label").textContent = name;
+  document.getElementById("student-modal").classList.remove("open");
+  state = loadLocal(name);
+  applyUI();
+  syncNow(false);
+}
+
+(function init() {
+  renderTrans();
+  let saved = "";
+  try { saved = cleanStudentName(localStorage.getItem(STUDENT_KEY) || ""); } catch {}
+  if (saved) {
+    currentStudent = saved;
+    document.getElementById("student-label").textContent = saved;
+    state = loadLocal(saved);
+    applyUI();
+    syncNow(false);
+  } else {
+    applyUI();
+    setStatus("☁️ 請先設定學生", "warn");
+    openStudentModal();
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") flushBeacon();
+    else if (currentStudent && CLOUD_READY) syncNow(false);
+  });
+  window.addEventListener("pagehide", flushBeacon);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高頻字彙 L3–L6｜Basic Unit 10：Therapy Dogs 循序學習與刷題</title>
+<style>
+  :root {
+    --bg: #f4f6f9; --card: #ffffff; --ink: #1b2633; --muted: #607080;
+    --primary: #1a5676; --primary-dark: #103b52; --primary-bg: #eaf4fa;
+    --accent: #c27803; --accent-bg: #fef7e6;
+    --jade: #1b7348; --jade-bg: #e7f6ee;
+    --rose: #b83232; --rose-bg: #fdecec;
+    --line: #dde4ec; --shadow: 0 4px 16px rgba(16, 38, 58, 0.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.75; padding-bottom: 72px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f2c3f 0%, #1a5676 58%, #257399 100%);
+    color: #fff; padding: 26px 18px 28px; text-align: center;
+    border-bottom: 4px solid #e6a832;
+  }
+  header h1 { font-size: 24px; letter-spacing: 1px; margin-bottom: 6px; }
+  header p { font-size: 14px; color: rgba(255,255,255,0.88); }
+  .meta-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .meta-tag {
+    font-size: 12px; background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.25);
+    color: #eef7fc; padding: 3px 10px; border-radius: 999px;
+  }
+  .wrap { max-width: 900px; margin: 18px auto 0; padding: 0 14px; }
+
+  /* Sticky Toolbar (同高中國文／公民跨裝置同步樣式) */
+  .toolbar {
+    position: sticky; top: 8px; z-index: 100;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+    border: 1.5px solid var(--line); border-radius: 14px;
+    padding: 10px 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); margin-bottom: 18px;
+  }
+  .toolbar-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .sync-info { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+  .sync-student { font-weight: 800; color: var(--primary-dark); }
+  .sync-badge { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #eef2f6; color: #475569; }
+  .sync-badge.ok { background: var(--jade-bg); color: var(--jade); }
+  .sync-badge.warn { background: #fef3c7; color: #b45309; }
+  .tool-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tbtn {
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    border-radius: 8px; padding: 5px 11px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: .15s;
+  }
+  .tbtn:hover { background: #e8eef4; }
+  .tbtn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .prog-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+  .prog-track { flex: 1; min-width: 140px; height: 8px; background: #e3eaf0; border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #e6a832); transition: width .3s; }
+  .toc { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line); }
+  .toc a {
+    font-size: 12px; font-weight: 700; color: var(--primary); background: var(--primary-bg);
+    text-decoration: none; padding: 3px 10px; border-radius: 999px;
+  }
+  .toc a:hover { background: #d6eaf7; }
+
+  /* Sections */
+  section.card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 22px 20px; margin-bottom: 18px; box-shadow: var(--shadow); scroll-margin-top: 138px;
+  }
+  .sec-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--primary-bg);
+  }
+  .sec-head h2 { font-size: 19px; color: var(--primary-dark); }
+  .read-check {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700;
+    color: var(--muted); background: var(--bg); border: 1px solid var(--line);
+    padding: 5px 12px; border-radius: 999px; cursor: pointer; user-select: none;
+  }
+  .read-check input { width: 16px; height: 16px; accent-color: var(--jade); cursor: pointer; }
+  .read-check.checked { background: var(--jade-bg); border-color: rgba(27,115,72,0.35); color: var(--jade); }
+
+  .callout {
+    background: var(--accent-bg); border-left: 4px solid var(--accent);
+    border-radius: 0 10px 10px 0; padding: 11px 14px; margin-bottom: 14px; font-size: 14.5px;
+  }
+  .sub-title { font-size: 16px; font-weight: 800; color: var(--primary); margin: 16px 0 10px; }
+
+  /* Passage */
+  .passage {
+    background: #fafcff; border: 1px solid #d5e5f2; border-radius: 12px;
+    padding: 15px 16px; font-size: 15.5px; line-height: 1.85; margin-bottom: 14px;
+  }
+  .passage p { margin-bottom: 10px; text-indent: 1.5em; }
+  .passage p:last-child { margin-bottom: 0; }
+  .kw {
+    color: var(--primary-dark); font-weight: 800; background: #e3f1fb;
+    padding: 1px 5px; border-radius: 5px; cursor: pointer; border-bottom: 1.5px dotted var(--primary);
+  }
+  .kw:hover { background: #cde6f8; }
+  .kw-tip {
+    display: none; margin-top: 10px; padding: 10px 13px; border-radius: 10px;
+    background: var(--jade-bg); border: 1px solid rgba(27,115,72,0.3); font-size: 14px; color: #124d30;
+  }
+  .kw-tip.show { display: block; }
+
+  /* Filter Tabs */
+  .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
+  .fchip {
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+    border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .fchip.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Vocab Cards */
+  .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; }
+  .vcard {
+    border: 1.5px solid var(--line); border-radius: 13px; padding: 13px 14px; background: #fff;
+    display: flex; flex-direction: column; gap: 6px; transition: .15s;
+  }
+  .vcard.known { border-color: rgba(27,115,72,0.45); background: #f6fcf9; }
+  .vtop { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .vword { font-size: 18px; font-weight: 800; color: var(--primary-dark); }
+  .vkk { font-size: 12.5px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+  .vactions { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
+  .speak-btn {
+    border: 1px solid var(--line); background: var(--bg); border-radius: 8px;
+    padding: 3px 8px; font-size: 12px; cursor: pointer;
+  }
+  .know-btn {
+    border: 1.5px solid var(--line); background: #fff; color: var(--muted);
+    border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .know-btn.on { background: var(--jade); color: #fff; border-color: var(--jade); }
+  .vmeta { display: flex; flex-wrap: wrap; gap: 5px; font-size: 11.5px; }
+  .vtag { background: var(--primary-bg); color: var(--primary-dark); padding: 1px 7px; border-radius: 6px; font-weight: 700; }
+  .vtag.yr { background: var(--accent-bg); color: #8c5500; }
+  .vmean { font-size: 14.5px; font-weight: 700; color: #1e293b; }
+  .vcol { font-size: 13px; color: #334155; background: #f8fafc; border-left: 3px solid var(--primary); padding: 5px 8px; border-radius: 0 6px 6px 0; }
+  .vex { font-size: 13px; color: #475569; line-height: 1.55; }
+  .vex .zh { color: var(--muted); display: block; font-size: 12.5px; }
+
+  /* Mask mode */
+  body.mask-mode .maskable { background: #d4dfe9 !important; color: transparent !important; border-radius: 4px; cursor: pointer; user-select: none; }
+  body.mask-mode .maskable * { color: transparent !important; }
+  body.mask-mode .maskable.revealed, body.mask-mode .maskable.revealed * { background: transparent !important; color: inherit !important; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 10px 0 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
+  th, td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; vertical-align: top; }
+  th { background: #edf3f8; color: var(--primary-dark); font-weight: 800; white-space: nowrap; }
+  tr:nth-child(even) td { background: #fafcff; }
+  .bad-txt { color: var(--rose); font-weight: 700; }
+  .ok-txt { color: var(--jade); font-weight: 700; }
+
+  /* Quiz */
+  .quiz-bar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    background: var(--primary-bg); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px;
+  }
+  .q-card { border: 1.5px solid var(--line); border-radius: 13px; padding: 14px 15px; margin-bottom: 12px; background: #fff; }
+  .q-card.correct { border-color: rgba(27,115,72,0.5); background: #f7fdf9; }
+  .q-card.wrong { border-color: rgba(184,50,50,0.45); background: #fff9f9; }
+  .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+  .q-badge { background: #eef3f8; color: var(--primary-dark); padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+  .q-stem { font-size: 15px; font-weight: 700; margin-bottom: 10px; line-height: 1.65; }
+  .q-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+  .q-opt {
+    border: 1.5px solid var(--line); background: #fff; border-radius: 10px;
+    padding: 9px 12px; text-align: left; font-size: 14px; cursor: pointer; font-family: inherit; transition: .12s;
+  }
+  .q-opt:hover { border-color: var(--primary); background: var(--primary-bg); }
+  .q-opt.pick-ok { border-color: var(--jade); background: var(--jade-bg); color: #124d30; font-weight: 700; }
+  .q-opt.pick-bad { border-color: var(--rose); background: var(--rose-bg); color: #8c1d1d; font-weight: 700; }
+  .q-exp { display: none; margin-top: 9px; padding: 9px 12px; border-radius: 8px; font-size: 13.5px; background: #f6f9fc; border-left: 3.5px solid var(--primary); }
+  .q-exp.show { display: block; }
+  .cloze-box {
+    background: #fafcff; border: 1px solid #d5e5f2; border-radius: 12px;
+    padding: 13px 15px; font-size: 14.5px; line-height: 1.85; margin-bottom: 12px;
+  }
+
+  /* Translation Practice */
+  .tr-card { border: 1.5px solid var(--line); border-radius: 12px; padding: 13px 14px; margin-bottom: 12px; background: #fff; }
+  .tr-zh { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .tr-hint { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+  .tr-in {
+    width: 100%; padding: 9px 11px; font-size: 14.5px; border: 1.5px solid var(--line);
+    border-radius: 9px; font-family: inherit; margin-bottom: 8px;
+  }
+  .tr-in:focus { outline: none; border-color: var(--primary); }
+  .tr-ans {
+    display: none; margin-top: 8px; padding: 10px 12px; border-radius: 9px;
+    background: var(--jade-bg); color: #124d30; font-size: 14px;
+  }
+  .tr-ans.show { display: block; }
+
+  /* Notes */
+  .note-tools { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .note-chip {
+    border: 1px solid var(--line); background: var(--accent-bg); color: #7a4b00;
+    border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .note-area {
+    width: 100%; min-height: 135px; padding: 12px 14px; font-size: 15px; line-height: 1.75;
+    border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font-family: inherit; resize: vertical;
+  }
+  .note-area:focus { outline: none; border-color: var(--primary); }
+  .note-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .note-hint { font-size: 12.5px; color: var(--muted); }
+  .btn-primary {
+    border: none; background: var(--primary); color: #fff; border-radius: 9px;
+    padding: 7px 15px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .btn-jade {
+    border: none; background: var(--jade); color: #fff; border-radius: 9px;
+    padding: 7px 16px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+
+  /* Modal */
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,20,28,0.72); z-index: 999; align-items: center; justify-content: center; padding: 16px; }
+  .modal-bg.open { display: flex; }
+  .modal-box { background: var(--card); border: 2px solid var(--primary); border-radius: 16px; padding: 20px; max-width: 400px; width: 100%; }
+  .modal-box h3 { color: var(--primary-dark); margin-bottom: 8px; }
+  .modal-box input { width: 100%; padding: 11px 12px; font-size: 16px; border: 2px solid var(--line); border-radius: 10px; margin: 12px 0; font-family: inherit; }
+  .modal-box button { width: 100%; border: none; background: var(--primary); color: #fff; padding: 12px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 20px; }
+    section.card { padding: 16px 14px; }
+    th, td { font-size: 13px; padding: 7px 8px; }
+    .vgrid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>高頻字彙 L3–L6｜Basic Unit 10 循序學習站</h1>
+  <p>Therapy Dogs 狗醫生（p.62–67）｜18 核心單字 × 搭配詞用法 × 20 題實戰 × 跨裝置雲端同步</p>
+  <div class="meta-tags">
+    <span class="meta-tag">Part 1 Basic · Unit 10</span>
+    <span class="meta-tag">主題：Health 健康</span>
+    <span class="meta-tag">4 階段循序攻略</span>
+    <span class="meta-tag">☁️ 與國文／公民共用雲端紀錄</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <div class="sync-info">
+        <span>👤 <span class="sync-student" id="student-label">未設定</span></span>
+        <span class="sync-badge" id="sync-status">☁️ 準備同步</span>
+      </div>
+      <div class="tool-btns">
+        <button class="tbtn" id="btn-mask" onclick="toggleMaskMode()">🙈 遮住中譯自測</button>
+        <button class="tbtn" onclick="syncNow(true)">🔄 同步</button>
+        <button class="tbtn" onclick="openStudentModal()">切換學生</button>
+      </div>
+    </div>
+    <div class="prog-row">
+      <span id="prog-txt">總進度：階段 0/4｜背熟 0/18 字｜測驗最佳 -- 分</span>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    </div>
+    <div class="toc">
+      <a href="#sec-1">階段1 課文與18字</a>
+      <a href="#sec-2">階段2 用法與辨析</a>
+      <a href="#sec-3">階段3 20題實戰</a>
+      <a href="#sec-4">階段4 翻譯輸出</a>
+      <a href="#sec-note">✍️ 我的備註</a>
+    </div>
+  </div>
+
+  <!-- 階段一 -->
+  <section class="card" id="sec-1">
+    <div class="sec-head">
+      <h2>📘 階段一（Day 1）：語境輸入 ＋ 18 字四組記憶</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec1" onchange="toggleSec(this)"> 完成階段一</label>
+    </div>
+    <div class="callout">
+      <b>學習秘訣</b>：先讀一遍短文感受語境（點擊藍色高光字可即時看釋義與發音），再用下方 <b>A～D 四組主題卡片</b> 逐字打卡「已背熟」，開啟頂部「🙈 遮住中譯自測」可自我抽考！
+    </div>
+
+    <div class="sub-title">📖 課文精讀：<span class="kw" onclick="showTip(1)">Therapy</span> Dogs（p.62）</div>
+    <div class="passage" id="passage-box">
+      <p>The <span class="kw" onclick="showTip(2)">elderly</span> folks in the nursing home have little to do but sit, read, and watch TV on a typical day. Many are lonely and most have health <span class="kw" onclick="showTip(3)">limitations</span>. But today, the residents are <span class="kw" onclick="showTip(4)">in for</span> a special treat, for two dogs are coming to visit.</p>
+      <p>The effect is <span class="kw" onclick="showTip(5)">noticeable</span> as soon as the dogs come in the door. There's an immediate wave of smiles throughout the <span class="kw" onclick="showTip(6)">facility</span>, from the patients in <span class="kw" onclick="showTip(7)">wheelchairs</span>, to visiting relatives, to <span class="kw" onclick="showTip(8)">senior</span> staff members. The <span class="kw" onclick="showTip(9)">interaction</span> <span class="kw" onclick="showTip(10)">magically</span> <span class="kw" onclick="showTip(11)">transforms</span> the atmosphere into one of <span class="kw" onclick="showTip(12)">relaxation</span> and playfulness, almost like a playground.</p>
+      <p>It's not uncommon to see the <span class="kw" onclick="showTip(13)">presence</span> of dogs like these in nursing homes, as well as <span class="kw" onclick="showTip(14)">orphanages</span> and other facilities. Their purpose is to improve the mental well-being of residents, and they can often be more helpful than doctors or medicine. Studies have proven that <span class="kw" onclick="showTip(15)">expressive</span> behaviors like petting and touching the dogs can make people less <span class="kw" onclick="showTip(16)">tense</span> and <span class="kw" onclick="showTip(17)">relieve</span> stress, lower blood pressure, and ease depression and <span class="kw" onclick="showTip(18)">anxiety</span>. Perhaps it's true when they say, "laughter is the best medicine."</p>
+      <div class="kw-tip" id="kw-tip"></div>
+    </div>
+
+    <div class="sub-title">🃏 18 個核心高頻字（點擊「已背熟」自動同步雲端）</div>
+    <div class="filter-bar" id="vfilters">
+      <button class="fchip on" data-f="all" onclick="setFilter('all',this)">全部 (18)</button>
+      <button class="fchip" data-f="unknown" onclick="setFilter('unknown',this)">只看未背熟</button>
+      <button class="fchip" data-f="D" onclick="setFilter('D',this)">🔥 D組 核心動作與互動 (5)</button>
+      <button class="fchip" data-f="A" onclick="setFilter('A',this)">A組 照護對象與場所 (5)</button>
+      <button class="fchip" data-f="B" onclick="setFilter('B',this)">B組 情緒與療癒狀態 (5)</button>
+      <button class="fchip" data-f="C" onclick="setFilter('C',this)">C組 表現與效果形容 (3)</button>
+    </div>
+    <div class="vgrid" id="vgrid"></div>
+  </section>
+
+  <!-- 階段二 -->
+  <section class="card" id="sec-2">
+    <div class="sec-head">
+      <h2>🛠️ 階段二（Day 2）：用法攻略 — 搭配詞 × 句型 × 易混淆辨析</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec2" onchange="toggleSec(this)"> 完成階段二</label>
+    </div>
+    <div class="callout">
+      <b>本階段目標</b>：搞懂這 18 個字「接什麼介系詞、有哪些學測常考詞性變化與易混淆字（如 elderly / aged / ancient、-ieve → -ief）」，讓單字不只看得懂，還寫得出來！
+    </div>
+
+    <div class="sub-title">1. 核心動詞／片語與介系詞「用法密碼」</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>單字／片語</th><th>必背固定句型</th><th>常見陷阱（避雷針）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>be in for sth.</b> (phr.)</td>
+            <td class="maskable" onclick="reveal(this)"><code>sb. + be in for + 名詞</code><br>（即將獲得好處或必定遭到壞事，如 <code>be in for a surprise / a real treat</code>）</td>
+            <td>後面接名詞或名詞片語，不可漏掉 <span class="ok-txt">for</span></td>
+          </tr>
+          <tr>
+            <td><b>senior</b> (adj. / n.)</td>
+            <td class="maskable" onclick="reveal(this)">① <code>be senior to sb.</code>（比某人資深／年長）<br>② 反義：<code>be junior to sb.</code></td>
+            <td>本身具比較含義，介系詞必用 <span class="ok-txt">to</span>（<span class="bad-txt">❌ senior than</span>）</td>
+          </tr>
+          <tr>
+            <td><b>transform</b> (vt. / vi.)</td>
+            <td class="maskable" onclick="reveal(this)"><code>transform A into B</code>（將 A 改造成 B）<br>（同義：<code>convert A into B</code>）</td>
+            <td>轉變結果的介系詞固定用 <span class="ok-txt">into</span></td>
+          </tr>
+          <tr>
+            <td><b>relieve</b> (vt.)</td>
+            <td class="maskable" onclick="reveal(this)">① 緩解：<code>relieve pain / stress / tension</code><br>② 免除：<code>relieve sb. of sth.</code>（免除某人職務／負擔）</td>
+            <td>名詞為 <span class="ok-txt">relief</span>（-ieve → -ief）；免除搭配介系詞 <span class="ok-txt">of</span></td>
+          </tr>
+          <tr>
+            <td><b>facility</b> (n.)</td>
+            <td class="maskable" onclick="reveal(this)">① 單數：具特定功能的場所（<code>a medical facility</code>）<br>② 複數：設施／設備（<code>excellent facilities</code>）</td>
+            <td>衍生動詞為 <span class="ok-txt">facilitate</span>（促進；助長），切勿和名詞混淆</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-title">2. 寫作與翻譯高分片語清單</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>高分片語</th><th>中文意義（遮罩可點開）</th><th>實用例句</th></tr></thead>
+        <tbody>
+          <tr><td><b>the elderly / senior citizens</b></td><td class="maskable" onclick="reveal(this)">老年人；年長者（作主詞時動詞用複數）</td><td>The government started a new program to care for <b>the elderly</b>.</td></tr>
+          <tr><td><b>push beyond limitations</b></td><td class="maskable" onclick="reveal(this)">突破限制；超越極限</td><td>Members of the firefighting crew were <b>pushed beyond their limitations</b>.</td></tr>
+          <tr><td><b>be in for a real treat</b></td><td class="maskable" onclick="reveal(this)">將有美好的體驗／大飽口福</td><td>Lovers of delicious food <b>are in for a real treat</b> if they visit Taiwan.</td></tr>
+          <tr><td><b>in the presence of sb.</b></td><td class="maskable" onclick="reveal(this)">在某人面前（反：in the absence of）</td><td>Ted always acts well-behaved when <b>in the presence of</b> his parents.</td></tr>
+          <tr><td><b>a sense of relief</b></td><td class="maskable" onclick="reveal(this)">如釋重負的感覺</td><td>Joe felt <b>a sense of relief</b> after the doctor told him he would recover.</td></tr>
+          <tr><td><b>relieve sb. of sth.</b></td><td class="maskable" onclick="reveal(this)">使某人免除……（職務或負擔）</td><td>The police officer who accepted a bribe <b>was relieved of</b> his duties.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-title">3. 課本必考易混淆辨析與構詞延伸（p.63 / p.65）</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>比較／構詞組別</th><th>差異與使用時機</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>elderly</b> vs. <b>aged</b> vs. <b>ancient</b>（p.63）</td>
+            <td class="maskable" onclick="reveal(this)"><b>elderly</b>：（尤指過中年、正邁入）年長的、上年紀的（the elderly 指長者）；<b>aged</b>：（強調年齡）老邁的、帶體弱意，置名詞後表「……歲的」（Jack, aged 5）；<b>ancient</b>：（事物、地方）古老的、古代的（an ancient city / ancient history）。</td>
+          </tr>
+          <tr>
+            <td><b>字尾 -ive 形容詞構詞</b>（p.65）</td>
+            <td class="maskable" onclick="reveal(this)">常接在動詞或名詞後，表示「有某種傾向、特質或功能的」：express → <b>expressive</b>（善於表達的）｜collect → <b>collective</b>（集體的）｜effect → <b>effective</b>（有效的）｜talk → <b>talkative</b>（健談的）。</td>
+          </tr>
+          <tr>
+            <td><b>-ieve (v.) → -ief (n.) 規律</b>（p.65）</td>
+            <td class="maskable" onclick="reveal(this)">relieve（減輕）→ <b>relief</b>（緩解；寬慰）｜grieve（傷慟）→ <b>grief</b>（悲傷）｜believe（相信）→ <b>belief</b>（信念）｜thieve（偷竊）→ <b>thief</b>（竊賊）。</td>
+          </tr>
+          <tr>
+            <td><b>核心衍生詞與反義對照</b></td>
+            <td class="maskable" onclick="reveal(this)">therapy → <b>therapeutic</b> (adj.)｜noticeable ↔ <b>ambiguous</b>（不明確的）｜interaction → <b>interact / interactive</b>｜relaxation → <b>relax / relaxed / relaxing</b> ↔ <b>tension</b>（緊張）｜presence ↔ <b>absence</b>（缺席）｜anxiety → <b>anxious / anxiously</b> ↔ <b>calmness</b>（平靜）。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 階段三 -->
+  <section class="card" id="sec-3">
+    <div class="sec-head">
+      <h2>📝 階段三（Day 3）：20 題實戰測驗（自動記錄錯題本）</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec3" onchange="toggleSec(this)"> 完成階段三</label>
+    </div>
+    <div class="quiz-bar">
+      <div style="font-size:13.5px;font-weight:700;color:var(--primary-dark)" id="quiz-stat">本次答對 0 / 0 題｜錯題本：0 題</div>
+      <div class="tool-btns">
+        <button class="tbtn active" id="qmode-all" onclick="setQuizMode('all')">全部 20 題</button>
+        <button class="tbtn" id="qmode-wrong" onclick="setQuizMode('wrong')">只練錯題 (<span id="wrong-cnt">0</span>)</button>
+        <button class="tbtn" onclick="resetQuizSession()">重刷本輪</button>
+      </div>
+    </div>
+
+    <div class="cloze-box" id="cloze-ref">
+      <b>📌 第 14–18 題（p.67 色彩心理克漏字測驗）全文對照：</b><br>
+      Some experts believe that colors have an impact on our feelings. Most people will agree that a room painted in black has a different atmosphere than one painted in white. Experts in color say that it goes further than that. Different colors will have <b>(14)</b> effects on people. Blue, for example, makes people calm and helps <b>(15)</b> tension. Red makes people more active. Yellow makes folks nervous, and babies will cry the most in yellow rooms. Many companies have thought about how color can <b>(16)</b> their work environment. They hire these experts to choose the colors for painting their <b>(17)</b>. They want to get rid of <b>(18)</b> and make their staff as productive and happy as possible.
+    </div>
+
+    <div id="quiz-list"></div>
+  </section>
+
+  <!-- 階段四 -->
+  <section class="card" id="sec-4">
+    <div class="sec-head">
+      <h2>✍️ 階段四（Day 4）：主動輸出 — 學測風中譯英自評</h2>
+      <label class="read-check"><input type="checkbox" data-sec="sec4" onchange="toggleSec(this)"> 完成階段四</label>
+    </div>
+    <div class="callout">
+      <b>真正學會的標準</b>：把單字放進句子裡寫出來！試著在輸入框打完自己的英文翻譯，再點「核對參考譯文」比對搭配詞與時態。
+    </div>
+    <div id="tr-list"></div>
+  </section>
+
+  <!-- 個人備註 -->
+  <section class="card" id="sec-note">
+    <div class="sec-head">
+      <h2>🗒️ 我的學習備註與自造例句（跨裝置雲端同步）</h2>
+      <span class="sync-badge" id="note-status">☁️ 自動同步</span>
+    </div>
+    <div class="note-tools">
+      <button class="note-chip" onclick="insertNoteTag('📌 易錯搭配：')">＋ 易錯搭配</button>
+      <button class="note-chip" onclick="insertNoteTag('💡 自造例句：')">＋ 自造例句</button>
+      <button class="note-chip" onclick="insertNoteTag('❓ 待問老師：')">＋ 待問老師</button>
+    </div>
+    <textarea class="note-area" id="student-note" maxlength="2000" placeholder="在這裡記下你最常忘記的單字、自己造的句子，或第 7 / 14 天複習時要注意的重點……" oninput="onNoteInput()"></textarea>
+    <div class="note-foot">
+      <span class="note-hint" id="note-count">0 / 2000 字</span>
+      <button class="btn-jade" onclick="saveNoteNow()">💾 立即同步備註</button>
+    </div>
+  </section>
+</div>
+
+<div class="modal-bg" id="student-modal">
+  <div class="modal-box">
+    <h3>👤 跨裝置學習紀錄同步</h3>
+    <p style="font-size:14px;color:var(--muted)">輸入與「高中國文／高中公民／讀書計畫」相同的姓名（例：<b>Nico</b>），你的階段進度、18 字背熟狀態、錯題本與備註會自動同步到 Google 試算表。</p>
+    <input id="student-input" type="text" maxlength="30" placeholder="請輸入學生姓名或座號" onkeydown="if(event.key==='Enter')confirmStudent()">
+    <button onclick="confirmStudent()">確認並同步雲端</button>
+  </div>
+</div>
+
+<script>
+// === 18 個核心高頻字資料（完整對應 Basic Unit 10 p.62–66） ===
+const VOCAB = [
+  { id:1, grp:"B", word:"therapy", kk:"[ˋθɛrəpɪ]", pos:"n. [U, C]", mean:"療法；治療", years:"107", col:"衍：therapeutic (adj.) 治療（上）的｜搭：drug therapy 藥物療法", ex:"Doris needed therapy to help heal the muscles she hurt playing sports.", zh:"多麗絲需要進行治療，以幫助她恢復自己在運動中受傷的肌肉。" },
+  { id:2, grp:"A", word:"elderly", kk:"[ˋɛldəlɪ]", pos:"adj.", mean:"年長的", years:"110, 107, 103", col:"搭：the elderly 老年人；年長者｜同：senior｜辨：elderly / aged / ancient", ex:"Tim visits his elderly parents every Sunday.", zh:"提姆每個星期天都會去看他年邁的雙親。" },
+  { id:3, grp:"B", word:"limitation", kk:"[͵lɪməˋteʃən]", pos:"n. [C, U]", mean:"（能力）侷限；限制", years:"111, 107, 98, 95, 91", col:"片：push beyond limitations 突破限制｜衍：limit (vt./n.) 限制；限度", ex:"His only limitation as a model is that he is too short.", zh:"他當模特兒的唯一限制是他太矮了。" },
+  { id:4, grp:"D", word:"be in for sth.", say:"be in for something", kk:"[ɪn] [fɔr]", pos:"phr.", mean:"即將獲得……；必定遭到……", years:"課文核心", col:"搭：sb. + be in for a real treat 某人將有美好的體驗｜be in for a surprise", ex:"You won the lottery? Your family is in for a surprise!", zh:"你中了彩券？你家人一定會大吃一驚的！" },
+  { id:5, grp:"C", word:"noticeable", kk:"[ˋnotɪsəbəl]", pos:"adj.", mean:"顯而易見的；明顯的", years:"109, 104, 95", col:"同：apparent｜反：ambiguous 不明確的｜衍：notice (vt./n.)；noticeably (adv.)", ex:"After leaving home, there was a noticeable change in his attitude.", zh:"他離家後，態度有很明顯的改變。" },
+  { id:6, grp:"A", word:"facility", kk:"[fəˋsɪlətɪ]", pos:"n. [C]", mean:"（具特定功能的）場所或設備；設施（常複數）", years:"111, 110試, 110, 108, 105, 103", col:"搭：medical facility 醫療院所；excellent facilities｜衍：facilitate (vt.) 促進", ex:"The ambulance took the man to a nearby medical facility.", zh:"救護車把那名男子送到鄰近的醫療院所。" },
+  { id:7, grp:"A", word:"wheelchair", kk:"[ˋhwil͵tʃɛr]", pos:"n. [C]", mean:"輪椅", years:"110, 105", col:"搭：a motorized wheelchair 電動輪椅｜衍：wheelchair-bound (adj.) 坐輪椅的", ex:"The old man can't walk anymore and needs a wheelchair to get around.", zh:"那位老人不能再走路了，需要輪椅才能四處活動。" },
+  { id:8, grp:"A", word:"senior", kk:"[ˋsinjɚ]", pos:"adj. / n. [C]", mean:"較資深的；年長的 (+ to) ／ 年長者", years:"100", col:"句：be senior to sb.｜反：junior (to)｜搭：senior citizens / the senior 年長者", ex:"Maria is senior to everyone else in her office, so she must take on much more responsibility.", zh:"瑪麗亞比辦公室裡的所有人都要資深，所以她必須負起較多的責任。" },
+  { id:9, grp:"D", word:"interaction", kk:"[͵ɪntɚˋækʃən]", pos:"n. [U, C]", mean:"互動", years:"110, 103, 95, 93", col:"衍：interact (vi.) 互動；interactive (adj.) 互動的", ex:"Carol doesn't have classes with Sam, so they don't have much interaction during the day.", zh:"卡洛沒和山姆一起上課，所以他們白天沒什麼互動。" },
+  { id:10, grp:"C", word:"magically", kk:"[ˋmædʒɪklɪ]", pos:"adv.", mean:"如魔法般地；神奇地；不可思議地", years:"92, 90", col:"衍：magical (adj.) 奇妙的；有魔力的｜magic (n. [U]) 魔法；巫術", ex:"The cup appeared to magically float above the desk.", zh:"那個杯子看起來像有魔法般地飄浮在桌子上方。" },
+  { id:11, grp:"D", word:"transform", kk:"[trænsˋfɔrm]", pos:"vt. / vi.", mean:"使改變；改造", years:"109, 106, 105, 96", col:"片：transform A into B 將 A 改變成 B｜衍：transformation｜同：convert", ex:"The new furniture completely transformed the living room.", zh:"新家具徹底改造了這個客廳。" },
+  { id:12, grp:"B", word:"relaxation", kk:"[͵rilækˋseʃən]", pos:"n. [U, C]", mean:"放鬆；鬆弛；休閒娛樂", years:"104, 91", col:"衍：relax (vt./vi.)；relaxed (感到放鬆的)；relaxing (令人輕鬆的)｜反：tension", ex:"Sasha told me that she wants her vacation to be about rest and relaxation.", zh:"莎夏告訴我她想要她的假期是休息且放鬆的。" },
+  { id:13, grp:"D", word:"presence", kk:"[ˋprɛzns]", pos:"n. [S, U]", mean:"存在；出席；在場", years:"109, 107, 102", col:"片：in the presence of sb. 在某人面前｜反：absence 缺席｜衍：present (adj.)", ex:"You don't have to come to the party, but your presence would make everyone happy.", zh:"你不是非要參加這場派對不可，但有你出席大家會很高興。" },
+  { id:14, grp:"A", word:"orphanage", kk:"[ˋɔrfənɪdʒ]", pos:"n. [C]", mean:"孤兒院", years:"111, 99, 90", col:"衍：orphan (n. [C]) 孤兒；(vt.) 使成為孤兒", ex:"John grew up in an orphanage after his parents passed away.", zh:"約翰的父母去世後，他就在孤兒院長大。" },
+  { id:15, grp:"C", word:"expressive", kk:"[ɪkˋsprɛsɪv]", pos:"adj.", mean:"表達的；善於表達的", years:"108, 104", col:"衍：expression (n.) 表達／表情；express (vt.) 表達｜字尾 -ive：collective / effective / talkative", ex:"Because the man was not expressive, I didn't know what he wanted.", zh:"因為那個男的不太會表達，我不知道他到底要什麼。" },
+  { id:16, grp:"B", word:"tense", kk:"[tɛns]", pos:"adj.", mean:"（精神、情緒等）緊繃的；（局勢等）令人緊張的", years:"課文核心", col:"搭：feel tense 感到緊張；a tense mood 緊張的氣氛", ex:"Alice feels tense most of the time because her job is very difficult.", zh:"愛麗絲大多數時候都感到緊張，因為她的工作很困難。" },
+  { id:17, grp:"D", word:"relieve", kk:"[rɪˋliv]", pos:"vt.", mean:"減輕；解除；緩和", years:"110, 109, 107, 103, 99", col:"片：relieve sb. of sth. 免除職務｜衍：relief (n.) 寬慰；relieved (adj.)；pain reliever 止痛藥", ex:"Gus took some medicine to relieve the pain in his back.", zh:"葛斯服用了一些藥來緩解背痛。" },
+  { id:18, grp:"B", word:"anxiety", kk:"[æŋˋzaɪətɪ]", pos:"n. [U, C]", mean:"焦慮不安", years:"107, 106, 99", col:"衍：anxious (adj.)；anxiously (adv.)；anxiety disorder 焦慮症｜反：calmness 平靜", ex:"Chris has suffered from anxiety for much of his life.", zh:"克里斯大半輩子都為焦慮所苦。" }
+];
+
+// === 20 題實戰測驗（p.66 歷屆試題 3 題 + 核心用法辨析 5 題 + p.66 字彙測驗 5 題 + p.67 克漏字 5 題 + p.62 閱讀理解 2 題） ===
+const QUESTIONS = [
+  // Part A: p.66 歷屆試題 & 核心用法辨析 (8 題)
+  { id:"q1", cat:"A. p.66 歷屆試題", stem:"[110 學測] To encourage classroom ______, the teacher divided the class into groups and asked them to solve a problem together with their partners.", opts:["(A) operation","(B) interaction","(C) adjustment","(D) explanation"], ans:1, exp:"句意「為了鼓勵課堂『互動』，老師將全班分組並請同學與夥伴一起解決問題」，故選 (B) interaction。" },
+  { id:"q2", cat:"A. p.66 歷屆試題", stem:"[108 學測] Silence in some way is as ______ as speech. It can be used to show, for example, disagreement or lack of interest.", opts:["(A) sociable","(B) expressive","(C) reasonable","(D) objective"], ans:1, exp:"句意「沉默在某種程度上與言語一樣『富有表達力』，可用來表達不同意或沒興趣」，故選 (B) expressive。" },
+  { id:"q3", cat:"A. p.66 歷屆試題", stem:"[99 學測] Using a heating pad or taking warm baths can sometimes help to ______ pain in the lower back.", opts:["(A) polish","(B) relieve","(C) switch","(D) maintain"], ans:1, exp:"句意「使用熱敷墊或泡熱水澡有時有助於『緩解』下背痛」，relieve pain 為固定搭配，故選 (B) relieve。" },
+  { id:"q4", cat:"A. 核心用法辨析", stem:"Although Kevin is younger, he is actually senior ______ most of the engineers in his department.", opts:["(A) than","(B) to","(C) over","(D) from"], ans:1, exp:"senior / junior 本身已含比較意義，比較對象的介系詞固定用 to（be senior to sb.），不可用 than，故選 (B)。" },
+  { id:"q5", cat:"A. 核心用法辨析", stem:"The city government plans to transform the abandoned factory ______ a lively cultural park.", opts:["(A) into","(B) onto","(C) with","(D) of"], ans:0, exp:"固定句型 transform A into B（將 A 改造成 B），介系詞必用 into，故選 (A)。" },
+  { id:"q6", cat:"A. 核心用法辨析", stem:"Ted always acts polite and well-behaved when he is in the ______ of his parents.", opts:["(A) absence","(B) tension","(C) presence","(D) limitation"], ans:2, exp:"片語 in the presence of sb. 意為「在某人面前」，符合句意「在父母面前總是很有禮貌」，故選 (C)。" },
+  { id:"q7", cat:"A. 核心用法辨析", stem:"The police officer who accepted a bribe was immediately ______ of his duties.", opts:["(A) relieved","(B) relaxed","(C) transformed","(D) noticed"], ans:0, exp:"片語 relieve sb. of sth. 意為「免除某人的職務／負擔」，改為被動即 be relieved of his duties，故選 (A)。" },
+  { id:"q8", cat:"A. 核心用法辨析", stem:"The professor and his team discovered the ruins of an ______ city buried under the desert.", opts:["(A) elderly","(B) aged","(C) ancient","(D) anxious"], ans:2, exp:"p.63 比較表：形容事物或地方「古老的、古代的」用 ancient；elderly 與 aged 則用於形容人年長，故選 (C)。" },
+
+  // Part B: p.66 字彙測驗 (5 題)
+  { id:"q9", cat:"B. p.66 字彙測驗", stem:"Every Friday, Tom took his ______ father out for lunch.", opts:["(A) elderly","(B) junior","(C) ancient","(D) magical"], ans:0, exp:"形容人「年長的、上年紀的」用 elderly（elderly father 年邁的父親），選 (A)。" },
+  { id:"q10", cat:"B. p.66 字彙測驗", stem:"My company places ______ on how much time we can take off.", opts:["(A) tension","(B) limitations","(C) absence","(D) relief"], ans:1, exp:"句意「我公司對我們能請假的時間設下『限制』」，place limitations on 為常見搭配，選 (B)。" },
+  { id:"q11", cat:"B. p.66 字彙測驗", stem:"If you read that book you will be ______ a big shock when you get to the end.", opts:["(A) relieved","(B) in for","(C) anxious","(D) relaxed"], ans:1, exp:"片語 be in for sth. 意為「即將獲得／必定遭到……」，be in for a big shock 表「一定會大吃一驚」，選 (B)。" },
+  { id:"q12", cat:"B. p.66 字彙測驗", stem:"My wife volunteers at the ______ and helps take care of the children.", opts:["(A) presence","(B) anxiety","(C) senior","(D) orphanage"], ans:3, exp:"句意「我太太在『孤兒院』當志工並幫忙照顧孩童」，orphanage (n.) 孤兒院，選 (D)。" },
+  { id:"q13", cat:"B. p.66 字彙測驗", stem:"The doctor recommended Kate a course of drug ______ to treat her condition.", opts:["(A) presence","(B) relief","(C) therapy","(D) magic"], ans:2, exp:"句意「醫生建議凱特接受一個『藥物療法』的療程來治療她的病情」，drug therapy 藥物療法，選 (C)。" },
+
+  // Part C: p.67 克漏字測驗 (5 題)
+  { id:"q14", cat:"C. p.67 克漏字測驗", stem:"(14) Different colors will have ______ effects on people.", opts:["(A) interactive","(B) anxious","(C) senior","(D) noticeable"], ans:3, exp:"空格修飾名詞 effects，句意「不同顏色會對人產生『明顯的』影響」，選 (D) noticeable。" },
+  { id:"q15", cat:"C. p.67 克漏字測驗", stem:"(15) Blue, for example, makes people calm and helps ______ tension.", opts:["(A) transform","(B) relieve","(C) notice","(D) facilitate"], ans:1, exp:"藍色讓人平靜並有助於「緩解」緊張（relieve tension），故選 (B) relieve。" },
+  { id:"q16", cat:"C. p.67 克漏字測驗", stem:"(16) Many companies have thought about how color can ______ their work environment.", opts:["(A) relieve","(B) limit","(C) transform","(D) interact"], ans:2, exp:"句意「許多公司思考色彩如何能『改造／改變』他們的工作環境」，選 (C) transform。" },
+  { id:"q17", cat:"C. p.67 克漏字測驗", stem:"(17) They hire these experts to choose the colors for painting their ______.", opts:["(A) facilities","(B) wheelchairs","(C) juniors","(D) seniors"], ans:0, exp:"公司聘請專家挑選油漆「場所／設施」的顏色，facilities 指建築設施／場所，選 (A)。" },
+  { id:"q18", cat:"C. p.67 克漏字測驗", stem:"(18) They want to get rid of ______ and make their staff as productive and happy as possible.", opts:["(A) relaxation","(B) interaction","(C) anxiety","(D) presence"], ans:2, exp:"get rid of 意為「擺脫、消除」，要消除負面情緒「焦慮（anxiety）」才能讓員工高效率又開心，選 (C)。" },
+
+  // Part D: p.62 課文閱讀理解 (2 題)
+  { id:"q19", cat:"D. p.62 閱讀理解", stem:"What is the dogs' purpose at the nursing home?", opts:["(A) To teach the residents a new skill","(B) To help the residents in their daily life","(C) To play with residents and make them happy","(D) To help residents improve their memory"], ans:2, exp:"課文第二、三段提到狗醫生帶來笑容、放鬆與玩樂氣氛，且目的是 improve the mental well-being of residents，故選 (C)。" },
+  { id:"q20", cat:"D. p.62 閱讀理解", stem:"Based on the article, what must residents do to receive benefits from the dogs?", opts:["(A) Touch the dog","(B) Look at the dog","(C) Walk by the dog","(D) Eat next to the dog"], ans:0, exp:"課文第三段：Studies have proven that expressive behaviors like petting and touching the dogs can make people less tense and relieve stress... 故選 (A)。" }
+];
+
+// === 階段四：5 題學測風中譯英 ===
+const TRANS = [
+  { id:1, zh:"1. 為了緩解壓力與焦慮，許多人選擇在週末到郊外放鬆。", hint:"提示：relieve stress and anxiety / choose to / relax in the countryside", ans:"To relieve stress and anxiety, many people choose to relax in the countryside on weekends.", point:"重點：relieve 直接接抽象受詞 stress / anxiety / tension；relax 為動詞，名詞為 relaxation。" },
+  { id:2, zh:"2. 市政府計畫將這棟老舊建築改造成為現代化的社區設施。", hint:"提示：plan to / transform ... into / modern community facility", ans:"The city government plans to transform this old building into a modern community facility.", point:"重點：固定句型 transform A into B；單一特定功能場所用單數 a ... facility。" },
+  { id:3, zh:"3. 瑪麗亞比辦公室裡其他同事都資深，因此她在大家面前總是表現得很有自信。", hint:"提示：be senior to / in the presence of everyone / act confidently", ans:"Maria is senior to the other colleagues in her office, so she always acts confidently in the presence of everyone.", point:"重點：be senior to 介系詞必用 to（❌ senior than）；in the presence of sb. 表「在某人面前」。" },
+  { id:4, zh:"4. 狗醫生一走進這間安養院，氣氛的轉變就顯而易見。", hint:"提示：as soon as / therapy dogs / nursing home / noticeable", ans:"As soon as the therapy dogs walk into the nursing home, the change in the atmosphere is noticeable.", point:"重點：as soon as 引導時間副詞子句；noticeable 作形容詞表「顯而易見的」。" },
+  { id:5, zh:"5. 喜愛台灣美食的旅客如果造訪台南，肯定會有美好的體驗！", hint:"提示：lovers of Taiwanese food / visit Tainan / be in for a real treat", ans:"Lovers of Taiwanese food are in for a real treat if they visit Tainan!", point:"重點：be in for a real treat 為課本 p.63 重點片語，表示「將有美好的體驗／大飽口福」。" }
+];
+
+// === 雲端同步引擎（與高中國文／高中公民共用同一個 GAS 後端與學生識別鍵） ===
+const CLOUD_API = "https://script.google.com/macros/s/AKfycbxtLSvq9YSI6ap7M7HOgCYKHvzV3hCNrb-sm6vZs8sX6MTIN6fvoPbH7dJVAUydqadK/exec";
+const CLOUD_READY = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(CLOUD_API);
+const STUDENT_KEY = "eng_b3_l7_l9_current_student_v2";
+const QUIZ_ID = "eng_highfreq_l3l6_basic_u10";
+const QUIZ_TITLE = "高頻字彙 L3-L6 Basic Unit 10（Therapy Dogs）";
+const STORAGE_PREFIX = "nico_quiz_" + QUIZ_ID + "_v1_";
+const TOTAL_SECS = 4;
+
+let currentStudent = "", state = emptyState();
+let syncDirty = false, syncTimer = null, syncInFlight = false, syncQueued = false;
+let curFilter = "all", quizMode = "all", sessionAnswers = {};
+
+function emptyState() { return { totalDone: 0, bestScore: null, wrongMap: {}, flashKnown: {}, note: "", noteAt: 0, resetAt: 0 }; }
+function cleanStudentName(s) { return String(s == null ? "" : s).trim().replace(/\s+/g, " ").replace(/^[=+\-@]+/, "").trim().slice(0, 30); }
+function storageKeyFor(student) { return STORAGE_PREFIX + encodeURIComponent(student); }
+function escJsStr(s) { return String(s == null ? "" : s).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;"); }
+
+function normalizeState(raw) {
+  const out = emptyState();
+  if (!raw || typeof raw !== "object") return out;
+  out.resetAt = Math.max(0, Number(raw.resetAt) || 0);
+  out.totalDone = Math.max(0, Math.floor(Number(raw.totalDone) || 0));
+  if (raw.bestScore !== null && raw.bestScore !== undefined && raw.bestScore !== "" && !isNaN(Number(raw.bestScore))) {
+    out.bestScore = Math.max(0, Math.min(100, Math.round(Number(raw.bestScore))));
+  }
+  if (raw.flashKnown && typeof raw.flashKnown === "object") {
+    Object.keys(raw.flashKnown).forEach(k => {
+      const v = raw.flashKnown[k];
+      if (v && typeof v === "object") out.flashKnown[k] = { known: !!v.known, at: Number(v.at) || 1 };
+    });
+  }
+  if (raw.wrongMap && typeof raw.wrongMap === "object") {
+    Object.keys(raw.wrongMap).forEach(k => {
+      const v = raw.wrongMap[k];
+      if (v && typeof v === "object") out.wrongMap[k] = { wrong: !!v.wrong, at: Number(v.at) || 1 };
+    });
+  }
+  if (typeof raw.note === "string") {
+    out.note = raw.note.slice(0, 2000);
+    out.noteAt = Math.max(0, Number(raw.noteAt) || 0);
+  }
+  return out;
+}
+
+function mergeMap(a, b, resetAt) {
+  const out = {};
+  new Set([...Object.keys(a || {}), ...Object.keys(b || {})]).forEach(k => {
+    const x = a && a[k], y = b && b[k];
+    const xOk = x && (x.at || 0) >= resetAt, yOk = y && (y.at || 0) >= resetAt;
+    if (!xOk && !yOk) return;
+    out[k] = (xOk && !yOk) ? x : (!xOk && yOk) ? y : (y.at > x.at ? y : x);
+  });
+  return out;
+}
+
+function countSecs(fk) { let c = 0; for (let i = 1; i <= TOTAL_SECS; i++) if (fk["sec" + i] && fk["sec" + i].known) c++; return c; }
+function countWords(fk) { let c = 0; VOCAB.forEach(v => { if (fk["w" + v.id] && fk["w" + v.id].known) c++; }); return c; }
+function countWrongs(wm) { let c = 0; Object.keys(wm || {}).forEach(k => { if (wm[k] && wm[k].wrong) c++; }); return c; }
+
+function mergeStates(a, b) {
+  const resetAt = Math.max(a.resetAt || 0, b.resetAt || 0);
+  const flashKnown = mergeMap(a.flashKnown, b.flashKnown, resetAt);
+  const wrongMap = mergeMap(a.wrongMap, b.wrongMap, resetAt);
+  const sNoteOk = (a.noteAt || 0) >= resetAt, cNoteOk = (b.noteAt || 0) >= resetAt;
+  let note = "", noteAt = 0;
+  if (sNoteOk && cNoteOk) {
+    if ((b.noteAt || 0) >= (a.noteAt || 0)) { note = b.note || ""; noteAt = b.noteAt || 0; }
+    else { note = a.note || ""; noteAt = a.noteAt || 0; }
+  } else if (cNoteOk) { note = b.note || ""; noteAt = b.noteAt || 0; }
+  else if (sNoteOk) { note = a.note || ""; noteAt = a.noteAt || 0; }
+  const scores = [a.bestScore, b.bestScore].filter(s => s !== null && s !== undefined);
+  const bestScore = scores.length ? Math.max(...scores) : null;
+  const totalDone = countSecs(flashKnown) + countWords(flashKnown);
+  return { totalDone, bestScore, wrongMap, flashKnown, note, noteAt, resetAt };
+}
+
+function loadLocal(s) { try { const r = localStorage.getItem(storageKeyFor(s)); if (r) return normalizeState(JSON.parse(r)); } catch {} return emptyState(); }
+function saveLocal() { if (!currentStudent) return; try { localStorage.setItem(storageKeyFor(currentStudent), JSON.stringify(state)); } catch {} }
+function setStatus(txt, cls) { const el = document.getElementById("sync-status"); el.textContent = txt; el.className = "sync-badge" + (cls ? " " + cls : ""); }
+function stamp() { return new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" }); }
+
+function scheduleSync(delay = 700) {
+  saveLocal(); applyUI(); syncDirty = true; clearTimeout(syncTimer);
+  setStatus("☁️ 待同步…", "");
+  syncTimer = setTimeout(() => syncNow(false), delay);
+}
+
+async function callCloud(payload) {
+  const res = await fetch(CLOUD_API, { method: "POST", redirect: "follow", body: JSON.stringify(payload) });
+  const out = await res.json();
+  if (!out.ok) throw new Error(out.error || "同步失敗");
+  return out.data;
+}
+
+async function syncNow(manual = false) {
+  if (!currentStudent || !CLOUD_READY) return;
+  if (syncInFlight) { syncQueued = true; return; }
+  clearTimeout(syncTimer); syncTimer = null; syncInFlight = true;
+  const studentAtStart = currentStudent;
+  const hasLocal = countSecs(state.flashKnown) > 0 || countWords(state.flashKnown) > 0 || countWrongs(state.wrongMap) > 0 || state.bestScore !== null || !!(state.note && state.note.trim());
+  const shouldPush = syncDirty || manual || hasLocal;
+  setStatus("☁️ 同步中…", "");
+  try {
+    const data = shouldPush
+      ? (syncDirty = false, await callCloud({ action: "quiz_sync", student: studentAtStart, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state }))
+      : await callCloud({ action: "quiz_get", student: studentAtStart, quizId: QUIZ_ID });
+    if (currentStudent === studentAtStart && data && data.state) {
+      state = mergeStates(state, normalizeState(data.state));
+      saveLocal(); applyUI();
+      setStatus(`✅ 已同步（${stamp()}）`, "ok");
+      const ns = document.getElementById("note-status");
+      if (ns) { ns.textContent = "✅ 已同步（" + stamp() + "）"; ns.className = "sync-badge ok"; }
+    } else if (currentStudent === studentAtStart) {
+      setStatus(`✅ 已連線（${stamp()}）`, "ok");
+    }
+  } catch {
+    if (shouldPush) syncDirty = true;
+    setStatus("⚠️ 離線暫存", "warn");
+  } finally {
+    syncInFlight = false;
+    if (syncQueued) { syncQueued = false; syncNow(false); }
+  }
+}
+
+function flushBeacon() {
+  if (!syncDirty || !CLOUD_READY || !currentStudent || !navigator.sendBeacon) return;
+  try {
+    navigator.sendBeacon(CLOUD_API, new Blob([JSON.stringify({ action: "quiz_sync", student: currentStudent, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state })], { type: "text/plain;charset=UTF-8" }));
+    syncDirty = false;
+  } catch {}
+}
+
+// === UI 渲染與互動 ===
+function showTip(id) {
+  const v = VOCAB.find(x => x.id === id);
+  if (!v) return;
+  const box = document.getElementById("kw-tip");
+  const sayText = escJsStr(v.say || v.word);
+  box.innerHTML = `<b>#${v.id} ${v.word}</b> ${v.kk} <i>${v.pos}</i> — <b>${v.mean}</b><br><span style="font-size:13px">${v.col}</span> <button class="speak-btn" style="margin-left:6px" onclick="speak('${sayText}')">🔊 發音</button>`;
+  box.classList.add("show");
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll("#vfilters .fchip").forEach(b => b.classList.remove("on"));
+  if (btn) btn.classList.add("on");
+  renderVocab();
+}
+
+function renderVocab() {
+  const grid = document.getElementById("vgrid");
+  const list = VOCAB.filter(v => {
+    const known = !!(state.flashKnown["w" + v.id] && state.flashKnown["w" + v.id].known);
+    if (curFilter === "unknown") return !known;
+    if (["A","B","C","D"].includes(curFilter)) return v.grp === curFilter;
+    return true;
+  });
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--jade);font-weight:700">🎉 太棒了！所有單字都已經標記為「已背熟」囉！</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(v => {
+    const known = !!(state.flashKnown["w" + v.id] && state.flashKnown["w" + v.id].known);
+    const sayText = escJsStr(v.say || v.word);
+    return `<div class="vcard ${known ? "known" : ""}">
+      <div class="vtop">
+        <div><span class="vword">${v.id}. ${v.word}</span><span class="vkk">${v.kk}</span></div>
+        <div class="vactions">
+          <button class="speak-btn" onclick="speak('${sayText}')" title="朗讀發音">🔊</button>
+          <button class="know-btn ${known ? "on" : ""}" onclick="toggleWord(${v.id})">${known ? "✓ 已背熟" : "標記背熟"}</button>
+        </div>
+      </div>
+      <div class="vmeta">
+        <span class="vtag">${v.grp}組 · ${v.pos}</span>
+        <span class="vtag yr">學測：${v.years}</span>
+      </div>
+      <div class="vmean maskable" onclick="reveal(this)">${v.mean}</div>
+      <div class="vcol maskable" onclick="reveal(this)">${v.col}</div>
+      <div class="vex">${v.ex}<span class="zh maskable" onclick="reveal(this)">${v.zh}</span></div>
+    </div>`;
+  }).join("");
+}
+
+function toggleWord(id) {
+  if (!currentStudent) { openStudentModal(); return; }
+  const k = "w" + id;
+  const cur = !!(state.flashKnown[k] && state.flashKnown[k].known);
+  state.flashKnown[k] = { known: !cur, at: Date.now() };
+  state.totalDone = countSecs(state.flashKnown) + countWords(state.flashKnown);
+  scheduleSync(600);
+}
+
+function toggleSec(cb) {
+  if (!currentStudent) { openStudentModal(); cb.checked = false; return; }
+  state.flashKnown[cb.dataset.sec] = { known: cb.checked, at: Date.now() };
+  state.totalDone = countSecs(state.flashKnown) + countWords(state.flashKnown);
+  scheduleSync(600);
+}
+
+// === 階段三：互動測驗 ===
+function setQuizMode(m) {
+  quizMode = m;
+  document.getElementById("qmode-all").classList.toggle("active", m === "all");
+  document.getElementById("qmode-wrong").classList.toggle("active", m === "wrong");
+  renderQuiz();
+}
+
+function resetQuizSession() {
+  sessionAnswers = {};
+  renderQuiz();
+  updateQuizStat();
+}
+
+function renderQuiz() {
+  const box = document.getElementById("quiz-list");
+  const list = quizMode === "wrong"
+    ? QUESTIONS.filter(q => state.wrongMap[q.id] && state.wrongMap[q.id].wrong)
+    : QUESTIONS;
+  document.getElementById("cloze-ref").style.display = (quizMode === "all" || list.some(q => q.cat.includes("克漏字"))) ? "block" : "none";
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center;padding:24px;color:var(--jade);font-weight:700">🎉 目前錯題本是空的！切換回「全部 20 題」挑戰滿分吧！</div>`;
+    return;
+  }
+  box.innerHTML = list.map((q, idx) => {
+    const picked = sessionAnswers[q.id];
+    const answered = picked !== undefined;
+    const isOk = answered && picked === q.ans;
+    const inWrong = !!(state.wrongMap[q.id] && state.wrongMap[q.id].wrong);
+    return `<div class="q-card ${answered ? (isOk ? "correct" : "wrong") : ""}">
+      <div class="q-head">
+        <span class="q-badge">${q.cat}</span>
+        <span>${inWrong ? '<span style="color:var(--rose);font-weight:700">📌 錯題本中</span>' : ''}</span>
+      </div>
+      <div class="q-stem">${idx + 1}. ${q.stem}</div>
+      <div class="q-opts">
+        ${q.opts.map((o, oi) => {
+          let cls = "";
+          if (answered) {
+            if (oi === q.ans) cls = "pick-ok";
+            else if (oi === picked) cls = "pick-bad";
+          }
+          return `<button class="q-opt ${cls}" onclick="answerQ('${q.id}', ${oi})">${o}</button>`;
+        }).join("")}
+      </div>
+      <div class="q-exp ${answered ? "show" : ""}">
+        ${isOk ? '<b class="ok-txt">✅ 答對了！</b>' : '<b class="bad-txt">❌ 答錯了，已加入錯題本。</b>'} ${q.exp}
+      </div>
+    </div>`;
+  }).join("");
+  updateQuizStat();
+}
+
+function answerQ(qid, oi) {
+  if (!currentStudent) { openStudentModal(); return; }
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  sessionAnswers[qid] = oi;
+  const ok = oi === q.ans;
+  state.wrongMap[qid] = { wrong: !ok, at: Date.now() };
+
+  // 計算已答題數與分數，更新最高分
+  const answeredIds = Object.keys(sessionAnswers);
+  const rightCount = answeredIds.filter(id => {
+    const item = QUESTIONS.find(x => x.id === id);
+    return item && sessionAnswers[id] === item.ans;
+  }).length;
+  if (answeredIds.length >= 5) {
+    const sc = Math.round((rightCount / answeredIds.length) * 100);
+    if (state.bestScore === null || sc > state.bestScore) state.bestScore = sc;
+  }
+  renderQuiz();
+  scheduleSync(800);
+}
+
+function updateQuizStat() {
+  const answeredIds = Object.keys(sessionAnswers);
+  const rightCount = answeredIds.filter(id => {
+    const item = QUESTIONS.find(x => x.id === id);
+    return item && sessionAnswers[id] === item.ans;
+  }).length;
+  const wCnt = countWrongs(state.wrongMap);
+  document.getElementById("wrong-cnt").textContent = wCnt;
+  document.getElementById("quiz-stat").textContent = `本次答對 ${rightCount} / ${answeredIds.length} 題｜雲端錯題本：${wCnt} 題`;
+}
+
+// === 階段四：翻譯渲染 ===
+function renderTrans() {
+  document.getElementById("tr-list").innerHTML = TRANS.map(t => `
+    <div class="tr-card">
+      <div class="tr-zh">${t.zh}</div>
+      <div class="tr-hint">${t.hint}</div>
+      <input class="tr-in" type="text" placeholder="試著在這裡打下你的英文翻譯……">
+      <button class="btn-primary" onclick="document.getElementById('tr-ans-${t.id}').classList.toggle('show')">👀 核對參考譯文與用法重點</button>
+      <div class="tr-ans" id="tr-ans-${t.id}">
+        <b>參考譯文：</b>${t.ans}<br>
+        <span style="font-size:13px">${t.point}</span>
+      </div>
+    </div>
+  `).join("");
+}
+
+// === 全域 UI 更新 ===
+function applyUI() {
+  document.querySelectorAll("input[data-sec]").forEach(cb => {
+    const rec = state.flashKnown[cb.dataset.sec], checked = !!(rec && rec.known);
+    cb.checked = checked;
+    cb.closest(".read-check").classList.toggle("checked", checked);
+  });
+  const secs = countSecs(state.flashKnown), words = countWords(state.flashKnown);
+  const pct = Math.round(((secs + words) / (TOTAL_SECS + VOCAB.length)) * 100);
+  const bestTxt = state.bestScore !== null ? state.bestScore + " 分" : "-- 分";
+  document.getElementById("prog-txt").textContent = `總進度 ${pct}%｜階段 ${secs}/${TOTAL_SECS}｜背熟 ${words}/${VOCAB.length} 字｜測驗最佳 ${bestTxt}`;
+  document.getElementById("prog-fill").style.width = pct + "%";
+  renderVocab();
+  renderQuiz();
+  applyNoteUI();
+}
+
+// === 備註功能 ===
+function onNoteInput() {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  document.getElementById("note-count").textContent = ta.value.length + " / 2000 字";
+  if (!currentStudent) return;
+  state.note = ta.value; state.noteAt = Date.now();
+  document.getElementById("note-status").textContent = "✏️ 編輯中（待同步…）";
+  document.getElementById("note-status").className = "sync-badge";
+  scheduleSync(1000);
+}
+function insertNoteTag(prefix) {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  const sep = ta.value && !ta.value.endsWith("\n") ? "\n" : "";
+  ta.value = (ta.value + sep + prefix).slice(0, 2000);
+  ta.focus(); onNoteInput();
+}
+function saveNoteNow() {
+  if (!currentStudent) { openStudentModal(); return; }
+  const ta = document.getElementById("student-note");
+  if (ta) { state.note = ta.value; state.noteAt = Date.now(); saveLocal(); syncDirty = true; }
+  syncNow(true);
+}
+function applyNoteUI() {
+  const ta = document.getElementById("student-note");
+  if (!ta) return;
+  if (document.activeElement !== ta) ta.value = state.note || "";
+  document.getElementById("note-count").textContent = ta.value.length + " / 2000 字";
+}
+
+// === 遮罩與學生切換 ===
+function toggleMaskMode() {
+  const on = document.body.classList.toggle("mask-mode");
+  const btn = document.getElementById("btn-mask");
+  btn.classList.toggle("active", on);
+  btn.textContent = on ? "👁️ 顯示全部中譯" : "🙈 遮住中譯自測";
+  if (on) document.querySelectorAll(".maskable.revealed").forEach(el => el.classList.remove("revealed"));
+}
+function reveal(el) { if (document.body.classList.contains("mask-mode")) el.classList.toggle("revealed"); }
+function openStudentModal() {
+  document.getElementById("student-input").value = currentStudent || "";
+  document.getElementById("student-modal").classList.add("open");
+  setTimeout(() => document.getElementById("student-input").focus(), 50);
+}
+function confirmStudent() {
+  const name = cleanStudentName(document.getElementById("student-input").value);
+  if (!name) { alert("請輸入學生姓名或座號！"); return; }
+  currentStudent = name;
+  try { localStorage.setItem(STUDENT_KEY, name); } catch {}
+  document.getElementById("student-label").textContent = name;
+  document.getElementById("student-modal").classList.remove("open");
+  state = loadLocal(name);
+  applyUI();
+  syncNow(false);
+}
+
+(function init() {
+  renderTrans();
+  let saved = "";
+  try { saved = cleanStudentName(localStorage.getItem(STUDENT_KEY) || ""); } catch {}
+  if (saved) {
+    currentStudent = saved;
+    document.getElementById("student-label").textContent = saved;
+    state = loadLocal(saved);
+    applyUI();
+    syncNow(false);
+  } else {
+    applyUI();
+    setStatus("☁️ 請先設定學生", "warn");
+    openStudentModal();
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") flushBeacon();
+    else if (currentStudent && CLOUD_READY) syncNow(false);
+  });
+  window.addEventListener("pagehide", flushBeacon);
+})();
+</script>
+</body>
+</html>
