@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>高二上 L09–L11｜形音義特訓專區（族譜筆記 × 56題刷題 × 28張閃卡）</title>
+<style>
+  :root {
+    --bg: #171226; --bg2: #2a1d3d; --paper: #f7f3ea; --paper-card: #fffdf8;
+    --ink: #1e242b; --muted: #64707d; --accent: #7c2d12; --accent-dark: #581c0c;
+    --primary: #8b1a1a; --primary-bg: #fef2f2;
+    --gold: #b07d2b; --gold-bg: #fdf5e4; --ok: #1e6b4a; --ok-bg: #eaf7f0;
+    --bad: #b83232; --bad-bg: #fdecec; --blue: #1d5b79; --blue-bg: #eaf4fa; --line: #e4dac5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif; background: linear-gradient(160deg, var(--bg) 0%, var(--bg2) 100%); color: var(--ink); min-height: 100vh; padding: 16px 12px 96px; line-height: 1.65; }
+  .wrap { max-width: 820px; margin: 0 auto; }
+  header { text-align: center; color: #fff; padding: 10px 8px 18px; }
+  .back-link { display: inline-block; color: rgba(255,255,255,0.88); text-decoration: none; font-size: 12px; background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.28); padding: 4px 12px; border-radius: 99px; margin: 0 4px 8px; }
+  .badge-top { display: inline-block; font-size: 12px; letter-spacing: 2px; color: #fde68a; border: 1px solid rgba(253,230,138,0.45); padding: 3px 12px; border-radius: 99px; margin-bottom: 8px; }
+  header h1 { font-size: 24px; letter-spacing: 1px; margin-bottom: 4px; }
+  header p { font-size: 13.5px; color: rgba(255,255,255,0.8); }
+  .panel { background: var(--paper); border: 2px solid rgba(176,125,43,0.48); border-radius: 16px; padding: 20px; box-shadow: 0 12px 32px rgba(0,0,0,0.38); }
+  .sync-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--paper-card); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; margin-bottom: 14px; font-size: 13px; }
+  .sync-left, .sync-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sync-student { font-weight: 800; color: var(--accent-dark); }
+  .sync-badge { padding: 3px 10px; border-radius: 999px; background: #eef2f6; color: #475569; font-weight: 700; font-size: 12px; }
+  .sync-badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .sync-badge.warn { background: #fef3c7; color: #b45309; }
+  .sync-mini-btn { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+  .stat-card { background: var(--paper-card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 6px; text-align: center; }
+  .stat-num { font-size: 21px; font-weight: 800; color: var(--accent); }
+  .stat-num.bad { color: var(--bad); } .stat-num.gold { color: var(--gold); } .stat-num.ok { color: var(--ok); }
+  .stat-lbl { font-size: 11px; color: var(--muted); }
+  .tabs { display: flex; gap: 6px; margin-bottom: 16px; background: rgba(0,0,0,0.06); padding: 5px; border-radius: 12px; flex-wrap: wrap; }
+  .tab-btn { flex: 1; min-width: 110px; border: none; background: transparent; padding: 10px 8px; border-radius: 9px; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; font-family: inherit; }
+  .tab-btn.active { background: var(--paper-card); color: var(--accent-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .section-title { font-size: 14px; font-weight: 800; color: var(--accent-dark); margin: 14px 0 8px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .topic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .chip { background: var(--paper-card); border: 2px solid var(--line); border-radius: 12px; padding: 12px 10px; text-align: left; cursor: pointer; user-select: none; }
+  .chip .t { font-weight: 700; font-size: 15px; } .chip .d { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .chip.on { border-color: var(--primary); background: var(--primary-bg); } .chip.on .t { color: var(--primary); }
+  .btn { display: block; width: 100%; border: none; border-radius: 12px; padding: 14px 16px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .btn-primary { background: var(--primary); color: #fff; } .btn-warn { background: var(--bad); color: #fff; margin-top: 10px; }
+  .btn-ghost { background: var(--paper-card); color: var(--accent-dark); border: 1.5px solid var(--line); margin-top: 10px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  /* Study guide tables */
+  .callout { background: var(--gold-bg); border-left: 4px solid var(--gold); border-radius: 0 10px 10px 0; padding: 11px 14px; margin-bottom: 12px; font-size: 14px; }
+  .table-wrap { overflow-x: auto; margin: 8px 0 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; border-radius: 10px; overflow: hidden; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3ecdd; color: #4a3514; font-weight: 800; white-space: nowrap; }
+  tr:nth-child(even) td { background: #fdfbf6; }
+  .hl { color: var(--primary); font-weight: 800; }
+  .lesson-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 99px; background: var(--blue-bg); color: var(--blue); margin-right: 4px; }
+  .mask-btn { border: 1px solid var(--line); background: var(--paper-card); color: var(--ink); border-radius: 8px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .mask-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  body.mask-mode .maskable { background: #d8ccb4 !important; color: transparent !important; border-radius: 4px; cursor: pointer; user-select: none; }
+  body.mask-mode .maskable * { color: transparent !important; }
+  body.mask-mode .maskable.revealed, body.mask-mode .maskable.revealed * { background: transparent !important; color: inherit !important; }
+  /* Quiz */
+  .q-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .prog-track { height: 7px; background: #e5dcc8; border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--primary), #d4a44a); width: 0%; transition: width .3s; }
+  .q-tag { display: inline-block; font-size: 12px; font-weight: 700; background: var(--gold-bg); color: var(--gold); border: 1px solid rgba(176,125,43,0.3); padding: 2px 10px; border-radius: 99px; margin-bottom: 10px; }
+  .q-text { font-size: 18px; font-weight: 700; margin-bottom: 16px; line-height: 1.7; }
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt { display: flex; align-items: flex-start; gap: 10px; background: var(--paper-card); border: 2px solid var(--line); border-radius: 12px; padding: 13px 14px; font-size: 16px; cursor: pointer; text-align: left; }
+  .opt .k { font-weight: 800; color: var(--primary); min-width: 22px; }
+  .opt.correct { border-color: var(--ok); background: var(--ok-bg); color: #164e2e; }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-bg); color: #7a1c1c; }
+  .feedback { display: none; margin-top: 14px; padding: 14px 16px; border-radius: 12px; font-size: 15px; line-height: 1.7; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--ok-bg); color: #164e2e; } .feedback.bad { background: var(--bad-bg); color: #7a1c1c; }
+  .feedback b { display: block; margin-bottom: 4px; }
+  .quiz-nav { display: flex; gap: 10px; margin-top: 16px; } .quiz-nav .btn { flex: 1; margin-top: 0; }
+  .result-box { text-align: center; padding: 10px 0; }
+  .result-score { font-size: 48px; font-weight: 800; color: var(--primary); }
+  .result-sub { font-size: 15px; color: var(--muted); margin: 8px 0 18px; }
+  .result-msg { background: var(--gold-bg); border-radius: 12px; padding: 14px; font-size: 14px; color: #5c4012; margin-bottom: 18px; }
+  .wrong-item { text-align: left; background: var(--paper-card); border: 1px solid var(--line); border-left: 4px solid var(--bad); border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 14px; }
+  .wrong-item .wq { font-weight: 700; margin-bottom: 4px; } .wrong-item .wa { color: var(--ok); font-weight: 700; } .wrong-item .we { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  /* Flashcards */
+  .fc-wrap { text-align: center; }
+  .fc-card { background: var(--paper-card); border: 2px solid var(--gold); border-radius: 16px; min-height: 220px; padding: 28px 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; margin: 12px 0 16px; }
+  .fc-cat { font-size: 12px; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
+  .fc-front { font-size: 23px; font-weight: 800; letter-spacing: 1px; }
+  .fc-hint { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .fc-back { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); width: 100%; }
+  .fc-card.flipped .fc-back { display: block; } .fc-card.flipped .fc-hint { display: none; }
+  .fc-ans { font-size: 19px; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+  .fc-exp { font-size: 14px; }
+  .fc-actions { display: flex; gap: 10px; } .fc-actions .btn { flex: 1; padding: 12px; font-size: 15px; }
+  /* Note Box */
+  .note-box { margin-top: 18px; padding-top: 16px; border-top: 1.5px dashed var(--line); }
+  .note-area { width: 100%; min-height: 92px; padding: 10px 12px; font-size: 14.5px; line-height: 1.7; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font-family: inherit; resize: vertical; }
+  .note-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 8px; flex-wrap: wrap; }
+  .note-save-btn { border: none; background: var(--ok); color: #fff; border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  /* Modal */
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(10,18,28,0.78); z-index: 1000; padding: 16px; overflow-y: auto; align-items: center; justify-content: center; }
+  .modal-bg.open { display: flex; }
+  .modal-box { background: var(--paper); border: 2px solid var(--gold); border-radius: 16px; max-width: 480px; width: 100%; padding: 20px; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .close-btn { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--muted); }
+  .student-input { width: 100%; padding: 12px 14px; font-size: 16px; border: 2px solid var(--line); border-radius: 10px; margin: 12px 0; font-family: inherit; }
+  .hidden { display: none !important; }
+  @media (max-width: 600px) {
+    .topic-grid { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    th, td { font-size: 13px; padding: 6px 7px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <a class="back-link" href="./index.html">← 返回高中國文首頁</a>
+      <a class="back-link" href="./高二上_L09_一點六米寬的樓梯_互動測驗.html">L09 樓梯</a>
+      <a class="back-link" href="./高二上_L10_草莓與灰燼_互動測驗.html">L10 草莓</a>
+      <a class="back-link" href="./高二上_L11_赤壁賦_互動測驗.html">L11 赤壁賦</a>
+    </div>
+    <div class="badge-top">高二上第三次段考・弱項突破特訓</div>
+    <h1>L09–L11 形音義特訓專區</h1>
+    <p>11 大偏旁族譜口訣 × 56 題形音義高密度刷題 × 28 張速殺閃卡（跨裝置雲端同步）</p>
+  </header>
+
+  <div class="panel">
+    <div class="sync-bar">
+      <div class="sync-left">
+        <span>👤 <span class="sync-student" id="student-label">未設定</span></span>
+        <span class="sync-badge" id="sync-status">☁️ 準備同步</span>
+      </div>
+      <div class="sync-right">
+        <button class="sync-mini-btn" onclick="syncNow(true)">🔄 立即同步</button>
+        <button class="sync-mini-btn" onclick="openStudentModal(false)">切換學生</button>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-card"><div class="stat-num" id="st-done">0</div><div class="stat-lbl">累計刷題數</div></div>
+      <div class="stat-card"><div class="stat-num gold" id="st-best">--</div><div class="stat-lbl">歷史最高分</div></div>
+      <div class="stat-card"><div class="stat-num bad" id="st-wrong">0</div><div class="stat-lbl">待複習錯題</div></div>
+      <div class="stat-card"><div class="stat-num ok" id="st-flash">0/28</div><div class="stat-lbl">已熟記閃卡</div></div>
+    </div>
+
+    <div class="tabs" id="main-tabs">
+      <button class="tab-btn active" onclick="switchTab('quiz')">📝 56 題特訓刷題</button>
+      <button class="tab-btn" onclick="switchTab('guide')">📚 形音義族譜總表</button>
+      <button class="tab-btn" onclick="switchTab('flash')">⚡ 28 張速殺閃卡</button>
+    </div>
+
+    <!-- ══ 分頁 1：刷題首頁 ══ -->
+    <div id="view-home">
+      <div class="callout">
+        <strong>🎯 特訓攻略：</strong>先用「📚 形音義族譜總表」把 11 組偏旁口訣掃過一次，再勾選下方題型分批刷題；做錯的字會自動收入「錯題本」反覆重刷到清空！
+      </div>
+      <div class="section-title">選擇形音義特訓主題（可複選）</div>
+      <div class="topic-grid" id="topic-grid">
+        <div class="chip on" data-cat="radical" onclick="this.classList.toggle('on')"><div class="t">🔊 形近字偏旁辨音</div><div class="d">16 題・11 大偏旁（戠/韋/昷/曾/卓/夸等）</div></div>
+        <div class="chip on" data-cat="poly" onclick="this.classList.toggle('on')"><div class="t">🔀 破音字與一字多音</div><div class="d">14 題・殷/難/屬/曾/藉/識/更/藏/和</div></div>
+        <div class="chip on" data-cat="typo" onclick="this.classList.toggle('on')"><div class="t">✏️ 字形改錯抓蟲特訓</div><div class="d">14 題・三課成語與課文錯別字陷阱</div></div>
+        <div class="chip on" data-cat="meaning" onclick="this.classList.toggle('on')"><div class="t">📖 詞義與成語精辨</div><div class="d">12 題・難詞字義與高頻成語活用</div></div>
+      </div>
+      <button class="btn btn-primary" onclick="startQuiz(false)">開始形音義特訓 ▶</button>
+      <button class="btn btn-warn" id="btn-wrong-mode" onclick="startQuiz(true)" style="display:none">🔥 只刷錯題本（<span id="wrong-count-btn">0</span> 題）</button>
+    </div>
+
+    <!-- ══ 答題畫面 ══ -->
+    <div id="view-quiz" class="hidden">
+      <div class="q-meta"><span id="q-progress-txt"></span><span id="q-score-live"></span></div>
+      <div class="prog-track"><div class="prog-fill" id="q-prog-fill"></div></div>
+      <div class="q-tag" id="q-cat-tag"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="opts" id="q-opts"></div>
+      <div class="feedback" id="q-feedback"></div>
+      <div class="quiz-nav">
+        <button class="btn btn-ghost" onclick="goHome()">回首頁</button>
+        <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()" disabled>下一題 →</button>
+      </div>
+    </div>
+
+    <!-- ══ 結算畫面 ══ -->
+    <div id="view-result" class="hidden">
+      <div class="result-box">
+        <div class="result-score" id="res-score">0 分</div>
+        <div class="result-sub" id="res-sub"></div>
+        <div class="result-msg" id="res-msg"></div>
+        <div id="res-wrong-list"></div>
+        <button class="btn btn-primary" onclick="goHome()">回到首頁</button>
+        <button class="btn btn-warn hidden" id="btn-retry-wrong" onclick="startQuiz(true)">馬上重刷錯題 ▶</button>
+      </div>
+    </div>
+
+    <!-- ══ 分頁 2：形音義族譜總表 ══ -->
+    <div id="view-guide" class="hidden">
+      <div class="section-title">
+        <span>一、11 大必考偏旁形近字族譜（L09–L11 全收錄）</span>
+        <button class="mask-btn" id="btn-mask" onclick="toggleMaskMode()">🙈 遮住解答自測</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>課別／偏旁</th><th>必考字形與讀音（開啟遮罩可點擊翻看）</th><th>💡 秒殺口訣</th></tr></thead>
+          <tbody>
+            <tr><td><span class="lesson-tag">L09</span><b>矣旁</b></td><td class="maskable" onclick="reveal(this)"><b>唉</b>(ㄞ，唉聲嘆氣)、<b>埃</b>(ㄞ，塵埃)、<span class="hl">騃(ㄞˊ，愚騃)</span>、<span class="hl">欸(ㄞˇ，欸乃)</span>、<b>俟</b>(ㄙˋ，俟機)</td><td class="maskable" onclick="reveal(this)">口土一聲(ㄞ)、馬蠢二聲(ㄞˊ)、划船三聲(ㄞˇ)、人旁等候(ㄙˋ)</td></tr>
+            <tr><td><span class="lesson-tag">L09</span><b>昷旁</b></td><td class="maskable" onclick="reveal(this)"><b>慍/蘊/醞/韞</b>(全 ㄩㄣˋ)、<span class="hl">塭(ㄨㄣ，魚塭)</span>、<span class="hl">媼(ㄠˇ，老媼)</span>、<span class="hl">搵(ㄨㄣˋ，漫搵英雄淚)</span></td><td class="maskable" onclick="reveal(this)">心草酉韋全念 <b>ㄩㄣˋ</b>；只抓 3 叛徒：土塭ㄨㄣ、女媼ㄠˇ、手搵ㄨㄣˋ</td></tr>
+            <tr><td><span class="lesson-tag">L09</span><b>亶旁</b></td><td class="maskable" onclick="reveal(this)"><b>顫</b>(ㄓㄢˋ，顫巍巍)、<span class="hl">氈(ㄓㄢ，如坐針氈)</span>、<span class="hl">嬗(ㄕㄢˋ，四季遞嬗)</span>、<b>擅</b>(ㄕㄢˋ，擅自)</td><td class="maskable" onclick="reveal(this)">發抖顫四聲，毛氈一聲；女嬗手擅都念 ㄕㄢˋ</td></tr>
+            <tr><td><span class="lesson-tag">L09</span><b>雁旁</b></td><td class="maskable" onclick="reveal(this)"><span class="hl">贗(ㄧㄢˋ，贗品＝假貨)</span>、<span class="hl">膺(ㄧㄥ，義憤填膺＝內心)</span></td><td class="maskable" onclick="reveal(this)">貝旁跟錢有關＝假貨贗(ㄧㄢˋ)；肉旁指胸膛＝膺(ㄧㄥ)</td></tr>
+            <tr><td><span class="lesson-tag">L10</span><b>厥旁</b></td><td class="maskable" onclick="reveal(this)"><b>厥</b>(ㄐㄩㄝˊ，大放厥詞)、<b>蕨</b>(ㄐㄩㄝˊ，蕨類)、<b>蹶</b>(ㄐㄩㄝˊ，一蹶不振)、<span class="hl">噘(ㄐㄩㄝ，噘嘴)</span></td><td class="maskable" onclick="reveal(this)">厥蕨蹶全二聲 <b>ㄐㄩㄝˊ</b>；唯獨嘴巴「噘嘴」一聲 <b>ㄐㄩㄝ</b></td></tr>
+            <tr><td><span class="lesson-tag">L10</span><b>韋旁</b></td><td class="maskable" onclick="reveal(this)"><span class="hl">韋/幃(ㄨㄟˊ，韋編三絕/羅幃)</span>、<span class="hl">韙/瑋/偉(ㄨㄟˇ，大不韙/瑰瑋/奇偉)</span>、<span class="hl">諱(ㄏㄨㄟˋ，諱莫如深)</span></td><td class="maskable" onclick="reveal(this)">⚠️ 韋/幃二聲 <b>ㄨㄟˊ</b>；韙/瑋/偉三聲 <b>ㄨㄟˇ</b>；言旁諱 <b>ㄏㄨㄟˋ</b></td></tr>
+            <tr><td><span class="lesson-tag">L10</span><b>戠旁</b></td><td class="maskable" onclick="reveal(this)"><b>織</b>(ㄓ，如織)、<span class="hl">幟(ㄓˋ，獨樹一幟)</span>、<span class="hl">識(ㄓˋ，博聞強識)</span>、<span class="hl">熾(ㄔˋ，熾熱熾烈)</span></td><td class="maskable" onclick="reveal(this)">⚠️ 只有火旁「熾熱」念 <b>ㄔˋ</b>！旗幟、博聞強識念 <b>ㄓˋ</b></td></tr>
+            <tr><td><span class="lesson-tag">L10</span><b>曾旁</b></td><td class="maskable" onclick="reveal(this)"><b>曾/嶒</b>(ㄘㄥˊ，曾幾何時/崚嶒)、<b>噌</b>(ㄘㄥ，味噌)、<span class="hl">蹭(ㄘㄥˋ，蹭蹬)</span>、<span class="hl">甑(ㄗㄥˋ，甑塵釜魚)</span>、<b>僧</b>(ㄙㄥ)、<span class="hl">憎(ㄗㄥ，可憎)</span></td><td class="maskable" onclick="reveal(this)">瓦甑(ㄗㄥˋ)、心憎(ㄗㄥ一聲)、人僧(ㄙㄥ)；蹭蹬(ㄘㄥˋ ㄉㄥˋ)</td></tr>
+            <tr><td><span class="lesson-tag">L11</span><b>秋旁</b></td><td class="maskable" onclick="reveal(this)"><span class="hl">愀(ㄑㄧㄠˇ，蘇子愀然＝憂愁變色)</span>、<b>瞅</b>(ㄔㄡˇ，瞅了一眼＝看)</td><td class="maskable" onclick="reveal(this)">心旁變臉色念 ㄑㄧㄠˇ；目旁看一眼念 ㄔㄡˇ</td></tr>
+            <tr><td><span class="lesson-tag">L11</span><b>卓旁</b></td><td class="maskable" onclick="reveal(this)"><span class="hl">棹(ㄓㄠˋ，桂棹)</span>、<b>悼</b>(ㄉㄠˋ，悼念)、<b>淖</b>(ㄋㄠˋ，泥淖)、<span class="hl">踔(ㄓㄨㄛˊ，踔厲風發)</span>、<b>綽</b>(ㄔㄨㄛˋ，綽約)</td><td class="maskable" onclick="reveal(this)">木船棹ㄓㄠˋ、心悼ㄉㄠˋ、水淖ㄋㄠˋ、足踔ㄓㄨㄛˊ、糸綽ㄔㄨㄛˋ</td></tr>
+            <tr><td><span class="lesson-tag">L11</span><b>夸旁</b></td><td class="maskable" onclick="reveal(this)"><span class="hl">匏(ㄆㄠˊ，匏樽)</span>、<b>瓠</b>(ㄏㄨˋ，瓠巴鼓瑟)、<b>袴</b>(ㄎㄨˋ，紈袴)、<span class="hl">刳(ㄎㄨ，刳木)</span>、<b>夸</b>(ㄎㄨㄚ)、<b>胯</b>(ㄎㄨㄚˋ)</td><td class="maskable" onclick="reveal(this)">刀旁挖木「刳」念 <b>ㄎㄨ</b>（非 ㄎㄨㄚ）；衣旁紈「袴」念 ㄎㄨˋ</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-title">二、五大必考破音字＆高頻多音字</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>字形</th><th>讀音對比與字義（點擊自測）</th></tr></thead>
+          <tbody>
+            <tr><td><b>殷</b> (L09)</td><td class="maskable" onclick="reveal(this)"><span class="hl">ㄧㄣ</span>：情意深厚（殷勤、殷切） vs <span class="hl">ㄧㄢ</span>：紅黑色（鮮血<b>殷紅</b>）</td></tr>
+            <tr><td><b>難</b> (L09)</td><td class="maskable" onclick="reveal(this)"><b>ㄋㄢˊ</b>：不易、不好（色難、難言之隱） vs <span class="hl">ㄋㄢˋ</span>：災禍、責備（患難、難起蕭牆、非難、責難）</td></tr>
+            <tr><td><b>屬</b> (L11)</td><td class="maskable" onclick="reveal(this)"><span class="hl">ㄓㄨˇ</span>：勸飲（舉酒屬客）、請託（屬予作文）、寫作（屬文） vs <b>ㄕㄨˇ</b>：歸屬（名屬教坊）、類別（桑竹之屬）</td></tr>
+            <tr><td><b>曾</b> (L11)</td><td class="maskable" onclick="reveal(this)"><span class="hl">ㄗㄥ</span>：竟然（天地曾不能以一瞬）、通「增」（曾益其所不能） vs <b>ㄘㄥˊ</b>：曾經（何必曾相識）</td></tr>
+            <tr><td><b>藉</b> (L11)</td><td class="maskable" onclick="reveal(this)"><span class="hl">ㄐㄧㄝˋ</span>：倚臥（相與枕藉）、借予（藉寇兵） vs <span class="hl">ㄐㄧˊ</span>：散亂（杯盤狼藉／狼籍）</td></tr>
+            <tr><td><b>其他必背</b></td><td class="maskable" onclick="reveal(this)">博聞強<b>識</b>(ㄓˋ)、洗盞<b>更</b>酌(ㄍㄥ)、無盡<b>藏</b>(ㄗㄤˋ)、一葉<b>扁</b>舟(ㄆㄧㄢ)、倚歌而<b>和</b>(ㄏㄜˋ)、<b>馮</b>虛御風(ㄆㄧㄥˊ)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-title">三、三課高頻「錯別字地雷」速查</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>正確詞語</th><th>讀音</th><th>常見錯字地雷（絕對別寫錯！）</th></tr></thead>
+          <tbody>
+            <tr><td><b>美輪美奐 / 擁擠狹隘</b></td><td class="maskable" onclick="reveal(this)">ㄌㄨㄣˊ ㄏㄨㄢˋ / ㄞˋ</td><td class="maskable" onclick="reveal(this)">是車旁「<b>輪</b>」、大旁「<b>奐</b>」（非倫／換）；「隘」念 ㄞˋ（非 ㄧˋ）</td></tr>
+            <tr><td><b>扞格不容 / 怨懟 / 撫卹</b></td><td class="maskable" onclick="reveal(this)">ㄏㄢˋ ㄍㄜˊ / ㄉㄨㄟˋ / ㄒㄩˋ</td><td class="maskable" onclick="reveal(this)">「扞」手旁念 ㄏㄢˋ；「懟」念 ㄉㄨㄟˋ；「卹」念 ㄒㄩˋ</td></tr>
+            <tr><td><b>甘冒大不韙 / 一蹶不振</b></td><td class="maskable" onclick="reveal(this)">ㄨㄟˇ / ㄐㄩㄝˊ</td><td class="maskable" onclick="reveal(this)">大不「<b>韙</b>」（韋旁，非諱／違）；一「<b>蹶</b>」不振（足旁，非厥）</td></tr>
+            <tr><td><b>讖言 / 獐頭鼠目 / 扁蝨 / 不虞匱乏</b></td><td class="maskable" onclick="reveal(this)">ㄔㄣˋ / ㄓㄤ / ㄕ / ㄎㄨㄟˋ</td><td class="maskable" onclick="reveal(this)">「讖」念 ㄔㄣˋ；「蝨」念 ㄕ；「匱」念 ㄎㄨㄟˋ（非 ㄍㄨㄟˋ）</td></tr>
+            <tr><td><b>滄海一粟 / 橫槊賦詩 / 舳艫千里</b></td><td class="maskable" onclick="reveal(this)">ㄙㄨˋ / ㄕㄨㄛˋ / ㄓㄨˊ ㄌㄨˊ</td><td class="maskable" onclick="reveal(this)">米旁「<b>粟</b>」（非栗）；木旁「<b>槊</b>」（非朔／溯）；舟旁「<b>舳艫</b>」</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note-box">
+        <div class="section-title" style="margin-top:0">✍️ 我的形音義弱點備忘錄（自動同步雲端）</div>
+        <textarea id="student-note" class="note-area" maxlength="2000" placeholder="把每次老是念錯或寫錯的字記在這裡（例如：熾熱念ㄔˋ、韋編念ㄨㄟˊ、魚塭念ㄨㄣ……）" oninput="onNoteInput()"></textarea>
+        <div class="note-foot">
+          <span style="font-size:12px;color:var(--muted)" id="note-count">0 / 2000 字</span>
+          <button type="button" class="note-save-btn" onclick="saveNoteNow()">💾 儲存並同步備忘錄</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 分頁 3：閃卡模式 ══ -->
+    <div id="view-flash" class="hidden">
+      <div class="fc-wrap">
+        <div class="q-meta"><span id="fc-counter"></span><span id="fc-known"></span></div>
+        <div class="fc-card" id="fc-card" onclick="flipCard()">
+          <div class="fc-cat" id="fc-cat"></div>
+          <div class="fc-front" id="fc-front"></div>
+          <div class="fc-hint">👆 點擊卡片翻面看解答</div>
+          <div class="fc-back"><div class="fc-ans" id="fc-ans"></div><div class="fc-exp" id="fc-exp"></div></div>
+        </div>
+        <div class="fc-actions">
+          <button class="btn btn-ghost" onclick="markCard(false)">😅 還不熟</button>
+          <button class="btn btn-primary" onclick="markCard(true)">✅ 記起來了</button>
+        </div>
+        <button class="btn btn-ghost" style="margin-top:10px" onclick="resetFlashcards()">🔄 重新洗牌全部閃卡</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="student-modal">
+  <div class="modal-box">
+    <div class="modal-head"><h2>👤 跨裝置雲端紀錄設定</h2><button class="close-btn" id="student-close-btn" onclick="closeStudentModal()">✕</button></div>
+    <p style="font-size:14px;color:var(--muted)">輸入與其他科目相同的姓名或座號（例：<b>Nico</b>），形音義特訓成績、錯題本與閃卡進度會自動同步到 Google 試算表！</p>
+    <input class="student-input" id="student-input" type="text" maxlength="30" placeholder="請輸入學生姓名或座號" onkeydown="if(event.key==='Enter')confirmStudent()">
+    <button class="btn btn-primary" onclick="confirmStudent()">確認並同步雲端</button>
+  </div>
+</div>
+
+<script>
+const CLOUD_API = "https://script.google.com/macros/s/AKfycbxtLSvq9YSI6ap7M7HOgCYKHvzV3hCNrb-sm6vZs8sX6MTIN6fvoPbH7dJVAUydqadK/exec";
+const CLOUD_READY = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(CLOUD_API);
+const POLL_MS = 60000;
+const STUDENT_KEY = "eng_b3_l7_l9_current_student_v2";
+const QUIZ_ID = "chinese_b3_l09_l11_xingyinyi";
+const QUIZ_TITLE = "高二上 L09–L11 形音義特訓專區";
+const STORAGE_PREFIX = "nico_quiz_" + QUIZ_ID + "_v1_";
+
+const CAT_NAMES = {
+  radical: '🔊 形近字偏旁辨音',
+  poly: '🔀 破音字與一字多音',
+  typo: '✏️ 字形改錯抓蟲特訓',
+  meaning: '📖 詞義與成語精辨'
+};
+
+const QUESTIONS = [
+  // ── 1. 形近字偏旁辨音 (16) ──
+  { id: 'r1', cat: 'radical', q: '【L10 戠旁】下列「戠」旁字詞的讀音配對，何者「錯誤」？', opts: ['遊客如「織」：ㄓ', '獨樹一「幟」：ㄓˋ', '「熾」熱難耐：ㄓˋ', '博聞強「識」：ㄓˋ'], ans: 2, exp: '火旁「熾」熱讀 ㄔˋ（不讀 ㄓˋ）！其餘 織(ㄓ)、幟(ㄓˋ)、博聞強識(ㄓˋ) 皆正確。' },
+  { id: 'r2', cat: 'radical', q: '【L10 戠旁】下列哪一組「戠」旁字詞的讀音「完全相同」？', opts: ['獨樹一「幟」 ／ 博聞強「識」', '「熾」烈 ／ 獨樹一「幟」', '遊客如「織」 ／ 「熾」熱', '博聞強「識」 ／ 見「識」廣博'], ans: 0, exp: '獨樹一「幟」與博聞強「識」（通誌）同讀 ㄓˋ！' },
+  { id: 'r3', cat: 'radical', q: '【L10 韋旁】「韋編三絕」與「羅幃」的讀音皆為？', opts: ['ㄨㄟˇ', 'ㄨㄟˊ', 'ㄏㄨㄟˋ', 'ㄨㄟˋ'], ans: 1, exp: '「韋」與巾旁「幃」念二聲 ㄨㄟˊ！韙、瑋、偉念三聲 ㄨㄟˇ；諱念 ㄏㄨㄟˋ。' },
+  { id: 'r4', cat: 'radical', q: '【L10 韋旁】下列「韋」旁字詞中，哪一組三個字的讀音「完全相同」？', opts: ['「韋」編 ／ 羅「幃」 ／ 甘冒大不「韙」', '甘冒大不「韙」 ／ 瑰「瑋」 ／ 魁梧奇「偉」', '直言不「諱」 ／ 甘冒大不「韙」 ／ 瑰「瑋」', '「韋」編 ／ 魁梧奇「偉」 ／ 羅「幃」'], ans: 1, exp: '口訣：韙、瑋、偉皆念三聲 ㄨㄟˇ！' },
+  { id: 'r5', cat: 'radical', q: '【L10 厥旁】下列「厥」旁字詞中，何者讀音與其他三者「不同」？', opts: ['大放「厥」詞', '「蕨」類植物', '一「蹶」不振', '生氣「噘」嘴'], ans: 3, exp: '厥、蕨、蹶皆讀二聲 ㄐㄩㄝˊ；唯獨口旁「噘」嘴讀一聲 ㄐㄩㄝ！' },
+  { id: 'r6', cat: 'radical', q: '【L10 曾旁】「面目可憎」、「甑塵釜魚」、「蹭蹬」三者畫底線字的讀音依序為？', opts: ['ㄗㄥ ／ ㄗㄥˋ ／ ㄘㄥˋ', 'ㄗㄥˋ ／ ㄗㄥ ／ ㄘㄥˊ', 'ㄘㄥ ／ ㄗㄥˋ ／ ㄘㄥˋ', 'ㄗㄥ ／ ㄘㄥˋ ／ ㄗㄥˋ'], ans: 0, exp: '面目可「憎」一聲 ㄗㄥ；瓦「甑」四聲 ㄗㄥˋ；「蹭」蹬 ㄘㄥˋ ㄉㄥˋ！' },
+  { id: 'r7', cat: 'radical', q: '【L10 曾旁】「崚嶒」、「味噌湯」、「老僧入定」的「嶒、噌、僧」讀音依序為？', opts: ['ㄘㄥˊ ／ ㄘㄥ ／ ㄙㄥ', 'ㄗㄥ ／ ㄘㄥ ／ ㄙㄥ', 'ㄘㄥˋ ／ ㄗㄥ ／ ㄙㄥ', 'ㄘㄥˊ ／ ㄗㄥˋ ／ ㄗㄥ'], ans: 0, exp: '崚「嶒」(ㄌㄥˊ ㄘㄥˊ)、味「噌」(ㄘㄥ)、老「僧」(ㄙㄥ)。' },
+  { id: 'r8', cat: 'radical', q: '【L09 昷旁】下列「昷」旁字詞，何者讀音與「不慍不火、蘊藉、醞釀、韞櫝藏珠」不同？', opts: ['魚「塭」', '「蘊」含', '「醞」釀', '「韞」藏'], ans: 0, exp: '口訣：心草酉韋（慍蘊醞韞）全讀 ㄩㄣˋ；土旁魚「塭」讀 ㄨㄣ！' },
+  { id: 'r9', cat: 'radical', q: '【L09 昷旁】「老媼」與「漫搵英雄淚」中，「媼」與「搵」的讀音依序為？', opts: ['ㄠˇ ／ ㄨㄣˋ', 'ㄩㄣˋ ／ ㄨㄣ', 'ㄨㄣ ／ ㄠˇ', 'ㄠˇ ／ ㄩㄣˋ'], ans: 0, exp: '昷旁三大異音：土塭(ㄨㄣ)、女媼(ㄠˇ，老婦人)、手搵(ㄨㄣˋ，擦拭)！' },
+  { id: 'r10', cat: 'radical', q: '【L09 矣旁】「唉聲嘆氣」、「愚騃」、「欸乃一聲」、「俟機而動」的讀音依序為？', opts: ['ㄞ ／ ㄞˊ ／ ㄞˇ ／ ㄙˋ', 'ㄞˊ ／ ㄞˇ ／ ㄞ ／ ㄙˋ', 'ㄞ ／ ㄙˋ ／ ㄞˇ ／ ㄞˊ', 'ㄞˋ ／ ㄞˊ ／ ㄟ ／ ㄙˋ'], ans: 0, exp: '口土一聲(唉/埃 ㄞ)、馬蠢二聲(騃 ㄞˊ)、划船三聲(欸乃 ㄞˇ)、人旁等候(俟 ㄙˋ)！' },
+  { id: 'r11', cat: 'radical', q: '【L09 亶旁】「顫顫巍巍」、「如坐針氈」、「四季遞嬗」的「顫、氈、嬗」讀音依序為？', opts: ['ㄓㄢˋ ／ ㄓㄢ ／ ㄕㄢˋ', 'ㄓㄢ ／ ㄓㄢˋ ／ ㄕㄢˋ', 'ㄓㄢˋ ／ ㄓㄢˋ ／ ㄊㄢˊ', 'ㄔㄢˋ ／ ㄓㄢ ／ ㄕㄢ'], ans: 0, exp: '發抖「顫」四聲 ㄓㄢˋ；毛「氈」一聲 ㄓㄢ；遞「嬗」讀 ㄕㄢˋ！' },
+  { id: 'r12', cat: 'radical', q: '【L09 雁旁】「贗品」與「義憤填膺」中，「贗」與「膺」的讀音依序為？', opts: ['ㄧㄢˋ ／ ㄧㄥ', 'ㄧㄥ ／ ㄧㄢˋ', 'ㄧㄢ ／ ㄧㄥˋ', 'ㄧㄢˋ ／ ㄧㄣ'], ans: 0, exp: '貝旁假貨「贗」讀 ㄧㄢˋ；肉旁胸膛「膺」讀 ㄧㄥ！' },
+  { id: 'r13', cat: 'radical', q: '【L11 秋旁】「蘇子愀然」與「瞅了一眼」的「愀」、「瞅」讀音依序為？', opts: ['ㄑㄧㄠˇ ／ ㄔㄡˇ', 'ㄔㄡˇ ／ ㄑㄧㄠˇ', 'ㄑㄧㄡ ／ ㄔㄡˇ', 'ㄑㄧㄠˇ ／ ㄑㄧㄡ'], ans: 0, exp: '心旁變色「愀」然讀 ㄑㄧㄠˇ；目旁看一眼「瞅」讀 ㄔㄡˇ！' },
+  { id: 'r14', cat: 'radical', q: '【L11 卓旁】下列「卓」旁字詞的讀音，何者「錯誤」？', opts: ['桂「棹」蘭槳：ㄓㄠˋ', '泥「淖」難行：ㄋㄠˋ', '「踔」厲風發：ㄔㄨㄛˋ', '風姿「綽」約：ㄔㄨㄛˋ'], ans: 2, exp: '足旁「踔」厲風發讀 ㄓㄨㄛˊ（不讀 ㄔㄨㄛˋ）！糸旁「綽」約才讀 ㄔㄨㄛˋ。' },
+  { id: 'r15', cat: 'radical', q: '【L11 夸旁】下列「夸」旁字詞的讀音，何者「錯誤」？', opts: ['舉「匏」樽：ㄆㄠˊ', '「瓠」巴鼓瑟：ㄏㄨˋ', '紈「袴」子弟：ㄎㄨˋ', '「刳」木為舟：ㄎㄨㄚ'], ans: 3, exp: '刀旁「刳」木（挖空木頭）讀 ㄎㄨ，不讀 ㄎㄨㄚ！' },
+  { id: 'r16', cat: 'radical', q: '【跨課生難字】下列四個生難字的讀音配對，何者「完全正確」？', opts: ['擁擠狹「隘」：ㄧˋ', '先寫定的「讖」言：ㄔㄣˋ', '不虞「匱」乏：ㄍㄨㄟˋ', '吸血扁「蝨」：ㄙ'], ans: 1, exp: '狹「隘」ㄞˋ、不虞「匱」乏 ㄎㄨㄟˋ、扁「蝨」ㄕ；唯獨「讖」言 ㄔㄣˋ 完全正確！' },
+
+  // ── 2. 破音字與一字多音 (14) ──
+  { id: 'p1', cat: 'poly', q: '【殷】「態度殷勤」與「鮮血殷紅」中的兩個「殷」字，讀音依序為？', opts: ['ㄧㄣ ／ ㄧㄢ', 'ㄧㄢ ／ ㄧㄣ', 'ㄧㄣ ／ ㄧㄣ', 'ㄧㄢ ／ ㄧㄢ'], ans: 0, exp: '情意深厚周到讀 ㄧㄣ；紅黑色讀 ㄧㄢ（殷紅）！' },
+  { id: 'p2', cat: 'poly', q: '【難】下列哪一句的「難」字讀作二聲「ㄋㄢˊ」？', opts: ['患「難」之交', '「難」起蕭牆', '備受非「難」', '色「難」。有事，弟子服其勞'], ans: 3, exp: 'A、B（災禍）與 C（責備質問）皆讀四聲 ㄋㄢˋ；D「色難」（不容易）讀 ㄋㄢˊ！' },
+  { id: 'p3', cat: 'poly', q: '【難】下列各組「難」字，何者兩個字讀音「完全相同」？', opts: ['「難」言之隱 ／ 責「難」', '患「難」與共 ／ 「難」起蕭牆', '「難」保無事 ／ 非「難」', '色「難」 ／ 災「難」'], ans: 1, exp: '「患難」與「難起蕭牆」皆指災禍，同讀 ㄋㄢˋ！' },
+  { id: 'p4', cat: 'poly', q: '【屬】下列各句的「屬」字，何者讀音與「舉酒屬客」不同？', opts: ['舉匏樽以相「屬」', '「屬」予作文以記之', '武仲以能「屬」文', '有良田、美池、桑、竹之「屬」'], ans: 3, exp: 'A（勸酒）、B（請託）、C（寫作）皆讀 ㄓㄨˇ；唯獨 D（類別）讀 ㄕㄨˇ！' },
+  { id: 'p5', cat: 'poly', q: '【曾】下列各句的「曾」字，何者讀作「ㄘㄥˊ」？', opts: ['天地「曾」不能以一瞬', '所以動心忍性，「曾」益其所不能', '同是天涯淪落人，相逢何必「曾」相識', '老臣病足，「曾」不能疾走'], ans: 2, exp: 'A、D（竟然）與 B（通增）皆讀 ㄗㄥ；只有 C（曾經）讀 ㄘㄥˊ！' },
+  { id: 'p6', cat: 'poly', q: '【藉】「杯盤狼藉」與「相與枕藉乎舟中」的「藉」字，讀音依序為？', opts: ['ㄐㄧˊ ／ ㄐㄧㄝˋ', 'ㄐㄧㄝˋ ／ ㄐㄧˊ', 'ㄐㄧˊ ／ ㄐㄧˊ', 'ㄐㄧㄝˋ ／ ㄐㄧㄝˋ'], ans: 0, exp: '杯盤狼「藉」（散亂）讀 ㄐㄧˊ；相與枕「藉」（倚臥）讀 ㄐㄧㄝˋ！' },
+  { id: 'p7', cat: 'poly', q: '【藉】下列「藉」字中，何者與「此所謂藉寇兵而齎盜糧者也」讀音相同？', opts: ['杯盤狼「藉」', '聲名狼「藉」', '相與枕「藉」乎舟中', '以上皆非'], ans: 2, exp: '「藉寇兵」（借予）與「枕藉」（倚臥）皆讀 ㄐㄧㄝˋ；狼藉讀 ㄐㄧˊ！' },
+  { id: 'p8', cat: 'poly', q: '【識】下列「識」字中，何者讀作「ㄓˋ」（通「誌」，記憶）？', opts: ['博聞強「識」', '遠見卓「識」', '素昧平「識」', '老馬「識」途'], ans: 0, exp: '「博聞強識」讀 ㄓˋ，形容記憶力極強！其餘皆讀 ㄕˋ。' },
+  { id: 'p9', cat: 'poly', q: '【更】「客喜而笑，洗盞更酌」中，「更」字的讀音與下列何者相同？', opts: ['「更」上一層樓', '精益求精，「更」勝一籌', '除舊布新，萬象「更」新', '「更」加努力'], ans: 2, exp: '「更酌」（重新）與「萬象更新」（改變、重新）皆讀一聲 ㄍㄥ；其餘「更加」讀四聲 ㄍㄥˋ！' },
+  { id: 'p10', cat: 'poly', q: '【藏】「是造物者之無盡藏也」的「藏」，讀音與下列何者相同？', opts: ['韞櫝「藏」珠', '包「藏」禍心', '地下寶「藏」', '捉迷「藏」'], ans: 2, exp: '「無盡藏」與「寶藏」（名詞，寶庫）皆讀 ㄗㄤˋ！其餘動詞躲藏讀 ㄘㄤˊ。' },
+  { id: 'p11', cat: 'poly', q: '【扁】「駕一葉之扁舟」的「扁」讀作？', opts: ['ㄅㄧㄢˇ（扁平）', 'ㄆㄧㄢ（小船）', 'ㄅㄧㄢˋ（普遍）', 'ㄆㄧㄢˋ（欺騙）'], ans: 1, exp: '「扁舟」指小船，必讀 ㄆㄧㄢ（不可讀 ㄅㄧㄢˇ）！' },
+  { id: 'p12', cat: 'poly', q: '【和】「客有吹洞簫者，倚歌而和之」的「和」，讀音與下列何者相同？', opts: ['風「和」日麗', '曲高「和」寡', '心平氣「和」', '「和」顏悅色'], ans: 1, exp: '「倚歌而和之」與「曲高和寡」（應和、附和）皆讀四聲 ㄏㄜˋ！' },
+  { id: 'p13', cat: 'poly', q: '【馮】「浩浩乎如馮虛御風」中，「馮」字的讀音與意思是？', opts: ['ㄈㄥˊ，姓氏', 'ㄆㄧㄥˊ，通「憑」，乘著、依憑', 'ㄈㄥ，大風', 'ㄆㄧㄥˇ，屏住呼吸'], ans: 1, exp: '「馮」在此通「憑」，讀 ㄆㄧㄥˊ，指乘著虛空駕風而行！' },
+  { id: 'p14', cat: 'poly', q: '【跨課多音總檢】下列四組詞語讀音配對，何者「完全正確」？', opts: ['「殷」紅(ㄧㄣ) ／ 舉酒「屬」客(ㄓㄨˇ)', '「難」起蕭牆(ㄋㄢˋ) ／ 天地「曾」不能以一瞬(ㄗㄥ)', '杯盤狼「藉」(ㄐㄧㄝˋ) ／ 博聞強「識」(ㄓˋ)', '洗盞「更」酌(ㄍㄥˋ) ／ 無盡「藏」(ㄗㄤˋ)'], ans: 1, exp: 'A 殷紅 ㄧㄢ；C 狼藉 ㄐㄧˊ；D 更酌 ㄍㄥ；只有 B 兩者皆完全正確！' },
+
+  // ── 3. 字形改錯抓蟲特訓 (14) ──
+  { id: 't1', cat: 'typo', q: '【改錯】下列各組詞語的用字，何者「完全正確」沒有錯別字？', opts: ['美倫美奐 ／ 如坐針氈', '美輪美奐 ／ 義憤填膺', '如坐針顫 ／ 韞櫝藏珠', '漫慍英雄淚 ／ 贗品'], ans: 1, exp: 'A 應為美「輪」美奐；C 應為如坐針「氈」；D 應為漫「搵」英雄淚！' },
+  { id: 't2', cat: 'typo', q: '【改錯】下列「」中的字形，何者書寫「錯誤」？', opts: ['高級會客室的裝潢真是「美輪美奐」', '這件古董經鑑定竟然是「贗」品', '移工宿舍空間十分「擁擠狹溢」', '他對工作一向「不慍不火」，很有耐心'], ans: 2, exp: '應為「擁擠狹隘」（阜旁，ㄞˋ，狹窄），不是水旁的「溢」！' },
+  { id: 't3', cat: 'typo', q: '【改錯】下列關於 L10 的成語用字，何者「完全正確」？', opts: ['甘冒大不諱', '一厥不振', '大放蹶詞', '諱莫如深'], ans: 3, exp: 'A 應為甘冒大不「韙」；B 應為一「蹶」不振；C 應為大放「厥」詞！' },
+  { id: 't4', cat: 'typo', q: '【改錯】下列關於 L10 的詞語用字，何者「有錯別字」？', opts: ['博聞強識', '獨樹一幟', '令人髮指', '草莓與灰盡'], ans: 3, exp: '「灰燼」（火旁，ㄐㄧㄣˋ，燃燒後的餘灰），不是「盡」！' },
+  { id: 't5', cat: 'typo', q: '【改錯】下列關於 L11〈赤壁賦〉的詞語用字，何者「完全正確」？', opts: ['渺滄海之一栗', '橫溯賦詩', '舳艫千里', '正襟微坐'], ans: 2, exp: 'A 應為滄海一「粟」（米旁）；B 應為橫「槊」賦詩（木旁）；D 應為正襟「危」坐！' },
+  { id: 't6', cat: 'typo', q: '【改錯】下列關於 L11「卓」旁詞語的用字，何者「完全正確」？', opts: ['桂悼蘭槳', '深陷泥卓', '風姿綽約', '綽厲風發'], ans: 2, exp: 'A 應為桂「棹」；B 應為泥「淖」；D 應為「踔」厲風發（足旁）！' },
+  { id: 't7', cat: 'typo', q: '【改錯】下列「」中的字形，何者書寫「正確」？', opts: ['他一時氣急攻心，當場昏「蹶」過去', '受到這次失敗打擊後，他便一「蹶」不振', '女孩氣得直「厥」嘴', '別在那裡大放「蹶」詞了'], ans: 1, exp: 'A 昏「厥」；B 一「蹶」不振（足旁＝跌倒，正確！）；C 「噘」嘴；D 大放「厥」詞。' },
+  { id: 't8', cat: 'typo', q: '【改錯】下列四組形近字詞，何者「完全沒有錯別字」？', opts: ['獐頭鼠目 ／ 吸血扁蝨', '章頭鼠目 ／ 不虞匱乏', '先寫定的懺言 ／ 判若雲泥', '令人發指 ／ 深入骨髓'], ans: 0, exp: 'B 應為「獐」頭鼠目；C 應為「讖」言（言旁，ㄔㄣˋ）；D 應為令人「髮」指！' },
+  { id: 't9', cat: 'typo', q: '【改錯】下列各句「」中的字形，何者「錯誤」？', opts: ['這兩種文化觀念「扞格不容」', '他的演說慷慨激昂，令人「義憤填鷹」', '兩人因誤會產生「怨懟」', '政府發放職災「撫卹」金'], ans: 1, exp: '應為「義憤填膺」（肉旁，胸膛內心），不是鳥類的「鷹」！' },
+  { id: 't10', cat: 'typo', q: '【改錯】下列關於〈赤壁賦〉的句子，何者「完全沒有錯別字」？', opts: ['舞幽壑之潛蛟，泣孤舟之嫠婦', '舉包樽以相屬，寄蜉蝣於天地', '飲酒樂甚，扣弦而歌之', '洗盞更酌，肴核既盡，杯盤郎籍'], ans: 0, exp: 'B 應為「匏」樽；C 應為扣「舷」（舟旁，船邊）；D 應為杯盤「狼」籍！' },
+  { id: 't11', cat: 'typo', q: '【改錯】下列成語的用字，何者「完全正確」？', opts: ['甑塵釜魚 ／ 韋編三絕', '蹭塵釜魚 ／ 羅偉', '稜嶒 ／ 面目可僧', '不慍不火 ／ 老溫'], ans: 0, exp: 'B 應為「甑」塵釜魚、羅「幃」；C 應為「崚」嶒、面目可「憎」；D 應為老「媼」！' },
+  { id: 't12', cat: 'typo', q: '【改錯】下列「夸」旁成語的用字，何者「錯誤」？', opts: ['匏瓜空懸', '瓠巴鼓瑟', '紈胯子弟', '胯下之辱'], ans: 2, exp: '應寫作「紈袴（ㄎㄨˋ）子弟」（衣旁，指穿絲綢褲子的富家子弟），不是肉旁的「胯」！' },
+  { id: 't13', cat: 'typo', q: '【改錯】下列詞語「」中的字，何者書寫「正確」？', opts: ['這棟舊鐵皮屋已「搖搖欲墮」', '在烈日「熾」熱的午後', '對敏感議題「違」莫如深', '蘇子「瞅」然，正襟危坐'], ans: 1, exp: 'A 應為搖搖欲「墜」（土旁）；C 應為「諱」莫如深；D 應為蘇子「愀」然！只有 B 正確。' },
+  { id: 't14', cat: 'typo', q: '【改錯】下列四組跨課詞語，何者「全部正確」？', opts: ['四季遞嬗 ／ 博聞強識 ／ 滄海一粟', '四季遞顫 ／ 獨樹一幟 ／ 橫槊賦詩', '如坐針氈 ／ 甘冒大不違 ／ 桂棹蘭槳', '愚騃 ／ 蹭蹬 ／ 羽化登仙（原課文寫法）'], ans: 0, exp: 'B 應為遞「嬗」；C 應為大不「韙」；D 原課文作「羽化而登僊」（通仙）。A 全部正確！' },
+
+  // ── 4. 詞義與成語精辨 (12) ──
+  { id: 'm1', cat: 'meaning', q: '成語「韞櫝藏珠」（L09 昷旁）的比喻義為何？', opts: ['比喻懷才退隱，不輕易炫耀才能', '比喻貪心搜刮珠寶財富', '比喻心神不寧、坐立難安', '比喻語言文字非常含蓄文雅'], ans: 0, exp: '韞(收藏)＋櫝(木匣)＋藏珠＝把美玉藏在匣子裡，比喻懷才退隱！' },
+  { id: 'm2', cat: 'meaning', q: '成語「蘊藉含蓄」與「如坐針氈」的意思依序為？', opts: ['言語文字含蓄文雅 ／ 心神不寧、片刻難安', '怒火中燒 ／ 身體發抖', '懷才退隱 ／ 歷盡滄桑', '財富豐厚 ／ 舒適安穩'], ans: 0, exp: '「蘊藉含蓄」形容文雅含蓄；「如坐針氈」比喻心神不寧、片刻難安！' },
+  { id: 'm3', cat: 'meaning', q: 'L09 延伸閱讀「汗水的意義被場域改寫，扞格不容」中的「扞格」意思是？', opts: ['互相抵觸、格格不入', '水乳交融、非常契合', '堅固牢靠、難以撼動', '汗流浹背、十分辛勞'], ans: 0, exp: '「扞格」（ㄏㄢˋ ㄍㄜˊ）＝互相抵觸、格格不入！' },
+  { id: 'm4', cat: 'meaning', q: 'L10 形音拆解中的「蹭蹬」與「崚嶒」，詞義依序為？', opts: ['倒楣失勢不得意 ／ 山勢高峻重疊', '山勢高峻重疊 ／ 倒楣失勢不得意', '極度貧窮 ／ 正襟危坐', '發表誇張言詞 ／ 珍貴奇異'], ans: 0, exp: '「蹭蹬」（ㄘㄥˋ ㄉㄥˋ）＝失勢不得意；「崚嶒」（ㄌㄥˊ ㄘㄥˊ）＝山勢高峻重疊！' },
+  { id: 'm5', cat: 'meaning', q: '成語「甑塵釜魚」與「老僧入定」的意思依序為？', opts: ['形容家境極度貧窮 ／ 形容正襟危坐不受外境誘惑', '形容料理豐盛 ／ 形容年邁體衰', '形容心神不寧 ／ 形容怒不可遏', '形容高大華美 ／ 形容漂泊定居'], ans: 0, exp: '甑（蒸飯瓦器）積灰塵、鍋裡生魚＝極貧；老僧入定＝專注不受外境誘惑！' },
+  { id: 'm6', cat: 'meaning', q: 'L10 必考成語「諱莫如深」與「甘冒大不韙」，意思依序為？', opts: ['隱瞞得非常嚴密 ／ 不顧一切去做眾人認為不對的事', '直言不隱瞞 ／ 勇敢行善', '憤怒到極點 ／ 珍貴奇異', '有其根源 ／ 設身處地著想'], ans: 0, exp: '「諱莫如深」＝極力隱瞞；「甘冒大不韙」＝不顧眾人反對去做不對的事！' },
+  { id: 'm7', cat: 'meaning', q: 'L10 課文「集中營外湖畔莊園的生活不虞匱乏」中的「虞」，字義是？', opts: ['憂慮、擔憂', '愚昧', '欺騙', '享受'], ans: 0, exp: '「不虞匱乏」＝不必憂慮缺乏，「虞」作「憂慮」解！' },
+  { id: 'm8', cat: 'meaning', q: 'L11「踔厲風發」與「匏瓜空懸」的意思依序為？', opts: ['文章議論奮揚、氣勢蓬勃 ／ 比喻有才能卻不為世所用', '風采姿容優美 ／ 形容極度貧窮', '陷入泥沼 ／ 形容酒量極佳', '哀悼亡友 ／ 形容船隻極多'], ans: 0, exp: '「踔（ㄓㄨㄛˊ）厲風發」形容氣勢蓬勃；「匏（ㄆㄠˊ）瓜空懸」比喻懷才不遇！' },
+  { id: 'm9', cat: 'meaning', q: 'L11〈赤壁賦〉中，「危坐」、「既望」、「共適」三個詞語的正確字義依序為？', opts: ['端正坐好 ／ 農曆十六日 ／ 共同享有', '危險地坐著 ／ 農曆十五日 ／ 一起前往', '端正坐好 ／ 農曆初一 ／ 剛好合適', '跪坐 ／ 農曆月底 ／ 共同安葬'], ans: 0, exp: '正襟「危」坐＝端正；「既望」＝農曆十六；共「適」＝享有、安適自得！' },
+  { id: 'm10', cat: 'meaning', q: '下列〈赤壁賦〉句子中，「」內字詞的解釋，何者「錯誤」？', opts: ['縱一葦之所「如」：前往、往', '「固」一世之雄也：本來、確實', '而「卒」莫消長也：突然、猝然', '不知東方之既「白」：發白、天亮'], ans: 2, exp: '「卒」莫消長＝終究、始終（非突然）！' },
+  { id: 'm11', cat: 'meaning', q: '成語「橫槊賦詩」與「汪洋宏肆」分別用來形容什麼？', opts: ['允文允武、意氣自得 ／ 文章深厚雄健、宏大舒展', '戰艦綿延千里 ／ 生命短促渺小', '景色清幽涼爽 ／ 行文飄逸自然', '散亂不堪 ／ 懷才退隱'], ans: 0, exp: '「橫槊賦詩」喻允文允武；「汪洋宏肆」形容文章氣勢磅礴宏大！' },
+  { id: 'm12', cat: 'meaning', q: '下列「漫搵英雄淚」與「老媼」中，「搵」與「媼」的字義依序為？', opts: ['擦拭 ／ 年老的婦人', '生氣 ／ 養魚池', '收藏 ／ 含蓄文雅', '發酵 ／ 假貨'], ans: 0, exp: '手旁「搵」（ㄨㄣˋ）＝擦拭；女旁「媼」（ㄠˇ）＝年老的婦人！' }
+];
+
+const FLASHCARDS = [
+  { cat: 'L10 戠旁口訣', front: '「戠」旁 4 字防呆口訣', ans: '織(ㄓ)、幟(ㄓˋ)、博聞強識(ㄓˋ)、熾熱(ㄔˋ)', exp: '只有火旁「熾」讀 ㄔˋ，其他都不是 ㄔˋ！' },
+  { cat: 'L10 韋旁口訣', front: '「韋」旁 6 字聲調口訣', ans: '韋/幃(ㄨㄟˊ)｜韙/瑋/偉(ㄨㄟˇ)｜諱(ㄏㄨㄟˋ)', exp: '韋編三絕、羅幃二聲；甘冒大不韙三聲！' },
+  { cat: 'L10 厥旁口訣', front: '大放「厥」詞 / 一「蹶」不振 / 「噘」嘴', ans: 'ㄐㄩㄝˊ / ㄐㄩㄝˊ / ㄐㄩㄝ（一聲！）', exp: '跌倒用足旁「蹶」，翹嘴用口旁「噘」（一聲）！' },
+  { cat: 'L10 曾旁口訣', front: '「蹭」蹬 / 「甑」塵釜魚 / 面目可「憎」', ans: 'ㄘㄥˋ / ㄗㄥˋ / ㄗㄥ（一聲！）', exp: '蹭蹬＝失勢不得意；甑塵釜魚＝極貧；憎讀一聲！' },
+  { cat: 'L10 曾旁口訣', front: '崚「嶒」 / 味「噌」湯 / 老「僧」入定', ans: 'ㄌㄥˊ ㄘㄥˊ / ㄘㄥ / ㄙㄥ', exp: '崚嶒＝山勢高峻重疊；老僧入定＝不受外境誘惑。' },
+  { cat: 'L09 昷旁口訣', front: '昷旁 7 字秒殺口訣', ans: '心草酉韋全 ㄩㄣˋ｜土塭ㄨㄣ、女媼ㄠˇ、手搵ㄨㄣˋ', exp: '慍蘊醞韞＝ㄩㄣˋ；魚塭 ㄨㄣ、老媼 ㄠˇ、漫搵 ㄨㄣˋ！' },
+  { cat: 'L09 矣旁口訣', front: '唉 / 埃 / 愚「騃」 / 「欸」乃 / 「俟」機', ans: 'ㄞ / ㄞ / ㄞˊ / ㄞˇ / ㄙˋ', exp: '口土一聲、馬蠢二聲、划船三聲、人旁等候 ㄙˋ！' },
+  { cat: 'L09 亶旁口訣', front: '「顫」巍巍 / 如坐針「氈」 / 四季遞「嬗」', ans: 'ㄓㄢˋ / ㄓㄢ / ㄕㄢˋ', exp: '發抖四聲、毛氈一聲、遞嬗與擅自同讀 ㄕㄢˋ！' },
+  { cat: 'L09 雁旁口訣', front: '「贗」品 / 義憤填「膺」', ans: 'ㄧㄢˋ（假貨） / ㄧㄥ（胸膛內心）', exp: '貝旁跟錢有關＝假貨；肉(月)旁＝胸膛內心！' },
+  { cat: 'L11 卓旁口訣', front: '桂「棹」 / 泥「淖」 / 「踔」厲風發 / 「綽」約', ans: 'ㄓㄠˋ / ㄋㄠˋ / ㄓㄨㄛˊ / ㄔㄨㄛˋ', exp: '足旁「踔」厲風發讀 ㄓㄨㄛˊ，形容氣勢蓬勃！' },
+  { cat: 'L11 夸旁口訣', front: '「匏」樽 / 「瓠」巴 / 紈「袴」 / 「刳」木', ans: 'ㄆㄠˊ / ㄏㄨˋ / ㄎㄨˋ / ㄎㄨ', exp: '刀旁「刳」木挖空讀 ㄎㄨ（非 ㄎㄨㄚ）；衣旁紈「袴」！' },
+  { cat: 'L11 秋旁口訣', front: '蘇子「愀」然 vs 「瞅」了一眼', ans: 'ㄑㄧㄠˇ（憂愁變色） vs ㄔㄡˇ（看）', exp: '心旁變臉色，目旁看一眼！' },
+  { cat: '必考破音字', front: '態度「殷」勤 vs 鮮血「殷」紅', ans: 'ㄧㄣ（深厚周到） vs ㄧㄢ（紅黑色）', exp: 'L09 必考破音字！' },
+  { cat: '必考破音字', front: '色「難」／「難」言之隱 vs 患「難」／非「難」', ans: 'ㄋㄢˊ vs ㄋㄢˋ', exp: '災禍與責備質問皆讀四聲 ㄋㄢˋ！' },
+  { cat: '必考破音字', front: '舉酒「屬」客／「屬」文 vs 桑竹之「屬」', ans: 'ㄓㄨˇ（勸飲/請託/寫作） vs ㄕㄨˇ（類別/歸屬）', exp: 'L11 必考一字多音多義！' },
+  { cat: '必考破音字', front: '天地「曾」不能以一瞬 vs 何必「曾」相識', ans: 'ㄗㄥ（竟然） vs ㄘㄥˊ（曾經）', exp: '「曾益其所不能」（通增）也讀 ㄗㄥ！' },
+  { cat: '必考破音字', front: '杯盤狼「藉」 vs 相與枕「藉」／「藉」寇兵', ans: 'ㄐㄧˊ（散亂） vs ㄐㄧㄝˋ（倚臥/借予）', exp: '段考最愛放一起對比考讀音！' },
+  { cat: '必考破音字', front: '洗盞「更」酌 / 無盡「藏」 / 一葉「扁」舟', ans: 'ㄍㄥ（重新） / ㄗㄤˋ（寶庫） / ㄆㄧㄢ（小船）', exp: '三個都是高頻破音地雷！' },
+  { cat: '必考破音字', front: '倚歌而「和」之 / 「馮」虛御風', ans: 'ㄏㄜˋ（應和伴奏） / ㄆㄧㄥˊ（通憑，乘著）', exp: '曲高「和」寡同樣讀 ㄏㄜˋ！' },
+  { cat: '生難字音', front: '擁擠狹「隘」 / 「扞」格不容', ans: 'ㄞˋ（非 ㄧˋ） / ㄏㄢˋ ㄍㄜˊ（互相抵觸）', exp: 'L09 課文＆延伸選文必背！' },
+  { cat: '生難字音', front: '互相怨「懟」 / 職災撫「卹」', ans: 'ㄉㄨㄟˋ（怨恨） / ㄒㄩˋ（撫慰補助）', exp: '勿把「懟」誤讀 ㄉㄨㄣˋ、「卹」誤讀 ㄐㄧˊ！' },
+  { cat: '生難字音', front: '先寫定的「讖」言 / 「獐」頭鼠目 / 扁「蝨」', ans: 'ㄔㄣˋ / ㄓㄤ / ㄕ', exp: 'L10 延伸〈太初有字〉高頻生難字！' },
+  { cat: '生難字音', front: '不「虞」「匱」乏', ans: 'ㄩˊ（憂慮） / ㄎㄨㄟˋ（缺乏，非 ㄍㄨㄟˋ）', exp: '不必憂慮缺乏。' },
+  { cat: '生難字音', front: '「釃」酒臨江 / 橫「槊」賦詩 / 「舳艫」千里', ans: 'ㄕ / ㄕㄨㄛˋ / ㄓㄨˊ ㄌㄨˊ', exp: '釃(斟酒)、槊(長矛，木旁)、舳艫(舟旁)。' },
+  { cat: '生難字音', front: '餘音「嫋嫋」 / 泣孤舟之「嫠」婦 / 扣「舷」', ans: 'ㄋㄧㄠˇ / ㄌㄧˊ（寡婦） / ㄒㄧㄢˊ（船邊）', exp: '「舷」讀 ㄒㄧㄢˊ，不讀 ㄒㄩㄢˊ！' },
+  { cat: '字形地雷', front: '美「輪」美「奐」 vs 滄海一「粟」', ans: '車輪＋大奐（非倫/換）｜米旁粟（非木旁栗）', exp: '段考字形改錯前兩名大魔王！' },
+  { cat: '詞義精辨', front: '「韞櫝藏珠」 vs 「匏瓜空懸」', ans: '懷才退隱（主動藏才） vs 懷才不遇（不被任用）', exp: 'L09 與 L11 跨課成語完美對照！' },
+  { cat: '詞義精辨', front: '「危」坐 / 「既望」 / 「卒」莫消長 / 共「適」', ans: '端正 / 農曆十六 / 終究始終 / 享有安適', exp: '〈赤壁賦〉四大必考單字字義！' }
+];
+
+let currentStudent = '', state = emptyState(), syncDirty = false, syncTimer = null, syncInFlight = false, syncQueued = false, noteTimer = null;
+let quizList = [], qIdx = 0, scoreCount = 0, sessionWrongs = [], answered = false, fcDeck = [], fcIdx = 0, maskOn = false;
+
+function emptyState() { return { totalDone: 0, bestScore: null, wrongMap: {}, flashKnown: {}, note: '', noteAt: 0, resetAt: 0 }; }
+function cleanStudentName(s) { return String(s == null ? '' : s).trim().replace(/\s+/g, ' ').replace(/^[=+\-@]+/, '').trim().slice(0, 30); }
+function storageKeyFor(student) { return STORAGE_PREFIX + encodeURIComponent(student); }
+
+function normalizeState(raw) {
+  const out = emptyState();
+  if (!raw || typeof raw !== 'object') return out;
+  out.resetAt = Math.max(0, Number(raw.resetAt) || 0);
+  out.totalDone = Math.max(0, Math.floor(Number(raw.totalDone) || 0));
+  if (raw.bestScore !== null && raw.bestScore !== undefined && raw.bestScore !== '' && !isNaN(Number(raw.bestScore))) {
+    out.bestScore = Math.max(0, Math.min(100, Math.round(Number(raw.bestScore))));
+  }
+  if (raw.wrongMap && typeof raw.wrongMap === 'object') {
+    for (const [k, v] of Object.entries(raw.wrongMap)) {
+      if (v && typeof v === 'object') out.wrongMap[k] = { wrong: !!v.wrong, at: Number(v.at) || 1 };
+    }
+  }
+  if (raw.flashKnown && typeof raw.flashKnown === 'object') {
+    for (const [k, v] of Object.entries(raw.flashKnown)) {
+      if (v && typeof v === 'object') out.flashKnown[k] = { known: !!v.known, at: Number(v.at) || 1 };
+    }
+  }
+  if (typeof raw.note === 'string') {
+    out.note = raw.note.slice(0, 2000);
+    out.noteAt = Math.max(0, Number(raw.noteAt) || 0);
+  }
+  return out;
+}
+
+function mergeStates(a, b) {
+  const resetAt = Math.max(a.resetAt || 0, b.resetAt || 0);
+  const aOk = (a.resetAt || 0) >= resetAt, bOk = (b.resetAt || 0) >= resetAt;
+  const mergeMap = (mA, mB) => {
+    const out = {};
+    for (const k of new Set([...Object.keys(mA || {}), ...Object.keys(mB || {})])) {
+      const va = mA && mA[k], vb = mB && mB[k];
+      const vaOk = va && (va.at || 0) >= resetAt, vbOk = vb && (vb.at || 0) >= resetAt;
+      if (vaOk && !vbOk) out[k] = va;
+      else if (!vaOk && vbOk) out[k] = vb;
+      else if (vaOk && vbOk) out[k] = (vb.at > va.at) ? vb : va;
+    }
+    return out;
+  };
+  let bestScore = null;
+  const ab = aOk ? a.bestScore : null, bb = bOk ? b.bestScore : null;
+  if (ab !== null && bb !== null) bestScore = Math.max(ab, bb);
+  else if (ab !== null) bestScore = ab;
+  else if (bb !== null) bestScore = bb;
+  const aNoteOk = (a.noteAt || 0) >= resetAt, bNoteOk = (b.noteAt || 0) >= resetAt;
+  let note = '', noteAt = 0;
+  if (aNoteOk && bNoteOk) {
+    if ((b.noteAt || 0) >= (a.noteAt || 0)) { note = b.note || ''; noteAt = b.noteAt || 0; }
+    else { note = a.note || ''; noteAt = a.noteAt || 0; }
+  } else if (bNoteOk) { note = b.note || ''; noteAt = b.noteAt || 0; }
+  else if (aNoteOk) { note = a.note || ''; noteAt = a.noteAt || 0; }
+  return {
+    totalDone: Math.max(aOk ? (a.totalDone || 0) : 0, bOk ? (b.totalDone || 0) : 0),
+    bestScore,
+    wrongMap: mergeMap(a.wrongMap, b.wrongMap),
+    flashKnown: mergeMap(a.flashKnown, b.flashKnown),
+    note, noteAt, resetAt
+  };
+}
+
+function getWrongIds() { return Object.keys(state.wrongMap).filter(id => state.wrongMap[id] && state.wrongMap[id].wrong); }
+function getKnownCount() { return Object.keys(state.flashKnown).filter(id => state.flashKnown[id] && state.flashKnown[id].known).length; }
+function buildQuestionLabels() { const m = {}; QUESTIONS.forEach(q => { m[q.id] = q.q.slice(0, 26); }); return m; }
+function saveLocal() { if (!currentStudent) return; try { localStorage.setItem(storageKeyFor(currentStudent), JSON.stringify(state)); } catch {} }
+function loadLocal(student) { try { const r = localStorage.getItem(storageKeyFor(student)); if (r) return normalizeState(JSON.parse(r)); } catch {} return emptyState(); }
+function setSyncStatus(text, cls) { const el = document.getElementById('sync-status'); el.textContent = text; el.className = 'sync-badge' + (cls ? ' ' + cls : ''); }
+
+async function callCloud(payload) {
+  const res = await fetch(CLOUD_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(payload) });
+  const data = await res.json();
+  if (!data || !data.ok) throw new Error((data && data.error) || '雲端回應錯誤');
+  return data.data;
+}
+
+function markDirtyAndSync() {
+  saveLocal(); syncDirty = true;
+  if (!CLOUD_READY || !currentStudent) return;
+  setSyncStatus('☁️ 等待同步…', '');
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => syncNow(false), 1200);
+}
+
+async function syncNow(forcePush) {
+  if (!CLOUD_READY || !currentStudent) return;
+  if (syncInFlight) { syncQueued = true; return; }
+  syncInFlight = true;
+  const studentAtStart = currentStudent;
+  setSyncStatus('☁️ 同步中…', '');
+  try {
+    const shouldPush = forcePush || syncDirty;
+    const data = shouldPush
+      ? (syncDirty = false, await callCloud({ action: 'quiz_sync', student: studentAtStart, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state, questionLabels: buildQuestionLabels() }))
+      : await callCloud({ action: 'quiz_get', student: studentAtStart, quizId: QUIZ_ID });
+    if (studentAtStart !== currentStudent) return;
+    if (data && data.state) { state = mergeStates(state, normalizeState(data.state)); saveLocal(); renderStats(); renderNoteUI(); }
+    const t = new Date();
+    setSyncStatus(`☁️ 已同步 ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`, 'ok');
+  } catch {
+    if (studentAtStart === currentStudent) setSyncStatus('⚠️ 離線（已存本機）', 'warn');
+  } finally {
+    syncInFlight = false;
+    if (syncQueued) { syncQueued = false; syncNow(false); }
+  }
+}
+
+function flushBeacon() {
+  if (!CLOUD_READY || !currentStudent || !syncDirty || !navigator.sendBeacon) return;
+  try { navigator.sendBeacon(CLOUD_API, new Blob([JSON.stringify({ action: 'quiz_sync', student: currentStudent, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state, questionLabels: buildQuestionLabels() })], { type: 'text/plain;charset=UTF-8' })); syncDirty = false; } catch {}
+}
+window.addEventListener('pagehide', flushBeacon);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushBeacon(); else if (currentStudent) syncNow(false); });
+setInterval(() => { if (document.visibilityState === 'visible' && currentStudent) syncNow(false); }, POLL_MS);
+
+function openStudentModal(force) {
+  document.getElementById('student-input').value = currentStudent || '';
+  document.getElementById('student-close-btn').style.display = force ? 'none' : '';
+  document.getElementById('student-modal').classList.add('open');
+  setTimeout(() => document.getElementById('student-input').focus(), 60);
+}
+function closeStudentModal() { if (!currentStudent) return; document.getElementById('student-modal').classList.remove('open'); }
+function confirmStudent() {
+  const name = cleanStudentName(document.getElementById('student-input').value);
+  if (!name) { alert('請輸入姓名或座號！'); return; }
+  currentStudent = name;
+  try { localStorage.setItem(STUDENT_KEY, name); } catch {}
+  document.getElementById('student-modal').classList.remove('open');
+  state = loadLocal(name);
+  document.getElementById('student-label').textContent = name;
+  renderStats(); renderNoteUI(); syncNow(false);
+}
+
+function renderStats() {
+  const wrongCnt = getWrongIds().length;
+  document.getElementById('st-done').textContent = state.totalDone;
+  document.getElementById('st-best').textContent = state.bestScore !== null ? state.bestScore + '分' : '--';
+  document.getElementById('st-wrong').textContent = wrongCnt;
+  document.getElementById('st-flash').textContent = `${getKnownCount()}/${FLASHCARDS.length}`;
+  document.getElementById('wrong-count-btn').textContent = wrongCnt;
+  document.getElementById('btn-wrong-mode').style.display = wrongCnt > 0 ? 'block' : 'none';
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('#main-tabs .tab-btn').forEach((b, i) => {
+    const names = ['quiz', 'guide', 'flash'];
+    b.classList.toggle('active', names[i] === tab);
+  });
+  document.getElementById('view-home').classList.toggle('hidden', tab !== 'quiz');
+  document.getElementById('view-guide').classList.toggle('hidden', tab !== 'guide');
+  document.getElementById('view-flash').classList.toggle('hidden', tab !== 'flash');
+  document.getElementById('view-quiz').classList.add('hidden');
+  document.getElementById('view-result').classList.add('hidden');
+  if (tab === 'flash') initFlashcards();
+}
+
+function toggleMaskMode() {
+  maskOn = !maskOn;
+  document.body.classList.toggle('mask-mode', maskOn);
+  document.querySelectorAll('.maskable.revealed').forEach(el => el.classList.remove('revealed'));
+  const btn = document.getElementById('btn-mask');
+  btn.classList.toggle('active', maskOn);
+  btn.textContent = maskOn ? '👀 恢復顯示解答' : '🙈 遮住解答自測';
+}
+function reveal(el) { if (maskOn) el.classList.toggle('revealed'); }
+
+function renderNoteUI() {
+  const el = document.getElementById('student-note');
+  if (!el) return;
+  if (document.activeElement !== el) el.value = state.note || '';
+  document.getElementById('note-count').textContent = `${(el.value || '').length} / 2000 字`;
+}
+function onNoteInput() {
+  const el = document.getElementById('student-note');
+  state.note = (el.value || '').slice(0, 2000);
+  state.noteAt = Date.now();
+  document.getElementById('note-count').textContent = `${state.note.length} / 2000 字`;
+  saveLocal(); syncDirty = true;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => syncNow(true), 1600);
+}
+function saveNoteNow() {
+  clearTimeout(noteTimer);
+  const el = document.getElementById('student-note');
+  state.note = (el.value || '').slice(0, 2000);
+  state.noteAt = Date.now();
+  saveLocal(); syncDirty = true;
+  syncNow(true);
+}
+
+function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function startQuiz(wrongOnly) {
+  let pool = [];
+  if (wrongOnly) {
+    const ws = new Set(getWrongIds());
+    pool = QUESTIONS.filter(q => ws.has(q.id));
+    if (!pool.length) { alert('錯題本是空的，形音義全部過關！'); return; }
+  } else {
+    const cats = Array.from(document.querySelectorAll('#topic-grid .chip.on')).map(c => c.dataset.cat);
+    if (!cats.length) { alert('請至少選擇一個特訓主題！'); return; }
+    pool = QUESTIONS.filter(q => cats.includes(q.cat));
+  }
+  quizList = shuffle(pool); qIdx = 0; scoreCount = 0; sessionWrongs = [];
+  document.getElementById('main-tabs').classList.add('hidden');
+  ['view-home','view-guide','view-flash','view-result'].forEach(id => document.getElementById(id).classList.add('hidden'));
+  document.getElementById('view-quiz').classList.remove('hidden');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = quizList[qIdx], total = quizList.length;
+  document.getElementById('q-progress-txt').textContent = `第 ${qIdx + 1} / ${total} 題`;
+  document.getElementById('q-score-live').textContent = `答對：${scoreCount} 題`;
+  document.getElementById('q-prog-fill').style.width = `${(qIdx / total) * 100}%`;
+  document.getElementById('q-cat-tag').textContent = CAT_NAMES[q.cat] || q.cat;
+  document.getElementById('q-text').textContent = q.q;
+  const optsEl = document.getElementById('q-opts'); optsEl.innerHTML = '';
+  const keys = ['A', 'B', 'C', 'D'];
+  q.opts.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = `<span class="k">${keys[i]}</span><span>${opt}</span>`;
+    b.onclick = () => selectAnswer(i, b);
+    optsEl.appendChild(b);
+  });
+  const fb = document.getElementById('q-feedback'); fb.className = 'feedback'; fb.innerHTML = '';
+  const nb = document.getElementById('btn-next'); nb.disabled = true;
+  nb.textContent = (qIdx === total - 1) ? '查看成績結算 →' : '下一題 →';
+}
+
+function selectAnswer(idx, btnEl) {
+  if (answered) return;
+  answered = true;
+  const q = quizList[qIdx], now = Date.now(), keys = ['A', 'B', 'C', 'D'];
+  const allBtns = document.querySelectorAll('#q-opts .opt');
+  allBtns.forEach(b => b.disabled = true);
+  state.totalDone += 1;
+  const fb = document.getElementById('q-feedback');
+  if (idx === q.ans) {
+    scoreCount++; btnEl.classList.add('correct');
+    if (state.wrongMap[q.id] && state.wrongMap[q.id].wrong) state.wrongMap[q.id] = { wrong: false, at: now };
+    fb.className = 'feedback show ok'; fb.innerHTML = `<b>✅ 答對了！</b>${q.exp}`;
+  } else {
+    btnEl.classList.add('wrong'); allBtns[q.ans].classList.add('correct');
+    state.wrongMap[q.id] = { wrong: true, at: now }; sessionWrongs.push(q);
+    fb.className = 'feedback show bad'; fb.innerHTML = `<b>❌ 正解是 (${keys[q.ans]}) ${q.opts[q.ans]}</b>${q.exp}`;
+  }
+  document.getElementById('q-score-live').textContent = `答對：${scoreCount} 題`;
+  document.getElementById('btn-next').disabled = false;
+  renderStats(); markDirtyAndSync();
+}
+
+function nextQuestion() { if (qIdx < quizList.length - 1) { qIdx++; renderQuestion(); } else finishQuiz(); }
+function finishQuiz() {
+  const total = quizList.length, pct = Math.round((scoreCount / total) * 100);
+  if (state.bestScore === null || pct > state.bestScore) state.bestScore = pct;
+  renderStats(); markDirtyAndSync(); syncNow(true);
+  document.getElementById('view-quiz').classList.add('hidden');
+  document.getElementById('view-result').classList.remove('hidden');
+  document.getElementById('res-score').textContent = `${pct} 分`;
+  document.getElementById('res-sub').textContent = `答對 ${scoreCount} / ${total} 題`;
+  document.getElementById('res-msg').textContent = pct >= 90 ? '🎉 太強了！L09–L11 形音義弱項已徹底攻克！' : pct >= 70 ? '👍 進步很多！把下方錯題立刻重刷一次，考前就穩了！' : '💪 別灰心！形音義最怕一次背太多，按「重刷錯題」把錯過的字刷熟就秒記住了！';
+  const wl = document.getElementById('res-wrong-list'), keys = ['A','B','C','D'];
+  wl.innerHTML = sessionWrongs.length ? `<div class="section-title">本輪錯題快速複習（已存雲端錯題本）</div>` + sessionWrongs.map(q => `<div class="wrong-item"><div class="wq">${q.q}</div><div class="wa">正解：(${keys[q.ans]}) ${q.opts[q.ans]}</div><div class="we">${q.exp}</div></div>`).join('') : '';
+  document.getElementById('btn-retry-wrong').classList.toggle('hidden', getWrongIds().length === 0);
+}
+
+function goHome() {
+  document.getElementById('main-tabs').classList.remove('hidden');
+  ['view-quiz','view-result','view-guide','view-flash'].forEach(id => document.getElementById(id).classList.add('hidden'));
+  document.getElementById('view-home').classList.remove('hidden');
+  document.querySelectorAll('#main-tabs .tab-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+  renderStats();
+}
+
+function initFlashcards() {
+  const unknown = FLASHCARDS.map((c, idx) => ({ ...c, idx })).filter(c => !(state.flashKnown['fc' + c.idx] && state.flashKnown['fc' + c.idx].known));
+  fcDeck = unknown.length ? shuffle(unknown) : shuffle(FLASHCARDS.map((c, idx) => ({ ...c, idx })));
+  fcIdx = 0; renderFlashcard();
+}
+function renderFlashcard() {
+  const c = fcDeck[fcIdx];
+  document.getElementById('fc-card').classList.remove('flipped');
+  document.getElementById('fc-counter').textContent = `第 ${fcIdx + 1} / ${fcDeck.length} 張`;
+  document.getElementById('fc-known').textContent = `已熟記：${getKnownCount()} / ${FLASHCARDS.length} 張`;
+  document.getElementById('fc-cat').textContent = c.cat;
+  document.getElementById('fc-front').textContent = c.front;
+  document.getElementById('fc-ans').textContent = c.ans;
+  document.getElementById('fc-exp').textContent = c.exp;
+}
+function flipCard() { document.getElementById('fc-card').classList.toggle('flipped'); }
+function markCard(known) {
+  const c = fcDeck[fcIdx];
+  state.flashKnown['fc' + c.idx] = { known: !!known, at: Date.now() };
+  renderStats(); markDirtyAndSync();
+  if (fcIdx < fcDeck.length - 1) { fcIdx++; renderFlashcard(); } else initFlashcards();
+}
+function resetFlashcards() {
+  const now = Date.now();
+  FLASHCARDS.forEach((_, i) => { state.flashKnown['fc' + i] = { known: false, at: now }; });
+  renderStats(); markDirtyAndSync(); initFlashcards();
+}
+
+(function init() {
+  let saved = '';
+  try { saved = cleanStudentName(localStorage.getItem(STUDENT_KEY)); } catch {}
+  if (saved) {
+    currentStudent = saved; state = loadLocal(saved);
+    document.getElementById('student-label').textContent = saved;
+    renderStats(); renderNoteUI(); syncNow(false);
+  } else {
+    renderStats(); renderNoteUI(); openStudentModal(true);
+  }
+})();
+</script>
+</body>
+</html>
