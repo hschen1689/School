@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高頻字彙完全攻略｜Part 1 Basic &amp; Part 2 Advanced</title>
+<style>
+:root {
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --header-bg: linear-gradient(135deg, #0f2c3f 0%, #1a5676 58%, #257399 100%);
+  --primary: #1a5676;
+  --primary-dark: #103b52;
+  --primary-light: #eaf4fa;
+  --adv: #3730a3;
+  --adv-light: #eef2ff;
+  --gold: #e6a832;
+  --ink: #1e293b;
+  --ink-muted: #64748b;
+  --border: #dde4ec;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+header {
+  background: var(--header-bg);
+  border-bottom: 5px solid var(--gold);
+  color: #ffffff;
+  padding: 38px 20px;
+  text-align: center;
+}
+.top-nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #e0f2fe;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 6px 14px;
+  border-radius: 999px;
+  transition: background 0.15s ease;
+}
+.back-home:hover { background: rgba(255, 255, 255, 0.25); }
+header .badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fde68a;
+  border: 1px solid rgba(253, 230, 138, 0.45);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+header h1 { font-size: 1.88rem; letter-spacing: 0.04em; margin-bottom: 8px; }
+header p { color: #dbeafe; font-size: 0.96rem; max-width: 660px; margin: 0 auto; }
+main {
+  max-width: 960px;
+  width: 100%;
+  margin: 34px auto;
+  padding: 0 20px;
+  flex: 1;
+}
+.section-title {
+  font-size: 1.22rem;
+  color: var(--primary-dark);
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.section-title.adv { color: var(--adv); border-left-color: var(--adv); }
+.section-title span { font-size: 0.84rem; font-weight: 600; color: var(--ink-muted); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  margin-bottom: 36px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(26, 86, 118, 0.14);
+  border-color: var(--primary);
+}
+.card.adv:hover {
+  box-shadow: 0 12px 24px rgba(55, 48, 163, 0.14);
+  border-color: var(--adv);
+}
+.tag-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+.tag {
+  font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+  background: var(--primary-light); color: var(--primary-dark);
+}
+.tag.adv { background: var(--adv-light); color: var(--adv); }
+.tag.cloud { background: #ecfdf5; color: #047857; }
+.card h3 { font-size: 1.16rem; margin-bottom: 6px; color: var(--ink); }
+.card .en-sub { font-size: 0.88rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+.card.adv .en-sub { color: var(--adv); }
+.card p { font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 16px; }
+.card-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 12px; border-top: 1px dashed var(--border);
+  font-weight: 700; font-size: 0.88rem; color: var(--primary);
+}
+.card.adv .card-footer { color: var(--adv); }
+footer {
+  text-align: center; padding: 22px 20px; font-size: 0.85rem;
+  color: var(--ink-muted); border-top: 1px solid var(--border); background: #ffffff;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-nav">
+    <a class="back-home" href="./index.html">← 返回高中英文首頁</a>
+    <a class="back-home" href="../index.html">🏠 高中各科總覽</a>
+  </div>
+  <div class="badge">高頻字彙 Level 3–6</div>
+  <h1>📘 高頻字彙完全攻略</h1>
+  <p>4 階段循序攻略（課文語境 × 搭配詞用法 × 實戰刷題 × 中譯英輸出），跨裝置自動同步至 Google 試算表</p>
+</header>
+
+<main>
+  <h2 class="section-title">
+    Part 1 Basic｜核心基礎篇（Unit 9–12）
+    <span>共 4 單元 · 74 個核心單字 · 80 題實戰測驗</span>
+  </h2>
+  <div class="grid">
+    <a class="card" href="./英文-高頻L3L6-Basic-U9-循序學習與刷題.html">
+      <div>
+        <div class="tag-row">
+          <span class="tag">Basic · Unit 9</span>
+          <span class="tag">Culture 文化</span>
+          <span class="tag cloud">☁️ 雲端同步</span>
+        </div>
+        <h3>日本國花</h3>
+        <div class="en-sub">Japan's National Flowers (p.56–61)</div>
+        <p>19 個核心高頻字（refer to / stem from / convey 等 5 動詞攻略）、20 題實戰（含秦始皇文意選填）與 5 題翻譯。</p>
+      </div>
+      <div class="card-footer"><span>19 字 · 20 題</span><span>開始學習 →</span></div>
+    </a>
+
+    <a class="card" href="./英文-高頻L3L6-Basic-U10-循序學習與刷題.html">
+      <div>
+        <div class="tag-row">
+          <span class="tag">Basic · Unit 10</span>
+          <span class="tag">Health 健康</span>
+          <span class="tag cloud">☁️ 雲端同步</span>
+        </div>
+        <h3>狗醫生</h3>
+        <div class="en-sub">Therapy Dogs (p.62–67)</div>
+        <p>18 個核心高頻字（transform / relieve / be senior to 用法與 elderly 辨析）、20 題實戰與 5 題翻譯。</p>
+      </div>
+      <div class="card-footer"><span>18 字 · 20 題</span><span>開始學習 →</span></div>
+    </a>
+
+    <a class="card" href="./英文-高頻L3L6-Basic-U11-循序學習與刷題.html">
+      <div>
+        <div class="tag-row">
+          <span class="tag">Basic · Unit 11</span>
+          <span class="tag">Leisure 休閒</span>
+          <span class="tag cloud">☁️ 雲端同步</span>
+        </div>
+        <h3>浪漫摩天輪</h3>
+        <div class="en-sub">The First Ferris Wheel (p.68–73)</div>
+        <p>20 個核心高頻字、感官與結構搭配詞攻略、20 題實戰（含奧斯卡克漏字）與 5 題翻譯。</p>
+      </div>
+      <div class="card-footer"><span>20 字 · 20 題</span><span>開始學習 →</span></div>
+    </a>
+
+    <a class="card" href="./英文-高頻L3L6-Basic-U12-循序學習與刷題.html">
+      <div>
+        <div class="tag-row">
+          <span class="tag">Basic · Unit 12</span>
+          <span class="tag">Food 飲食</span>
+          <span class="tag cloud">☁️ 雲端同步</span>
+        </div>
+        <h3>蟲蟲大餐成為未來趨勢？</h3>
+        <div class="en-sub">Insects: The Future of Food? (p.74–79)</div>
+        <p>17 個核心高頻字（benefit vs. profit 辨析、永續飲食語彙）、20 題實戰（含紅肉文意選填）與 5 題翻譯。</p>
+      </div>
+      <div class="card-footer"><span>17 字 · 20 題</span><span>開始學習 →</span></div>
+    </a>
+  </div>
+
+  <h2 class="section-title adv">
+    Part 2 Advanced｜高階衝刺篇（Unit 9–12）
+    <span>共 4 單元 · 90 個核心單字 · 75 題實戰測驗</span>
+  </h2>
+  <div class="grid">
+    <a class="card adv" href="./英文-高頻L3L6-Advanced-U9-循序學習與刷題.html">
+      <div>
+        <div class="tag-row">
+          <span class="tag adv">Advanced · Unit 9</span>
+          <span class="tag adv">Environment 環境</span>
+          <span class="tag cloud">☁️ 雲端同步</span>
+        </div>
+        <h3>省水好處多</h3>
+        <div class="en-sub">The Benefits of Conserving Water (p.172–179)</div>
+        <p>25 個進階高頻字（persist vs. insist、demand 假設語氣）、20 題實戰（含海洋塑膠克漏字）與 5 題翻譯。</p>
+      </div>
+      <div class="card-footer"><span>25 字 · 20 題</span><span>開始學習 →</span></div>
+    </a>
+
+    <a class="card adv" href="./英文-高頻L3L6-Advanced-U10-循序學習與刷題.html">
+      <div>
+        <div class="tag-row">
+          <span class="tag adv">Advanced · Unit 10</span>
+          <span class="tag adv">Animals 動物</span>
+          <span class="tag cloud">☁️ 雲端同步</span>
+        </div>
+        <h3>糞金龜的超凡導航技巧</h3>
+        <div class="en-sub">Stellar Navigating Skills (p.180–186)</div>
+        <p>23 個進階高頻字（nutrient vs. nutrition、attribute 用法與字首 syn-）、20 題實戰（含鯊魚文意選填）與 5 題翻譯。</p>
+      </div>
+      <div class="card-footer"><span>23 字 · 20 題</span><span>開始學習 →</span></div>
+    </a>
+
+    <a class="card adv" href="./英文-高頻L3L6-Advanced-U11-循序學習與刷題.html">
+      <div>
+        <div class="tag-row">
+          <span class="tag adv">Advanced · Unit 11</span>
+          <span class="tag adv">Education 教育</span>
+          <span class="tag cloud">☁️ 雲端同步</span>
+        </div>
+        <h3>幫助記憶的訣竅</h3>
+        <div class="en-sub">Tips for Remembering What You've Learned (p.187–193)</div>
+        <p>21 個進階高頻字（economic / economical、procedure / process、forgetful / forgettable）、19 題實戰與 5 題翻譯。</p>
+      </div>
+      <div class="card-footer"><span>21 字 · 19 題</span><span>開始學習 →</span></div>
+    </a>
+
+    <a class="card adv" href="./英文-高頻L3L6-Advanced-U12-循序學習與刷題.html">
+      <div>
+        <div class="tag-row">
+          <span class="tag adv">Advanced · Unit 12</span>
+          <span class="tag adv">Environment 環境</span>
+          <span class="tag cloud">☁️ 雲端同步</span>
+        </div>
+        <h3>終結剩食大作戰</h3>
+        <div class="en-sub">The War against Food Waste (p.194–199)</div>
+        <p>21 個進階高頻字（institute vs. institution、字首 dis- 與經濟語彙）、16 題實戰（含台灣垃圾管理克漏字）與 5 題翻譯。</p>
+      </div>
+      <div class="card-footer"><span>21 字 · 16 題</span><span>開始學習 →</span></div>
+    </a>
+  </div>
+</main>
+
+<footer>
+  高頻字彙完全攻略｜與高中國文、高中公民共用 Google 試算表跨裝置進度同步
+</footer>
+
+</body>
+</html>

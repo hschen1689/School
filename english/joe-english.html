@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joe 英文｜綜合複習與學測刷題專區</title>
+<style>
+:root {
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --header-bg: linear-gradient(135deg, #0b3b38 0%, #0f766e 60%, #14968c 100%);
+  --primary: #0f766e;
+  --primary-dark: #0b4f4a;
+  --primary-light: #ecfdf5;
+  --gold: #e6a832;
+  --ink: #1e293b;
+  --ink-muted: #64748b;
+  --border: #dde4ec;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+header {
+  background: var(--header-bg);
+  border-bottom: 5px solid var(--gold);
+  color: #ffffff;
+  padding: 38px 20px;
+  text-align: center;
+}
+.top-nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ccfbf1;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 6px 14px;
+  border-radius: 999px;
+  transition: background 0.15s ease;
+}
+.back-home:hover { background: rgba(255, 255, 255, 0.25); }
+header .badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fde68a;
+  border: 1px solid rgba(253, 230, 138, 0.45);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+header h1 { font-size: 1.88rem; letter-spacing: 0.04em; margin-bottom: 8px; }
+header p { color: #d1fae5; font-size: 0.96rem; max-width: 660px; margin: 0 auto; }
+main {
+  max-width: 960px;
+  width: 100%;
+  margin: 34px auto;
+  padding: 0 20px;
+  flex: 1;
+}
+.section-title {
+  font-size: 1.22rem;
+  color: var(--primary-dark);
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.section-title span { font-size: 0.84rem; font-weight: 600; color: var(--ink-muted); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  margin-bottom: 36px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(15, 118, 110, 0.14);
+  border-color: var(--primary);
+}
+.tag-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+.tag {
+  font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+  background: var(--primary-light); color: var(--primary-dark);
+}
+.tag.cloud { background: #e0f2fe; color: #0369a1; }
+.card h3 { font-size: 1.16rem; margin-bottom: 8px; color: var(--ink); }
+.card p { font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 16px; }
+.card-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 12px; border-top: 1px dashed var(--border);
+  font-weight: 700; font-size: 0.88rem; color: var(--primary);
+}
+footer {
+  text-align: center; padding: 22px 20px; font-size: 0.85rem;
+  color: var(--ink-muted); border-top: 1px solid var(--border); background: #ffffff;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-nav">
+    <a class="back-home" href="./index.html">← 返回高中英文首頁</a>
+    <a class="back-home" href="../index.html">🏠 高中各科總覽</a>
+  </div>
+  <div class="badge">Joe 英文補充與實戰工具</div>
+  <h1>🎓 Joe 英文</h1>
+  <p>學測歷屆高頻單字刷題、一字多義分週抽考、主題式翻譯錯題本與個人學習進度摘要</p>
+</header>
+
+<main>
+  <h2 class="section-title">
+    綜合複習與學測刷題工具
+    <span>共 5 套互動工具</span>
+  </h2>
+  <div class="grid">
+    <a class="card" href="./英文-學測詞彙題高頻單字-刷題測驗.html">
+      <div>
+        <div class="tag-row"><span class="tag">83–115 學測</span><span class="tag">323 核心高頻字</span></div>
+        <h3>學測詞彙題高頻單字刷題與檢索</h3>
+        <p>收錄歷屆學測出現 2 次以上共 323 個核心高頻字，含刷題測驗、錯題本與總表遮罩記憶。</p>
+      </div>
+      <div class="card-footer"><span>學測詞彙題</span><span>開始練習 →</span></div>
+    </a>
+
+    <a class="card" href="./英文-一字多義212筆-分週抽考測驗.html">
+      <div>
+        <div class="tag-row"><span class="tag">一字多義</span><span class="tag">212 筆精選</span></div>
+        <h3>一字多義 212 筆分週抽考測驗</h3>
+        <p>聚焦學測常考非基本義與轉品用法，分週抽考強化語境判讀。</p>
+      </div>
+      <div class="card-footer"><span>分週抽考</span><span>開始練習 →</span></div>
+    </a>
+
+    <a class="card" href="./英文-主題式翻譯錯題本-複習與練習.html">
+      <div>
+        <div class="tag-row"><span class="tag">連貫翻譯</span><span class="tag">錯題本</span></div>
+        <h3>主題式翻譯錯題本複習與練習</h3>
+        <p>整理主題式翻譯常見錯誤、訂正對照與重點句型重練。</p>
+      </div>
+      <div class="card-footer"><span>翻譯實戰</span><span>開始練習 →</span></div>
+    </a>
+
+    <a class="card" href="./英7-9單字15分鐘背誦與複習系統.html">
+      <div>
+        <div class="tag-row"><span class="tag">課本單字</span><span class="tag cloud">☁️ 雲端同步</span></div>
+        <h3>英 7–9 單字 15 分鐘背誦與複習系統</h3>
+        <p>快節奏 15 分鐘單字背誦與複習工具，支援跨裝置進度記錄。</p>
+      </div>
+      <div class="card-footer"><span>單字複習</span><span>開始學習 →</span></div>
+    </a>
+
+    <a class="card" href="./Nico英文學習進度摘要.html">
+      <div>
+        <div class="tag-row"><span class="tag">學習總覽</span></div>
+        <h3>Nico 英文學習進度摘要</h3>
+        <p>掌握個人英文學習進度與階段重點摘要。</p>
+      </div>
+      <div class="card-footer"><span>進度總覽</span><span>檢視摘要 →</span></div>
+    </a>
+  </div>
+</main>
+
+<footer>
+  Joe 英文綜合複習專區｜Nico 高中英文數位學習站
+</footer>
+
+</body>
+</html>
