@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>4-4 少年的刑事司法程序 ＆ 國民法官｜互動測驗</title>
+<style>
+  :root {
+    --bg: #0f2421; --bg2: #1b3d37; --paper: #f6f9f8; --paper-card: #ffffff;
+    --ink: #1e293b; --muted: #64748b; --accent: #0f766e; --accent-dark: #115e59;
+    --gold: #b45309; --gold-bg: #fef3c7; --ok: #15803d; --ok-bg: #dcfce7;
+    --bad: #b91c1c; --bad-bg: #fee2e2; --line: #d5e2df;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;
+    background: linear-gradient(160deg, var(--bg) 0%, var(--bg2) 100%);
+    color: var(--ink); min-height: 100vh; padding: 14px 12px 96px; line-height: 1.65;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  header { text-align: center; color: #fff; padding: 8px 6px 16px; }
+  .nav-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .back-link {
+    display: inline-block; color: rgba(255,255,255,0.9); text-decoration: none; font-size: 12px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28);
+    padding: 4px 10px; border-radius: 99px; transition: background 0.15s;
+  }
+  .back-link:hover, .back-link.active { background: rgba(255,224,102,0.25); border-color: #ffe066; color: #ffe066; font-weight: 700; }
+  .badge-top {
+    display: inline-block; font-size: 12px; letter-spacing: 1.2px; color: #ffe066;
+    border: 1px solid rgba(255,224,102,0.45); padding: 3px 12px; border-radius: 99px; margin-bottom: 6px;
+  }
+  header h1 { font-size: 21px; letter-spacing: 0.5px; margin-bottom: 4px; }
+  header p { font-size: 13px; color: rgba(255,255,255,0.8); }
+  .panel {
+    background: var(--paper); border: 2px solid rgba(15,118,110,0.35);
+    border-radius: 16px; padding: 20px; box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+  }
+  .sync-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    background: var(--paper-card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 9px 12px; margin-bottom: 14px; font-size: 13px;
+  }
+  .sync-left, .sync-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sync-student { font-weight: 800; color: var(--accent-dark); }
+  .sync-badge { padding: 3px 10px; border-radius: 999px; background: #eef2f6; color: #475569; font-weight: 700; font-size: 12px; }
+  .sync-badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .sync-badge.warn { background: var(--gold-bg); color: var(--gold); }
+  .sync-mini-btn {
+    border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+    border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .stat-card { background: var(--paper-card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 8px; text-align: center; }
+  .stat-num { font-size: 22px; font-weight: 800; color: var(--accent); }
+  .stat-num.bad { color: var(--bad); } .stat-num.gold { color: var(--gold); }
+  .stat-lbl { font-size: 11px; color: var(--muted); }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; background: rgba(15,118,110,0.08); padding: 5px; border-radius: 12px; }
+  .tab-btn { flex: 1; border: none; background: transparent; padding: 10px 8px; border-radius: 9px; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; font-family: inherit; }
+  .tab-btn.active { background: var(--paper-card); color: var(--accent-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .section-title { font-size: 13px; font-weight: 700; color: var(--muted); margin: 12px 0 8px; }
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .chip {
+    background: var(--paper-card); border: 2px solid var(--line); border-radius: 12px;
+    padding: 12px 12px; text-align: left; cursor: pointer; user-select: none; transition: 0.15s;
+  }
+  .chip .t { font-weight: 700; font-size: 14.5px; } .chip .d { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .chip.on { border-color: var(--accent); background: #e6f7f5; } .chip.on .t { color: var(--accent-dark); }
+  .btn { display: block; width: 100%; border: none; border-radius: 12px; padding: 14px 16px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; text-decoration: none; text-align: center; }
+  .btn-primary { background: var(--accent); color: #fff; } .btn-primary:hover { background: var(--accent-dark); }
+  .btn-next-unit { background: #1e3a8a; color: #fff; margin-top: 10px; } .btn-next-unit:hover { background: #172554; }
+  .btn-warn { background: var(--bad); color: #fff; margin-top: 10px; }
+  .btn-ghost { background: var(--paper-card); color: var(--accent-dark); border: 1.5px solid var(--line); margin-top: 10px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .q-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .prog-track { height: 7px; background: #d5e2df; border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #14b8a6); width: 0%; transition: width .3s; }
+  .q-tag { display: inline-block; font-size: 12px; font-weight: 700; background: var(--gold-bg); color: var(--gold); border: 1px solid rgba(180,83,9,0.25); padding: 2px 10px; border-radius: 99px; margin-bottom: 10px; }
+  .q-text { font-size: 17.5px; font-weight: 700; margin-bottom: 16px; line-height: 1.7; }
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 10px; background: var(--paper-card);
+    border: 2px solid var(--line); border-radius: 12px; padding: 13px 14px; font-size: 15.5px;
+    cursor: pointer; text-align: left; font-family: inherit; color: var(--ink); line-height: 1.55;
+  }
+  .opt .k { font-weight: 800; color: var(--accent); min-width: 22px; }
+  .opt.sel { border-color: var(--accent); background: #e6f7f5; }
+  .opt.correct { border-color: var(--ok); background: var(--ok-bg); color: #14532d; }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-bg); color: #7f1d1d; }
+  .feedback { display: none; margin-top: 14px; padding: 14px 16px; border-radius: 12px; font-size: 14.5px; line-height: 1.7; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--ok-bg); color: #14532d; } .feedback.bad { background: var(--bad-bg); color: #7f1d1d; }
+  .feedback b { display: block; margin-bottom: 4px; }
+  .quiz-nav { display: flex; gap: 10px; margin-top: 16px; } .quiz-nav .btn { flex: 1; margin-top: 0; }
+  .result-box { text-align: center; padding: 10px 0; }
+  .result-score { font-size: 48px; font-weight: 800; color: var(--accent); }
+  .result-sub { font-size: 15px; color: var(--muted); margin: 8px 0 16px; }
+  .result-msg { background: var(--gold-bg); border-radius: 12px; padding: 14px; font-size: 14px; color: #78350f; margin-bottom: 18px; }
+  .wrong-item { text-align: left; background: var(--paper-card); border: 1px solid var(--line); border-left: 4px solid var(--bad); border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 14px; }
+  .wrong-item .wq { font-weight: 700; margin-bottom: 4px; }
+  .wrong-item .wy { color: var(--bad); font-size: 13px; margin-bottom: 2px; }
+  .wrong-item .wa { color: var(--ok); font-weight: 700; }
+  .wrong-item .we { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .fc-wrap { text-align: center; }
+  .fc-card {
+    background: var(--paper-card); border: 2px solid var(--accent); border-radius: 16px;
+    min-height: 220px; padding: 28px 20px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; cursor: pointer; margin: 12px 0 16px;
+  }
+  .fc-cat { font-size: 12px; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
+  .fc-front { font-size: 20px; font-weight: 800; line-height: 1.5; }
+  .fc-hint { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .fc-back { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); width: 100%; }
+  .fc-card.flipped .fc-back { display: block; } .fc-card.flipped .fc-hint { display: none; }
+  .fc-ans { font-size: 17.5px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+  .fc-exp { font-size: 14px; color: var(--ink); }
+  .fc-actions { display: flex; gap: 10px; } .fc-actions .btn { flex: 1; padding: 12px; font-size: 15px; }
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(10,18,28,0.78); z-index: 1000; padding: 16px; overflow-y: auto; align-items: center; justify-content: center; }
+  .modal-bg.open { display: flex; }
+  .modal-box { background: var(--paper); border: 2px solid var(--accent); border-radius: 16px; max-width: 480px; width: 100%; padding: 20px; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .close-btn { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--muted); }
+  .student-input { width: 100%; padding: 12px 14px; font-size: 16px; border: 2px solid var(--line); border-radius: 10px; margin: 12px 0; font-family: inherit; }
+  .hidden { display: none !important; }
+  @media (max-width: 520px) { .mode-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="nav-pills">
+      <a class="back-link" href="./index.html">← 公民首頁</a>
+      <a class="back-link active" href="./L2_4-4_少年與國民法官_互動測驗.html">4-4 少年＆國民法官</a>
+      <a class="back-link" href="./L2_5-1_所有權特性與保障_互動測驗.html">5-1 所有權</a>
+      <a class="back-link" href="./L2_5-2_配偶財產制_互動測驗.html">5-2 配偶財產制</a>
+      <a class="back-link" href="./L2_5-3_繼承制度與平權_互動測驗.html">5-3 繼承與平權</a>
+      <a class="back-link" href="./L2_6-1_勞動參與及社會永續_互動測驗.html">6-1 勞動參與</a>
+      <a class="back-link" href="./L2_6-2_契約自由與勞動性平_互動測驗.html">6-2 契約與性平</a>
+    </div>
+    <div class="badge-top">高二上三段｜龍騰公民（二）4-4</div>
+    <h1>4-4 少年的刑事司法程序 ＆ 國民法官</h1>
+    <p>16 題精選小節測驗（約 4 分鐘完賽）× 10 張秒背閃卡</p>
+  </header>
+
+  <div class="panel">
+    <div class="sync-bar">
+      <div class="sync-left">
+        <span>👤 <span class="sync-student" id="student-label">未設定</span></span>
+        <span class="sync-badge" id="sync-status">☁️ 準備同步</span>
+      </div>
+      <div class="sync-right">
+        <button class="sync-mini-btn" onclick="syncNow(true)">🔄 立即同步</button>
+        <button class="sync-mini-btn" onclick="openStudentModal(false)">切換學生</button>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-card"><div class="stat-num" id="st-done">0</div><div class="stat-lbl">累計刷題數</div></div>
+      <div class="stat-card"><div class="stat-num gold" id="st-best">--</div><div class="stat-lbl">歷史最高分</div></div>
+      <div class="stat-card"><div class="stat-num bad" id="st-wrong">0</div><div class="stat-lbl">待複習錯題</div></div>
+    </div>
+
+    <div class="tabs" id="main-tabs">
+      <button class="tab-btn active" onclick="switchTab('quiz')">📝 小節刷題</button>
+      <button class="tab-btn" onclick="switchTab('flash')">⚡ 秒背閃卡</button>
+    </div>
+
+    <div id="view-home">
+      <div class="section-title">1. 練習範圍</div>
+      <div class="topic-grid" id="topic-grid">
+        <div class="chip on" data-cat="juv" onclick="this.classList.toggle('on')"><div class="t">🛡️ 4-4 少年事件處理法</div><div class="d">10 題・年齡分流、曝險、保護處分、塗銷</div></div>
+        <div class="chip on" data-cat="jury" onclick="this.classList.toggle('on')"><div class="t">👨‍⚖️ 議起判讀：國民法官</div><div class="d">6 題・資格、6+3 人、適用案件、評議門檻</div></div>
+      </div>
+
+      <div class="section-title">2. 選擇作答模式</div>
+      <div class="mode-grid" id="mode-grid">
+        <div class="chip on" data-mode="instant" onclick="selectMode('instant')">
+          <div class="t">💡 練習模式（即時解析）</div>
+          <div class="d">每題作答後立刻看對錯與重點解析</div>
+        </div>
+        <div class="chip" data-mode="exam" onclick="selectMode('exam')">
+          <div class="t">⏱️ 模擬小考（考完算分）</div>
+          <div class="d">全做完再統一算分，測驗真實吸收度</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="startQuiz(false)">開始小節測驗 ▶</button>
+      <button class="btn btn-warn" id="btn-wrong-mode" onclick="startQuiz(true)" style="display:none">🔥 只刷本節錯題（<span id="wrong-count-btn">0</span> 題）</button>
+    </div>
+
+    <div id="view-quiz" class="hidden">
+      <div class="q-meta"><span id="q-progress-txt"></span><span id="q-score-live"></span></div>
+      <div class="prog-track"><div class="prog-fill" id="q-prog-fill"></div></div>
+      <div class="q-tag" id="q-cat-tag"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="opts" id="q-opts"></div>
+      <div class="feedback" id="q-feedback"></div>
+      <div class="quiz-nav">
+        <button class="btn btn-ghost" onclick="goHome()">回首頁</button>
+        <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()" disabled>下一題 →</button>
+      </div>
+    </div>
+
+    <div id="view-result" class="hidden">
+      <div class="result-box">
+        <div class="result-score" id="res-score">0 分</div>
+        <div class="result-sub" id="res-sub"></div>
+        <div class="result-msg" id="res-msg"></div>
+        <div id="res-wrong-list"></div>
+        <button class="btn btn-primary" onclick="goHome()">再練一次本小節</button>
+        <button class="btn btn-warn hidden" id="btn-retry-wrong" onclick="startQuiz(true)">馬上重刷本節錯題 ▶</button>
+        <a class="btn btn-next-unit" href="./L2_5-1_所有權特性與保障_互動測驗.html">下一小節：5-1 所有權特性與保障 →</a>
+      </div>
+    </div>
+
+    <div id="view-flash" class="hidden">
+      <div class="fc-wrap">
+        <div class="q-meta"><span id="fc-counter"></span><span id="fc-known"></span></div>
+        <div class="fc-card" id="fc-card" onclick="flipCard()">
+          <div class="fc-cat" id="fc-cat"></div>
+          <div class="fc-front" id="fc-front"></div>
+          <div class="fc-hint">👆 點擊卡片翻面看解答</div>
+          <div class="fc-back"><div class="fc-ans" id="fc-ans"></div><div class="fc-exp" id="fc-exp"></div></div>
+        </div>
+        <div class="fc-actions">
+          <button class="btn btn-ghost" onclick="markCard(false)">😅 還不熟</button>
+          <button class="btn btn-primary" onclick="markCard(true)">✅ 記起來了</button>
+        </div>
+        <button class="btn btn-ghost" style="margin-top:10px" onclick="resetFlashcards()">🔄 重新洗牌全部閃卡</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="student-modal">
+  <div class="modal-box">
+    <div class="modal-head"><h2>👤 跨裝置雲端紀錄設定</h2><button class="close-btn" id="student-close-btn" onclick="closeStudentModal()">✕</button></div>
+    <p style="font-size:14px;color:var(--muted)">輸入與「讀書計畫」相同的姓名或座號（例：<b>Nico</b>），每小節刷題與錯題本會自動同步到 Google 試算表！</p>
+    <input class="student-input" id="student-input" type="text" maxlength="30" placeholder="請輸入學生姓名或座號" onkeydown="if(event.key==='Enter')confirmStudent()">
+    <button class="btn btn-primary" onclick="confirmStudent()">確認並同步雲端</button>
+  </div>
+</div>
+
+<script>
+const CLOUD_API = "https://script.google.com/macros/s/AKfycbxtLSvq9YSI6ap7M7HOgCYKHvzV3hCNrb-sm6vZs8sX6MTIN6fvoPbH7dJVAUydqadK/exec";
+const CLOUD_READY = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(CLOUD_API);
+const POLL_MS = 60000;
+const STUDENT_KEY = "eng_b3_l7_l9_current_student_v2";
+const QUIZ_ID = "civics_b2_4_4";
+const QUIZ_TITLE = "公民B2 4-4 少年事件處理法與國民法官";
+const STORAGE_PREFIX = "nico_quiz_" + QUIZ_ID + "_v1_";
+
+const CAT_NAMES = {"juv": "🛡️ 4-4 少年事件處理法", "jury": "👨‍⚖️ 議起判讀：國民法官"};
+const QUESTIONS = [{"id": "q1", "cat": "juv", "q": "我國《少年事件處理法》的核心精神是「保護優先主義」，下列哪一項說明最能體現此精神？", "opts": ["少年觸法一律加重其刑以收嚇阻之效", "以保護處分為優先、刑事制裁為補充，協助少年健全自我成長", "少年犯罪一律由檢察官偵查並比照成年人公開審理", "凡未滿 18 歲之少年犯罪一律免除所有法律責任"], "ans": 1, "exp": "保護優先主義強調以保護、教育、輔導為優先，刑事處罰僅作為最後補充手段，協助少年改過自新。"}, {"id": "q2", "cat": "juv", "q": "15 歲的小明無正當理由經常攜帶折疊刀防身（尚未傷人）被通報。依現行法規，此行為應如何處理？", "opts": ["屬於「曝險行為」，採「行政輔導先行」，由少年輔導委員會先開案輔導", "屬於「觸法行為」，應直接移送地檢署由檢察官偵辦", "屬於「虞犯行為」，應立刻送入少年觀護所收容", "屬於一般行政違規，僅能由警察開立罰鍰"], "ans": 0, "exp": "修法後將原虞犯改稱「曝險行為」（攜帶危險器械、施用毒品未觸刑、預備或未遂法不罰），採「行政輔導先行」，先由少輔會開案輔導。"}, {"id": "q3", "cat": "juv", "q": "13 歲的小華在超商偷竊高價遊戲卡被當場查獲。關於本案的法律處理程序，下列敘述何者正確？", "opts": ["因已滿 12 歲且涉犯竊盜罪，檢察官得直接起訴", "因未滿 14 歲無刑事責任能力，一律依「少年保護事件」由少年法院處理", "因未滿 14 歲，法院完全不能介入，只能交由家長帶回", "法官可視情節重大移送檢察官以少年刑事案件偵辦"], "ans": 1, "exp": "12 歲以上未滿 14 歲無刑事責任能力，觸法行為一律以「少年保護事件」處理，絕不得移送檢察官！"}, {"id": "q4", "cat": "juv", "q": "關於滿 14 歲少年觸法「移送檢察官」的法定情形，下列「應移送」與「得移送」的區分何者正確？", "opts": ["犯罪情節重大，認以受刑事處分為適當者 → 應移送", "犯最輕本刑為 5 年以上有期徒刑之罪 → 得移送", "事件繫屬後已滿 20 歲 → 應移送", "只要有前科紀錄 → 應移送"], "ans": 2, "exp": "必考區分：① 最輕本刑 5 年以上 →「應」移送；② 繫屬後滿 20 歲 →「應」移送；③ 情節重大認受刑為適當 →「得」移送。"}, {"id": "q5", "cat": "juv", "q": "少年保護事件的「四大保護處分」由輕至重依序排列，下列何者正確？", "opts": ["訓誡（並得予假日生活輔導）→ 保護管束（並得命勞動服務）→ 安置輔導 → 感化教育", "告誡 → 訓誡 → 保護管束 → 感化教育", "訓誡 → 安置輔導 → 保護管束 → 感化教育", "保護管束 → 訓誡 → 感化教育 → 安置輔導"], "ans": 0, "exp": "口訣：「訓、保、安、感」——① 訓誡（＋假日生活輔導）、② 保護管束（＋3～50 小時勞動服務）、③ 安置輔導、④ 感化教育。"}, {"id": "q6", "cat": "juv", "q": "關於「少年調查官」與「少年保護官」的職責分工，下列配對何者正確？", "opts": ["少年調查官負責執行假日生活輔導；少年保護官負責開庭前調查", "少年調查官負責「審前調查」少年背景；少年保護官負責「執行」保護管束與假日生活輔導", "兩者皆隸屬檢察署，負責起訴犯罪少年", "少年調查官僅處理刑事案件，少年保護官僅處理曝險行為"], "ans": 1, "exp": "口訣：「調」查官＝審前調查（開庭前了解背景）；「保」護官＝執行保護（保護管束、假日生活輔導）。"}, {"id": "q7", "cat": "juv", "q": "少年事件中「同行、協尋、收容」三種程序措施，對應成年刑事訴訟的概念，下列何者完全正確？", "opts": ["同行＝通緝 ／ 協尋＝拘提 ／ 收容＝羈押", "同行＝拘提 ／ 協尋＝通緝（但不得公開） ／ 收容＝羈押（收容於少年觀護所）", "同行＝傳喚 ／ 協尋＝搜索 ／ 收容＝有期徒刑", "同行＝逮捕 ／ 協尋＝交保 ／ 收容＝感化教育"], "ans": 1, "exp": "超愛考三兄弟：同行＝拘提、協尋＝通緝（最大差異是「不得公開」）、收容＝羈押（收容於少年觀護所）。"}, {"id": "q8", "cat": "juv", "q": "16 歲的小龍因涉犯重罪被移送檢察官偵查並提起公訴，接下來應由哪個法院審理？刑罰又有何限制？", "opts": ["一般刑事庭審理；可判處無期徒刑", "仍由「少年法院」審理；不得判處死刑或無期徒刑", "由國民法官法庭審理；不得判處死刑", "由高等法院審理；一律改判感化教育"], "ans": 1, "exp": "必考陷阱！少年刑事案件起訴後仍由「少年法院」審理，且行為時未滿 18 歲不得處死刑或無期徒刑，並應與成年犯區隔監禁。"}, {"id": "q9", "cat": "juv", "q": "小傑 15 歲時被裁定「保護管束（保護處分）」並於 17 歲執行完畢；小美 14 歲時則受「不付審理之告誡」執行完畢。兩人前案紀錄依法分別於多久後塗銷？", "opts": ["小傑 2 年後 ／ 小美 3 年後", "小傑 3 年後 ／ 小美 2 年後", "兩人皆立即塗銷", "兩人皆終身保留不塗銷"], "ans": 1, "exp": "前案塗銷「0-2-3 年」口訣：0 年（立即：無罪、緩刑/緩起訴期滿）、2 年（不付審理之告誡、交付管教、轉介完畢）、3 年（保護處分或刑執行完畢）！"}, {"id": "q10", "cat": "juv", "q": "11 歲的國小五年級學生在文具店偷竊鋼筆，依現行法令應如何處理？", "opts": ["由少年法院裁定保護管束", "由少年法院裁定訓誡", "不再適用少事法，回歸學校與社政機關依《兒少權法》輔導協助", "由檢察官緩起訴"], "ans": 2, "exp": "2020 年 6 月起，未滿 12 歲兒童觸法不再進入司法程序，全面回歸教育與社政體系（兒少權法）輔導！"}, {"id": "q11", "cat": "jury", "q": "我國《國民法官法》制度最接近哪一種人民參與審判模式？法庭人數如何組成？", "opts": ["陪審制；12 名國民法官 ＋ 1 名職業法官", "參審制；6 名國民法官 ＋ 3 名職業法官（共 9 人）共同認定事實與量刑", "參審制；5 名國民法官 ＋ 2 名職業法官", "專家參審制；全數由律師與法官共同審理"], "ans": 1, "exp": "我國採「參審制」精神，由 6 名國民法官＋3 名職業法官（共 9 人）全程共同審理、認定有無罪與量刑。"}, {"id": "q12", "cat": "jury", "q": "依《國民法官法》規定，擔任國民法官的基本積極資格為何？", "opts": ["年滿 18 歲、在管轄區連續居住 4 個月以上", "年滿 20 歲、具大學以上學歷", "年滿 23 歲之中華民國國民，在該地方法院管轄區域內繼續居住 4 個月以上", "年滿 25 歲且具法律相關工作經驗"], "ans": 2, "exp": "必背數字：年滿「23 歲」＋管轄區域連續居住「4 個月以上」（不限學歷，但排除現任法政軍警等特定職業）。"}, {"id": "q13", "cat": "jury", "q": "依《國民法官法》規定，下列哪一類案件依法「排除」適用國民法官制度？", "opts": ["成年人故意殺人既遂案件", "酒駕致人於死案件", "少年刑事案件與犯毒品危害防制條例之罪", "最輕本刑為 10 年以上有期徒刑之一般重罪"], "ans": 2, "exp": "適用案件：故意犯罪致死＋最輕本刑 10 年以上有期徒刑；明確排除：① 少年刑事案件（須不公開保護隱私）、② 毒品案件！"}, {"id": "q14", "cat": "jury", "q": "國民法官審理採「起訴狀一本主義（卷證不併送）」，檢察官起訴時不得將偵查卷宗一併送交法院，其主要目的是？", "opts": ["節省影印與紙張成本", "避免法官與國民法官在開庭前先看卷宗產生「有罪預斷」，落實無罪推定", "縮短檢察官偵查時間", "讓檢察官可以隱匿不利證據"], "ans": 1, "exp": "「卷證不併送」讓法官與國民法官在開庭前維持白紙狀態，只透過法庭上公開舉證與交互詰問形成心證，避免先入為主！"}, {"id": "q15", "cat": "jury", "q": "國民法官法庭評議「認定有罪」與「判處死刑」的表決門檻分別為何？", "opts": ["有罪過半數即可；死刑須 2/3 以上", "有罪與死刑皆須包含雙方意見之「2/3 以上（至少 6 票）」同意（一般量刑則為過半數且含雙方意見）", "兩者皆須全體 9 人一致同意", "只要 3 名職業法官同意即可"], "ans": 1, "exp": "表決門檻：有罪＝2/3 以上（6 票）；一般量刑＝過半數（5 票）；死刑＝2/3 以上（6 票），且「皆須同時包含國民法官與職業法官雙方意見」！"}, {"id": "q16", "cat": "jury", "q": "小陳獲選擔任國民法官，關於他的權利與義務，下列敘述何者「錯誤」？", "opts": ["雇主應給予公假，不得做出職務上不利處分", "依法可領取日費、旅費及必要費用", "審理結束後，可在社群媒體分享評議室中每位法官的投票立場", "對評議秘密及個人隱私負有保密義務"], "ans": 2, "exp": "國民法官負有嚴格保密義務，不得洩漏評議秘密與表決過程，違者將負刑事責任！"}];
+const FLASHCARDS = [{"cat": "核心精神", "front": "《少事法》核心精神 ＆ 「少年」年齡定義？", "ans": "保護優先主義｜12 歲以上、未滿 18 歲", "exp": "未滿 12 歲兒童觸法已回歸兒少權法與教育社政輔導！"}, {"cat": "曝險行為", "front": "曝險行為 3 態樣 ＆ 處理原則？", "ans": "行政輔導先行（少輔會）", "exp": "① 帶危險器械 ② 施用毒品未觸刑 ③ 預備/未遂法不罰（逃學逃家已刪除）。"}, {"cat": "移送檢察官", "front": "滿 14 歲「應移送」vs.「得移送」檢察官？", "ans": "應：最輕本刑 5 年↑、繫屬滿 20 歲｜得：情節重大", "exp": "12～14 歲無刑事責任，一律少年保護事件，絕不移送！"}, {"cat": "四大保護處分", "front": "四大保護處分由輕到重口訣？", "ans": "訓誡 → 保護管束 → 安置輔導 → 感化教育", "exp": "訓誡得加假日生活輔導；保護管束得加 3～50 小時勞動服務。"}, {"cat": "程序三兄弟", "front": "同行 ／ 協尋 ／ 收容 對應成年人什麼？", "ans": "拘提 ／ 通緝（不得公開） ／ 羈押（少觀所）", "exp": "少調官＝審前調查；少保官＝執行保護輔導。"}, {"cat": "刑事保障", "front": "少年刑事案起訴後誰審理？刑罰有何限制？", "ans": "仍由「少年法院」審理；不得判死刑或無期徒刑", "exp": "審理與裁判書不公開，並與成年受刑人區隔監禁。"}, {"cat": "前案塗銷", "front": "前案紀錄塗銷「0-2-3 年」口訣？", "ans": "0 年(無罪/緩刑期滿)｜2 年(告誡等)｜3 年(保護處分/刑)", "exp": "落實去標籤化，幫助少年重新回歸社會。"}, {"cat": "國民法官資格", "front": "國民法官資格 ＆ 法庭組成人數？", "ans": "滿 23 歲＋管轄區住滿 4 個月｜6 國民＋3 職業（共 9 人）", "exp": "採參審制，排除現任法政軍警等職業。"}, {"cat": "適用與程序", "front": "國民法官排除哪 2 類案？卷證不併送目的？", "ans": "排除：少年案、毒品案｜目的：避免開庭前產生有罪預斷", "exp": "適用故意致死及最輕本刑 10 年以上有期徒刑。"}, {"cat": "評議門檻", "front": "有罪 ／ 一般量刑 ／ 死刑 的表決門檻？", "ans": "有罪 2/3↑｜一般量刑 過半數｜死刑 2/3↑（皆含雙方意見）", "exp": "9 人中過半＝5 票，2/3 以上＝6 票，一定要含國民與職業法官！"}];
+
+let currentStudent = '', state = emptyState(), syncDirty = false, syncTimer = null, syncInFlight = false, syncQueued = false;
+let quizMode = 'instant', quizList = [], qIdx = 0, scoreCount = 0, sessionWrongs = [], answered = false, examAnswers = [], fcDeck = [], fcIdx = 0;
+
+function emptyState() { return { totalDone: 0, bestScore: null, wrongMap: {}, flashKnown: {}, resetAt: 0 }; }
+function cleanStudentName(s) { return String(s == null ? '' : s).trim().replace(/\s+/g, ' ').replace(/^[=+\-@]+/, '').trim().slice(0, 30); }
+function storageKeyFor(student) { return STORAGE_PREFIX + encodeURIComponent(student); }
+function normalizeState(raw) {
+  const out = emptyState();
+  if (!raw || typeof raw !== 'object') return out;
+  out.resetAt = Math.max(0, Number(raw.resetAt) || 0);
+  out.totalDone = Math.max(0, Math.floor(Number(raw.totalDone) || 0));
+  if (raw.bestScore !== null && raw.bestScore !== undefined && raw.bestScore !== '' && !isNaN(Number(raw.bestScore))) out.bestScore = Math.max(0, Math.min(100, Math.round(Number(raw.bestScore))));
+  if (raw.wrongMap && typeof raw.wrongMap === 'object') Object.keys(raw.wrongMap).forEach(k => { const v = raw.wrongMap[k]; if (v && typeof v === 'object') out.wrongMap[k] = { wrong: !!v.wrong, at: Number(v.at) || 1 }; });
+  if (raw.flashKnown && typeof raw.flashKnown === 'object') Object.keys(raw.flashKnown).forEach(k => { const v = raw.flashKnown[k]; if (v && typeof v === 'object') out.flashKnown[k] = { known: !!v.known, at: Number(v.at) || 1 }; });
+  return out;
+}
+function mergeMap(a, b, resetAt) {
+  const out = {};
+  new Set([...Object.keys(a || {}), ...Object.keys(b || {})]).forEach(k => {
+    const x = a && a[k], y = b && b[k], xOk = x && (x.at || 0) >= resetAt, yOk = y && (y.at || 0) >= resetAt;
+    if (!xOk && !yOk) return;
+    out[k] = (xOk && !yOk) ? x : (!xOk && yOk) ? y : (y.at > x.at ? y : x);
+  });
+  return out;
+}
+function mergeStates(a, b) {
+  const resetAt = Math.max(a.resetAt || 0, b.resetAt || 0), aOk = (a.resetAt || 0) >= resetAt, bOk = (b.resetAt || 0) >= resetAt;
+  const totalDone = Math.max(aOk ? (a.totalDone || 0) : 0, bOk ? (b.totalDone || 0) : 0);
+  let bestScore = null, aB = aOk ? a.bestScore : null, bB = bOk ? b.bestScore : null;
+  if (aB !== null && bB !== null) bestScore = Math.max(aB, bB); else bestScore = aB !== null ? aB : bB;
+  return { totalDone, bestScore, wrongMap: mergeMap(a.wrongMap, b.wrongMap, resetAt), flashKnown: mergeMap(a.flashKnown, b.flashKnown, resetAt), resetAt };
+}
+function getActiveWrongIds() { return Object.keys(state.wrongMap).filter(id => state.wrongMap[id] && state.wrongMap[id].wrong); }
+function getKnownFlashCount() { return FLASHCARDS.filter((_, i) => state.flashKnown['fc' + i] && state.flashKnown['fc' + i].known).length; }
+function loadLocalState(s) { try { const r = localStorage.getItem(storageKeyFor(s)); if (r) return normalizeState(JSON.parse(r)); } catch {} return emptyState(); }
+function saveLocalState() { if (!currentStudent) return; try { localStorage.setItem(storageKeyFor(currentStudent), JSON.stringify(state)); } catch {} }
+function saveState(shouldSync = true) { saveLocalState(); renderStats(); if (shouldSync) { syncDirty = true; scheduleCloudSync(800); } }
+function setSyncStatus(t, c) { const el = document.getElementById('sync-status'); el.textContent = t; el.className = 'sync-badge' + (c ? ' ' + c : ''); }
+function stamp() { return new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }); }
+function buildQuestionLabels() { const m = {}; QUESTIONS.forEach(q => { m[q.id] = q.q.replace(/[「」？?]/g, '').slice(0, 18); }); return m; }
+function scheduleCloudSync(ms = 800) { if (!CLOUD_READY || !currentStudent) return; setSyncStatus('☁️ 待同步…', ''); clearTimeout(syncTimer); syncTimer = setTimeout(() => syncNow(false), ms); }
+async function callCloud(payload) { const res = await fetch(CLOUD_API, { method: 'POST', redirect: 'follow', body: JSON.stringify(payload) }); const out = await res.json(); if (!out.ok) throw new Error(out.error || '同步失敗'); return out.data; }
+function hasAnyProgress(st) { return st.totalDone > 0 || st.bestScore !== null || Object.keys(st.wrongMap || {}).length > 0 || Object.keys(st.flashKnown || {}).length > 0; }
+async function syncNow(manual = false) {
+  if (!currentStudent || !CLOUD_READY) return;
+  if (syncInFlight) { syncQueued = true; return; }
+  clearTimeout(syncTimer); syncTimer = null; syncInFlight = true;
+  const studentAtStart = currentStudent, shouldPush = syncDirty || manual || hasAnyProgress(state);
+  setSyncStatus('☁️ 同步中…', '');
+  try {
+    let data = shouldPush
+      ? (syncDirty = false, await callCloud({ action: 'quiz_sync', student: studentAtStart, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state, questionLabels: buildQuestionLabels() }))
+      : await callCloud({ action: 'quiz_get', student: studentAtStart, quizId: QUIZ_ID });
+    if (currentStudent === studentAtStart && data && data.state) {
+      state = mergeStates(state, normalizeState(data.state)); saveLocalState(); renderStats();
+      setSyncStatus(`✅ 已同步（${stamp()}）`, 'ok');
+    }
+  } catch { if (shouldPush) syncDirty = true; setSyncStatus('⚠️ 離線暫存', 'warn'); }
+  finally { syncInFlight = false; if (syncQueued) { syncQueued = false; syncNow(false); } }
+}
+function flushBeacon() {
+  if (!syncDirty || !CLOUD_READY || !currentStudent || !navigator.sendBeacon) return;
+  try { navigator.sendBeacon(CLOUD_API, new Blob([JSON.stringify({ action: 'quiz_sync', student: currentStudent, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state, questionLabels: buildQuestionLabels() })], { type: 'text/plain;charset=UTF-8' })); syncDirty = false; } catch {}
+}
+function openStudentModal(forced) { document.getElementById('student-close-btn').style.display = forced ? 'none' : ''; document.getElementById('student-input').value = currentStudent || ''; document.getElementById('student-modal').classList.add('open'); setTimeout(() => document.getElementById('student-input').focus(), 50); }
+function closeStudentModal() { document.getElementById('student-modal').classList.remove('open'); }
+function confirmStudent() {
+  const name = cleanStudentName(document.getElementById('student-input').value);
+  if (!name) { alert('請輸入學生姓名或座號！'); return; }
+  currentStudent = name; try { localStorage.setItem(STUDENT_KEY, name); } catch {}
+  document.getElementById('student-label').textContent = name; closeStudentModal();
+  state = loadLocalState(name); rebuildFlashDeck(); renderStats(); syncNow(false);
+}
+function selectMode(m) {
+  quizMode = m;
+  document.querySelectorAll('#mode-grid .chip').forEach(c => c.classList.toggle('on', c.dataset.mode === m));
+}
+function renderStats() {
+  const wrongIds = getActiveWrongIds();
+  document.getElementById('st-done').textContent = state.totalDone;
+  document.getElementById('st-best').textContent = state.bestScore === null ? '--' : state.bestScore + '分';
+  document.getElementById('st-wrong').textContent = wrongIds.length;
+  const wb = document.getElementById('btn-wrong-mode');
+  if (wrongIds.length > 0) { wb.style.display = 'block'; document.getElementById('wrong-count-btn').textContent = wrongIds.length; } else wb.style.display = 'none';
+}
+function switchTab(tab) {
+  const btns = document.querySelectorAll('.tab-btn');
+  btns[0].classList.toggle('active', tab === 'quiz'); btns[1].classList.toggle('active', tab === 'flash');
+  document.getElementById('view-home').classList.toggle('hidden', tab !== 'quiz');
+  document.getElementById('view-quiz').classList.add('hidden'); document.getElementById('view-result').classList.add('hidden');
+  document.getElementById('view-flash').classList.toggle('hidden', tab !== 'flash');
+  if (tab === 'flash') renderFlashcard();
+}
+function shuffle(a) { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; }
+function startQuiz(onlyWrong) {
+  if (onlyWrong) { const w = getActiveWrongIds(); quizList = QUESTIONS.filter(q => w.includes(q.id)); if (!quizList.length) { alert('本節錯題已全部清空！'); return; } }
+  else { const cats = [...document.querySelectorAll('#topic-grid .chip.on')].map(c => c.dataset.cat); if (!cats.length) { alert('請至少選一個範圍！'); return; } quizList = QUESTIONS.filter(q => cats.includes(q.cat)); }
+  quizList = shuffle(quizList); qIdx = 0; scoreCount = 0; sessionWrongs = []; examAnswers = new Array(quizList.length).fill(null);
+  document.getElementById('main-tabs').classList.add('hidden'); document.getElementById('view-home').classList.add('hidden'); document.getElementById('view-result').classList.add('hidden'); document.getElementById('view-quiz').classList.remove('hidden');
+  renderQuestion();
+}
+function renderQuestion() {
+  answered = false; const q = quizList[qIdx];
+  document.getElementById('q-progress-txt').textContent = `第 ${qIdx + 1} / ${quizList.length} 題`;
+  document.getElementById('q-score-live').textContent = quizMode === 'instant' ? `答對：${scoreCount} 題` : '⏱️ 模擬小考模式';
+  document.getElementById('q-prog-fill').style.width = (qIdx / quizList.length * 100) + '%';
+  document.getElementById('q-cat-tag').textContent = CAT_NAMES[q.cat] || '';
+  document.getElementById('q-text').textContent = q.q;
+  const fb = document.getElementById('q-feedback'); fb.className = 'feedback'; fb.innerHTML = '';
+  const ow = document.getElementById('q-opts'); ow.innerHTML = '';
+  ['A', 'B', 'C', 'D'].forEach((L, i) => {
+    const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = `<span class="k">${L}</span><span>${q.opts[i]}</span>`;
+    if (quizMode === 'exam' && examAnswers[qIdx] === i) b.classList.add('sel');
+    b.onclick = () => selectOpt(i); ow.appendChild(b);
+  });
+  const nb = document.getElementById('btn-next');
+  nb.disabled = (quizMode === 'instant') ? true : (examAnswers[qIdx] === null);
+  nb.textContent = qIdx === quizList.length - 1 ? '看成績結算 🏆' : '下一題 →';
+}
+function selectOpt(idx) {
+  const q = quizList[qIdx], bs = document.querySelectorAll('#q-opts .opt'), fb = document.getElementById('q-feedback');
+  if (quizMode === 'exam') {
+    examAnswers[qIdx] = idx;
+    bs.forEach((b, i) => b.classList.toggle('sel', i === idx));
+    document.getElementById('btn-next').disabled = false;
+    return;
+  }
+  if (answered) return; answered = true;
+  state.totalDone += 1;
+  if (idx === q.ans) {
+    scoreCount += 1; bs[idx].classList.add('correct'); fb.className = 'feedback show ok'; fb.innerHTML = `<b>✅ 答對了！</b>${q.exp}`;
+    if (state.wrongMap[q.id] && state.wrongMap[q.id].wrong) state.wrongMap[q.id] = { wrong: false, at: Date.now() };
+  } else {
+    bs[idx].classList.add('wrong'); bs[q.ans].classList.add('correct'); fb.className = 'feedback show bad';
+    fb.innerHTML = `<b>❌ 答錯了，正解是 (${['A','B','C','D'][q.ans]})</b>${q.exp}`;
+    sessionWrongs.push({ q, chosen: idx }); state.wrongMap[q.id] = { wrong: true, at: Date.now() };
+  }
+  saveState(true); document.getElementById('q-score-live').textContent = `答對：${scoreCount} 題`;
+  document.getElementById('q-prog-fill').style.width = ((qIdx + 1) / quizList.length * 100) + '%';
+  document.getElementById('btn-next').disabled = false;
+}
+function nextQuestion() {
+  if (qIdx < quizList.length - 1) { qIdx++; renderQuestion(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  else {
+    if (quizMode === 'exam') gradeExam();
+    showResult();
+  }
+}
+function gradeExam() {
+  scoreCount = 0; sessionWrongs = []; const now = Date.now();
+  quizList.forEach((q, i) => {
+    const chosen = examAnswers[i];
+    state.totalDone += 1;
+    if (chosen === q.ans) {
+      scoreCount += 1;
+      if (state.wrongMap[q.id] && state.wrongMap[q.id].wrong) state.wrongMap[q.id] = { wrong: false, at: now };
+    } else {
+      sessionWrongs.push({ q, chosen });
+      state.wrongMap[q.id] = { wrong: true, at: now };
+    }
+  });
+}
+function showResult() {
+  document.getElementById('view-quiz').classList.add('hidden'); document.getElementById('view-result').classList.remove('hidden');
+  const pct = Math.round(scoreCount / quizList.length * 100);
+  if (state.bestScore === null || pct > state.bestScore) state.bestScore = pct;
+  saveState(true); syncNow(true);
+  document.getElementById('res-score').textContent = pct + ' 分';
+  document.getElementById('res-sub').textContent = `本次答對 ${scoreCount} / ${quizList.length} 題`;
+  document.getElementById('res-msg').textContent = pct >= 85 ? '🏆 太棒了！這個小節已完全通關，去挑戰下一小節吧！' : pct >= 65 ? '👍 很不錯！把本節錯題重刷一遍就穩穩達標！' : '🌱 先滑一下本節秒背閃卡，再回來刷題分數會立刻大漲！';
+  const wl = document.getElementById('res-wrong-list');
+  wl.innerHTML = sessionWrongs.length ? `<div class="section-title">本節錯題檢討（已存入雲端錯題本）</div>` + sessionWrongs.map(item => {
+    const q = item.q;
+    const yourTxt = item.chosen !== null && item.chosen !== undefined ? `(${['A','B','C','D'][item.chosen]}) ${q.opts[item.chosen]}` : '未作答';
+    return `<div class="wrong-item"><div class="wq">${q.q}</div><div class="wy">你的作答：${yourTxt}</div><div class="wa">正解：(${['A','B','C','D'][q.ans]}) ${q.opts[q.ans]}</div><div class="we">${q.exp}</div></div>`;
+  }).join('') : '<div style="color:var(--ok);font-weight:700;margin-bottom:14px;">🎉 本小節全對通關，超有成就感！</div>';
+  document.getElementById('btn-retry-wrong').classList.toggle('hidden', !sessionWrongs.length);
+}
+function goHome() { document.getElementById('main-tabs').classList.remove('hidden'); document.getElementById('view-quiz').classList.add('hidden'); document.getElementById('view-result').classList.add('hidden'); document.getElementById('view-home').classList.remove('hidden'); renderStats(); }
+function rebuildFlashDeck() { fcDeck = FLASHCARDS.map((it, i) => ({ ...it, fcId: 'fc' + i })).filter(it => !(state.flashKnown[it.fcId] && state.flashKnown[it.fcId].known)); fcIdx = 0; }
+function renderFlashcard() {
+  const c = document.getElementById('fc-card'); c.classList.remove('flipped'); const k = getKnownFlashCount();
+  if (!fcDeck.length) { document.getElementById('fc-counter').textContent = '全部完成！'; document.getElementById('fc-known').textContent = `已熟記：${k} / ${FLASHCARDS.length} 張`; document.getElementById('fc-cat').textContent = '🎉 恭喜'; document.getElementById('fc-front').textContent = `${FLASHCARDS.length} 張閃卡全部熟記！`; document.getElementById('fc-ans').textContent = ''; document.getElementById('fc-exp').textContent = '快切回「小節刷題」拿滿分吧！'; c.classList.add('flipped'); return; }
+  const it = fcDeck[fcIdx];
+  document.getElementById('fc-counter').textContent = `待熟記：${fcDeck.length} 張`; document.getElementById('fc-known').textContent = `已熟記：${k} / ${FLASHCARDS.length} 張`;
+  document.getElementById('fc-cat').textContent = it.cat; document.getElementById('fc-front').textContent = it.front; document.getElementById('fc-ans').textContent = it.ans; document.getElementById('fc-exp').textContent = it.exp;
+}
+function flipCard() { if (fcDeck.length) document.getElementById('fc-card').classList.toggle('flipped'); }
+function markCard(known) {
+  if (!fcDeck.length) return; const cur = fcDeck.splice(fcIdx, 1)[0];
+  state.flashKnown[cur.fcId] = { known, at: Date.now() }; if (!known) fcDeck.push(cur);
+  if (fcIdx >= fcDeck.length) fcIdx = 0; saveState(true); renderFlashcard();
+}
+function resetFlashcards() { const now = Date.now(); FLASHCARDS.forEach((_, i) => { state.flashKnown['fc' + i] = { known: false, at: now }; }); fcDeck = shuffle(FLASHCARDS.map((it, i) => ({ ...it, fcId: 'fc' + i }))); fcIdx = 0; saveState(true); renderFlashcard(); }
+
+(function init() {
+  let saved = ''; try { saved = cleanStudentName(localStorage.getItem(STUDENT_KEY) || ''); } catch {}
+  if (saved) { currentStudent = saved; document.getElementById('student-label').textContent = saved; state = loadLocalState(saved); rebuildFlashDeck(); renderStats(); syncNow(false); }
+  else { rebuildFlashDeck(); renderStats(); setSyncStatus('☁️ 請先設定學生', 'warn'); openStudentModal(true); }
+  setInterval(() => { if (document.visibilityState === 'visible' && currentStudent && CLOUD_READY) syncNow(false); }, POLL_MS);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushBeacon(); else if (currentStudent && CLOUD_READY) syncNow(false); });
+  window.addEventListener('pagehide', flushBeacon);
+})();
+</script>
+</body>
+</html>

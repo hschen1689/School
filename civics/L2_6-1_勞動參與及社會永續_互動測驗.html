@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>6-1 勞動參與及社會永續｜互動測驗</title>
+<style>
+  :root {
+    --bg: #0f2421; --bg2: #1b3d37; --paper: #f6f9f8; --paper-card: #ffffff;
+    --ink: #1e293b; --muted: #64748b; --accent: #0f766e; --accent-dark: #115e59;
+    --gold: #b45309; --gold-bg: #fef3c7; --ok: #15803d; --ok-bg: #dcfce7;
+    --bad: #b91c1c; --bad-bg: #fee2e2; --line: #d5e2df;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;
+    background: linear-gradient(160deg, var(--bg) 0%, var(--bg2) 100%);
+    color: var(--ink); min-height: 100vh; padding: 14px 12px 96px; line-height: 1.65;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  header { text-align: center; color: #fff; padding: 8px 6px 16px; }
+  .nav-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .back-link {
+    display: inline-block; color: rgba(255,255,255,0.9); text-decoration: none; font-size: 12px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28);
+    padding: 4px 10px; border-radius: 99px; transition: background 0.15s;
+  }
+  .back-link:hover, .back-link.active { background: rgba(255,224,102,0.25); border-color: #ffe066; color: #ffe066; font-weight: 700; }
+  .badge-top {
+    display: inline-block; font-size: 12px; letter-spacing: 1.2px; color: #ffe066;
+    border: 1px solid rgba(255,224,102,0.45); padding: 3px 12px; border-radius: 99px; margin-bottom: 6px;
+  }
+  header h1 { font-size: 21px; letter-spacing: 0.5px; margin-bottom: 4px; }
+  header p { font-size: 13px; color: rgba(255,255,255,0.8); }
+  .panel {
+    background: var(--paper); border: 2px solid rgba(15,118,110,0.35);
+    border-radius: 16px; padding: 20px; box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+  }
+  .sync-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    background: var(--paper-card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 9px 12px; margin-bottom: 14px; font-size: 13px;
+  }
+  .sync-left, .sync-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sync-student { font-weight: 800; color: var(--accent-dark); }
+  .sync-badge { padding: 3px 10px; border-radius: 999px; background: #eef2f6; color: #475569; font-weight: 700; font-size: 12px; }
+  .sync-badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .sync-badge.warn { background: var(--gold-bg); color: var(--gold); }
+  .sync-mini-btn {
+    border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+    border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .stat-card { background: var(--paper-card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 8px; text-align: center; }
+  .stat-num { font-size: 22px; font-weight: 800; color: var(--accent); }
+  .stat-num.bad { color: var(--bad); } .stat-num.gold { color: var(--gold); }
+  .stat-lbl { font-size: 11px; color: var(--muted); }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; background: rgba(15,118,110,0.08); padding: 5px; border-radius: 12px; }
+  .tab-btn { flex: 1; border: none; background: transparent; padding: 10px 8px; border-radius: 9px; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; font-family: inherit; }
+  .tab-btn.active { background: var(--paper-card); color: var(--accent-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .section-title { font-size: 13px; font-weight: 700; color: var(--muted); margin: 12px 0 8px; }
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .chip {
+    background: var(--paper-card); border: 2px solid var(--line); border-radius: 12px;
+    padding: 12px 12px; text-align: left; cursor: pointer; user-select: none; transition: 0.15s;
+  }
+  .chip .t { font-weight: 700; font-size: 14.5px; } .chip .d { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .chip.on { border-color: var(--accent); background: #e6f7f5; } .chip.on .t { color: var(--accent-dark); }
+  .btn { display: block; width: 100%; border: none; border-radius: 12px; padding: 14px 16px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; text-decoration: none; text-align: center; }
+  .btn-primary { background: var(--accent); color: #fff; } .btn-primary:hover { background: var(--accent-dark); }
+  .btn-next-unit { background: #1e3a8a; color: #fff; margin-top: 10px; } .btn-next-unit:hover { background: #172554; }
+  .btn-warn { background: var(--bad); color: #fff; margin-top: 10px; }
+  .btn-ghost { background: var(--paper-card); color: var(--accent-dark); border: 1.5px solid var(--line); margin-top: 10px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .q-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .prog-track { height: 7px; background: #d5e2df; border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #14b8a6); width: 0%; transition: width .3s; }
+  .q-tag { display: inline-block; font-size: 12px; font-weight: 700; background: var(--gold-bg); color: var(--gold); border: 1px solid rgba(180,83,9,0.25); padding: 2px 10px; border-radius: 99px; margin-bottom: 10px; }
+  .q-text { font-size: 17.5px; font-weight: 700; margin-bottom: 16px; line-height: 1.7; }
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 10px; background: var(--paper-card);
+    border: 2px solid var(--line); border-radius: 12px; padding: 13px 14px; font-size: 15.5px;
+    cursor: pointer; text-align: left; font-family: inherit; color: var(--ink); line-height: 1.55;
+  }
+  .opt .k { font-weight: 800; color: var(--accent); min-width: 22px; }
+  .opt.sel { border-color: var(--accent); background: #e6f7f5; }
+  .opt.correct { border-color: var(--ok); background: var(--ok-bg); color: #14532d; }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-bg); color: #7f1d1d; }
+  .feedback { display: none; margin-top: 14px; padding: 14px 16px; border-radius: 12px; font-size: 14.5px; line-height: 1.7; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--ok-bg); color: #14532d; } .feedback.bad { background: var(--bad-bg); color: #7f1d1d; }
+  .feedback b { display: block; margin-bottom: 4px; }
+  .quiz-nav { display: flex; gap: 10px; margin-top: 16px; } .quiz-nav .btn { flex: 1; margin-top: 0; }
+  .result-box { text-align: center; padding: 10px 0; }
+  .result-score { font-size: 48px; font-weight: 800; color: var(--accent); }
+  .result-sub { font-size: 15px; color: var(--muted); margin: 8px 0 16px; }
+  .result-msg { background: var(--gold-bg); border-radius: 12px; padding: 14px; font-size: 14px; color: #78350f; margin-bottom: 18px; }
+  .wrong-item { text-align: left; background: var(--paper-card); border: 1px solid var(--line); border-left: 4px solid var(--bad); border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 14px; }
+  .wrong-item .wq { font-weight: 700; margin-bottom: 4px; }
+  .wrong-item .wy { color: var(--bad); font-size: 13px; margin-bottom: 2px; }
+  .wrong-item .wa { color: var(--ok); font-weight: 700; }
+  .wrong-item .we { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .fc-wrap { text-align: center; }
+  .fc-card {
+    background: var(--paper-card); border: 2px solid var(--accent); border-radius: 16px;
+    min-height: 220px; padding: 28px 20px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; cursor: pointer; margin: 12px 0 16px;
+  }
+  .fc-cat { font-size: 12px; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
+  .fc-front { font-size: 20px; font-weight: 800; line-height: 1.5; }
+  .fc-hint { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .fc-back { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); width: 100%; }
+  .fc-card.flipped .fc-back { display: block; } .fc-card.flipped .fc-hint { display: none; }
+  .fc-ans { font-size: 17.5px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+  .fc-exp { font-size: 14px; color: var(--ink); }
+  .fc-actions { display: flex; gap: 10px; } .fc-actions .btn { flex: 1; padding: 12px; font-size: 15px; }
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(10,18,28,0.78); z-index: 1000; padding: 16px; overflow-y: auto; align-items: center; justify-content: center; }
+  .modal-bg.open { display: flex; }
+  .modal-box { background: var(--paper); border: 2px solid var(--accent); border-radius: 16px; max-width: 480px; width: 100%; padding: 20px; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .close-btn { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--muted); }
+  .student-input { width: 100%; padding: 12px 14px; font-size: 16px; border: 2px solid var(--line); border-radius: 10px; margin: 12px 0; font-family: inherit; }
+  .hidden { display: none !important; }
+  @media (max-width: 520px) { .mode-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="nav-pills">
+      <a class="back-link" href="./index.html">← 公民首頁</a>
+      <a class="back-link" href="./L2_4-4_少年與國民法官_互動測驗.html">4-4 少年＆國民法官</a>
+      <a class="back-link" href="./L2_5-1_所有權特性與保障_互動測驗.html">5-1 所有權</a>
+      <a class="back-link" href="./L2_5-2_配偶財產制_互動測驗.html">5-2 配偶財產制</a>
+      <a class="back-link" href="./L2_5-3_繼承制度與平權_互動測驗.html">5-3 繼承與平權</a>
+      <a class="back-link active" href="./L2_6-1_勞動參與及社會永續_互動測驗.html">6-1 勞動參與</a>
+      <a class="back-link" href="./L2_6-2_契約自由與勞動性平_互動測驗.html">6-2 契約與性平</a>
+    </div>
+    <div class="badge-top">高二上三段｜龍騰公民（二）6-1</div>
+    <h1>6-1 勞動參與及社會永續</h1>
+    <p>12 題精選小節測驗（含勞參率＆失業率計算）× 8 張秒背閃卡</p>
+  </header>
+
+  <div class="panel">
+    <div class="sync-bar">
+      <div class="sync-left">
+        <span>👤 <span class="sync-student" id="student-label">未設定</span></span>
+        <span class="sync-badge" id="sync-status">☁️ 準備同步</span>
+      </div>
+      <div class="sync-right">
+        <button class="sync-mini-btn" onclick="syncNow(true)">🔄 立即同步</button>
+        <button class="sync-mini-btn" onclick="openStudentModal(false)">切換學生</button>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-card"><div class="stat-num" id="st-done">0</div><div class="stat-lbl">累計刷題數</div></div>
+      <div class="stat-card"><div class="stat-num gold" id="st-best">--</div><div class="stat-lbl">歷史最高分</div></div>
+      <div class="stat-card"><div class="stat-num bad" id="st-wrong">0</div><div class="stat-lbl">待複習錯題</div></div>
+    </div>
+
+    <div class="tabs" id="main-tabs">
+      <button class="tab-btn active" onclick="switchTab('quiz')">📝 小節刷題</button>
+      <button class="tab-btn" onclick="switchTab('flash')">⚡ 秒背閃卡</button>
+    </div>
+
+    <div id="view-home">
+      <div class="section-title">1. 練習範圍</div>
+      <div class="topic-grid" id="topic-grid">
+        <div class="chip on" data-cat="l61"><div class="t">🌱 6-1 勞動參與及社會永續</div><div class="d">12 題・勞動力、勞參率計算、無酬家務、非典型就業</div></div>
+      </div>
+
+      <div class="section-title">2. 選擇作答模式</div>
+      <div class="mode-grid" id="mode-grid">
+        <div class="chip on" data-mode="instant" onclick="selectMode('instant')">
+          <div class="t">💡 練習模式（即時解析）</div>
+          <div class="d">每題作答後立刻看對錯與重點解析</div>
+        </div>
+        <div class="chip" data-mode="exam" onclick="selectMode('exam')">
+          <div class="t">⏱️ 模擬小考（考完算分）</div>
+          <div class="d">全做完再統一算分，測驗真實吸收度</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="startQuiz(false)">開始小節測驗 ▶</button>
+      <button class="btn btn-warn" id="btn-wrong-mode" onclick="startQuiz(true)" style="display:none">🔥 只刷本節錯題（<span id="wrong-count-btn">0</span> 題）</button>
+    </div>
+
+    <div id="view-quiz" class="hidden">
+      <div class="q-meta"><span id="q-progress-txt"></span><span id="q-score-live"></span></div>
+      <div class="prog-track"><div class="prog-fill" id="q-prog-fill"></div></div>
+      <div class="q-tag" id="q-cat-tag"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="opts" id="q-opts"></div>
+      <div class="feedback" id="q-feedback"></div>
+      <div class="quiz-nav">
+        <button class="btn btn-ghost" onclick="goHome()">回首頁</button>
+        <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()" disabled>下一題 →</button>
+      </div>
+    </div>
+
+    <div id="view-result" class="hidden">
+      <div class="result-box">
+        <div class="result-score" id="res-score">0 分</div>
+        <div class="result-sub" id="res-sub"></div>
+        <div class="result-msg" id="res-msg"></div>
+        <div id="res-wrong-list"></div>
+        <button class="btn btn-primary" onclick="goHome()">再練一次本小節</button>
+        <button class="btn btn-warn hidden" id="btn-retry-wrong" onclick="startQuiz(true)">馬上重刷本節錯題 ▶</button>
+        <a class="btn btn-next-unit" href="./L2_6-2_契約自由與勞動性平_互動測驗.html">下一小節：6-2 契約自由與勞動性平 →</a>
+      </div>
+    </div>
+
+    <div id="view-flash" class="hidden">
+      <div class="fc-wrap">
+        <div class="q-meta"><span id="fc-counter"></span><span id="fc-known"></span></div>
+        <div class="fc-card" id="fc-card" onclick="flipCard()">
+          <div class="fc-cat" id="fc-cat"></div>
+          <div class="fc-front" id="fc-front"></div>
+          <div class="fc-hint">👆 點擊卡片翻面看解答</div>
+          <div class="fc-back"><div class="fc-ans" id="fc-ans"></div><div class="fc-exp" id="fc-exp"></div></div>
+        </div>
+        <div class="fc-actions">
+          <button class="btn btn-ghost" onclick="markCard(false)">😅 還不熟</button>
+          <button class="btn btn-primary" onclick="markCard(true)">✅ 記起來了</button>
+        </div>
+        <button class="btn btn-ghost" style="margin-top:10px" onclick="resetFlashcards()">🔄 重新洗牌全部閃卡</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="student-modal">
+  <div class="modal-box">
+    <div class="modal-head"><h2>👤 跨裝置雲端紀錄設定</h2><button class="close-btn" id="student-close-btn" onclick="closeStudentModal()">✕</button></div>
+    <p style="font-size:14px;color:var(--muted)">輸入與「讀書計畫」相同的姓名或座號（例：<b>Nico</b>），每小節刷題與錯題本會自動同步到 Google 試算表！</p>
+    <input class="student-input" id="student-input" type="text" maxlength="30" placeholder="請輸入學生姓名或座號" onkeydown="if(event.key==='Enter')confirmStudent()">
+    <button class="btn btn-primary" onclick="confirmStudent()">確認並同步雲端</button>
+  </div>
+</div>
+
+<script>
+const CLOUD_API = "https://script.google.com/macros/s/AKfycbxtLSvq9YSI6ap7M7HOgCYKHvzV3hCNrb-sm6vZs8sX6MTIN6fvoPbH7dJVAUydqadK/exec";
+const CLOUD_READY = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(CLOUD_API);
+const POLL_MS = 60000;
+const STUDENT_KEY = "eng_b3_l7_l9_current_student_v2";
+const QUIZ_ID = "civics_b2_6_1";
+const QUIZ_TITLE = "公民B2 6-1 勞動參與及社會永續";
+const STORAGE_PREFIX = "nico_quiz_" + QUIZ_ID + "_v1_";
+
+const CAT_NAMES = {"l61": "🌱 6-1 勞動參與及社會永續"};
+const QUESTIONS = [{"id": "q1", "cat": "l61", "q": "依我國主計總處勞動統計定義，下列哪一位民眾屬於「勞動力」？", "opts": ["17 歲專心讀書且沒打工的高二學生", "35 歲全職在家育兒、目前無求職意願的家管", "26 歲剛離職、正積極投履歷尋找工作的待業者", "70 歲已退休、每天在公園運動的長者"], "ans": 2, "exp": "勞動力＝年滿 15 歲、有工作意願與能力之民間人口（就業者＋積極找工作的失業者）。在校學生、家管、退休者＝非勞動力！"}, {"id": "q2", "cat": "l61", "q": "【計算題】某市 15 歲以上民間人口共 100 萬人，其中就業者 57 萬人、正積極找工作的失業者 3 萬人、在校學生與家管共 40 萬人。請問該市「勞動參與率」與「失業率」分別為何？", "opts": ["勞動參與率 57% ／ 失業率 3%", "勞動參與率 60% ／ 失業率 5%", "勞動參與率 60% ／ 失業率 3%", "勞動參與率 57% ／ 失業率 5%"], "ans": 1, "exp": "【詳解】勞動力＝57＋3＝60 萬人。勞參率＝60÷100＝60%；失業率＝失業者÷勞動力＝3÷60＝5%（分母是勞動力，不是總人口）！"}, {"id": "q3", "cat": "l61", "q": "若景氣低迷，許多失業者灰心放棄找工作（成為「怯志勞工」），在統計上會造成「失業率」與「勞動參與率」如何變化？", "opts": ["失業率上升、勞參率上升", "失業率下降、勞參率下降", "失業率不變、勞參率上升", "失業率上升、勞參率下降"], "ans": 1, "exp": "必考陷阱！放棄找工作者退出勞動力變成「非勞動力」，勞動力與失業者同減，導致勞參率下降、帳面失業率也反而下降！"}, {"id": "q4", "cat": "l61", "q": "19 歲大學生在課餘時間到飲料店打工，每週工作 12 小時並領取時薪。依主計總處標準，他屬於？", "opts": ["非勞動力（因為是在校學生）", "勞動力中的「就業者」", "勞動力中的「失業者」", "童工"], "ans": 1, "exp": "只要在資料標準週內「從事有酬工作」（含兼職打工），即屬勞動力中的「就業者」；沒打工的專職學生才是非勞動力！"}, {"id": "q5", "cat": "l61", "q": "關於家庭中的「無酬家務勞動與照顧工作」（煮飯、清潔、照顧老幼），下列哪一項觀點最正確？", "opts": ["因為不計入 GDP，對經濟毫無貢獻", "雖未在市場獲得金錢報酬，卻維繫家庭健康與勞動力再生產，是社會永續不可或缺的基石", "天生應該由女性單獨承擔", "只要提高企業薪資就會自然消失"], "ans": 1, "exp": "無酬照顧與家務勞動支撐了有酬勞動者與下一代成長，具有極高的社會與經濟價值！"}, {"id": "q6", "cat": "l61", "q": "社會學家以「第二輪班（Second Shift）」形容許多已婚職業婦女的處境，其意涵是？", "opts": ["女性每天都打兩份有酬打工", "女性白天完成職場有酬工作後，晚上回家仍須承擔絕大多數的家務與照顧工作", "工廠安排的夜間輪班制", "退休後二度就業"], "ans": 1, "exp": "「第二輪班」反映即使女性大量進入職場，傳統性別分工仍使女性下班後負擔沉重家務，影響職涯發展。"}, {"id": "q7", "cat": "l61", "q": "觀察我國性別勞動參與率曲線，女性在 25～29 歲達高峰後，於 30～44 歲明顯下滑且與男性差距擴大，最主要的結構性原因是？", "opts": ["女性體力在 30 歲後無法工作", "婚育與家庭照顧責任（育兒、長輩照護）仍高度集中於女性身上", "法令禁止已婚女性任職", "女性不願接受高等教育"], "ans": 1, "exp": "反映公共托育、長照支持不足與家庭照顧分工不均的結構問題。"}, {"id": "q8", "cat": "l61", "q": "面對臺灣「少子化與高齡化」帶來的勞動力萎縮衝擊，政府推動《中高齡者及高齡者就業促進法》與公共托育、長照政策，最主要的目標是？", "opts": ["強迫所有 75 歲長者回到工廠工作", "消除年齡歧視並減輕家庭照顧負擔，提升中高齡與女性的勞動參與率，維持社會永續", "鼓勵年輕人提早退休", "全面以機器人取代人類"], "ans": 1, "exp": "打造友善中高齡職場與完善的托育長照支持，才能釋放潛在勞動力、維持社會與經濟永續！"}, {"id": "q9", "cat": "l61", "q": "近年「非典型就業」（如部分工時、人力派遣、平台外送員）比例上升，下列敘述何者最正確？", "opts": ["能提供較高工時彈性，但常伴隨薪資不穩、升遷機會少與勞動保障不足的風險", "一律享有比正職員工更高的年終獎金與退休金", "完全不需要繳稅", "在臺灣已被法律全面禁止"], "ans": 0, "exp": "非典型就業優點是彈性高，但隱憂是穩定度低、常落入法律保障盲區。"}, {"id": "q10", "cat": "l61", "q": "某國 15 歲以上民間人口共 500 萬人，若其中有 200 萬人屬於「非勞動力」，且目前有 15 萬名正在積極找工作的失業者，請問該國的「就業者」人數為何？", "opts": ["285 萬人", "300 萬人", "315 萬人", "485 萬人"], "ans": 0, "exp": "【詳解】勞動力＝15 歲以上民間人口－非勞動力＝500－200＝300 萬人。就業者＝勞動力－失業者＝300－15＝285 萬人！"}, {"id": "q11", "cat": "l61", "q": "推動「工作與生活平衡」（如彈性工時、遠距工作、落實特休）對社會永續的意義，下列何者「錯誤」？", "opts": ["降低員工過勞與離職率，提升工作效率", "協助勞工兼顧家庭照顧，有助提升生育意願", "會導致全國勞動參與率大幅崩跌", "符合聯合國 SDGs「合適的工作與經濟成長」目標"], "ans": 2, "exp": "友善職場反而能留住人才並提高勞動參與率，是勞資與社會三贏的永續策略！"}, {"id": "q12", "cat": "l61", "q": "引進外籍移工（如產業移工、社福看護工）填補臺灣基層製造業與長照人力缺口，對臺灣社會的意義與挑戰，下列敘述何者最為適切？", "opts": ["移工對臺灣經濟毫無幫助", "移工補齊了高齡化社會的勞動力與照顧缺口，但社會同時也應保障其合理勞動條件與基本人權", "移工不需要任何法律保障", "移工一律不屬於勞動力"], "ans": 1, "exp": "移工是臺灣產業與長照體系的重要支撐，落實移工的勞動保障與人權，也是社會永續與人權價值的展現。"}];
+const FLASHCARDS = [{"cat": "勞動力定義", "front": "「勞動力」與「非勞動力」怎麼區分？", "ans": "勞動力＝就業者＋積極找工作的失業者", "exp": "專職學生、家管、退休者、怯志勞工＝「非勞動力」！"}, {"cat": "必背公式", "front": "勞動參與率 ＆ 失業率 的公式？", "ans": "勞參率＝勞動力 ÷ 15歲以上民間人口｜失業率＝失業者 ÷ 勞動力", "exp": "陷阱：失業率的分母是「勞動力」，不是總人口！"}, {"cat": "怯志勞工陷阱", "front": "失業者灰心放棄找工作（怯志勞工），失業率變高還是變低？", "ans": "帳面失業率「下降」（勞參率也下降）！", "exp": "退出勞動力變成非勞動力，分子分母同減使帳面失業率降低。"}, {"cat": "打工判斷", "front": "大學生課餘到飲料店打工領時薪，算勞動力嗎？", "ans": "算！屬於勞動力中的「就業者」", "exp": "只要從事有酬工作就算就業者，沒打工的專職學生才是非勞動力。"}, {"cat": "無酬勞動", "front": "「無酬家務勞動」與「第二輪班」的意義？", "ans": "支撐勞動力再生產的基石；第二輪班＝女性下班後仍承擔多數家務", "exp": "雖不計入 GDP，卻是社會永續不可或缺的隱形支柱。"}, {"cat": "女性勞參率", "front": "為何臺灣女性 30～44 歲勞參率常下滑？", "ans": "婚育與家庭照顧（育兒、長照）責任高度集中於女性", "exp": "需靠公共托育、長照政策與性別平權分工改善。"}, {"cat": "社會永續", "front": "面對少子化與高齡化，如何維持勞動力永續？", "ans": "促進中高齡就業、消除年齡歧視、完善托育與長照支持", "exp": "釋放中高齡與女性潛在勞動力！"}, {"cat": "非典型就業", "front": "什麼是「非典型就業」？有哪些優缺點？", "ans": "部分工時、派遣、定期契約、外送平台等", "exp": "優點：工時彈性；隱憂：薪資不穩、保障不足。"}];
+
+let currentStudent = '', state = emptyState(), syncDirty = false, syncTimer = null, syncInFlight = false, syncQueued = false;
+let quizMode = 'instant', quizList = [], qIdx = 0, scoreCount = 0, sessionWrongs = [], answered = false, examAnswers = [], fcDeck = [], fcIdx = 0;
+
+function emptyState() { return { totalDone: 0, bestScore: null, wrongMap: {}, flashKnown: {}, resetAt: 0 }; }
+function cleanStudentName(s) { return String(s == null ? '' : s).trim().replace(/\s+/g, ' ').replace(/^[=+\-@]+/, '').trim().slice(0, 30); }
+function storageKeyFor(student) { return STORAGE_PREFIX + encodeURIComponent(student); }
+function normalizeState(raw) {
+  const out = emptyState();
+  if (!raw || typeof raw !== 'object') return out;
+  out.resetAt = Math.max(0, Number(raw.resetAt) || 0);
+  out.totalDone = Math.max(0, Math.floor(Number(raw.totalDone) || 0));
+  if (raw.bestScore !== null && raw.bestScore !== undefined && raw.bestScore !== '' && !isNaN(Number(raw.bestScore))) out.bestScore = Math.max(0, Math.min(100, Math.round(Number(raw.bestScore))));
+  if (raw.wrongMap && typeof raw.wrongMap === 'object') Object.keys(raw.wrongMap).forEach(k => { const v = raw.wrongMap[k]; if (v && typeof v === 'object') out.wrongMap[k] = { wrong: !!v.wrong, at: Number(v.at) || 1 }; });
+  if (raw.flashKnown && typeof raw.flashKnown === 'object') Object.keys(raw.flashKnown).forEach(k => { const v = raw.flashKnown[k]; if (v && typeof v === 'object') out.flashKnown[k] = { known: !!v.known, at: Number(v.at) || 1 }; });
+  return out;
+}
+function mergeMap(a, b, resetAt) {
+  const out = {};
+  new Set([...Object.keys(a || {}), ...Object.keys(b || {})]).forEach(k => {
+    const x = a && a[k], y = b && b[k], xOk = x && (x.at || 0) >= resetAt, yOk = y && (y.at || 0) >= resetAt;
+    if (!xOk && !yOk) return;
+    out[k] = (xOk && !yOk) ? x : (!xOk && yOk) ? y : (y.at > x.at ? y : x);
+  });
+  return out;
+}
+function mergeStates(a, b) {
+  const resetAt = Math.max(a.resetAt || 0, b.resetAt || 0), aOk = (a.resetAt || 0) >= resetAt, bOk = (b.resetAt || 0) >= resetAt;
+  const totalDone = Math.max(aOk ? (a.totalDone || 0) : 0, bOk ? (b.totalDone || 0) : 0);
+  let bestScore = null, aB = aOk ? a.bestScore : null, bB = bOk ? b.bestScore : null;
+  if (aB !== null && bB !== null) bestScore = Math.max(aB, bB); else bestScore = aB !== null ? aB : bB;
+  return { totalDone, bestScore, wrongMap: mergeMap(a.wrongMap, b.wrongMap, resetAt), flashKnown: mergeMap(a.flashKnown, b.flashKnown, resetAt), resetAt };
+}
+function getActiveWrongIds() { return Object.keys(state.wrongMap).filter(id => state.wrongMap[id] && state.wrongMap[id].wrong); }
+function getKnownFlashCount() { return FLASHCARDS.filter((_, i) => state.flashKnown['fc' + i] && state.flashKnown['fc' + i].known).length; }
+function loadLocalState(s) { try { const r = localStorage.getItem(storageKeyFor(s)); if (r) return normalizeState(JSON.parse(r)); } catch {} return emptyState(); }
+function saveLocalState() { if (!currentStudent) return; try { localStorage.setItem(storageKeyFor(currentStudent), JSON.stringify(state)); } catch {} }
+function saveState(shouldSync = true) { saveLocalState(); renderStats(); if (shouldSync) { syncDirty = true; scheduleCloudSync(800); } }
+function setSyncStatus(t, c) { const el = document.getElementById('sync-status'); el.textContent = t; el.className = 'sync-badge' + (c ? ' ' + c : ''); }
+function stamp() { return new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }); }
+function buildQuestionLabels() { const m = {}; QUESTIONS.forEach(q => { m[q.id] = q.q.replace(/[「」？?]/g, '').slice(0, 18); }); return m; }
+function scheduleCloudSync(ms = 800) { if (!CLOUD_READY || !currentStudent) return; setSyncStatus('☁️ 待同步…', ''); clearTimeout(syncTimer); syncTimer = setTimeout(() => syncNow(false), ms); }
+async function callCloud(payload) { const res = await fetch(CLOUD_API, { method: 'POST', redirect: 'follow', body: JSON.stringify(payload) }); const out = await res.json(); if (!out.ok) throw new Error(out.error || '同步失敗'); return out.data; }
+function hasAnyProgress(st) { return st.totalDone > 0 || st.bestScore !== null || Object.keys(st.wrongMap || {}).length > 0 || Object.keys(st.flashKnown || {}).length > 0; }
+async function syncNow(manual = false) {
+  if (!currentStudent || !CLOUD_READY) return;
+  if (syncInFlight) { syncQueued = true; return; }
+  clearTimeout(syncTimer); syncTimer = null; syncInFlight = true;
+  const studentAtStart = currentStudent, shouldPush = syncDirty || manual || hasAnyProgress(state);
+  setSyncStatus('☁️ 同步中…', '');
+  try {
+    let data = shouldPush
+      ? (syncDirty = false, await callCloud({ action: 'quiz_sync', student: studentAtStart, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state, questionLabels: buildQuestionLabels() }))
+      : await callCloud({ action: 'quiz_get', student: studentAtStart, quizId: QUIZ_ID });
+    if (currentStudent === studentAtStart && data && data.state) {
+      state = mergeStates(state, normalizeState(data.state)); saveLocalState(); renderStats();
+      setSyncStatus(`✅ 已同步（${stamp()}）`, 'ok');
+    }
+  } catch { if (shouldPush) syncDirty = true; setSyncStatus('⚠️ 離線暫存', 'warn'); }
+  finally { syncInFlight = false; if (syncQueued) { syncQueued = false; syncNow(false); } }
+}
+function flushBeacon() {
+  if (!syncDirty || !CLOUD_READY || !currentStudent || !navigator.sendBeacon) return;
+  try { navigator.sendBeacon(CLOUD_API, new Blob([JSON.stringify({ action: 'quiz_sync', student: currentStudent, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state, questionLabels: buildQuestionLabels() })], { type: 'text/plain;charset=UTF-8' })); syncDirty = false; } catch {}
+}
+function openStudentModal(forced) { document.getElementById('student-close-btn').style.display = forced ? 'none' : ''; document.getElementById('student-input').value = currentStudent || ''; document.getElementById('student-modal').classList.add('open'); setTimeout(() => document.getElementById('student-input').focus(), 50); }
+function closeStudentModal() { document.getElementById('student-modal').classList.remove('open'); }
+function confirmStudent() {
+  const name = cleanStudentName(document.getElementById('student-input').value);
+  if (!name) { alert('請輸入學生姓名或座號！'); return; }
+  currentStudent = name; try { localStorage.setItem(STUDENT_KEY, name); } catch {}
+  document.getElementById('student-label').textContent = name; closeStudentModal();
+  state = loadLocalState(name); rebuildFlashDeck(); renderStats(); syncNow(false);
+}
+function selectMode(m) {
+  quizMode = m;
+  document.querySelectorAll('#mode-grid .chip').forEach(c => c.classList.toggle('on', c.dataset.mode === m));
+}
+function renderStats() {
+  const wrongIds = getActiveWrongIds();
+  document.getElementById('st-done').textContent = state.totalDone;
+  document.getElementById('st-best').textContent = state.bestScore === null ? '--' : state.bestScore + '分';
+  document.getElementById('st-wrong').textContent = wrongIds.length;
+  const wb = document.getElementById('btn-wrong-mode');
+  if (wrongIds.length > 0) { wb.style.display = 'block'; document.getElementById('wrong-count-btn').textContent = wrongIds.length; } else wb.style.display = 'none';
+}
+function switchTab(tab) {
+  const btns = document.querySelectorAll('.tab-btn');
+  btns[0].classList.toggle('active', tab === 'quiz'); btns[1].classList.toggle('active', tab === 'flash');
+  document.getElementById('view-home').classList.toggle('hidden', tab !== 'quiz');
+  document.getElementById('view-quiz').classList.add('hidden'); document.getElementById('view-result').classList.add('hidden');
+  document.getElementById('view-flash').classList.toggle('hidden', tab !== 'flash');
+  if (tab === 'flash') renderFlashcard();
+}
+function shuffle(a) { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; }
+function startQuiz(onlyWrong) {
+  if (onlyWrong) { const w = getActiveWrongIds(); quizList = QUESTIONS.filter(q => w.includes(q.id)); if (!quizList.length) { alert('本節錯題已全部清空！'); return; } }
+  else { const cats = [...document.querySelectorAll('#topic-grid .chip.on')].map(c => c.dataset.cat); if (!cats.length) { alert('請至少選一個範圍！'); return; } quizList = QUESTIONS.filter(q => cats.includes(q.cat)); }
+  quizList = shuffle(quizList); qIdx = 0; scoreCount = 0; sessionWrongs = []; examAnswers = new Array(quizList.length).fill(null);
+  document.getElementById('main-tabs').classList.add('hidden'); document.getElementById('view-home').classList.add('hidden'); document.getElementById('view-result').classList.add('hidden'); document.getElementById('view-quiz').classList.remove('hidden');
+  renderQuestion();
+}
+function renderQuestion() {
+  answered = false; const q = quizList[qIdx];
+  document.getElementById('q-progress-txt').textContent = `第 ${qIdx + 1} / ${quizList.length} 題`;
+  document.getElementById('q-score-live').textContent = quizMode === 'instant' ? `答對：${scoreCount} 題` : '⏱️ 模擬小考模式';
+  document.getElementById('q-prog-fill').style.width = (qIdx / quizList.length * 100) + '%';
+  document.getElementById('q-cat-tag').textContent = CAT_NAMES[q.cat] || '';
+  document.getElementById('q-text').textContent = q.q;
+  const fb = document.getElementById('q-feedback'); fb.className = 'feedback'; fb.innerHTML = '';
+  const ow = document.getElementById('q-opts'); ow.innerHTML = '';
+  ['A', 'B', 'C', 'D'].forEach((L, i) => {
+    const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = `<span class="k">${L}</span><span>${q.opts[i]}</span>`;
+    if (quizMode === 'exam' && examAnswers[qIdx] === i) b.classList.add('sel');
+    b.onclick = () => selectOpt(i); ow.appendChild(b);
+  });
+  const nb = document.getElementById('btn-next');
+  nb.disabled = (quizMode === 'instant') ? true : (examAnswers[qIdx] === null);
+  nb.textContent = qIdx === quizList.length - 1 ? '看成績結算 🏆' : '下一題 →';
+}
+function selectOpt(idx) {
+  const q = quizList[qIdx], bs = document.querySelectorAll('#q-opts .opt'), fb = document.getElementById('q-feedback');
+  if (quizMode === 'exam') {
+    examAnswers[qIdx] = idx;
+    bs.forEach((b, i) => b.classList.toggle('sel', i === idx));
+    document.getElementById('btn-next').disabled = false;
+    return;
+  }
+  if (answered) return; answered = true;
+  state.totalDone += 1;
+  if (idx === q.ans) {
+    scoreCount += 1; bs[idx].classList.add('correct'); fb.className = 'feedback show ok'; fb.innerHTML = `<b>✅ 答對了！</b>${q.exp}`;
+    if (state.wrongMap[q.id] && state.wrongMap[q.id].wrong) state.wrongMap[q.id] = { wrong: false, at: Date.now() };
+  } else {
+    bs[idx].classList.add('wrong'); bs[q.ans].classList.add('correct'); fb.className = 'feedback show bad';
+    fb.innerHTML = `<b>❌ 答錯了，正解是 (${['A','B','C','D'][q.ans]})</b>${q.exp}`;
+    sessionWrongs.push({ q, chosen: idx }); state.wrongMap[q.id] = { wrong: true, at: Date.now() };
+  }
+  saveState(true); document.getElementById('q-score-live').textContent = `答對：${scoreCount} 題`;
+  document.getElementById('q-prog-fill').style.width = ((qIdx + 1) / quizList.length * 100) + '%';
+  document.getElementById('btn-next').disabled = false;
+}
+function nextQuestion() {
+  if (qIdx < quizList.length - 1) { qIdx++; renderQuestion(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  else {
+    if (quizMode === 'exam') gradeExam();
+    showResult();
+  }
+}
+function gradeExam() {
+  scoreCount = 0; sessionWrongs = []; const now = Date.now();
+  quizList.forEach((q, i) => {
+    const chosen = examAnswers[i];
+    state.totalDone += 1;
+    if (chosen === q.ans) {
+      scoreCount += 1;
+      if (state.wrongMap[q.id] && state.wrongMap[q.id].wrong) state.wrongMap[q.id] = { wrong: false, at: now };
+    } else {
+      sessionWrongs.push({ q, chosen });
+      state.wrongMap[q.id] = { wrong: true, at: now };
+    }
+  });
+}
+function showResult() {
+  document.getElementById('view-quiz').classList.add('hidden'); document.getElementById('view-result').classList.remove('hidden');
+  const pct = Math.round(scoreCount / quizList.length * 100);
+  if (state.bestScore === null || pct > state.bestScore) state.bestScore = pct;
+  saveState(true); syncNow(true);
+  document.getElementById('res-score').textContent = pct + ' 分';
+  document.getElementById('res-sub').textContent = `本次答對 ${scoreCount} / ${quizList.length} 題`;
+  document.getElementById('res-msg').textContent = pct >= 85 ? '🏆 太棒了！這個小節已完全通關，去挑戰下一小節吧！' : pct >= 65 ? '👍 很不錯！把本節錯題重刷一遍就穩穩達標！' : '🌱 先滑一下本節秒背閃卡，再回來刷題分數會立刻大漲！';
+  const wl = document.getElementById('res-wrong-list');
+  wl.innerHTML = sessionWrongs.length ? `<div class="section-title">本節錯題檢討（已存入雲端錯題本）</div>` + sessionWrongs.map(item => {
+    const q = item.q;
+    const yourTxt = item.chosen !== null && item.chosen !== undefined ? `(${['A','B','C','D'][item.chosen]}) ${q.opts[item.chosen]}` : '未作答';
+    return `<div class="wrong-item"><div class="wq">${q.q}</div><div class="wy">你的作答：${yourTxt}</div><div class="wa">正解：(${['A','B','C','D'][q.ans]}) ${q.opts[q.ans]}</div><div class="we">${q.exp}</div></div>`;
+  }).join('') : '<div style="color:var(--ok);font-weight:700;margin-bottom:14px;">🎉 本小節全對通關，超有成就感！</div>';
+  document.getElementById('btn-retry-wrong').classList.toggle('hidden', !sessionWrongs.length);
+}
+function goHome() { document.getElementById('main-tabs').classList.remove('hidden'); document.getElementById('view-quiz').classList.add('hidden'); document.getElementById('view-result').classList.add('hidden'); document.getElementById('view-home').classList.remove('hidden'); renderStats(); }
+function rebuildFlashDeck() { fcDeck = FLASHCARDS.map((it, i) => ({ ...it, fcId: 'fc' + i })).filter(it => !(state.flashKnown[it.fcId] && state.flashKnown[it.fcId].known)); fcIdx = 0; }
+function renderFlashcard() {
+  const c = document.getElementById('fc-card'); c.classList.remove('flipped'); const k = getKnownFlashCount();
+  if (!fcDeck.length) { document.getElementById('fc-counter').textContent = '全部完成！'; document.getElementById('fc-known').textContent = `已熟記：${k} / ${FLASHCARDS.length} 張`; document.getElementById('fc-cat').textContent = '🎉 恭喜'; document.getElementById('fc-front').textContent = `${FLASHCARDS.length} 張閃卡全部熟記！`; document.getElementById('fc-ans').textContent = ''; document.getElementById('fc-exp').textContent = '快切回「小節刷題」拿滿分吧！'; c.classList.add('flipped'); return; }
+  const it = fcDeck[fcIdx];
+  document.getElementById('fc-counter').textContent = `待熟記：${fcDeck.length} 張`; document.getElementById('fc-known').textContent = `已熟記：${k} / ${FLASHCARDS.length} 張`;
+  document.getElementById('fc-cat').textContent = it.cat; document.getElementById('fc-front').textContent = it.front; document.getElementById('fc-ans').textContent = it.ans; document.getElementById('fc-exp').textContent = it.exp;
+}
+function flipCard() { if (fcDeck.length) document.getElementById('fc-card').classList.toggle('flipped'); }
+function markCard(known) {
+  if (!fcDeck.length) return; const cur = fcDeck.splice(fcIdx, 1)[0];
+  state.flashKnown[cur.fcId] = { known, at: Date.now() }; if (!known) fcDeck.push(cur);
+  if (fcIdx >= fcDeck.length) fcIdx = 0; saveState(true); renderFlashcard();
+}
+function resetFlashcards() { const now = Date.now(); FLASHCARDS.forEach((_, i) => { state.flashKnown['fc' + i] = { known: false, at: now }; }); fcDeck = shuffle(FLASHCARDS.map((it, i) => ({ ...it, fcId: 'fc' + i }))); fcIdx = 0; saveState(true); renderFlashcard(); }
+
+(function init() {
+  let saved = ''; try { saved = cleanStudentName(localStorage.getItem(STUDENT_KEY) || ''); } catch {}
+  if (saved) { currentStudent = saved; document.getElementById('student-label').textContent = saved; state = loadLocalState(saved); rebuildFlashDeck(); renderStats(); syncNow(false); }
+  else { rebuildFlashDeck(); renderStats(); setSyncStatus('☁️ 請先設定學生', 'warn'); openStudentModal(true); }
+  setInterval(() => { if (document.visibilityState === 'visible' && currentStudent && CLOUD_READY) syncNow(false); }, POLL_MS);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushBeacon(); else if (currentStudent && CLOUD_READY) syncNow(false); });
+  window.addEventListener('pagehide', flushBeacon);
+})();
+</script>
+</body>
+</html>
