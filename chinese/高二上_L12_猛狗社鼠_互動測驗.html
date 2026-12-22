@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>L12（二）韓非〈猛狗社鼠〉｜互動測驗</title>
+<style>
+  :root {
+    --bg: #38071b; --bg2: #661235; --paper: #fdf6f9; --paper-card: #ffffff;
+    --ink: #1e293b; --muted: #64748b; --accent: #be185d; --accent-dark: #9d174d;
+    --accent-soft: #fce7f3;
+    --gold: #b45309; --gold-bg: #fef3c7; --ok: #15803d; --ok-bg: #dcfce7;
+    --bad: #b91c1c; --bad-bg: #fee2e2; --line: #ebd0de;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;
+    background: linear-gradient(160deg, var(--bg) 0%, var(--bg2) 100%);
+    color: var(--ink); min-height: 100vh; padding: 14px 12px 96px; line-height: 1.65;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  header { text-align: center; color: #fff; padding: 8px 6px 16px; }
+  .nav-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .back-link {
+    display: inline-block; color: rgba(255,255,255,0.9); text-decoration: none; font-size: 12px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28);
+    padding: 4px 10px; border-radius: 99px; transition: background 0.15s;
+  }
+  .back-link:hover, .back-link.active { background: rgba(255,224,102,0.25); border-color: #ffe066; color: #ffe066; font-weight: 700; }
+  .badge-top {
+    display: inline-block; font-size: 12px; letter-spacing: 1.2px; color: #ffe066;
+    border: 1px solid rgba(255,224,102,0.45); padding: 3px 12px; border-radius: 99px; margin-bottom: 6px;
+  }
+  header h1 { font-size: 21px; letter-spacing: 0.5px; margin-bottom: 4px; }
+  header p { font-size: 13px; color: rgba(255,255,255,0.82); }
+  .panel {
+    background: var(--paper); border: 2px solid rgba(190,24,93,0.35);
+    border-radius: 16px; padding: 20px; box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+  }
+  .sync-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    background: var(--paper-card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 9px 12px; margin-bottom: 14px; font-size: 13px;
+  }
+  .sync-left, .sync-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sync-student { font-weight: 800; color: var(--accent-dark); }
+  .sync-badge { padding: 3px 10px; border-radius: 999px; background: #eef2f6; color: #475569; font-weight: 700; font-size: 12px; }
+  .sync-badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .sync-badge.warn { background: var(--gold-bg); color: var(--gold); }
+  .sync-mini-btn {
+    border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+    border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .stat-card { background: var(--paper-card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 8px; text-align: center; }
+  .stat-num { font-size: 22px; font-weight: 800; color: var(--accent); }
+  .stat-num.bad { color: var(--bad); } .stat-num.gold { color: var(--gold); }
+  .stat-lbl { font-size: 11px; color: var(--muted); }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; background: rgba(190,24,93,0.09); padding: 5px; border-radius: 12px; }
+  .tab-btn { flex: 1; border: none; background: transparent; padding: 10px 8px; border-radius: 9px; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; font-family: inherit; }
+  .tab-btn.active { background: var(--paper-card); color: var(--accent-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .section-title { font-size: 13px; font-weight: 700; color: var(--muted); margin: 12px 0 8px; }
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .chip {
+    background: var(--paper-card); border: 2px solid var(--line); border-radius: 12px;
+    padding: 12px 12px; text-align: left; cursor: pointer; user-select: none; transition: 0.15s;
+  }
+  .chip .t { font-weight: 700; font-size: 14.5px; } .chip .d { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .chip.on { border-color: var(--accent); background: var(--accent-soft); } .chip.on .t { color: var(--accent-dark); }
+  .btn { display: block; width: 100%; border: none; border-radius: 12px; padding: 14px 16px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; text-decoration: none; text-align: center; }
+  .btn-primary { background: var(--accent); color: #fff; } .btn-primary:hover { background: var(--accent-dark); }
+  .btn-next-unit { background: #1e3a8a; color: #fff; margin-top: 10px; } .btn-next-unit:hover { background: #172554; }
+  .btn-warn { background: var(--bad); color: #fff; margin-top: 10px; }
+  .btn-ghost { background: var(--paper-card); color: var(--accent-dark); border: 1.5px solid var(--line); margin-top: 10px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .q-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .prog-track { height: 7px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #ec4899); width: 0%; transition: width .3s; }
+  .q-tag { display: inline-block; font-size: 12px; font-weight: 700; background: var(--gold-bg); color: var(--gold); border: 1px solid rgba(180,83,9,0.25); padding: 2px 10px; border-radius: 99px; margin-bottom: 10px; }
+  .q-text { font-size: 17.5px; font-weight: 700; margin-bottom: 16px; line-height: 1.7; }
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 10px; background: var(--paper-card);
+    border: 2px solid var(--line); border-radius: 12px; padding: 13px 14px; font-size: 15.5px;
+    cursor: pointer; text-align: left; font-family: inherit; color: var(--ink); line-height: 1.55;
+  }
+  .opt .k { font-weight: 800; color: var(--accent); min-width: 22px; }
+  .opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+  .opt.correct { border-color: var(--ok); background: var(--ok-bg); color: #14532d; }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-bg); color: #7f1d1d; }
+  .feedback { display: none; margin-top: 14px; padding: 14px 16px; border-radius: 12px; font-size: 14.5px; line-height: 1.7; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--ok-bg); color: #14532d; } .feedback.bad { background: var(--bad-bg); color: #7f1d1d; }
+  .feedback b { display: block; margin-bottom: 4px; }
+  .quiz-nav { display: flex; gap: 10px; margin-top: 16px; } .quiz-nav .btn { flex: 1; margin-top: 0; }
+  .result-box { text-align: center; padding: 10px 0; }
+  .result-score { font-size: 48px; font-weight: 800; color: var(--accent); }
+  .result-sub { font-size: 15px; color: var(--muted); margin: 8px 0 16px; }
+  .result-msg { background: var(--gold-bg); border-radius: 12px; padding: 14px; font-size: 14px; color: #78350f; margin-bottom: 18px; }
+  .wrong-item { text-align: left; background: var(--paper-card); border: 1px solid var(--line); border-left: 4px solid var(--bad); border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 14px; }
+  .wrong-item .wq { font-weight: 700; margin-bottom: 4px; }
+  .wrong-item .wy { color: var(--bad); font-size: 13px; margin-bottom: 2px; }
+  .wrong-item .wa { color: var(--ok); font-weight: 700; }
+  .wrong-item .we { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .fc-wrap { text-align: center; }
+  .fc-card {
+    background: var(--paper-card); border: 2px solid var(--accent); border-radius: 16px;
+    min-height: 220px; padding: 28px 20px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; cursor: pointer; margin: 12px 0 16px;
+  }
+  .fc-cat { font-size: 12px; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
+  .fc-front { font-size: 20px; font-weight: 800; line-height: 1.5; }
+  .fc-hint { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .fc-back { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); width: 100%; }
+  .fc-card.flipped .fc-back { display: block; } .fc-card.flipped .fc-hint { display: none; }
+  .fc-ans { font-size: 17.5px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+  .fc-exp { font-size: 14px; color: var(--ink); }
+  .fc-actions { display: flex; gap: 10px; } .fc-actions .btn { flex: 1; padding: 12px; font-size: 15px; }
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(10,18,28,0.78); z-index: 1000; padding: 16px; overflow-y: auto; align-items: center; justify-content: center; }
+  .modal-bg.open { display: flex; }
+  .modal-box { background: var(--paper); border: 2px solid var(--accent); border-radius: 16px; max-width: 480px; width: 100%; padding: 20px; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .close-btn { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--muted); }
+  .student-input { width: 100%; padding: 12px 14px; font-size: 16px; border: 2px solid var(--line); border-radius: 10px; margin: 12px 0; font-family: inherit; }
+  .hidden { display: none !important; }
+  @media (max-width: 520px) { .mode-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="nav-pills">
+      <a class="back-link" href="./index.html">← 國文首頁</a>
+      <a class="back-link" href="./高二上_L09_一點六米寬的樓梯_互動測驗.html">L09 樓梯</a>
+      <a class="back-link" href="./高二上_L10_草莓與灰燼_互動測驗.html">L10 草莓與灰燼</a>
+      <a class="back-link" href="./高二上_L11_赤壁賦_互動測驗.html">L11 赤壁賦</a>
+      <a class="back-link" href="./高二上_L12_公輸_互動測驗.html">L12(一) 公輸</a>
+      <a class="back-link active" href="./高二上_L12_猛狗社鼠_互動測驗.html">L12(二) 猛狗社鼠</a>
+      <a class="back-link" href="./高二上_L09_L11_形音義特訓專區.html">形音義特訓</a>
+    </div>
+    <div class="badge-top">高二上三段｜翰林國文（三）L12 墨韓選讀（二）</div>
+    <h1>L12（二）韓非〈猛狗社鼠〉</h1>
+    <p>18 題精選小節測驗（約 4 分鐘完賽）× 10 張秒背閃卡</p>
+  </header>
+
+  <div class="panel">
+    <div class="sync-bar">
+      <div class="sync-left">
+        <span>👤 <span class="sync-student" id="student-label">未設定</span></span>
+        <span class="sync-badge" id="sync-status">☁️ 準備同步</span>
+      </div>
+      <div class="sync-right">
+        <button class="sync-mini-btn" onclick="syncNow(true)">🔄 立即同步</button>
+        <button class="sync-mini-btn" onclick="openStudentModal(false)">切換學生</button>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-card"><div class="stat-num" id="st-done">0</div><div class="stat-lbl">累計刷題數</div></div>
+      <div class="stat-card"><div class="stat-num gold" id="st-best">--</div><div class="stat-lbl">歷史最高分</div></div>
+      <div class="stat-card"><div class="stat-num bad" id="st-wrong">0</div><div class="stat-lbl">待複習錯題</div></div>
+    </div>
+
+    <div class="tabs" id="main-tabs">
+      <button class="tab-btn active" onclick="switchTab('quiz')">📝 小節刷題</button>
+      <button class="tab-btn" onclick="switchTab('flash')">⚡ 秒背閃卡</button>
+    </div>
+
+    <div id="view-home">
+      <div class="section-title">1. 練習範圍</div>
+      <div class="topic-grid" id="topic-grid">
+        <div class="chip on" data-cat="txt" onclick="this.classList.toggle('on')"><div class="t">📜 字詞句意與寓言結構</div><div class="d">9 題・酤酒、猛狗社鼠寓意與關鍵字詞</div></div>
+        <div class="chip on" data-cat="pol" onclick="this.classList.toggle('on')"><div class="t">⚖️ 法家思想與墨韓比較</div><div class="d">9 題・法術勢合一、權臣之弊與墨韓異同</div></div>
+      </div>
+
+      <div class="section-title">2. 選擇作答模式</div>
+      <div class="mode-grid" id="mode-grid">
+        <div class="chip on" data-mode="instant" onclick="selectMode('instant')">
+          <div class="t">💡 練習模式（即時解析）</div>
+          <div class="d">每題作答後立刻看對錯與重點解析</div>
+        </div>
+        <div class="chip" data-mode="exam" onclick="selectMode('exam')">
+          <div class="t">⏱️ 模擬小考（考完算分）</div>
+          <div class="d">全做完再統一算分，測驗真實吸收度</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="startQuiz(false)">開始小節測驗 ▶</button>
+      <button class="btn btn-warn" id="btn-wrong-mode" onclick="startQuiz(true)" style="display:none">🔥 只刷本節錯題（<span id="wrong-count-btn">0</span> 題）</button>
+    </div>
+
+    <div id="view-quiz" class="hidden">
+      <div class="q-meta"><span id="q-progress-txt"></span><span id="q-score-live"></span></div>
+      <div class="prog-track"><div class="prog-fill" id="q-prog-fill"></div></div>
+      <div class="q-tag" id="q-cat-tag"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="opts" id="q-opts"></div>
+      <div class="feedback" id="q-feedback"></div>
+      <div class="quiz-nav">
+        <button class="btn btn-ghost" onclick="goHome()">回首頁</button>
+        <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()" disabled>下一題 →</button>
+      </div>
+    </div>
+
+    <div id="view-result" class="hidden">
+      <div class="result-box">
+        <div class="result-score" id="res-score">0 分</div>
+        <div class="result-sub" id="res-sub"></div>
+        <div class="result-msg" id="res-msg"></div>
+        <div id="res-wrong-list"></div>
+        <button class="btn btn-primary" onclick="goHome()">再練一次本小節</button>
+        <button class="btn btn-warn hidden" id="btn-retry-wrong" onclick="startQuiz(true)">馬上重刷本節錯題 ▶</button>
+        <a class="btn btn-next-unit" href="./高二上_L09_一點六米寬的樓梯_互動測驗.html">回到第一課：L09 一點六米寬的樓梯 →</a>
+      </div>
+    </div>
+
+    <div id="view-flash" class="hidden">
+      <div class="fc-wrap">
+        <div class="q-meta"><span id="fc-counter"></span><span id="fc-known"></span></div>
+        <div class="fc-card" id="fc-card" onclick="flipCard()">
+          <div class="fc-cat" id="fc-cat"></div>
+          <div class="fc-front" id="fc-front"></div>
+          <div class="fc-hint">👆 點擊卡片翻面看解答</div>
+          <div class="fc-back"><div class="fc-ans" id="fc-ans"></div><div class="fc-exp" id="fc-exp"></div></div>
+        </div>
+        <div class="fc-actions">
+          <button class="btn btn-ghost" onclick="markCard(false)">😅 還不熟</button>
+          <button class="btn btn-primary" onclick="markCard(true)">✅ 記起來了</button>
+        </div>
+        <button class="btn btn-ghost" style="margin-top:10px" onclick="resetFlashcards()">🔄 重新洗牌全部閃卡</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="student-modal">
+  <div class="modal-box">
+    <div class="modal-head"><h2>👤 跨裝置雲端紀錄設定</h2><button class="close-btn" id="student-close-btn" onclick="closeStudentModal()">✕</button></div>
+    <p style="font-size:14px;color:var(--muted)">輸入與「讀書計畫」相同的姓名或座號（例：<b>Nico</b>），每小節刷題與錯題本會自動同步到 Google 試算表！</p>
+    <input class="student-input" id="student-input" type="text" maxlength="30" placeholder="請輸入學生姓名或座號" onkeydown="if(event.key==='Enter')confirmStudent()">
+    <button class="btn btn-primary" onclick="confirmStudent()">確認並同步雲端</button>
+  </div>
+</div>
+
+<script>
+const CLOUD_API = "https://script.google.com/macros/s/AKfycbxtLSvq9YSI6ap7M7HOgCYKHvzV3hCNrb-sm6vZs8sX6MTIN6fvoPbH7dJVAUydqadK/exec";
+const CLOUD_READY = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(CLOUD_API);
+const POLL_MS = 60000;
+const STUDENT_KEY = "eng_b3_l7_l9_current_student_v2";
+const QUIZ_ID = "chinese_b3_l12_menggou";
+const QUIZ_TITLE = "國文B3 L12（二）猛狗社鼠";
+const STORAGE_PREFIX = "nico_quiz_" + QUIZ_ID + "_v1_";
+
+const CAT_NAMES = {"txt": "📜 字詞句意與寓言結構", "pol": "⚖️ 法家思想與墨韓比較"};
+const QUESTIONS = [{"id": "q1", "cat": "txt", "q": "〈猛狗社鼠〉選自《韓非子・外儲說右上》，文中「宋人有酤酒者，升概甚平，遇客甚謹」，「酤酒」與「升概甚平」的意思是？", "opts": ["喝酒；酒杯很大", "賣酒；量酒的器具（升與概）十分公平、絕不偷工減料", "釀酒；酒味平淡", "買酒；價格昂貴"], "ans": 1, "exp": "「酤」音 ㄍㄨ，此處指賣酒；「升」為量器、「概」為刮平量器的木板，形容賣酒人童叟無欺。"}, {"id": "q2", "cat": "txt", "q": "「為酒甚美，縣幟甚高著，然不售，酒酸。」句中「縣」字讀音與意義、「幟」字所指為何？", "opts": ["ㄒㄧㄢˋ，縣城；旗幟", "ㄒㄩㄢˊ，通「懸」（掛起）；酒旗（賣酒的招牌旗幟）", "ㄒㄩㄢˊ，旋轉；標籤", "ㄒㄧㄢˋ，顯示；帳冊"], "ans": 1, "exp": "「縣」音 ㄒㄩㄢˊ，通「懸」；「縣幟甚高著」＝把酒旗高高掛起非常顯眼。"}, {"id": "q3", "cat": "txt", "q": "宋國賣酒人酒好、服務好、招牌明顯卻「酒酸不售」，長者楊倩點出真正原因是？", "opts": ["酒價太高", "「汝狗猛耶！」—店裡養了兇猛惡犬，小孩來買酒便迎上前咬人，嚇跑所有客人", "巷子太偏僻", "宋國人都不愛喝酒"], "ans": 1, "exp": "「孺子懷錢挈壺甕而往酤，而狗迓而齕之」，其中「迓」音 ㄧㄚˋ（迎接、迎上前），「齕」音 ㄏㄜˊ（咬）。"}, {"id": "q4", "cat": "txt", "q": "「孺子懷錢挈壺甕而往酤，而狗迓而齕之」，句中「挈、迓、齕」三字正確讀音與字義是？", "opts": ["ㄑㄧㄝˋ（提著）、ㄧㄚˋ（迎上前）、ㄏㄜˊ（咬）", "ㄑㄧˋ（丟棄）、ㄧㄚˊ（牙齒）、ㄑㄧˋ（吃）", "ㄐㄧㄝˊ（結交）、ㄨˊ（我）、ㄍㄜ（割）", "ㄑㄧㄝˋ（切開）、ㄧㄚˋ（驚訝）、ㄏㄜˊ（喝）"], "ans": 0, "exp": "必考字音字義！「挈」提著、「迓」迎上前、「齕」咬！"}, {"id": "q5", "cat": "txt", "q": "在「猛狗」寓言中，韓非將「有道之士」、「懷其術而欲以明萬乘之主」、「大臣為猛狗」分別比喻什麼？", "opts": ["酒客＝無賴；猛狗＝外國軍隊", "賣酒人＝國君；美酒＝治國方略／國家；買酒孺子＝懷抱治國之術的賢能之士；猛狗＝專權排斥賢才的大臣", "猛狗＝法家學者；美酒＝儒家經典", "賣酒人＝大臣；猛狗＝百姓"], "ans": 1, "exp": "大臣如同惡犬「迎而齕之」，阻撓賢能之士進言輔佐國君，導致國君被蒙蔽（人主所以蔽脅，而有道之士所以不用也）。"}, {"id": "q6", "cat": "txt", "q": "〈猛狗社鼠〉後半篇「桓公問管仲：『治國最奚患？』對曰：『最患社鼠矣！』」句中「社鼠」是指？", "opts": ["社區裡的老鼠", "躲在土地神廟（社壇）木柱與塗牆裡的老鼠（藉神廟威嚴作掩護，使人不敢輕易驅除）", "田野間的田鼠", "外國間諜"], "ans": 1, "exp": "「社」指祭祀土地神的建築（塗泥於木柱築成），老鼠藏身其中，成為「投鼠忌器」的經典原型。"}, {"id": "q7", "cat": "txt", "q": "管仲解釋社鼠為何「不可得殺」：「燻之則恐焚木，灌之則恐塗阤」，句中「塗阤」的讀音與意義是？", "opts": ["ㄊㄨˊ ㄔˊ；道路遙遠", "ㄊㄨˊ ㄓˋ（或 ㄊㄨˊ ㄉㄨㄛˋ）；牆壁塗泥崩塌毀壞", "ㄊㄨˊ ㄊㄨㄛ；塗抹油漆", "ㄊㄨˊ ㄧˊ；牆壁移動"], "ans": 1, "exp": "「阤」音 ㄓˋ（亦讀 ㄉㄨㄛˋ），意為崩壞、坍塌。用火燻怕燒毀神廟木柱，用水灌怕牆壁塗泥崩塌！"}, {"id": "q8", "cat": "txt", "q": "管仲以「社鼠」比喻國君身邊的「左右近臣」，其禍國殃民的雙重手法是？", "opts": ["出則為勢重於民（在外仗勢欺壓百姓），入則比周而蔽惡於君（在內結黨營私、隱瞞過錯蒙蔽國君）", "努力為民請命", "嚴格執法不徇私", "主動辭官歸隱"], "ans": 0, "exp": "「出則為勢重於民，入則比周而蔽惡於君」，內外勾結卻憑藉國君信任作護身符，令國君「誅之則為君所不安，不誅則為國之大患」！"}, {"id": "q9", "cat": "txt", "q": "「內不誅，則亂法；誅之，則君不安」，這裡的「比周」與「蔽惡」二詞分別意指？", "opts": ["比周：比較周全；蔽惡：避免作惡", "比周：阿黨勾結、結黨營私；蔽惡：隱瞞掩蓋罪惡過錯", "比周：周遊列國；蔽惡：消滅壞人", "比周：比賽周長；蔽惡：遮蔽陽光"], "ans": 1, "exp": "「比周」為文言高頻詞，意指拉幫結派、阿附勾結（如《論語》「君子周而不比」）。"}, {"id": "q10", "cat": "pol", "q": "韓非是先秦法家集大成者，融合了商鞅、申不害、慎到三派學說，其核心政治主張為？", "opts": ["仁政、王道、民貴君輕", "「法（法令規章）、術（君王駕馭群臣之權術）、勢（君王威勢權位）」三者合一", "兼愛、非攻、明鬼", "齊物、逍遙、坐忘"], "ans": 1, "exp": "必背配對！商鞅重「法」、申不害重「術」、慎到重「勢」，韓非將「法、術、勢」融為一體！"}, {"id": "q11", "cat": "pol", "q": "韓非的老師是先秦哪一位儒家大師？其人性論如何影響韓非的法家思想？", "opts": ["孟子（性善論）", "荀子（性惡論：認為人性好利惡害，故須以嚴刑峻法與賞罰制度約束規範）", "老子（無為論）", "莊子（齊物論）"], "ans": 1, "exp": "韓非與李斯皆師承荀子；荀子主張性惡而重禮法教化，韓非則進一步走向徹底的法治與「二柄（刑、德）」。"}, {"id": "q12", "cat": "pol", "q": "韓非在〈猛狗社鼠〉中極力警惕國君提防「大臣（猛狗）」與「近臣（社鼠）」，這反映法家對君臣關係的何種基本預設？", "opts": ["君臣如同父子般天然無私互信", "君臣之間本質上是「利害計算」關係，君主不可輕信私情，必須以法與術防範臣下蒙蔽奪權", "大臣應該取代國君執政", "國家不需要任何官員"], "ans": 1, "exp": "韓非認為「人主之患在於信人」，君臣各有私利，唯有透過客觀法令與考課之術（循名責實）才能防止猛狗社鼠為患。"}, {"id": "q13", "cat": "pol", "q": "下列哪一個成語典故「同樣」出自《韓非子》的精彩寓言？", "opts": ["拔苗助長、緣木求魚", "守株待兔、自相矛盾、鄭人買履、濫竽充數、買櫝還珠", "庖丁解牛、井底之蛙", "畫蛇添足、狐假虎威"], "ans": 1, "exp": "《韓非子》是先秦寓言寶庫！拔苗助長/緣木求魚出《孟子》；庖丁解牛/井底之蛙出《莊子》；畫蛇添足/狐假虎威出《戰國策》。"}, {"id": "q14", "cat": "pol", "q": "下列關於韓非歷史觀的敘述，何者正確？", "opts": ["崇尚復古，主張「法先王」恢復周禮", "主張歷史不斷進化變遷（「世異則事異，事異則備變」），反對墨守成規、主張「不期修古，不法常可」", "認為歷史是靜止不變的", "主張回到原始無文字社會"], "ans": 1, "exp": "韓非以「守株待兔」嘲諷拘泥先王舊法的儒者，強調法令制度必須與時俱進。"}, {"id": "q15", "cat": "pol", "q": "比較〈公輸〉（墨子）與〈猛狗社鼠〉（韓非）的寫作風格與說理方式，下列何者「正確」？", "opts": ["兩篇皆為抒情散文", "〈公輸〉透過生動人物對話與現場兵推層層進逼；〈猛狗社鼠〉則善用簡短犀利的「雙重寓言」精準類比政治弊病", "〈猛狗社鼠〉以長篇對話辯論為主", "兩篇皆反對一切戰爭"], "ans": 1, "exp": "《墨子》善現場辯論與邏輯歸謬；《韓非子》善以凝練生動的寓言喻理，鋒芒畢露。"}, {"id": "q16", "cat": "pol", "q": "從思想立場比較「墨子」與「韓非」，下列哪一項敘述「錯誤」？", "opts": ["兩者皆重視「實際功效（功利／實效）」，反對華而不實的空談", "墨子代表平民工匠立場，主張「兼愛非攻」；韓非站在君主統治立場，主張「尊君法治、富國強兵」", "墨子肯定天志與明鬼；韓非反對鬼神迷信，主張務實法治", "兩者皆主張以「愛」感化天下，反對一切刑罰"], "ans": 3, "exp": "韓非堅決反對「以愛治國」，主張「嚴刑峻法、信賞必罰」才能止姦禁亂。"}, {"id": "q17", "cat": "pol", "q": "〈猛狗社鼠〉中「猛狗」與「社鼠」雖同為國君之患，但兩者危害的側重點略有不同，下列比較何者最精準？", "opts": ["猛狗指外敵，社鼠指農民", "「猛狗」側重專權大臣「阻隔賢才進用、蒙蔽君主耳目」；「社鼠」側重左右近臣「憑藉君寵為惡、令君主投鼠忌器難以下手」", "兩者毫無差別", "社鼠比喻清廉官員"], "ans": 1, "exp": "一外咬賢士（阻才路）、一內依君勢（亂法紀），雙重寓言把專制體制下官僚蒙蔽君主的危機刻畫得淋漓盡致！"}, {"id": "q18", "cat": "pol", "q": "現代社會中，若某機關主管身邊的親信仗著長官信任在外索賄、對內粉飾太平，長官又顧忌顏面不願查辦，最適合用本課哪一個詞彙來形容此現象？", "opts": ["摩頂放踵", "社鼠為患（投鼠忌器、比周蔽惡）", "兼愛非攻", "守株待兔"], "ans": 1, "exp": "「社鼠」至今仍常被用來諷刺倚仗權勢、結黨營私、令上位者投鼠忌器的權貴親信。"}];
+const FLASHCARDS = [{"cat": "必考字音義", "front": "酤酒、縣幟、挈、迓、齕（讀音與解釋）？", "ans": "酤ㄍㄨ(賣)｜縣ㄒㄩㄢˊ(懸)｜挈ㄑㄧㄝˋ(提)｜迓ㄧㄚˋ(迎上)｜齕ㄏㄜˊ(咬)", "exp": "「孺子懷錢挈壺甕而往酤，而狗迓而齕之」。"}, {"cat": "塗阤＆比周", "front": "「塗阤」與「比周」的讀音與解釋？", "ans": "塗阤（ㄊㄨˊ ㄓˋ/ㄉㄨㄛˋ）＝牆泥崩塌｜比周＝結黨營私、阿附勾結", "exp": "「燻之則恐焚木，灌之則恐塗阤」＝投鼠忌器之困境。"}, {"cat": "猛狗寓意", "front": "「猛狗」寓言中，賣酒人、美酒、孺子、猛狗各喻指？", "ans": "賣酒人＝國君｜美酒＝國家/治道｜孺子＝有道賢士｜猛狗＝專權排賢大臣", "exp": "結果：「酒酸不售」＝賢才不用、國君受蒙蔽。"}, {"cat": "社鼠寓意", "front": "「社鼠」比喻何種人？其雙重危害手法？", "ans": "左右近臣｜出則為勢重於民（在外作威）、入則比周蔽惡於君（在內蒙蔽）", "exp": "令國君「不誅則亂法，誅之則君不安」。"}, {"cat": "法家集大成", "front": "韓非融合哪三派法家思想？各自代表人物？", "ans": "商鞅（法）＋ 申不害（術）＋ 慎到（勢）→ 法、術、勢合一", "exp": "加上「二柄（刑、德）」，建立君主集權法治體系。"}, {"cat": "師承人性論", "front": "韓非師承哪位儒家大師？人性論基礎為何？", "ans": "師承荀子｜以「性惡論（趨利避害）」為基礎，主張以嚴刑峻法約束人性", "exp": "同門師兄弟李斯將韓非學說實踐於秦國統一大業。"}, {"cat": "韓非寓言", "front": "舉出 5 個出自《韓非子》的著名成語寓言？", "ans": "守株待兔、自相矛盾、鄭人買履、濫竽充數、買櫝還珠", "exp": "《韓非子》是先秦寓言最豐富的著作之一。"}, {"cat": "歷史進化觀", "front": "韓非的歷史觀名言是什麼？反對哪一學派？", "ans": "「世異則事異，事異則備變」｜反對儒家「法先王」的復古思想", "exp": "用「守株待兔」嘲諷拘泥舊法不知變通者。"}, {"cat": "墨韓異同", "front": "墨子與韓非的最大共同點與最大差異？", "ans": "共同：重實效、反空談｜差異：墨站在平民求兼愛非攻；韓站在君主求尊君法治", "exp": "文章風格：墨重對話歸謬；韓善凝練寓言。"}, {"cat": "外儲說", "front": "〈猛狗社鼠〉選自《韓非子》哪一篇？「儲說」意涵？", "ans": "〈外儲說右上〉｜儲說＝儲備累積各種歷史故事與寓言以供說理之用", "exp": "採「先經（論點）後說（例證）」體例編排。"}];
+
+let currentStudent = '', state = emptyState(), syncDirty = false, syncTimer = null, syncInFlight = false, syncQueued = false;
+let quizMode = 'instant', quizList = [], qIdx = 0, scoreCount = 0, sessionWrongs = [], answered = false, examAnswers = [], fcDeck = [], fcIdx = 0;
+
+function escHtml(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function emptyState() { return { totalDone: 0, bestScore: null, wrongMap: {}, flashKnown: {}, resetAt: 0 }; }
+function cleanStudentName(s) { return String(s == null ? '' : s).trim().replace(/\s+/g, ' ').replace(/^[=+\-@]+/, '').trim().slice(0, 30); }
+function storageKeyFor(student) { return STORAGE_PREFIX + encodeURIComponent(student); }
+function normalizeState(raw) {
+  const out = emptyState();
+  if (!raw || typeof raw !== 'object') return out;
+  out.resetAt = Math.max(0, Number(raw.resetAt) || 0);
+  out.totalDone = Math.max(0, Math.floor(Number(raw.totalDone) || 0));
+  if (raw.bestScore !== null && raw.bestScore !== undefined && raw.bestScore !== '' && !isNaN(Number(raw.bestScore))) out.bestScore = Math.max(0, Math.min(100, Math.round(Number(raw.bestScore))));
+  if (raw.wrongMap && typeof raw.wrongMap === 'object') Object.keys(raw.wrongMap).forEach(k => { const v = raw.wrongMap[k]; if (v && typeof v === 'object') out.wrongMap[k] = { wrong: !!v.wrong, at: Number(v.at) || 1 }; });
+  if (raw.flashKnown && typeof raw.flashKnown === 'object') Object.keys(raw.flashKnown).forEach(k => { const v = raw.flashKnown[k]; if (v && typeof v === 'object') out.flashKnown[k] = { known: !!v.known, at: Number(v.at) || 1 }; });
+  return out;
+}
+function mergeMap(a, b, resetAt) {
+  const out = {};
+  new Set([...Object.keys(a || {}), ...Object.keys(b || {})]).forEach(k => {
+    const x = a && a[k], y = b && b[k], xOk = x && (x.at || 0) >= resetAt, yOk = y && (y.at || 0) >= resetAt;
+    if (!xOk && !yOk) return;
+    out[k] = (xOk && !yOk) ? x : (!xOk && yOk) ? y : (y.at > x.at ? y : x);
+  });
+  return out;
+}
+function mergeStates(a, b) {
+  const resetAt = Math.max(a.resetAt || 0, b.resetAt || 0), aOk = (a.resetAt || 0) >= resetAt, bOk = (b.resetAt || 0) >= resetAt;
+  const totalDone = Math.max(aOk ? (a.totalDone || 0) : 0, bOk ? (b.totalDone || 0) : 0);
+  let bestScore = null, aB = aOk ? a.bestScore : null, bB = bOk ? b.bestScore : null;
+  if (aB !== null && bB !== null) bestScore = Math.max(aB, bB); else bestScore = aB !== null ? aB : bB;
+  return { totalDone, bestScore, wrongMap: mergeMap(a.wrongMap, b.wrongMap, resetAt), flashKnown: mergeMap(a.flashKnown, b.flashKnown, resetAt), resetAt };
+}
+function getActiveWrongIds() { return Object.keys(state.wrongMap).filter(id => state.wrongMap[id] && state.wrongMap[id].wrong); }
+function getKnownFlashCount() { return FLASHCARDS.filter((_, i) => state.flashKnown['fc' + i] && state.flashKnown['fc' + i].known).length; }
+function loadLocalState(s) { try { const r = localStorage.getItem(storageKeyFor(s)); if (r) return normalizeState(JSON.parse(r)); } catch {} return emptyState(); }
+function saveLocalState() { if (!currentStudent) return; try { localStorage.setItem(storageKeyFor(currentStudent), JSON.stringify(state)); } catch {} }
+function saveState(shouldSync = true) { saveLocalState(); renderStats(); if (shouldSync) { syncDirty = true; scheduleCloudSync(800); } }
+function setSyncStatus(t, c) { const el = document.getElementById('sync-status'); el.textContent = t; el.className = 'sync-badge' + (c ? ' ' + c : ''); }
+function stamp() { return new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }); }
+function buildQuestionLabels() { const m = {}; QUESTIONS.forEach(q => { m[q.id] = q.q.replace(/[「」？?]/g, '').slice(0, 18); }); return m; }
+function scheduleCloudSync(ms = 800) { if (!CLOUD_READY || !currentStudent) return; setSyncStatus('☁️ 待同步…', ''); clearTimeout(syncTimer); syncTimer = setTimeout(() => syncNow(false), ms); }
+async function callCloud(payload) { const res = await fetch(CLOUD_API, { method: 'POST', redirect: 'follow', body: JSON.stringify(payload) }); const out = await res.json(); if (!out.ok) throw new Error(out.error || '同步失敗'); return out.data; }
+function hasAnyProgress(st) { return st.totalDone > 0 || st.bestScore !== null || Object.keys(st.wrongMap || {}).length > 0 || Object.keys(st.flashKnown || {}).length > 0; }
+async function syncNow(manual = false) {
+  if (!currentStudent || !CLOUD_READY) return;
+  if (syncInFlight) { syncQueued = true; return; }
+  clearTimeout(syncTimer); syncTimer = null; syncInFlight = true;
+  const studentAtStart = currentStudent, shouldPush = syncDirty || manual || hasAnyProgress(state);
+  setSyncStatus('☁️ 同步中…', '');
+  try {
+    let data = shouldPush
+      ? (syncDirty = false, await callCloud({ action: 'quiz_sync', student: studentAtStart, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state, questionLabels: buildQuestionLabels() }))
+      : await callCloud({ action: 'quiz_get', student: studentAtStart, quizId: QUIZ_ID });
+    if (currentStudent === studentAtStart && data && data.state) {
+      state = mergeStates(state, normalizeState(data.state)); saveLocalState(); renderStats();
+      setSyncStatus(`✅ 已同步（${stamp()}）`, 'ok');
+    }
+  } catch { if (shouldPush) syncDirty = true; setSyncStatus('⚠️ 離線暫存', 'warn'); }
+  finally { syncInFlight = false; if (syncQueued) { syncQueued = false; syncNow(false); } }
+}
+function flushBeacon() {
+  if (!syncDirty || !CLOUD_READY || !currentStudent || !navigator.sendBeacon) return;
+  try { navigator.sendBeacon(CLOUD_API, new Blob([JSON.stringify({ action: 'quiz_sync', student: currentStudent, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state, questionLabels: buildQuestionLabels() })], { type: 'text/plain;charset=UTF-8' })); syncDirty = false; } catch {}
+}
+function openStudentModal(forced) { document.getElementById('student-close-btn').style.display = forced ? 'none' : ''; document.getElementById('student-input').value = currentStudent || ''; document.getElementById('student-modal').classList.add('open'); setTimeout(() => document.getElementById('student-input').focus(), 50); }
+function closeStudentModal() { document.getElementById('student-modal').classList.remove('open'); }
+function confirmStudent() {
+  const name = cleanStudentName(document.getElementById('student-input').value);
+  if (!name) { alert('請輸入學生姓名或座號！'); return; }
+  currentStudent = name; try { localStorage.setItem(STUDENT_KEY, name); } catch {}
+  document.getElementById('student-label').textContent = name; closeStudentModal();
+  state = loadLocalState(name); rebuildFlashDeck(); renderStats(); syncNow(false);
+}
+function selectMode(m) {
+  quizMode = m;
+  document.querySelectorAll('#mode-grid .chip').forEach(c => c.classList.toggle('on', c.dataset.mode === m));
+}
+function renderStats() {
+  const wrongIds = getActiveWrongIds();
+  document.getElementById('st-done').textContent = state.totalDone;
+  document.getElementById('st-best').textContent = state.bestScore === null ? '--' : state.bestScore + '分';
+  document.getElementById('st-wrong').textContent = wrongIds.length;
+  const wb = document.getElementById('btn-wrong-mode');
+  if (wrongIds.length > 0) { wb.style.display = 'block'; document.getElementById('wrong-count-btn').textContent = wrongIds.length; } else wb.style.display = 'none';
+}
+function switchTab(tab) {
+  const btns = document.querySelectorAll('.tab-btn');
+  btns[0].classList.toggle('active', tab === 'quiz'); btns[1].classList.toggle('active', tab === 'flash');
+  document.getElementById('view-home').classList.toggle('hidden', tab !== 'quiz');
+  document.getElementById('view-quiz').classList.add('hidden'); document.getElementById('view-result').classList.add('hidden');
+  document.getElementById('view-flash').classList.toggle('hidden', tab !== 'flash');
+  if (tab === 'flash') renderFlashcard();
+}
+function shuffle(a) { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; }
+function startQuiz(onlyWrong) {
+  if (onlyWrong) { const w = getActiveWrongIds(); quizList = QUESTIONS.filter(q => w.includes(q.id)); if (!quizList.length) { alert('本節錯題已全部清空！'); return; } }
+  else { const cats = [...document.querySelectorAll('#topic-grid .chip.on')].map(c => c.dataset.cat); if (!cats.length) { alert('請至少選一個範圍！'); return; } quizList = QUESTIONS.filter(q => cats.includes(q.cat)); }
+  quizList = shuffle(quizList); qIdx = 0; scoreCount = 0; sessionWrongs = []; examAnswers = new Array(quizList.length).fill(null);
+  document.getElementById('main-tabs').classList.add('hidden'); document.getElementById('view-home').classList.add('hidden'); document.getElementById('view-result').classList.add('hidden'); document.getElementById('view-quiz').classList.remove('hidden');
+  renderQuestion();
+}
+function renderQuestion() {
+  answered = false; const q = quizList[qIdx];
+  document.getElementById('q-progress-txt').textContent = `第 ${qIdx + 1} / ${quizList.length} 題`;
+  document.getElementById('q-score-live').textContent = quizMode === 'instant' ? `答對：${scoreCount} 題` : '⏱️ 模擬小考模式';
+  document.getElementById('q-prog-fill').style.width = (qIdx / quizList.length * 100) + '%';
+  document.getElementById('q-cat-tag').textContent = CAT_NAMES[q.cat] || '';
+  document.getElementById('q-text').textContent = q.q;
+  const fb = document.getElementById('q-feedback'); fb.className = 'feedback'; fb.innerHTML = '';
+  const ow = document.getElementById('q-opts'); ow.innerHTML = '';
+  ['A', 'B', 'C', 'D'].forEach((L, i) => {
+    const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = `<span class="k">${L}</span><span>${escHtml(q.opts[i])}</span>`;
+    if (quizMode === 'exam' && examAnswers[qIdx] === i) b.classList.add('sel');
+    b.onclick = () => selectOpt(i); ow.appendChild(b);
+  });
+  const nb = document.getElementById('btn-next');
+  nb.disabled = (quizMode === 'instant') ? true : (examAnswers[qIdx] === null);
+  nb.textContent = qIdx === quizList.length - 1 ? '看成績結算 🏆' : '下一題 →';
+}
+function selectOpt(idx) {
+  const q = quizList[qIdx], bs = document.querySelectorAll('#q-opts .opt'), fb = document.getElementById('q-feedback');
+  if (quizMode === 'exam') {
+    examAnswers[qIdx] = idx;
+    bs.forEach((b, i) => b.classList.toggle('sel', i === idx));
+    document.getElementById('btn-next').disabled = false;
+    return;
+  }
+  if (answered) return; answered = true;
+  state.totalDone += 1;
+  if (idx === q.ans) {
+    scoreCount += 1; bs[idx].classList.add('correct'); fb.className = 'feedback show ok'; fb.innerHTML = `<b>✅ 答對了！</b>${escHtml(q.exp)}`;
+    if (state.wrongMap[q.id] && state.wrongMap[q.id].wrong) state.wrongMap[q.id] = { wrong: false, at: Date.now() };
+  } else {
+    bs[idx].classList.add('wrong'); bs[q.ans].classList.add('correct'); fb.className = 'feedback show bad';
+    fb.innerHTML = `<b>❌ 答錯了，正解是 (${['A','B','C','D'][q.ans]})</b>${escHtml(q.exp)}`;
+    sessionWrongs.push({ q, chosen: idx }); state.wrongMap[q.id] = { wrong: true, at: Date.now() };
+  }
+  saveState(true); document.getElementById('q-score-live').textContent = `答對：${scoreCount} 題`;
+  document.getElementById('q-prog-fill').style.width = ((qIdx + 1) / quizList.length * 100) + '%';
+  document.getElementById('btn-next').disabled = false;
+}
+function nextQuestion() {
+  if (qIdx < quizList.length - 1) { qIdx++; renderQuestion(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  else {
+    if (quizMode === 'exam') gradeExam();
+    showResult();
+  }
+}
+function gradeExam() {
+  scoreCount = 0; sessionWrongs = []; const now = Date.now();
+  quizList.forEach((q, i) => {
+    const chosen = examAnswers[i];
+    state.totalDone += 1;
+    if (chosen === q.ans) {
+      scoreCount += 1;
+      if (state.wrongMap[q.id] && state.wrongMap[q.id].wrong) state.wrongMap[q.id] = { wrong: false, at: now };
+    } else {
+      sessionWrongs.push({ q, chosen });
+      state.wrongMap[q.id] = { wrong: true, at: now };
+    }
+  });
+}
+function showResult() {
+  document.getElementById('view-quiz').classList.add('hidden'); document.getElementById('view-result').classList.remove('hidden');
+  const pct = Math.round(scoreCount / quizList.length * 100);
+  if (state.bestScore === null || pct > state.bestScore) state.bestScore = pct;
+  saveState(true); syncNow(true);
+  document.getElementById('res-score').textContent = pct + ' 分';
+  document.getElementById('res-sub').textContent = `本次答對 ${scoreCount} / ${quizList.length} 題`;
+  document.getElementById('res-msg').textContent = pct >= 85 ? '🏆 太棒了！這個小節已完全通關，去挑戰下一小節吧！' : pct >= 65 ? '👍 很不錯！把本節錯題重刷一遍就穩穩達標！' : '🌱 先滑一下本節秒背閃卡，再回來刷題分數會立刻大漲！';
+  const wl = document.getElementById('res-wrong-list');
+  wl.innerHTML = sessionWrongs.length ? `<div class="section-title">本節錯題檢討（已存入雲端錯題本）</div>` + sessionWrongs.map(item => {
+    const q = item.q;
+    const yourTxt = item.chosen !== null && item.chosen !== undefined ? `(${['A','B','C','D'][item.chosen]}) ${escHtml(q.opts[item.chosen])}` : '未作答';
+    return `<div class="wrong-item"><div class="wq">${escHtml(q.q)}</div><div class="wy">你的作答：${yourTxt}</div><div class="wa">正解：(${['A','B','C','D'][q.ans]}) ${escHtml(q.opts[q.ans])}</div><div class="we">${escHtml(q.exp)}</div></div>`;
+  }).join('') : '<div style="color:var(--ok);font-weight:700;margin-bottom:14px;">🎉 本小節全對通關，超有成就感！</div>';
+  document.getElementById('btn-retry-wrong').classList.toggle('hidden', !sessionWrongs.length);
+}
+function goHome() { document.getElementById('main-tabs').classList.remove('hidden'); document.getElementById('view-quiz').classList.add('hidden'); document.getElementById('view-result').classList.add('hidden'); document.getElementById('view-home').classList.remove('hidden'); renderStats(); }
+function rebuildFlashDeck() { fcDeck = FLASHCARDS.map((it, i) => ({ ...it, fcId: 'fc' + i })).filter(it => !(state.flashKnown[it.fcId] && state.flashKnown[it.fcId].known)); fcIdx = 0; }
+function renderFlashcard() {
+  const c = document.getElementById('fc-card'); c.classList.remove('flipped'); const k = getKnownFlashCount();
+  if (!fcDeck.length) { document.getElementById('fc-counter').textContent = '全部完成！'; document.getElementById('fc-known').textContent = `已熟記：${k} / ${FLASHCARDS.length} 張`; document.getElementById('fc-cat').textContent = '🎉 恭喜'; document.getElementById('fc-front').textContent = `${FLASHCARDS.length} 張閃卡全部熟記！`; document.getElementById('fc-ans').textContent = ''; document.getElementById('fc-exp').textContent = '快切回「小節刷題」拿滿分吧！'; c.classList.add('flipped'); return; }
+  const it = fcDeck[fcIdx];
+  document.getElementById('fc-counter').textContent = `待熟記：${fcDeck.length} 張`; document.getElementById('fc-known').textContent = `已熟記：${k} / ${FLASHCARDS.length} 張`;
+  document.getElementById('fc-cat').textContent = it.cat; document.getElementById('fc-front').textContent = it.front; document.getElementById('fc-ans').textContent = it.ans; document.getElementById('fc-exp').textContent = it.exp;
+}
+function flipCard() { if (fcDeck.length) document.getElementById('fc-card').classList.toggle('flipped'); }
+function markCard(known) {
+  if (!fcDeck.length) return; const cur = fcDeck.splice(fcIdx, 1)[0];
+  state.flashKnown[cur.fcId] = { known, at: Date.now() }; if (!known) fcDeck.push(cur);
+  if (fcIdx >= fcDeck.length) fcIdx = 0; saveState(true); renderFlashcard();
+}
+function resetFlashcards() { const now = Date.now(); FLASHCARDS.forEach((_, i) => { state.flashKnown['fc' + i] = { known: false, at: now }; }); fcDeck = shuffle(FLASHCARDS.map((it, i) => ({ ...it, fcId: 'fc' + i }))); fcIdx = 0; saveState(true); renderFlashcard(); }
+
+(function init() {
+  let saved = ''; try { saved = cleanStudentName(localStorage.getItem(STUDENT_KEY) || ''); } catch {}
+  if (saved) { currentStudent = saved; document.getElementById('student-label').textContent = saved; state = loadLocalState(saved); rebuildFlashDeck(); renderStats(); syncNow(false); }
+  else { rebuildFlashDeck(); renderStats(); setSyncStatus('☁️ 請先設定學生', 'warn'); openStudentModal(true); }
+  setInterval(() => { if (document.visibilityState === 'visible' && currentStudent && CLOUD_READY) syncNow(false); }, POLL_MS);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushBeacon(); else if (currentStudent && CLOUD_READY) syncNow(false); });
+  window.addEventListener('pagehide', flushBeacon);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高中歷史（二）三段互動測驗導覽</title>
+<style>
+:root {
+  --bg: #fdfaf5;
+  --card: #ffffff;
+  --hero1: #2b1404;
+  --hero2: #54270a;
+  --accent: #b45309;
+  --accent-dark: #92400e;
+  --accent-soft: #fef3c7;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --border: #e8d7c3;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+header {
+  background: linear-gradient(135deg, var(--hero1) 0%, var(--hero2) 100%);
+  border-bottom: 5px solid var(--accent);
+  color: #ffffff;
+  padding: 36px 20px 32px;
+  text-align: center;
+}
+.top-nav { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.top-pill {
+  color: #ffffff; text-decoration: none; font-size: 0.85rem; font-weight: 600;
+  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3);
+  padding: 5px 14px; border-radius: 999px;
+}
+.top-pill:hover { background: rgba(255,255,255,0.25); }
+header .badge {
+  display: inline-block; background: rgba(255,224,102,0.16); color: #ffe066;
+  border: 1px solid rgba(255,224,102,0.45); border-radius: 999px;
+  padding: 4px 14px; font-size: 0.85rem; font-weight: 700; margin-bottom: 10px;
+}
+header h1 { font-size: 1.85rem; margin-bottom: 6px; }
+header p { color: rgba(255,255,255,0.85); font-size: 0.96rem; max-width: 660px; margin: 0 auto; }
+main { max-width: 960px; width: 100%; margin: 32px auto; padding: 0 20px; flex: 1; }
+.unit-section { margin-bottom: 32px; }
+.unit-title {
+  font-size: 1.2rem; color: var(--accent-dark); margin-bottom: 14px;
+  padding-left: 12px; border-left: 5px solid var(--accent); font-weight: 800;
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px; box-shadow: var(--shadow); text-decoration: none; color: inherit;
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15,23,42,0.12); border-color: var(--accent); }
+.tag {
+  display: inline-block; font-size: 0.78rem; font-weight: 700;
+  padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+  background: var(--accent-soft); color: var(--accent-dark);
+}
+.card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
+.card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
+.card-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 10px; border-top: 1px dashed var(--border); font-size: 0.82rem; color: var(--muted);
+}
+.go { color: var(--accent); font-weight: 800; }
+footer { text-align: center; padding: 18px; font-size: 0.84rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="top-nav">
+    <a class="top-pill" href="../index.html">← 各科總首頁</a>
+    <a class="top-pill" href="../plan/三段期末考範圍總覽.html">📑 三段範圍表</a>
+    <a class="top-pill" href="../plan/學習進度總覽.html">📊 學習進度總覽</a>
+  </div>
+  <div class="badge">115-1 高二上三段｜龍騰歷史（二）第三篇 Ch.5～Ch.6</div>
+  <h1>高中歷史（二）三段互動測驗導覽</h1>
+  <p>每小節 18 題精選刷題（練習即時解析／模擬小考）× 10 張秒背閃卡，自動雲端同步錯題本！</p>
+</header>
+<main>
+    <section class="unit-section">
+      <h2 class="unit-title">第 5 章：邁向現代化的東亞（p.102～135）</h2>
+      <div class="grid">
+        <a class="card" href="./H2_5-1_中國的危機與轉變_互動測驗.html">
+          <div>
+            <span class="tag">5-1</span>
+            <h3>中國的危機與轉變</h3>
+            <p>鴉片戰爭、不平等條約、自強維新、辛亥革命與五四新文化運動。</p>
+          </div>
+          <div class="card-footer"><span>18 題 × 10 閃卡</span><span class="go">進入測驗 →</span></div>
+        </a>
+        <a class="card" href="./H2_5-2_日本的蛻變_互動測驗.html">
+          <div>
+            <span class="tag">5-2</span>
+            <h3>日本的蛻變</h3>
+            <p>黑船來航、倒幕、明治維新、脫亞入歐、甲午日俄戰爭與大正民主。</p>
+          </div>
+          <div class="card-footer"><span>18 題 × 10 閃卡</span><span class="go">進入測驗 →</span></div>
+        </a>
+        <a class="card" href="./H2_5-3_朝鮮與越南的因應_互動測驗.html">
+          <div>
+            <span class="tag">5-3</span>
+            <h3>朝鮮與越南的因應</h3>
+            <p>江華條約、日韓併合與三一運動；清法戰爭、法屬印度支那與胡志明。</p>
+          </div>
+          <div class="card-footer"><span>18 題 × 10 閃卡</span><span class="go">進入測驗 →</span></div>
+        </a>
+      </div>
+    </section>
+    <section class="unit-section">
+      <h2 class="unit-title">第 6 章：近代東亞局勢的發展（p.136～172）</h2>
+      <div class="grid">
+        <a class="card" href="./H2_6-1_二戰的東亞局勢_互動測驗.html">
+          <div>
+            <span class="tag">6-1</span>
+            <h3>第二次世界大戰的東亞局勢</h3>
+            <p>九一八、七七抗戰、大東亞共榮圈、珍珠港、開羅宣言與和平憲法。</p>
+          </div>
+          <div class="card-footer"><span>18 題 × 10 閃卡</span><span class="go">進入測驗 →</span></div>
+        </a>
+        <a class="card" href="./H2_6-2_共產主義在東亞的發展_互動測驗.html">
+          <div>
+            <span class="tag">6-2</span>
+            <h3>共產主義在東亞的發展</h3>
+            <p>兩岸分治、大躍進文革與改革開放、韓戰、越戰與紅色高棉。</p>
+          </div>
+          <div class="card-footer"><span>18 題 × 10 閃卡</span><span class="go">進入測驗 →</span></div>
+        </a>
+        <a class="card" href="./H2_6-3_區域統合與未來展望_互動測驗.html">
+          <div>
+            <span class="tag">6-3</span>
+            <h3>區域統合與未來展望</h3>
+            <p>ASEAN、APEC、東協加三、RCEP/CPTPP、政冷經熱與歷史和解。</p>
+          </div>
+          <div class="card-footer"><span>18 題 × 10 閃卡</span><span class="go">進入測驗 →</span></div>
+        </a>
+      </div>
+    </section>
+</main>
+<footer>Nico 高中數位學習網 · 支援跨裝置雲端同步錯題本與閃卡</footer>
+</body>
+</html>

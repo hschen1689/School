@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>6-2 共產主義在東亞的發展｜互動測驗</title>
+<style>
+  :root {
+    --bg: #2b1404; --bg2: #54270a; --paper: #fdfaf5; --paper-card: #ffffff;
+    --ink: #1e293b; --muted: #64748b; --accent: #b45309; --accent-dark: #92400e;
+    --accent-soft: #fef3c7;
+    --gold: #b45309; --gold-bg: #fef3c7; --ok: #15803d; --ok-bg: #dcfce7;
+    --bad: #b91c1c; --bad-bg: #fee2e2; --line: #e8d7c3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;
+    background: linear-gradient(160deg, var(--bg) 0%, var(--bg2) 100%);
+    color: var(--ink); min-height: 100vh; padding: 14px 12px 96px; line-height: 1.65;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  header { text-align: center; color: #fff; padding: 8px 6px 16px; }
+  .nav-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .back-link {
+    display: inline-block; color: rgba(255,255,255,0.9); text-decoration: none; font-size: 12px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28);
+    padding: 4px 10px; border-radius: 99px; transition: background 0.15s;
+  }
+  .back-link:hover, .back-link.active { background: rgba(255,224,102,0.25); border-color: #ffe066; color: #ffe066; font-weight: 700; }
+  .badge-top {
+    display: inline-block; font-size: 12px; letter-spacing: 1.2px; color: #ffe066;
+    border: 1px solid rgba(255,224,102,0.45); padding: 3px 12px; border-radius: 99px; margin-bottom: 6px;
+  }
+  header h1 { font-size: 21px; letter-spacing: 0.5px; margin-bottom: 4px; }
+  header p { font-size: 13px; color: rgba(255,255,255,0.82); }
+  .panel {
+    background: var(--paper); border: 2px solid rgba(180,83,9,0.35);
+    border-radius: 16px; padding: 20px; box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+  }
+  .sync-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    background: var(--paper-card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 9px 12px; margin-bottom: 14px; font-size: 13px;
+  }
+  .sync-left, .sync-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sync-student { font-weight: 800; color: var(--accent-dark); }
+  .sync-badge { padding: 3px 10px; border-radius: 999px; background: #eef2f6; color: #475569; font-weight: 700; font-size: 12px; }
+  .sync-badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .sync-badge.warn { background: var(--gold-bg); color: var(--gold); }
+  .sync-mini-btn {
+    border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+    border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .stat-card { background: var(--paper-card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 8px; text-align: center; }
+  .stat-num { font-size: 22px; font-weight: 800; color: var(--accent); }
+  .stat-num.bad { color: var(--bad); } .stat-num.gold { color: var(--gold); }
+  .stat-lbl { font-size: 11px; color: var(--muted); }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; background: rgba(180,83,9,0.09); padding: 5px; border-radius: 12px; }
+  .tab-btn { flex: 1; border: none; background: transparent; padding: 10px 8px; border-radius: 9px; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; font-family: inherit; }
+  .tab-btn.active { background: var(--paper-card); color: var(--accent-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .section-title { font-size: 13px; font-weight: 700; color: var(--muted); margin: 12px 0 8px; }
+  .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .chip {
+    background: var(--paper-card); border: 2px solid var(--line); border-radius: 12px;
+    padding: 12px 12px; text-align: left; cursor: pointer; user-select: none; transition: 0.15s;
+  }
+  .chip .t { font-weight: 700; font-size: 14.5px; } .chip .d { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .chip.on { border-color: var(--accent); background: var(--accent-soft); } .chip.on .t { color: var(--accent-dark); }
+  .btn { display: block; width: 100%; border: none; border-radius: 12px; padding: 14px 16px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; text-decoration: none; text-align: center; }
+  .btn-primary { background: var(--accent); color: #fff; } .btn-primary:hover { background: var(--accent-dark); }
+  .btn-next-unit { background: #1e3a8a; color: #fff; margin-top: 10px; } .btn-next-unit:hover { background: #172554; }
+  .btn-warn { background: var(--bad); color: #fff; margin-top: 10px; }
+  .btn-ghost { background: var(--paper-card); color: var(--accent-dark); border: 1.5px solid var(--line); margin-top: 10px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .q-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .prog-track { height: 7px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #f59e0b); width: 0%; transition: width .3s; }
+  .q-tag { display: inline-block; font-size: 12px; font-weight: 700; background: var(--gold-bg); color: var(--gold); border: 1px solid rgba(180,83,9,0.25); padding: 2px 10px; border-radius: 99px; margin-bottom: 10px; }
+  .q-text { font-size: 17.5px; font-weight: 700; margin-bottom: 16px; line-height: 1.7; }
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 10px; background: var(--paper-card);
+    border: 2px solid var(--line); border-radius: 12px; padding: 13px 14px; font-size: 15.5px;
+    cursor: pointer; text-align: left; font-family: inherit; color: var(--ink); line-height: 1.55;
+  }
+  .opt .k { font-weight: 800; color: var(--accent); min-width: 22px; }
+  .opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+  .opt.correct { border-color: var(--ok); background: var(--ok-bg); color: #14532d; }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-bg); color: #7f1d1d; }
+  .feedback { display: none; margin-top: 14px; padding: 14px 16px; border-radius: 12px; font-size: 14.5px; line-height: 1.7; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--ok-bg); color: #14532d; } .feedback.bad { background: var(--bad-bg); color: #7f1d1d; }
+  .feedback b { display: block; margin-bottom: 4px; }
+  .quiz-nav { display: flex; gap: 10px; margin-top: 16px; } .quiz-nav .btn { flex: 1; margin-top: 0; }
+  .result-box { text-align: center; padding: 10px 0; }
+  .result-score { font-size: 48px; font-weight: 800; color: var(--accent); }
+  .result-sub { font-size: 15px; color: var(--muted); margin: 8px 0 16px; }
+  .result-msg { background: var(--gold-bg); border-radius: 12px; padding: 14px; font-size: 14px; color: #78350f; margin-bottom: 18px; }
+  .wrong-item { text-align: left; background: var(--paper-card); border: 1px solid var(--line); border-left: 4px solid var(--bad); border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 14px; }
+  .wrong-item .wq { font-weight: 700; margin-bottom: 4px; }
+  .wrong-item .wy { color: var(--bad); font-size: 13px; margin-bottom: 2px; }
+  .wrong-item .wa { color: var(--ok); font-weight: 700; }
+  .wrong-item .we { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .fc-wrap { text-align: center; }
+  .fc-card {
+    background: var(--paper-card); border: 2px solid var(--accent); border-radius: 16px;
+    min-height: 220px; padding: 28px 20px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; cursor: pointer; margin: 12px 0 16px;
+  }
+  .fc-cat { font-size: 12px; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
+  .fc-front { font-size: 20px; font-weight: 800; line-height: 1.5; }
+  .fc-hint { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .fc-back { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); width: 100%; }
+  .fc-card.flipped .fc-back { display: block; } .fc-card.flipped .fc-hint { display: none; }
+  .fc-ans { font-size: 17.5px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+  .fc-exp { font-size: 14px; color: var(--ink); }
+  .fc-actions { display: flex; gap: 10px; } .fc-actions .btn { flex: 1; padding: 12px; font-size: 15px; }
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(10,18,28,0.78); z-index: 1000; padding: 16px; overflow-y: auto; align-items: center; justify-content: center; }
+  .modal-bg.open { display: flex; }
+  .modal-box { background: var(--paper); border: 2px solid var(--accent); border-radius: 16px; max-width: 480px; width: 100%; padding: 20px; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .close-btn { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--muted); }
+  .student-input { width: 100%; padding: 12px 14px; font-size: 16px; border: 2px solid var(--line); border-radius: 10px; margin: 12px 0; font-family: inherit; }
+  .hidden { display: none !important; }
+  @media (max-width: 520px) { .mode-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="nav-pills">
+      <a class="back-link" href="./index.html">← 歷史首頁</a>
+      <a class="back-link" href="./H2_5-1_中國的危機與轉變_互動測驗.html">5-1 中國轉變</a>
+      <a class="back-link" href="./H2_5-2_日本的蛻變_互動測驗.html">5-2 日本蛻變</a>
+      <a class="back-link" href="./H2_5-3_朝鮮與越南的因應_互動測驗.html">5-3 朝鮮與越南</a>
+      <a class="back-link" href="./H2_6-1_二戰的東亞局勢_互動測驗.html">6-1 二戰東亞</a>
+      <a class="back-link active" href="./H2_6-2_共產主義在東亞的發展_互動測驗.html">6-2 東亞共產</a>
+      <a class="back-link" href="./H2_6-3_區域統合與未來展望_互動測驗.html">6-3 區域統合</a>
+    </div>
+    <div class="badge-top">高二上三段｜龍騰歷史（二）6-2</div>
+    <h1>6-2 共產主義在東亞的發展</h1>
+    <p>18 題精選小節測驗（約 4 分鐘完賽）× 10 張秒背閃卡</p>
+  </header>
+
+  <div class="panel">
+    <div class="sync-bar">
+      <div class="sync-left">
+        <span>👤 <span class="sync-student" id="student-label">未設定</span></span>
+        <span class="sync-badge" id="sync-status">☁️ 準備同步</span>
+      </div>
+      <div class="sync-right">
+        <button class="sync-mini-btn" onclick="syncNow(true)">🔄 立即同步</button>
+        <button class="sync-mini-btn" onclick="openStudentModal(false)">切換學生</button>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-card"><div class="stat-num" id="st-done">0</div><div class="stat-lbl">累計刷題數</div></div>
+      <div class="stat-card"><div class="stat-num gold" id="st-best">--</div><div class="stat-lbl">歷史最高分</div></div>
+      <div class="stat-card"><div class="stat-num bad" id="st-wrong">0</div><div class="stat-lbl">待複習錯題</div></div>
+    </div>
+
+    <div class="tabs" id="main-tabs">
+      <button class="tab-btn active" onclick="switchTab('quiz')">📝 小節刷題</button>
+      <button class="tab-btn" onclick="switchTab('flash')">⚡ 秒背閃卡</button>
+    </div>
+
+    <div id="view-home">
+      <div class="section-title">1. 練習範圍</div>
+      <div class="topic-grid" id="topic-grid">
+        <div class="chip on" data-cat="chn" onclick="this.classList.toggle('on')"><div class="t">🇨🇳 中共政權與路線轉變</div><div class="d">9 題・國共內戰、大躍進、文革與鄧小平改革開放</div></div>
+        <div class="chip on" data-cat="war" onclick="this.classList.toggle('on')"><div class="t">🪖 韓戰、越戰與冷戰東亞</div><div class="d">9 題・韓戰協防臺灣、越戰與赤柬、冷戰兩極對峙</div></div>
+      </div>
+
+      <div class="section-title">2. 選擇作答模式</div>
+      <div class="mode-grid" id="mode-grid">
+        <div class="chip on" data-mode="instant" onclick="selectMode('instant')">
+          <div class="t">💡 練習模式（即時解析）</div>
+          <div class="d">每題作答後立刻看對錯與重點解析</div>
+        </div>
+        <div class="chip" data-mode="exam" onclick="selectMode('exam')">
+          <div class="t">⏱️ 模擬小考（考完算分）</div>
+          <div class="d">全做完再統一算分，測驗真實吸收度</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="startQuiz(false)">開始小節測驗 ▶</button>
+      <button class="btn btn-warn" id="btn-wrong-mode" onclick="startQuiz(true)" style="display:none">🔥 只刷本節錯題（<span id="wrong-count-btn">0</span> 題）</button>
+    </div>
+
+    <div id="view-quiz" class="hidden">
+      <div class="q-meta"><span id="q-progress-txt"></span><span id="q-score-live"></span></div>
+      <div class="prog-track"><div class="prog-fill" id="q-prog-fill"></div></div>
+      <div class="q-tag" id="q-cat-tag"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="opts" id="q-opts"></div>
+      <div class="feedback" id="q-feedback"></div>
+      <div class="quiz-nav">
+        <button class="btn btn-ghost" onclick="goHome()">回首頁</button>
+        <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()" disabled>下一題 →</button>
+      </div>
+    </div>
+
+    <div id="view-result" class="hidden">
+      <div class="result-box">
+        <div class="result-score" id="res-score">0 分</div>
+        <div class="result-sub" id="res-sub"></div>
+        <div class="result-msg" id="res-msg"></div>
+        <div id="res-wrong-list"></div>
+        <button class="btn btn-primary" onclick="goHome()">再練一次本小節</button>
+        <button class="btn btn-warn hidden" id="btn-retry-wrong" onclick="startQuiz(true)">馬上重刷本節錯題 ▶</button>
+        <a class="btn btn-next-unit" href="./H2_6-3_區域統合與未來展望_互動測驗.html">前往下一小節：6-3 區域統合 →</a>
+      </div>
+    </div>
+
+    <div id="view-flash" class="hidden">
+      <div class="fc-wrap">
+        <div class="q-meta"><span id="fc-counter"></span><span id="fc-known"></span></div>
+        <div class="fc-card" id="fc-card" onclick="flipCard()">
+          <div class="fc-cat" id="fc-cat"></div>
+          <div class="fc-front" id="fc-front"></div>
+          <div class="fc-hint">👆 點擊卡片翻面看解答</div>
+          <div class="fc-back"><div class="fc-ans" id="fc-ans"></div><div class="fc-exp" id="fc-exp"></div></div>
+        </div>
+        <div class="fc-actions">
+          <button class="btn btn-ghost" onclick="markCard(false)">😅 還不熟</button>
+          <button class="btn btn-primary" onclick="markCard(true)">✅ 記起來了</button>
+        </div>
+        <button class="btn btn-ghost" style="margin-top:10px" onclick="resetFlashcards()">🔄 重新洗牌全部閃卡</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="student-modal">
+  <div class="modal-box">
+    <div class="modal-head"><h2>👤 跨裝置雲端紀錄設定</h2><button class="close-btn" id="student-close-btn" onclick="closeStudentModal()">✕</button></div>
+    <p style="font-size:14px;color:var(--muted)">輸入與「讀書計畫」相同的姓名或座號（例：<b>Nico</b>），每小節刷題與錯題本會自動同步到 Google 試算表！</p>
+    <input class="student-input" id="student-input" type="text" maxlength="30" placeholder="請輸入學生姓名或座號" onkeydown="if(event.key==='Enter')confirmStudent()">
+    <button class="btn btn-primary" onclick="confirmStudent()">確認並同步雲端</button>
+  </div>
+</div>
+
+<script>
+const CLOUD_API = "https://script.google.com/macros/s/AKfycbxtLSvq9YSI6ap7M7HOgCYKHvzV3hCNrb-sm6vZs8sX6MTIN6fvoPbH7dJVAUydqadK/exec";
+const CLOUD_READY = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(CLOUD_API);
+const POLL_MS = 60000;
+const STUDENT_KEY = "eng_b3_l7_l9_current_student_v2";
+const QUIZ_ID = "his_b2_6_2";
+const QUIZ_TITLE = "歷史B2 6-2 共產主義在東亞的發展";
+const STORAGE_PREFIX = "nico_quiz_" + QUIZ_ID + "_v1_";
+
+const CAT_NAMES = {"chn": "🇨🇳 中共政權與路線轉變", "war": "🪖 韓戰、越戰與冷戰東亞"};
+const QUESTIONS = [{"id": "q1", "cat": "chn", "q": "1945 年抗戰勝利後國共內戰再起，中共能在短短數年間扭轉劣勢、於 1949 年建立中華人民共和國，下列哪一項「不是」主要原因？", "opts": ["國民政府面臨嚴重惡性通貨膨脹與官僚腐敗，喪失民心", "中共在農村推動「土地改革（打土豪分田地）」贏得龐大農民支持", "蘇聯將東北日軍裝備移交中共", "美國派兵百萬直接幫中共打敗國軍"], "ans": 3, "exp": "美國原本支持國民政府，但見局勢難挽回於 1949 年發表《中美關係白皮書》採觀望，直到 1950 韓戰才重新協防臺灣。"}, {"id": "q2", "cat": "chn", "q": "1949 年 10 月中華人民共和國成立後，中華民國政府撤退至臺灣，從此形成何種至今仍影響東亞的格局？", "opts": ["中國立刻統一", "海峽兩岸長期分治對峙（中華人民共和國 vs. 中華民國在臺灣）", "臺灣歸還日本", "聯合國派兵接管兩岸"], "ans": 1, "exp": "1949 年後兩岸形成兩個互不隸屬的政治實體，並迅速融入美蘇冷戰對峙體系。"}, {"id": "q3", "cat": "chn", "q": "1958 年毛澤東急於實現共產主義與「超英趕美」，發動「三面紅旗（總路線、大躍進、人民公社）」，最終導致何種慘痛後果？", "opts": ["農業與鋼鐵產量奇蹟翻倍", "浮誇風與土法煉鋼破壞農業生產，引發 1959～1961 年嚴重「三年大饑荒」，數千萬人餓死", "中國立刻成為世界第一強權", "私有企業全面蓬勃發展"], "ans": 1, "exp": "大躍進違背經濟規律，導致史無前例的饑荒，也迫使毛澤東退居二線，由劉少奇、鄧小平調整經濟，埋下日後文革伏筆。"}, {"id": "q4", "cat": "chn", "q": "1966～1976 年毛澤東為奪回權力、清除黨內「走資派（如劉少奇、鄧小平）」，發動紅衛兵造反與「破四舊」，史稱？", "opts": ["五四運動", "無產階級文化大革命（文革）", "改革開放", "自強運動"], "ans": 1, "exp": "文革長達十年，造成嚴重政治迫害、教育中斷、文物古蹟毀損與經濟停滯，直到 1976 年毛澤東逝世與「四人幫」倒台才結束。"}, {"id": "q5", "cat": "chn", "q": "1978 年底中共十一屆三中全會後，哪一位領導人提出「改革開放」與「中國特色社會主義」（不論黑貓白貓，會抓老鼠就是好貓），帶領中國經濟起飛？", "opts": ["毛澤東", "鄧小平", "林彪", "江青"], "ans": 1, "exp": "鄧小平先在農村推行「家庭聯產承包責任制」（廢除人民公社），並在沿海設經濟特區引進外資與市場機制。"}, {"id": "q6", "cat": "chn", "q": "1989 年春夏之交，北京大學生與市民在天安門廣場集結，要求反貪腐與政治民主改革，最終遭當局武力鎮壓，史稱？", "opts": ["五四運動", "六四天安門事件", "三一運動", "雙十事件"], "ans": 1, "exp": "六四事件確立中共「經濟開放、政治維穩（堅持一黨專政）」的發展路線，也一度引發西方國家制裁。"}, {"id": "q7", "cat": "chn", "q": "冷戰初期中蘇原屬「一邊倒」共產同盟，但 1960 年代卻爆發「中蘇交惡（珍寶島武裝衝突）」，此裂痕最終促成 1970 年代哪一重大外交轉折？", "opts": ["蘇聯併吞中國", "美國總統尼克森 1972 年訪問中國（「聯中制蘇」），開啟美中關係正常化與中華民國退出聯合國的國際變局", "中國與日本斷交", "北約進駐北京"], "ans": 1, "exp": "美蘇爭霸下美國把握中蘇分裂機會推動「乒乓外交」與尼克森訪華，1971 中華人民共和國取代中華民國聯合國席次，1979 美中建交。"}, {"id": "q8", "cat": "chn", "q": "鄧小平為解決香港、澳門回歸與臺灣問題，在 1980 年代提出哪一項政治構想？", "opts": ["三面紅旗", "「一國兩制」（香港 1997、澳門 1999 回歸時適用）", "門戶開放", "大東亞共榮圈"], "ans": 1, "exp": "香港（1997）、澳門（1999）先後依「一國兩制」回歸中國，但近年香港反送中與國安法爭議使該模式備受國際關注。"}, {"id": "q9", "cat": "chn", "q": "毛澤東時代與鄧小平時代中國大陸經濟體制的最根本差異在於？", "opts": ["毛時代走資本主義，鄧時代走公社制", "毛時代採高度集中的「計畫經濟與人民公社」；鄧時代引入「市場機制、私有產權與對外開放」", "兩者完全相同", "鄧時代全面禁止外資"], "ans": 1, "exp": "從計畫經濟轉向社會主義市場經濟，是中國躍升世界第二大經濟體的關鍵引擎。"}, {"id": "q10", "cat": "war", "q": "1950 年 6 月北韓（金日成）在蘇聯默許下越過三八線南侵南韓，爆發「韓戰」，美國立刻做出哪一項徹底改變臺灣命運的決定？", "opts": ["放棄西太平洋防線", "派遣美國海軍「第七艦隊」巡防臺灣海峽（臺海中立化），將臺灣納入美國反共第一島鏈防線", "撤銷美日同盟", "承認北韓統一半島"], "ans": 1, "exp": "韓戰使美國體認臺灣戰略價值，不僅美援大量湧入協助臺灣經濟起飛，更於 1954 年簽訂《中美共同防禦條約》。"}, {"id": "q11", "cat": "war", "q": "韓戰期間，當麥克阿瑟率聯合國軍仁川登陸反攻逼近鴨綠江時，哪一國派出「抗美援朝志願軍」參戰，使戰局最終回到北緯 38 度線停戰？", "opts": ["日本", "中華人民共和國", "印度", "英國"], "ans": 1, "exp": "1953 年簽訂《韓戰停戰協定》（非和平條約），南北韓以 38 度線非軍事區（DMZ）分裂至今，且日本因美軍「特需景氣」經濟迅速復甦！"}, {"id": "q12", "cat": "war", "q": "1954 年越盟在「奠邊府戰役」大敗法軍，隨後的《日內瓦會議》對越南做出何種決議？", "opts": ["越南立刻由美國統治", "法國撤出印度支那，越南暫以「北緯 17 度線」為界分為北越（共產胡志明）與南越（反共吳廷琰）", "越南併入中國", "由日本重新接管越南"], "ans": 1, "exp": "原本約定兩年後全越普選統一，但因美蘇冷戰與南越拒絕選舉，最終演變為長達十餘年的「越戰」。"}, {"id": "q13", "cat": "war", "q": "1964 年「東京灣事件」後美國大舉派兵介入越戰，但最終仍於 1973 年簽署《巴黎和平協約》撤軍，1975 年西貢淪陷、越南由共產黨統一。美軍受挫的主因包含？", "opts": ["美國武器落後於越共", "熱帶叢林游擊戰難分軍民、中蘇背後支援北越，加上美國國內爆發強烈「反戰運動」", "聯合國派兵攻打美國", "南越已先吞併北越"], "ans": 1, "exp": "越戰是美國冷戰時期最慘痛的軍事與心理挫折，也促使美國總統尼克森提出「尼克森主義」減少亞洲直接派兵。"}, {"id": "q14", "cat": "war", "q": "1975 年越戰結束同年，柬埔寨共產黨「紅色高棉（赤柬，波布領導）」奪權，推行極端農業集體化與清空城市政策，導致何種歷史悲劇？", "opts": ["柬埔寨成為亞洲最富裕國家", "短短數年間造成約四分之一全國人口（近 200 萬人）死於處決、勞改與饑荒（柬埔寨大屠殺）", "柬埔寨加入歐盟", "柬埔寨併入泰國"], "ans": 1, "exp": "赤柬的極端毛主義與反知識分子清洗，直到 1979 年越南出兵推翻赤柬政權才結束，隨後更引發短暫的「中越戰爭」。"}, {"id": "q15", "cat": "war", "q": "冷戰時期美國為防堵東亞共產主義擴張，採取「骨牌理論」策略，在西太平洋建立哪一條由日、韓、臺、菲組成的防線？", "opts": ["絲綢之路", "第一島鏈（搭配美日、美韓、中美、美菲等雙邊共同防禦條約）", "華沙公約組織", "歐亞大陸橋"], "ans": 1, "exp": "第一島鏈是美國冷戰圍堵共產陣營（蘇聯、中國、北韓、北越）的核心海權防線。"}, {"id": "q16", "cat": "war", "q": "比較冷戰時期「北韓」與「越南」在冷戰結束後（1990 年代以來）的經濟發展路線差異，下列何者正確？", "opts": ["北韓全面開放市場，越南徹底鎖國", "越南於 1986 年推行「革新開放（Đổi Mới）」引入市場經濟與外資成為新興製造重鎮；北韓仍維持高度封閉的世襲計畫經濟與發展核武", "兩國都放棄共產黨統治", "兩國已合併為單一國家"], "ans": 1, "exp": "越南效法中國改革開放模式，成為今日全球供應鏈「China+1」的大贏家；北韓則因核武遭國際長期制裁。"}, {"id": "q17", "cat": "war", "q": "韓戰與越戰雖然帶給當地人民慘痛傷亡，但卻意外對日本、臺灣、南韓等反共盟國帶來哪一種經濟效應？", "opts": ["使三地經濟徹底崩潰", "龐大的美軍軍需採購、後勤維修與美援（「韓戰特需」、「越戰紅利」），成為東亞經濟起飛的重要資金與訂單來源", "迫使日本恢復鎖國", "中斷所有太平洋貿易"], "ans": 1, "exp": "美國冷戰扶植東亞反共堡壘，不僅提供安全保護傘，更開放美國市場並帶來軍需訂單，助推日本與四小龍崛起。"}, {"id": "q18", "cat": "war", "q": "總結 20 世紀下半葉共產主義在東亞的演變，下列哪一項描述最為精準？", "opts": ["所有東亞共產政權皆如蘇聯般於 1991 年全面瓦解", "不同於蘇聯與東歐崩解，中國與越南透過「經濟市場化＋政治一黨領導」成功續存並崛起；北韓則維持封閉威權體制", "共產主義已完全消失於東亞", "東亞全部國家都實施共產主義"], "ans": 1, "exp": "中、越、寮、北韓四國至今仍由共產黨／勞動黨執政，但經濟模式已高度分化。"}];
+const FLASHCARDS = [{"cat": "兩岸分治", "front": "1949 年國共內戰結束後形成的東亞新格局？", "ans": "中華人民共和國建政於北京、中華民國政府遷臺，兩岸長期分治", "exp": "中共靠農村土改與國民政府通膨失民心迅速扭轉戰局。"}, {"cat": "大躍進與文革", "front": "毛澤東「大躍進（1958）」與「文革（1966-76）」各造成何種災難？", "ans": "大躍進（人民公社）→ 三年大饑荒｜文革（紅衛兵破四舊）→ 十年政治迫害與文化經濟浩劫", "exp": "1976 年毛逝世、四人幫倒台，結束極左路線。"}, {"cat": "改革開放", "front": "1978 年鄧小平「改革開放」的農村與沿海起手式？", "ans": "農村＝家庭聯產承包責任制｜沿海＝設經濟特區（深圳等）引進外資", "exp": "1989 六四事件後確立「經濟開放、政治維穩」路線。"}, {"cat": "中蘇交惡", "front": "1960s 中蘇交惡如何促成 1970s 外交大洗牌？", "ans": "美國「聯中制蘇」→ 1972 尼克森訪華、1971 聯大 2758 號決議、1979 美中建交", "exp": "徹底改變了冷戰後期美、蘇、中三角戰略關係。"}, {"cat": "韓戰與臺灣", "front": "1950 韓戰爆發對臺灣與日本帶來的兩大關鍵影響？", "ans": "臺灣：美第七艦隊協防臺海＋美援｜日本：美軍「特需景氣」帶動經濟復甦", "exp": "1953 韓戰停戰於北緯 38 度線，南北韓分裂至今。"}, {"cat": "日內瓦會議", "front": "1954 奠邊府戰役與《日內瓦會議》對越南的影響？", "ans": "法國撤出中南半島；越南以「北緯 17 度線」暫分為北越與南越", "exp": "因未能統一普選，隨後引爆漫長的越戰。"}, {"cat": "越戰結果", "front": "美軍介入越戰為何受挫？最終結果為何？", "ans": "叢林游擊戰＋中蘇援越＋美反戰潮 → 1973 美軍撤出，1975 越南共產統一", "exp": "促使美國提出「尼克森主義」，減少在亞洲直接派兵。"}, {"cat": "紅色高棉", "front": "1975～1979 柬埔寨「紅色高棉（赤柬）」造成什麼悲劇？", "ans": "波布推行極端農業集體化與清洗，導致近 200 萬人（約四分之一人口）死亡", "exp": "1979 年越南出兵推翻赤柬，隨即引發中越戰爭。"}, {"cat": "越南革新開放", "front": "冷戰後越南（1986 革新開放）vs. 北韓的路線差異？", "ans": "越南：引入市場經濟與外資成製造新星｜北韓：封閉計畫經濟＋發展核武遭制裁", "exp": "中、越皆採「政治一黨專政＋經濟市場化」模式。"}, {"cat": "第一島鏈", "front": "冷戰美國在東亞防堵共產擴張的「第一島鏈」包含？", "ans": "日本 → 琉球 → 臺灣 → 菲律賓（配合雙邊防禦條約與骨牌理論）", "exp": "至今仍是西太平洋地緣戰略的核心概念。"}];
+
+let currentStudent = '', state = emptyState(), syncDirty = false, syncTimer = null, syncInFlight = false, syncQueued = false;
+let quizMode = 'instant', quizList = [], qIdx = 0, scoreCount = 0, sessionWrongs = [], answered = false, examAnswers = [], fcDeck = [], fcIdx = 0;
+
+function escHtml(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function emptyState() { return { totalDone: 0, bestScore: null, wrongMap: {}, flashKnown: {}, resetAt: 0 }; }
+function cleanStudentName(s) { return String(s == null ? '' : s).trim().replace(/\s+/g, ' ').replace(/^[=+\-@]+/, '').trim().slice(0, 30); }
+function storageKeyFor(student) { return STORAGE_PREFIX + encodeURIComponent(student); }
+function normalizeState(raw) {
+  const out = emptyState();
+  if (!raw || typeof raw !== 'object') return out;
+  out.resetAt = Math.max(0, Number(raw.resetAt) || 0);
+  out.totalDone = Math.max(0, Math.floor(Number(raw.totalDone) || 0));
+  if (raw.bestScore !== null && raw.bestScore !== undefined && raw.bestScore !== '' && !isNaN(Number(raw.bestScore))) out.bestScore = Math.max(0, Math.min(100, Math.round(Number(raw.bestScore))));
+  if (raw.wrongMap && typeof raw.wrongMap === 'object') Object.keys(raw.wrongMap).forEach(k => { const v = raw.wrongMap[k]; if (v && typeof v === 'object') out.wrongMap[k] = { wrong: !!v.wrong, at: Number(v.at) || 1 }; });
+  if (raw.flashKnown && typeof raw.flashKnown === 'object') Object.keys(raw.flashKnown).forEach(k => { const v = raw.flashKnown[k]; if (v && typeof v === 'object') out.flashKnown[k] = { known: !!v.known, at: Number(v.at) || 1 }; });
+  return out;
+}
+function mergeMap(a, b, resetAt) {
+  const out = {};
+  new Set([...Object.keys(a || {}), ...Object.keys(b || {})]).forEach(k => {
+    const x = a && a[k], y = b && b[k], xOk = x && (x.at || 0) >= resetAt, yOk = y && (y.at || 0) >= resetAt;
+    if (!xOk && !yOk) return;
+    out[k] = (xOk && !yOk) ? x : (!xOk && yOk) ? y : (y.at > x.at ? y : x);
+  });
+  return out;
+}
+function mergeStates(a, b) {
+  const resetAt = Math.max(a.resetAt || 0, b.resetAt || 0), aOk = (a.resetAt || 0) >= resetAt, bOk = (b.resetAt || 0) >= resetAt;
+  const totalDone = Math.max(aOk ? (a.totalDone || 0) : 0, bOk ? (b.totalDone || 0) : 0);
+  let bestScore = null, aB = aOk ? a.bestScore : null, bB = bOk ? b.bestScore : null;
+  if (aB !== null && bB !== null) bestScore = Math.max(aB, bB); else bestScore = aB !== null ? aB : bB;
+  return { totalDone, bestScore, wrongMap: mergeMap(a.wrongMap, b.wrongMap, resetAt), flashKnown: mergeMap(a.flashKnown, b.flashKnown, resetAt), resetAt };
+}
+function getActiveWrongIds() { return Object.keys(state.wrongMap).filter(id => state.wrongMap[id] && state.wrongMap[id].wrong); }
+function getKnownFlashCount() { return FLASHCARDS.filter((_, i) => state.flashKnown['fc' + i] && state.flashKnown['fc' + i].known).length; }
+function loadLocalState(s) { try { const r = localStorage.getItem(storageKeyFor(s)); if (r) return normalizeState(JSON.parse(r)); } catch {} return emptyState(); }
+function saveLocalState() { if (!currentStudent) return; try { localStorage.setItem(storageKeyFor(currentStudent), JSON.stringify(state)); } catch {} }
+function saveState(shouldSync = true) { saveLocalState(); renderStats(); if (shouldSync) { syncDirty = true; scheduleCloudSync(800); } }
+function setSyncStatus(t, c) { const el = document.getElementById('sync-status'); el.textContent = t; el.className = 'sync-badge' + (c ? ' ' + c : ''); }
+function stamp() { return new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }); }
+function buildQuestionLabels() { const m = {}; QUESTIONS.forEach(q => { m[q.id] = q.q.replace(/[「」？?]/g, '').slice(0, 18); }); return m; }
+function scheduleCloudSync(ms = 800) { if (!CLOUD_READY || !currentStudent) return; setSyncStatus('☁️ 待同步…', ''); clearTimeout(syncTimer); syncTimer = setTimeout(() => syncNow(false), ms); }
+async function callCloud(payload) { const res = await fetch(CLOUD_API, { method: 'POST', redirect: 'follow', body: JSON.stringify(payload) }); const out = await res.json(); if (!out.ok) throw new Error(out.error || '同步失敗'); return out.data; }
+function hasAnyProgress(st) { return st.totalDone > 0 || st.bestScore !== null || Object.keys(st.wrongMap || {}).length > 0 || Object.keys(st.flashKnown || {}).length > 0; }
+async function syncNow(manual = false) {
+  if (!currentStudent || !CLOUD_READY) return;
+  if (syncInFlight) { syncQueued = true; return; }
+  clearTimeout(syncTimer); syncTimer = null; syncInFlight = true;
+  const studentAtStart = currentStudent, shouldPush = syncDirty || manual || hasAnyProgress(state);
+  setSyncStatus('☁️ 同步中…', '');
+  try {
+    let data = shouldPush
+      ? (syncDirty = false, await callCloud({ action: 'quiz_sync', student: studentAtStart, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state, questionLabels: buildQuestionLabels() }))
+      : await callCloud({ action: 'quiz_get', student: studentAtStart, quizId: QUIZ_ID });
+    if (currentStudent === studentAtStart && data && data.state) {
+      state = mergeStates(state, normalizeState(data.state)); saveLocalState(); renderStats();
+      setSyncStatus(`✅ 已同步（${stamp()}）`, 'ok');
+    }
+  } catch { if (shouldPush) syncDirty = true; setSyncStatus('⚠️ 離線暫存', 'warn'); }
+  finally { syncInFlight = false; if (syncQueued) { syncQueued = false; syncNow(false); } }
+}
+function flushBeacon() {
+  if (!syncDirty || !CLOUD_READY || !currentStudent || !navigator.sendBeacon) return;
+  try { navigator.sendBeacon(CLOUD_API, new Blob([JSON.stringify({ action: 'quiz_sync', student: currentStudent, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state, questionLabels: buildQuestionLabels() })], { type: 'text/plain;charset=UTF-8' })); syncDirty = false; } catch {}
+}
+function openStudentModal(forced) { document.getElementById('student-close-btn').style.display = forced ? 'none' : ''; document.getElementById('student-input').value = currentStudent || ''; document.getElementById('student-modal').classList.add('open'); setTimeout(() => document.getElementById('student-input').focus(), 50); }
+function closeStudentModal() { document.getElementById('student-modal').classList.remove('open'); }
+function confirmStudent() {
+  const name = cleanStudentName(document.getElementById('student-input').value);
+  if (!name) { alert('請輸入學生姓名或座號！'); return; }
+  currentStudent = name; try { localStorage.setItem(STUDENT_KEY, name); } catch {}
+  document.getElementById('student-label').textContent = name; closeStudentModal();
+  state = loadLocalState(name); rebuildFlashDeck(); renderStats(); syncNow(false);
+}
+function selectMode(m) {
+  quizMode = m;
+  document.querySelectorAll('#mode-grid .chip').forEach(c => c.classList.toggle('on', c.dataset.mode === m));
+}
+function renderStats() {
+  const wrongIds = getActiveWrongIds();
+  document.getElementById('st-done').textContent = state.totalDone;
+  document.getElementById('st-best').textContent = state.bestScore === null ? '--' : state.bestScore + '分';
+  document.getElementById('st-wrong').textContent = wrongIds.length;
+  const wb = document.getElementById('btn-wrong-mode');
+  if (wrongIds.length > 0) { wb.style.display = 'block'; document.getElementById('wrong-count-btn').textContent = wrongIds.length; } else wb.style.display = 'none';
+}
+function switchTab(tab) {
+  const btns = document.querySelectorAll('.tab-btn');
+  btns[0].classList.toggle('active', tab === 'quiz'); btns[1].classList.toggle('active', tab === 'flash');
+  document.getElementById('view-home').classList.toggle('hidden', tab !== 'quiz');
+  document.getElementById('view-quiz').classList.add('hidden'); document.getElementById('view-result').classList.add('hidden');
+  document.getElementById('view-flash').classList.toggle('hidden', tab !== 'flash');
+  if (tab === 'flash') renderFlashcard();
+}
+function shuffle(a) { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; }
+function startQuiz(onlyWrong) {
+  if (onlyWrong) { const w = getActiveWrongIds(); quizList = QUESTIONS.filter(q => w.includes(q.id)); if (!quizList.length) { alert('本節錯題已全部清空！'); return; } }
+  else { const cats = [...document.querySelectorAll('#topic-grid .chip.on')].map(c => c.dataset.cat); if (!cats.length) { alert('請至少選一個範圍！'); return; } quizList = QUESTIONS.filter(q => cats.includes(q.cat)); }
+  quizList = shuffle(quizList); qIdx = 0; scoreCount = 0; sessionWrongs = []; examAnswers = new Array(quizList.length).fill(null);
+  document.getElementById('main-tabs').classList.add('hidden'); document.getElementById('view-home').classList.add('hidden'); document.getElementById('view-result').classList.add('hidden'); document.getElementById('view-quiz').classList.remove('hidden');
+  renderQuestion();
+}
+function renderQuestion() {
+  answered = false; const q = quizList[qIdx];
+  document.getElementById('q-progress-txt').textContent = `第 ${qIdx + 1} / ${quizList.length} 題`;
+  document.getElementById('q-score-live').textContent = quizMode === 'instant' ? `答對：${scoreCount} 題` : '⏱️ 模擬小考模式';
+  document.getElementById('q-prog-fill').style.width = (qIdx / quizList.length * 100) + '%';
+  document.getElementById('q-cat-tag').textContent = CAT_NAMES[q.cat] || '';
+  document.getElementById('q-text').textContent = q.q;
+  const fb = document.getElementById('q-feedback'); fb.className = 'feedback'; fb.innerHTML = '';
+  const ow = document.getElementById('q-opts'); ow.innerHTML = '';
+  ['A', 'B', 'C', 'D'].forEach((L, i) => {
+    const b = document.createElement('button'); b.className = 'opt'; b.innerHTML = `<span class="k">${L}</span><span>${escHtml(q.opts[i])}</span>`;
+    if (quizMode === 'exam' && examAnswers[qIdx] === i) b.classList.add('sel');
+    b.onclick = () => selectOpt(i); ow.appendChild(b);
+  });
+  const nb = document.getElementById('btn-next');
+  nb.disabled = (quizMode === 'instant') ? true : (examAnswers[qIdx] === null);
+  nb.textContent = qIdx === quizList.length - 1 ? '看成績結算 🏆' : '下一題 →';
+}
+function selectOpt(idx) {
+  const q = quizList[qIdx], bs = document.querySelectorAll('#q-opts .opt'), fb = document.getElementById('q-feedback');
+  if (quizMode === 'exam') {
+    examAnswers[qIdx] = idx;
+    bs.forEach((b, i) => b.classList.toggle('sel', i === idx));
+    document.getElementById('btn-next').disabled = false;
+    return;
+  }
+  if (answered) return; answered = true;
+  state.totalDone += 1;
+  if (idx === q.ans) {
+    scoreCount += 1; bs[idx].classList.add('correct'); fb.className = 'feedback show ok'; fb.innerHTML = `<b>✅ 答對了！</b>${escHtml(q.exp)}`;
+    if (state.wrongMap[q.id] && state.wrongMap[q.id].wrong) state.wrongMap[q.id] = { wrong: false, at: Date.now() };
+  } else {
+    bs[idx].classList.add('wrong'); bs[q.ans].classList.add('correct'); fb.className = 'feedback show bad';
+    fb.innerHTML = `<b>❌ 答錯了，正解是 (${['A','B','C','D'][q.ans]})</b>${escHtml(q.exp)}`;
+    sessionWrongs.push({ q, chosen: idx }); state.wrongMap[q.id] = { wrong: true, at: Date.now() };
+  }
+  saveState(true); document.getElementById('q-score-live').textContent = `答對：${scoreCount} 題`;
+  document.getElementById('q-prog-fill').style.width = ((qIdx + 1) / quizList.length * 100) + '%';
+  document.getElementById('btn-next').disabled = false;
+}
+function nextQuestion() {
+  if (qIdx < quizList.length - 1) { qIdx++; renderQuestion(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  else {
+    if (quizMode === 'exam') gradeExam();
+    showResult();
+  }
+}
+function gradeExam() {
+  scoreCount = 0; sessionWrongs = []; const now = Date.now();
+  quizList.forEach((q, i) => {
+    const chosen = examAnswers[i];
+    state.totalDone += 1;
+    if (chosen === q.ans) {
+      scoreCount += 1;
+      if (state.wrongMap[q.id] && state.wrongMap[q.id].wrong) state.wrongMap[q.id] = { wrong: false, at: now };
+    } else {
+      sessionWrongs.push({ q, chosen });
+      state.wrongMap[q.id] = { wrong: true, at: now };
+    }
+  });
+}
+function showResult() {
+  document.getElementById('view-quiz').classList.add('hidden'); document.getElementById('view-result').classList.remove('hidden');
+  const pct = Math.round(scoreCount / quizList.length * 100);
+  if (state.bestScore === null || pct > state.bestScore) state.bestScore = pct;
+  saveState(true); syncNow(true);
+  document.getElementById('res-score').textContent = pct + ' 分';
+  document.getElementById('res-sub').textContent = `本次答對 ${scoreCount} / ${quizList.length} 題`;
+  document.getElementById('res-msg').textContent = pct >= 85 ? '🏆 太棒了！這個小節已完全通關，去挑戰下一小節吧！' : pct >= 65 ? '👍 很不錯！把本節錯題重刷一遍就穩穩達標！' : '🌱 先滑一下本節秒背閃卡，再回來刷題分數會立刻大漲！';
+  const wl = document.getElementById('res-wrong-list');
+  wl.innerHTML = sessionWrongs.length ? `<div class="section-title">本節錯題檢討（已存入雲端錯題本）</div>` + sessionWrongs.map(item => {
+    const q = item.q;
+    const yourTxt = item.chosen !== null && item.chosen !== undefined ? `(${['A','B','C','D'][item.chosen]}) ${escHtml(q.opts[item.chosen])}` : '未作答';
+    return `<div class="wrong-item"><div class="wq">${escHtml(q.q)}</div><div class="wy">你的作答：${yourTxt}</div><div class="wa">正解：(${['A','B','C','D'][q.ans]}) ${escHtml(q.opts[q.ans])}</div><div class="we">${escHtml(q.exp)}</div></div>`;
+  }).join('') : '<div style="color:var(--ok);font-weight:700;margin-bottom:14px;">🎉 本小節全對通關，超有成就感！</div>';
+  document.getElementById('btn-retry-wrong').classList.toggle('hidden', !sessionWrongs.length);
+}
+function goHome() { document.getElementById('main-tabs').classList.remove('hidden'); document.getElementById('view-quiz').classList.add('hidden'); document.getElementById('view-result').classList.add('hidden'); document.getElementById('view-home').classList.remove('hidden'); renderStats(); }
+function rebuildFlashDeck() { fcDeck = FLASHCARDS.map((it, i) => ({ ...it, fcId: 'fc' + i })).filter(it => !(state.flashKnown[it.fcId] && state.flashKnown[it.fcId].known)); fcIdx = 0; }
+function renderFlashcard() {
+  const c = document.getElementById('fc-card'); c.classList.remove('flipped'); const k = getKnownFlashCount();
+  if (!fcDeck.length) { document.getElementById('fc-counter').textContent = '全部完成！'; document.getElementById('fc-known').textContent = `已熟記：${k} / ${FLASHCARDS.length} 張`; document.getElementById('fc-cat').textContent = '🎉 恭喜'; document.getElementById('fc-front').textContent = `${FLASHCARDS.length} 張閃卡全部熟記！`; document.getElementById('fc-ans').textContent = ''; document.getElementById('fc-exp').textContent = '快切回「小節刷題」拿滿分吧！'; c.classList.add('flipped'); return; }
+  const it = fcDeck[fcIdx];
+  document.getElementById('fc-counter').textContent = `待熟記：${fcDeck.length} 張`; document.getElementById('fc-known').textContent = `已熟記：${k} / ${FLASHCARDS.length} 張`;
+  document.getElementById('fc-cat').textContent = it.cat; document.getElementById('fc-front').textContent = it.front; document.getElementById('fc-ans').textContent = it.ans; document.getElementById('fc-exp').textContent = it.exp;
+}
+function flipCard() { if (fcDeck.length) document.getElementById('fc-card').classList.toggle('flipped'); }
+function markCard(known) {
+  if (!fcDeck.length) return; const cur = fcDeck.splice(fcIdx, 1)[0];
+  state.flashKnown[cur.fcId] = { known, at: Date.now() }; if (!known) fcDeck.push(cur);
+  if (fcIdx >= fcDeck.length) fcIdx = 0; saveState(true); renderFlashcard();
+}
+function resetFlashcards() { const now = Date.now(); FLASHCARDS.forEach((_, i) => { state.flashKnown['fc' + i] = { known: false, at: now }; }); fcDeck = shuffle(FLASHCARDS.map((it, i) => ({ ...it, fcId: 'fc' + i }))); fcIdx = 0; saveState(true); renderFlashcard(); }
+
+(function init() {
+  let saved = ''; try { saved = cleanStudentName(localStorage.getItem(STUDENT_KEY) || ''); } catch {}
+  if (saved) { currentStudent = saved; document.getElementById('student-label').textContent = saved; state = loadLocalState(saved); rebuildFlashDeck(); renderStats(); syncNow(false); }
+  else { rebuildFlashDeck(); renderStats(); setSyncStatus('☁️ 請先設定學生', 'warn'); openStudentModal(true); }
+  setInterval(() => { if (document.visibilityState === 'visible' && currentStudent && CLOUD_READY) syncNow(false); }, POLL_MS);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushBeacon(); else if (currentStudent && CLOUD_READY) syncNow(false); });
+  window.addEventListener('pagehide', flushBeacon);
+})();
+</script>
+</body>
+</html>

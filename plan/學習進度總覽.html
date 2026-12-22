@@ -467,7 +467,7 @@ footer {
 
     <div class="kpi-card" style="--accent:#b45309;">
       <div class="kpi-label"><span>🏆 各科互動測驗</span><span id="kpi-quiz-pct">0%</span></div>
-      <div class="kpi-value" id="kpi-quiz-val">-- / 15 項</div>
+      <div class="kpi-value" id="kpi-quiz-val">-- / 43 項</div>
       <div class="bar-track"><div class="bar-fill" id="kpi-quiz-bar" style="width:0%"></div></div>
       <div class="kpi-sub" id="kpi-quiz-sub">累計刷題 -- 次</div>
     </div>
@@ -567,6 +567,34 @@ const QUIZ_LIST = [
   { subj: "國文", title: "L11 赤壁賦（白話救星筆記）", id: "chinese_b3_l11_chibi_notes", href: "../chinese/高二上_L11_赤壁賦_白話救星筆記.html" },
   { subj: "國文", title: "L11 赤壁賦（互動測驗）", id: "chinese_b3_l11_chibi", href: "../chinese/高二上_L11_赤壁賦_互動測驗.html" },
   { subj: "國文", title: "L09～L11 形音義特訓專區", id: "chinese_b3_l09_l11_xingyinyi", href: "../chinese/高二上_L09_L11_形音義特訓專區.html" },
+  { subj: "國文", title: "L12（一）公輸（互動測驗）", id: "chinese_b3_l12_gongshu", href: "../chinese/高二上_L12_公輸_互動測驗.html" },
+  { subj: "國文", title: "L12（二）猛狗社鼠（互動測驗）", id: "chinese_b3_l12_menggou", href: "../chinese/高二上_L12_猛狗社鼠_互動測驗.html" },
+  { subj: "英文三段", title: "L7 Bodies Speak Louder（互動測驗）", id: "eng_b3_l7_quiz", href: "../english/E3_L7_BodiesSpeakLouder_互動測驗.html" },
+  { subj: "英文三段", title: "L8 Elephant Abuse（互動測驗）", id: "eng_b3_l8_quiz", href: "../english/E3_L8_ElephantAbuse_互動測驗.html" },
+  { subj: "英文三段", title: "L9 Mazu Mania（互動測驗）", id: "eng_b3_l9_quiz", href: "../english/E3_L9_MazuMania_互動測驗.html" },
+  { subj: "英文三段", title: "Ch.12 分詞文法總複習（互動測驗）", id: "eng_b3_ch12_participle", href: "../english/E3_Ch12_分詞文法總複習_互動測驗.html" },
+  { subj: "公民", title: "4-4 少年與國民法官（互動測驗）", id: "civics_b2_4_4", href: "../civics/L2_4-4_少年與國民法官_互動測驗.html" },
+  { subj: "公民", title: "5-1 所有權特性與保障（互動測驗）", id: "civics_b2_5_1", href: "../civics/L2_5-1_所有權特性與保障_互動測驗.html" },
+  { subj: "公民", title: "5-2 配偶財產制（互動測驗）", id: "civics_b2_5_2", href: "../civics/L2_5-2_配偶財產制_互動測驗.html" },
+  { subj: "公民", title: "5-3 繼承制度與平權（互動測驗）", id: "civics_b2_5_3", href: "../civics/L2_5-3_繼承制度與平權_互動測驗.html" },
+  { subj: "公民", title: "6-1 勞動參與及社會永續（互動測驗）", id: "civics_b2_6_1", href: "../civics/L2_6-1_勞動參與及社會永續_互動測驗.html" },
+  { subj: "公民", title: "6-2 契約自由與勞動性平（互動測驗）", id: "civics_b2_6_2", href: "../civics/L2_6-2_契約自由與勞動性平_互動測驗.html" },
+  { subj: "地理", title: "6-1 臺灣自然環境的特殊性（互動測驗）", id: "geo_b2_6_1", href: "../geography/G2_6-1_臺灣自然環境的特殊性_互動測驗.html" },
+  { subj: "地理", title: "6-2 臺灣的多元族群（互動測驗）", id: "geo_b2_6_2", href: "../geography/G2_6-2_臺灣的多元族群_互動測驗.html" },
+  { subj: "地理", title: "6-3 移民文化與臺灣經濟探究（互動測驗）", id: "geo_b2_6_3", href: "../geography/G2_6-3_移民文化與臺灣經濟探究_互動測驗.html" },
+  { subj: "地理", title: "7-1 東亞文化圈環境背景（互動測驗）", id: "geo_b2_7_1", href: "../geography/G2_7-1_東亞文化圈環境背景_互動測驗.html" },
+  { subj: "地理", title: "7-2 經濟崛起與轉型（互動測驗）", id: "geo_b2_7_2", href: "../geography/G2_7-2_東亞經濟崛起與轉型_互動測驗.html" },
+  { subj: "地理", title: "7-3 人口環境與區域合作（互動測驗）", id: "geo_b2_7_3", href: "../geography/G2_7-3_東亞人口環境與區域合作_互動測驗.html" },
+  { subj: "歷史", title: "5-1 中國的危機與轉變（互動測驗）", id: "his_b2_5_1", href: "../history/H2_5-1_中國的危機與轉變_互動測驗.html" },
+  { subj: "歷史", title: "5-2 日本的蛻變（互動測驗）", id: "his_b2_5_2", href: "../history/H2_5-2_日本的蛻變_互動測驗.html" },
+  { subj: "歷史", title: "5-3 朝鮮與越南的因應（互動測驗）", id: "his_b2_5_3", href: "../history/H2_5-3_朝鮮與越南的因應_互動測驗.html" },
+  { subj: "歷史", title: "6-1 二戰的東亞局勢（互動測驗）", id: "his_b2_6_1", href: "../history/H2_6-1_二戰的東亞局勢_互動測驗.html" },
+  { subj: "歷史", title: "6-2 共產主義在東亞的發展（互動測驗）", id: "his_b2_6_2", href: "../history/H2_6-2_共產主義在東亞的發展_互動測驗.html" },
+  { subj: "歷史", title: "6-3 區域統合與未來展望（互動測驗）", id: "his_b2_6_3", href: "../history/H2_6-3_區域統合與未來展望_互動測驗.html" },
+  { subj: "數學 A", title: "單元 08 平面向量（互動測驗）", id: "math_b3a_u8", href: "../math/M3A_U8_平面向量_互動測驗.html" },
+  { subj: "數學 A", title: "單元 09 平面向量的運算（互動測驗）", id: "math_b3a_u9", href: "../math/M3A_U9_平面向量的運算_互動測驗.html" },
+  { subj: "數學 A", title: "單元 10 二元一次聯立方程式（互動測驗）", id: "math_b3a_u10", href: "../math/M3A_U10_二元一次聯立方程式_互動測驗.html" },
+  { subj: "數學 A", title: "單元 8～10 段考綜合與易錯題（互動測驗）", id: "math_b3a_u8_10", href: "../math/M3A_U8-10_段考綜合與易錯題_互動測驗.html" },
   { subj: "英文高頻", title: "Basic U9 循序學習與刷題", id: "eng_highfreq_l3l6_basic_u9", href: "../english/英文-高頻L3L6-Basic-U9-循序學習與刷題.html" },
   { subj: "英文高頻", title: "Basic U10 循序學習與刷題", id: "eng_highfreq_l3l6_basic_u10", href: "../english/英文-高頻L3L6-Basic-U10-循序學習與刷題.html" },
   { subj: "英文高頻", title: "Basic U11 循序學習與刷題", id: "eng_highfreq_l3l6_basic_u11", href: "../english/英文-高頻L3L6-Basic-U11-循序學習與刷題.html" },
