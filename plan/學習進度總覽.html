@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>學習進度總覽｜Nico 高中數位學習網</title>
+<style>
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #0f766e;
+  --primary-dark: #115e59;
+  --primary-light: #f0fdfa;
+  --blue: #1d4ed8;
+  --blue-light: #eff6ff;
+  --purple: #6d28d9;
+  --purple-light: #f5f3ff;
+  --amber: #b45309;
+  --amber-light: #fffbeb;
+  --red: #b91c1c;
+  --red-light: #fef2f2;
+  --green: #15803d;
+  --green-light: #f0fdf4;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #0f172a 0%, #0f766e 55%, #0d9488 100%);
+  color: #ffffff;
+  padding: 34px 20px 30px;
+  text-align: center;
+  border-bottom: 5px solid #5eead4;
+}
+.nav-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #f0fdfa;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 5px 14px;
+  border-radius: 999px;
+  transition: background 0.15s ease;
+}
+.nav-pill:hover { background: rgba(255, 255, 255, 0.25); }
+header h1 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+}
+header p {
+  color: #ccfbf1;
+  font-size: 0.96rem;
+  max-width: 680px;
+  margin: 0 auto 16px;
+}
+
+/* SYNC BAR */
+.sync-bar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(15, 23, 42, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-size: 0.86rem;
+}
+.student-input {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ink);
+  border: none;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  width: 96px;
+  font-family: inherit;
+}
+.btn-sync {
+  background: #5eead4;
+  color: #0f172a;
+  border: none;
+  border-radius: 8px;
+  padding: 5px 14px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+.btn-sync:hover { opacity: 0.92; transform: translateY(-1px); }
+.btn-sync:disabled { opacity: 0.55; cursor: wait; }
+.sync-status {
+  color: #e2e8f0;
+  font-size: 0.83rem;
+}
+
+/* MAIN */
+main {
+  max-width: 1060px;
+  width: 100%;
+  margin: 28px auto 48px;
+  padding: 0 18px;
+  flex: 1;
+}
+
+/* KPI GRID */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.kpi-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--accent, var(--primary));
+}
+.kpi-label {
+  font-size: 0.84rem;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.kpi-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.kpi-sub {
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+.bar-track {
+  width: 100%;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 8px 0 6px;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent, var(--primary));
+  transition: width 0.45s ease;
+}
+
+/* SECTIONS */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.panel-title {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.panel-link {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+  background: var(--primary-light);
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid #99f6e4;
+}
+.panel-link:hover { background: #ccfbf1; }
+
+/* VOCAB CHIPS & WORD LIST */
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 0.88rem;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.83rem;
+}
+.pill-green { background: var(--green-light); color: var(--green); border: 1px solid #bbf7d0; }
+.pill-red { background: var(--red-light); color: var(--red); border: 1px solid #fecaca; }
+.pill-amber { background: var(--amber-light); color: var(--amber); border: 1px solid #fde68a; }
+.pill-blue { background: var(--blue-light); color: var(--blue); border: 1px solid #bfdbfe; }
+.pill-gray { background: #f1f5f9; color: #475569; border: 1px solid var(--border); }
+
+.day-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.day-chip {
+  font-family: Consolas, Monaco, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.word-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+.word-box {
+  border-radius: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+}
+.word-box.severe { background: #fef2f2; border-color: #fecaca; }
+.word-box.warn { background: #fffbeb; border-color: #fde68a; }
+.word-box h3 {
+  font-size: 0.94rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.word-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.word-list li {
+  font-size: 0.88rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgba(100, 116, 139, 0.22);
+}
+.word-list li:last-child { border-bottom: none; padding-bottom: 0; }
+.w-code {
+  font-family: Consolas, Monaco, monospace;
+  font-size: 0.78rem;
+  background: rgba(255,255,255,0.85);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: #475569;
+  margin-right: 4px;
+}
+.w-en { font-weight: 800; color: var(--ink); }
+.w-zh { color: var(--muted); font-size: 0.84rem; }
+.w-stat { font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+
+/* SCOPE 6-SUBJECT GRID */
+.subj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+.subj-box {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: #f8fafc;
+}
+.subj-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 800;
+  font-size: 0.96rem;
+  margin-bottom: 4px;
+}
+.subj-items {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.done-tag {
+  font-size: 0.78rem;
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.empty-note {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* QUIZ TABLE */
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.89rem;
+}
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: #f8fafc;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+tr:hover td { background: #f8fafc; }
+.q-link {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 700;
+}
+.q-link:hover { text-decoration: underline; }
+.score-100 {
+  color: var(--green);
+  font-weight: 800;
+}
+
+/* ADVICE BOX */
+.advice-box {
+  background: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 100%);
+  border: 1px solid #bfdbfe;
+  border-left: 5px solid #2563eb;
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.advice-box h2 {
+  font-size: 1.05rem;
+  color: #1e3a8a;
+  margin-bottom: 8px;
+}
+.advice-box ul {
+  padding-left: 20px;
+  font-size: 0.92rem;
+  color: #334155;
+}
+.advice-box li { margin-bottom: 6px; }
+
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.84rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  background: #ffffff;
+}
+
+@media (max-width: 600px) {
+  header h1 { font-size: 1.48rem; }
+  .panel { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-links">
+    <a class="nav-pill" href="../index.html">← 返回各科總首頁</a>
+    <a class="nav-pill" href="./index.html">📅 讀書計畫導覽</a>
+  </div>
+  <h1>📊 學習進度總覽儀表板</h1>
+  <p>即時串接雲端學習紀錄，一次掌握英文單字打卡、六週讀書計畫、三段期末考 58 小節與各科互動測驗進度</p>
+  <div class="sync-bar">
+    <label for="studentName">學生：</label>
+    <input id="studentName" class="student-input" type="text" value="Nico" />
+    <button id="syncBtn" class="btn-sync" onclick="loadAllCloud()">🔄 立即同步最新進度</button>
+    <span id="syncStatus" class="sync-status">正在載入最新雲端資料…</span>
+  </div>
+</header>
+
+<main>
+  <!-- KPI 4 格 -->
+  <section class="kpi-grid">
+    <div class="kpi-card" style="--accent:#7c3aed;">
+      <div class="kpi-label"><span>🔤 英 7～9 單字打卡</span><span id="kpi-vocab-pct">0%</span></div>
+      <div class="kpi-value" id="kpi-vocab-val">-- / 42 天</div>
+      <div class="bar-track"><div class="bar-fill" id="kpi-vocab-bar" style="width:0%"></div></div>
+      <div class="kpi-sub" id="kpi-vocab-sub">已熟記 -- 字</div>
+    </div>
+
+    <div class="kpi-card" style="--accent:#0d9488;">
+      <div class="kpi-label"><span>📅 六週讀書計畫</span><span id="kpi-plan-pct">0%</span></div>
+      <div class="kpi-value" id="kpi-plan-val">-- / 42 天</div>
+      <div class="bar-track"><div class="bar-fill" id="kpi-plan-bar" style="width:0%"></div></div>
+      <div class="kpi-sub" id="kpi-plan-sub">最後更新：--</div>
+    </div>
+
+    <div class="kpi-card" style="--accent:#1d4ed8;">
+      <div class="kpi-label"><span>📑 三段期末考範圍</span><span id="kpi-scope-pct">0%</span></div>
+      <div class="kpi-value" id="kpi-scope-val">-- / 58 小節</div>
+      <div class="bar-track"><div class="bar-fill" id="kpi-scope-bar" style="width:0%"></div></div>
+      <div class="kpi-sub" id="kpi-scope-sub">6 科小節檢核進度</div>
+    </div>
+
+    <div class="kpi-card" style="--accent:#b45309;">
+      <div class="kpi-label"><span>🏆 各科互動測驗</span><span id="kpi-quiz-pct">0%</span></div>
+      <div class="kpi-value" id="kpi-quiz-val">-- / 15 項</div>
+      <div class="bar-track"><div class="bar-fill" id="kpi-quiz-bar" style="width:0%"></div></div>
+      <div class="kpi-sub" id="kpi-quiz-sub">累計刷題 -- 次</div>
+    </div>
+  </section>
+
+  <!-- 1. 英 7-9 單字 -->
+  <section class="panel">
+    <div class="panel-head">
+      <div class="panel-title">🔤 英 7～9 單字 15 分鐘背誦與複習系統</div>
+      <a class="panel-link" href="../english/英7-9單字15分鐘背誦與複習系統.html">開啟單字系統 →</a>
+    </div>
+    <div class="meta-row" id="vocab-pills"></div>
+    <div class="day-chips" id="vocab-days"></div>
+    <div class="word-cols">
+      <div class="word-box severe">
+        <h3>🔴🔴 頑固錯字（優先複習）</h3>
+        <ul class="word-list" id="vocab-red2"></ul>
+      </div>
+      <div class="word-box warn">
+        <h3>🔴 紅點待加強單字</h3>
+        <ul class="word-list" id="vocab-red1"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 三段期末考範圍 6 科 58 小節 -->
+  <section class="panel">
+    <div class="panel-head">
+      <div class="panel-title">📑 115-1 三段期末考範圍總覽（6 科 58 小節）</div>
+      <a class="panel-link" href="./三段期末考範圍總覽.html">前往勾選範圍 →</a>
+    </div>
+    <div class="subj-grid" id="scope-grid"></div>
+  </section>
+
+  <!-- 3. 改良版六週讀書計畫 -->
+  <section class="panel">
+    <div class="panel-head">
+      <div class="panel-title">📅 改良版六週段考讀書計畫（12/7 ～ 1/17）</div>
+      <a class="panel-link" href="./改良版讀書計畫.html">開啟讀書計畫 →</a>
+    </div>
+    <div class="meta-row" id="plan-pills"></div>
+    <div class="day-chips" id="plan-days"></div>
+  </section>
+
+  <!-- 4. 各科互動測驗與筆記 -->
+  <section class="panel">
+    <div class="panel-head">
+      <div class="panel-title">📝 各科互動測驗與筆記紀錄</div>
+      <a class="panel-link" href="../chinese/index.html">前往國文專區 →</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>科目</th>
+            <th>單元名稱</th>
+            <th>狀態</th>
+            <th>累計刷題</th>
+            <th>最高分</th>
+            <th>已熟記閃卡</th>
+            <th>待複習錯題</th>
+            <th>最後更新</th>
+          </tr>
+        </thead>
+        <tbody id="quiz-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. 動態建議 -->
+  <section class="advice-box">
+    <h2>💡 學習進度小結與下一步建議</h2>
+    <ul id="advice-list"></ul>
+  </section>
+</main>
+
+<footer>
+  Nico 高中數位學習網 · 學習進度總覽（支援跨裝置雲端即時同步）
+</footer>
+
+<script>
+const API_QUIZ = "https://script.google.com/macros/s/AKfycbxtLSvq9YSI6ap7M7HOgCYKHvzV3hCNrb-sm6vZs8sX6MTIN6fvoPbH7dJVAUydqadK/exec";
+const API_PLAN = "https://script.google.com/macros/s/AKfycbxYrAzSDAAw6Tmoec9sIpvXcZNZzE6G-JW192QHbjaNB9v6qWMj8q-DmTrlk1C53MUx/exec";
+const STUDENT_KEY = "eng_b3_l7_l9_current_student_v2";
+const TOTAL_VOCAB_DAYS = 42;
+const TOTAL_PLAN_DAYS = 42;
+const TOTAL_SCOPE_ITEMS = 58;
+
+const VOCAB_MAP = {"L7-01": {"w": "theory", "pos": "n. [C, U]", "zh": "學說；理論"}, "L7-02": {"w": "psychology", "pos": "n. [U]", "zh": "心理學"}, "L7-03": {"w": "demonstrate", "pos": "vt.", "zh": "表達；展示"}, "L7-04": {"w": "interpret", "pos": "vt.", "zh": "理解；詮釋"}, "L7-05": {"w": "stiff", "pos": "adj.", "zh": "僵硬的"}, "L7-06": {"w": "scratch", "pos": "vt. / n. [C]", "zh": "搔抓；刮痕、抓傷"}, "L7-07": {"w": "exhibit", "pos": "vt.", "zh": "表現；表露；展覽"}, "L7-08": {"w": "gesture", "pos": "n. [C] / vi.", "zh": "手勢；姿勢；用動作示意"}, "L7-09": {"w": "moreover", "pos": "adv.", "zh": "此外"}, "L7-10": {"w": "conscious", "pos": "adj.", "zh": "意識到；注意到 (be conscious of)"}, "L7-11": {"w": "observe", "pos": "vt.", "zh": "觀察"}, "L7-12": {"w": "reverse", "pos": "n. / vt. / adj.", "zh": "相反的情況；反轉；相反的"}, "L7-13": {"w": "significant", "pos": "adj.", "zh": "重要的；顯著的"}, "L7-14": {"w": "circumstance", "pos": "n. [C]", "zh": "條件；狀況 (under no circumstances)"}, "L7-15": {"w": "initially", "pos": "adv.", "zh": "起初"}, "L7-16": {"w": "glance", "pos": "vi. / n. [C]", "zh": "匆匆一瞥 (glance at)"}, "L7-17": {"w": "automatically", "pos": "adv.", "zh": "無意識地；不假思索地"}, "L7-18": {"w": "track", "pos": "vt.", "zh": "追蹤"}, "L7-19": {"w": "adore", "pos": "vt.", "zh": "愛慕；熱愛"}, "L7-20": {"w": "affection", "pos": "n. [U, sing.]", "zh": "喜愛 (affection for/to)"}, "L7-21": {"w": "interact", "pos": "vi.", "zh": "互動；交流 (interact with)"}, "L7-22": {"w": "meaningful", "pos": "adj.", "zh": "有意義的；重要的"}, "L7-23": {"w": "fellow", "pos": "adj. / n. [C]", "zh": "同伴的；同事的；同輩"}, "L7-P1": {"w": "account for", "pos": "phr.", "zh": "（數量上）佔……"}, "L7-P2": {"w": "as well", "pos": "phr.", "zh": "此外；也"}, "L7-P3": {"w": "in the case of", "pos": "phr.", "zh": "關於；在……的情況下"}, "L7-P4": {"w": "under the circumstances", "pos": "phr.", "zh": "在這種情況下"}, "L7-P5": {"w": "follow suit", "pos": "phr.", "zh": "照著做"}, "L7-P6": {"w": "aside from", "pos": "phr.", "zh": "除了……之外"}, "L7-P7": {"w": "best of all", "pos": "phr.", "zh": "最棒地"}, "L7-R1": {"w": "Albert Mehrabian", "pos": "n.", "zh": "艾伯特．麥拉賓（提出 7-38-55 法則的心理學教授）"}, "L7-R2": {"w": "telltale", "pos": "adj.", "zh": "無法掩飾的"}, "L7-R3": {"w": "outward", "pos": "adj.", "zh": "朝外的"}, "L7-R4": {"w": "falsehood", "pos": "n. [C]", "zh": "謊言"}, "L7-R5": {"w": "telling", "pos": "adj.", "zh": "顯露內心活動的"}, "L7-R6": {"w": "subconsciously", "pos": "adv.", "zh": "潛意識地"}, "L8-01": {"w": "abuse", "pos": "n. [U] / vt.", "zh": "虐待"}, "L8-02": {"w": "highlight", "pos": "n. [C] / vt.", "zh": "最精彩的部分；強調"}, "L8-03": {"w": "economy", "pos": "n. [C]", "zh": "經濟"}, "L8-04": {"w": "demand", "pos": "n. [U] / vt.", "zh": "需求；要求"}, "L8-05": {"w": "illegally", "pos": "adv.", "zh": "非法地"}, "L8-06": {"w": "lure", "pos": "vt. / n. sing.", "zh": "引誘；誘惑、吸引力"}, "L8-07": {"w": "herd", "pos": "n. [C]", "zh": "獸群 (a herd of)"}, "L8-08": {"w": "brutal", "pos": "adj.", "zh": "殘暴的"}, "L8-09": {"w": "operator", "pos": "n. [C]", "zh": "經營者"}, "L8-10": {"w": "mercilessly", "pos": "adv.", "zh": "冷酷無情地；殘忍地"}, "L8-11": {"w": "strike", "pos": "vt. / n. [U]", "zh": "打、擊 (struck-struck)；罷工 (on strike)"}, "L8-12": {"w": "commit", "pos": "vt.", "zh": "犯（罪）；承諾、致力 (commit oneself to)"}, "L8-13": {"w": "obedient", "pos": "adj.", "zh": "服從的；順從的 (be obedient to)"}, "L8-14": {"w": "tame", "pos": "vt. / adj.", "zh": "馴服；馴服的"}, "L8-15": {"w": "vulnerable", "pos": "adj.", "zh": "脆弱的；容易受傷害的 (be vulnerable to)"}, "L8-16": {"w": "permanent", "pos": "adj.", "zh": "永久的"}, "L8-17": {"w": "adequate", "pos": "adj.", "zh": "充足的；足夠的"}, "L8-18": {"w": "exhaustion", "pos": "n. [U]", "zh": "筋疲力盡"}, "L8-19": {"w": "complex", "pos": "adj.", "zh": "複雜的"}, "L8-20": {"w": "intelligent", "pos": "adj.", "zh": "聰明的；有才智的"}, "L8-P1": {"w": "lead to", "pos": "phr.", "zh": "導致；造成"}, "L8-P2": {"w": "what's more", "pos": "phr.", "zh": "此外"}, "L8-P3": {"w": "worse still", "pos": "phr.", "zh": "更糟的是"}, "L8-P4": {"w": "deal with", "pos": "phr.", "zh": "解決；處理"}, "L8-P5": {"w": "take pleasure in", "pos": "phr.", "zh": "以……為樂；喜歡做……"}, "L8-P6": {"w": "go about", "pos": "phr.", "zh": "做……；忙碌於……"}, "L8-R1": {"w": "calf", "pos": "n. [C]", "zh": "小牛；幼象"}, "L8-R2": {"w": "trapper", "pos": "n. [C]", "zh": "捕殺動物者"}, "L8-R3": {"w": "spine", "pos": "n. [C]", "zh": "脊柱；脊椎"}, "L8-R4": {"w": "flesh", "pos": "n. [U]", "zh": "（人或動物的）肉；果肉"}, "L8-R5": {"w": "bullhook", "pos": "n. [C]", "zh": "（趕象、馴象用的）象鉤"}, "L8-R6": {"w": "roam", "pos": "vi.", "zh": "閒逛（於）；漫步（於）"}, "L9-01": {"w": "pilgrimage", "pos": "n. [C]", "zh": "朝聖之旅"}, "L9-02": {"w": "unify", "pos": "vt.", "zh": "使……成為一體；凝聚"}, "L9-03": {"w": "exaggeration", "pos": "n. [U, C]", "zh": "誇張；誇大"}, "L9-04": {"w": "undoubtedly", "pos": "adv.", "zh": "無疑地"}, "L9-05": {"w": "exact", "pos": "adj.", "zh": "精確的"}, "L9-06": {"w": "authorities", "pos": "n. pl.", "zh": "當局；掌權者"}, "L9-07": {"w": "cast", "pos": "vt. / n. [C]", "zh": "擲、拋 (cast-cast)；全體演員"}, "L9-08": {"w": "devotion", "pos": "n. [U]", "zh": "虔誠；致力、投入 (devotion to)"}, "L9-09": {"w": "throng", "pos": "n. [C]", "zh": "聚集的人群；一大群人 (a throng of)"}, "L9-10": {"w": "explosive", "pos": "adj.", "zh": "震耳欲聾的；爆炸性的"}, "L9-11": {"w": "pierce", "pos": "vt. / vi.", "zh": "（光線、聲音）穿過；扎、刺穿"}, "L9-12": {"w": "emerge", "pos": "vi.", "zh": "出現 (emerge from)"}, "L9-13": {"w": "blessing", "pos": "n. sing.", "zh": "神的祝福"}, "L9-14": {"w": "kneel", "pos": "vi.", "zh": "跪 (knelt-knelt)"}, "L9-15": {"w": "pavement", "pos": "n. [U]", "zh": "（鋪過的）路面"}, "L9-16": {"w": "hospitality", "pos": "n. [U]", "zh": "好客；殷勤款待"}, "L9-17": {"w": "enthusiastically", "pos": "adv.", "zh": "熱情地"}, "L9-18": {"w": "facilities", "pos": "n. pl.", "zh": "設施"}, "L9-19": {"w": "accommodations", "pos": "n. pl.", "zh": "住宿"}, "L9-20": {"w": "religious", "pos": "adj.", "zh": "宗教的"}, "L9-21": {"w": "humanity", "pos": "n. [U]", "zh": "人道；仁慈"}, "L9-22": {"w": "ritual", "pos": "n. [C]", "zh": "宗教儀式"}, "L9-23": {"w": "designate", "pos": "vt.", "zh": "指定；認定"}, "L9-24": {"w": "heritage", "pos": "n. usually sing.", "zh": "（國家或社會的）文化遺產"}, "L9-P1": {"w": "set out", "pos": "phr.", "zh": "出發"}, "L9-P2": {"w": "send...off", "pos": "phr.", "zh": "送行"}, "L9-P3": {"w": "in the meantime", "pos": "phr.", "zh": "期間；同時"}, "L9-P4": {"w": "all manner of", "pos": "phr.", "zh": "各式各樣的"}, "L9-P5": {"w": "be looking to", "pos": "phr.", "zh": "試圖……"}, "L9-R1": {"w": "Mazu", "pos": "n.", "zh": "媽祖"}, "L9-R2": {"w": "mania", "pos": "n. [C]", "zh": "瘋狂；狂熱"}, "L9-R3": {"w": "festivity", "pos": "n. [C]", "zh": "慶典"}, "L9-R4": {"w": "Zhenlan Temple", "pos": "n.", "zh": "鎮瀾宮"}, "L9-R5": {"w": "lunar calendar", "pos": "n. [C]", "zh": "陰曆；農曆"}, "L9-R6": {"w": "sedan chair", "pos": "n. [C]", "zh": "轎座"}, "L9-R7": {"w": "wane", "pos": "vi.", "zh": "衰退；下降"}, "L9-R8": {"w": "horn", "pos": "n. [C]", "zh": "（樂器）號角"}, "L9-R9": {"w": "firework", "pos": "n. [C]", "zh": "煙火"}, "L9-R10": {"w": "firecracker", "pos": "n. [C]", "zh": "爆竹"}};
+const SCOPE_SUBJECTS = [{"name": "📖 國文", "items": [{"id": "chi-9-a", "unit": "", "label": "課文＆注釋重點"}, {"id": "chi-9-b", "unit": "", "label": "講義題目＆訂正"}, {"id": "chi-10-a", "unit": "", "label": "課文＆注釋重點"}, {"id": "chi-10-b", "unit": "", "label": "講義題目＆訂正"}, {"id": "chi-11-a", "unit": "", "label": "課文語譯＆注釋"}, {"id": "chi-11-b", "unit": "", "label": "講義題目＆訂正"}, {"id": "chi-12-a", "unit": "", "label": "（一）〈公輸〉（墨子，p.202）"}, {"id": "chi-12-b", "unit": "", "label": "（二）〈猛狗社鼠〉（韓非，p.212）"}, {"id": "chi-12-c", "unit": "", "label": "自學選文《廢墟裡的少年》（p.224，參考瀏覽）"}, {"id": "chi-sup-a", "unit": "", "label": "國文補充講義（國補）"}, {"id": "chi-sup-b", "unit": "", "label": "《讀心閱情》5"}, {"id": "chi-sup-c", "unit": "", "label": "《讀心閱情》6"}]}, {"name": "🔤 英文", "items": [{"id": "eng-7-text", "unit": "", "label": "課文精讀"}, {"id": "eng-7-voc", "unit": "", "label": "單字＆片語"}, {"id": "eng-7-gram", "unit": "", "label": "課本文法"}, {"id": "eng-7-trans", "unit": "", "label": "四合一翻譯"}, {"id": "eng-8-text", "unit": "", "label": "課文瀏覽"}, {"id": "eng-8-voc", "unit": "", "label": "單字＆片語"}, {"id": "eng-8-gram", "unit": "", "label": "課本文法"}, {"id": "eng-8-trans", "unit": "", "label": "四合一翻譯"}, {"id": "eng-9-text", "unit": "", "label": "課文精讀"}, {"id": "eng-9-voc", "unit": "", "label": "單字＆片語"}, {"id": "eng-9-gram", "unit": "", "label": "課本文法"}, {"id": "eng-9-trans", "unit": "", "label": "四合一翻譯"}, {"id": "eng-ext-g", "unit": "", "label": "文法總複習：CHAPTER 12 分詞"}, {"id": "eng-ext-rh", "unit": "", "label": "Reading Highlights 2（RH2）U9～12"}, {"id": "eng-ext-all", "unit": "", "label": "ALL+ 英聽 12 月"}]}, {"name": "📐 數學 A", "items": [{"id": "math-8-a", "unit": "", "label": "數8 講義"}, {"id": "math-8-b", "unit": "", "label": "數8 習作"}, {"id": "math-9-a", "unit": "", "label": "數9 講義"}, {"id": "math-9-b", "unit": "", "label": "數9 習作"}, {"id": "math-10-a", "unit": "", "label": "數10 講義"}, {"id": "math-10-b", "unit": "", "label": "數10 習作"}, {"id": "math-all-a", "unit": "", "label": "數 8–10 總複習習作"}, {"id": "math-all-b", "unit": "", "label": "學校數學考卷錯題"}]}, {"name": "🌍 地理", "items": [{"id": "geo-6-1", "unit": "", "label": "6-1 臺灣自然環境的特殊性（p.129）"}, {"id": "geo-6-2", "unit": "", "label": "6-2 臺灣的多元族群（p.138）"}, {"id": "geo-6-3", "unit": "", "label": "6-3 移民文化兼容並蓄（p.143）"}, {"id": "geo-6-4", "unit": "", "label": "地理探究：臺灣經濟發展與世界的關聯（p.149）"}, {"id": "geo-7-1", "unit": "", "label": "7-1 東亞文化圈形成的環境背景（p.157）"}, {"id": "geo-7-2", "unit": "", "label": "7-2 經濟崛起與轉型的歷程（p.163）"}, {"id": "geo-7-3", "unit": "", "label": "7-3 人口與環境問題（p.174）"}, {"id": "geo-7-4", "unit": "", "label": "地理探究：國家間的競爭與合作（p.179）"}]}, {"name": "🏛️ 歷史", "items": [{"id": "his-5-1", "unit": "", "label": "5-1 中國的危機與轉變（p.104）"}, {"id": "his-5-2", "unit": "", "label": "5-2 日本的蛻變（p.118）"}, {"id": "his-5-3", "unit": "", "label": "5-3 朝鮮與越南的因應（p.128）"}, {"id": "his-6-1", "unit": "", "label": "6-1 第二次世界大戰的東亞局勢（p.138）"}, {"id": "his-6-2", "unit": "", "label": "6-2 共產主義在東亞的發展（p.149）"}, {"id": "his-6-3", "unit": "", "label": "6-3 區域統合與未來展望（p.161）"}]}, {"name": "⚖️ 公民與社會", "items": [{"id": "civ-4-4", "unit": "", "label": "4-4 少年的刑事司法程序（p.110）"}, {"id": "civ-4-r", "unit": "", "label": "議起判讀：國民法官上路了！（p.117）"}, {"id": "civ-5-1", "unit": "", "label": "5-1 所有權的物權特性與保障（p.120）"}, {"id": "civ-5-2", "unit": "", "label": "5-2 配偶財產制的合理性（p.128）"}, {"id": "civ-5-3", "unit": "", "label": "5-3 繼承制度的合理性（p.135）"}, {"id": "civ-5-r", "unit": "", "label": "議起判讀：還在傳子不傳女嗎？（p.143）"}, {"id": "civ-6-1", "unit": "", "label": "6-1 勞動參與及社會永續（p.146）"}, {"id": "civ-6-2", "unit": "", "label": "6-2 契約自由與勞動參與的保障（p.153）"}, {"id": "civ-6-r", "unit": "", "label": "議起判讀：勞動也要性別平等（p.165）"}]}];
+
+const QUIZ_LIST = [
+  { subj: "國文", title: "L09 一點六米寬的樓梯（白話救星筆記）", id: "chinese_b3_l09_stairs_notes", href: "../chinese/高二上_L09_一點六米寬的樓梯_白話救星筆記.html" },
+  { subj: "國文", title: "L09 一點六米寬的樓梯（互動測驗）", id: "chinese_b3_l09_stairs", href: "../chinese/高二上_L09_一點六米寬的樓梯_互動測驗.html" },
+  { subj: "國文", title: "L10 草莓與灰燼（白話救星筆記）", id: "chinese_b3_l10_strawberry_notes", href: "../chinese/高二上_L10_草莓與灰燼_白話救星筆記.html" },
+  { subj: "國文", title: "L10 草莓與灰燼（互動測驗）", id: "chinese_b3_l10_strawberry", href: "../chinese/高二上_L10_草莓與灰燼_互動測驗.html" },
+  { subj: "國文", title: "L11 赤壁賦（白話救星筆記）", id: "chinese_b3_l11_chibi_notes", href: "../chinese/高二上_L11_赤壁賦_白話救星筆記.html" },
+  { subj: "國文", title: "L11 赤壁賦（互動測驗）", id: "chinese_b3_l11_chibi", href: "../chinese/高二上_L11_赤壁賦_互動測驗.html" },
+  { subj: "國文", title: "L09～L11 形音義特訓專區", id: "chinese_b3_l09_l11_xingyinyi", href: "../chinese/高二上_L09_L11_形音義特訓專區.html" },
+  { subj: "英文高頻", title: "Basic U9 循序學習與刷題", id: "eng_highfreq_l3l6_basic_u9", href: "../english/英文-高頻L3L6-Basic-U9-循序學習與刷題.html" },
+  { subj: "英文高頻", title: "Basic U10 循序學習與刷題", id: "eng_highfreq_l3l6_basic_u10", href: "../english/英文-高頻L3L6-Basic-U10-循序學習與刷題.html" },
+  { subj: "英文高頻", title: "Basic U11 循序學習與刷題", id: "eng_highfreq_l3l6_basic_u11", href: "../english/英文-高頻L3L6-Basic-U11-循序學習與刷題.html" },
+  { subj: "英文高頻", title: "Basic U12 循序學習與刷題", id: "eng_highfreq_l3l6_basic_u12", href: "../english/英文-高頻L3L6-Basic-U12-循序學習與刷題.html" },
+  { subj: "英文高頻", title: "Advanced U9 循序學習與刷題", id: "eng_highfreq_l3l6_adv_u9", href: "../english/英文-高頻L3L6-Advanced-U9-循序學習與刷題.html" },
+  { subj: "英文高頻", title: "Advanced U10 循序學習與刷題", id: "eng_highfreq_l3l6_adv_u10", href: "../english/英文-高頻L3L6-Advanced-U10-循序學習與刷題.html" },
+  { subj: "英文高頻", title: "Advanced U11 循序學習與刷題", id: "eng_highfreq_l3l6_adv_u11", href: "../english/英文-高頻L3L6-Advanced-U11-循序學習與刷題.html" },
+  { subj: "英文高頻", title: "Advanced U12 循序學習與刷題", id: "eng_highfreq_l3l6_adv_u12", href: "../english/英文-高頻L3L6-Advanced-U12-循序學習與刷題.html" }
+];
+
+const INITIAL_SNAPSHOT = {"capturedAt": "2026-12-22 08:50", "vocab": {"daysDone": {"12/07": {"done": true, "at": 1797854893630}, "12/08": {"done": true, "at": 1797854893630}, "12/09": {"done": true, "at": 1797854893630}, "12/10": {"done": true, "at": 1797854893630}, "12/11": {"done": true, "at": 1797854893630}, "12/12": {"done": true, "at": 1797854893630}, "12/13": {"done": true, "at": 1797854893630}, "12/14": {"done": true, "at": 1797854893630}, "12/15": {"done": true, "at": 1797854893630}, "12/16": {"done": true, "at": 1797854893630}, "12/17": {"done": true, "at": 1797854893630}, "12/18": {"done": true, "at": 1797854893630}, "12/19": {"done": true, "at": 1797854893630}, "12/20": {"done": true, "at": 1797854893630}, "12/21": {"done": true, "at": 1797854893630}}, "wordStatus": {"L7-03": {"level": -2, "hits": 3, "misses": 2, "at": 1797854164440}, "L8-R5": {"level": -2, "hits": 1, "misses": 2, "at": 1797854171757}, "L8-R6": {"level": -2, "hits": 0, "misses": 3, "at": 1797854167807}, "L9-02": {"level": -1, "hits": 0, "misses": 1, "at": 1797854866317}, "L9-04": {"level": -1, "hits": 0, "misses": 1, "at": 1797854889347}, "L9-05": {"level": -1, "hits": 0, "misses": 1, "at": 1797854870163}, "L9-06": {"level": -1, "hits": 0, "misses": 1, "at": 1797854875630}, "KNOWN-0": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-1": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-2": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-3": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-4": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-5": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-6": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-7": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-8": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-9": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-10": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-11": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-12": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-13": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-14": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-15": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-16": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-17": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-18": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-19": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-20": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-21": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-22": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-23": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-24": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-25": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-26": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-27": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-28": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-29": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-30": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-31": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-32": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-33": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-34": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-35": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-36": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-37": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-38": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-39": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-40": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-41": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-42": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-43": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-44": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-45": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-46": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-47": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-48": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-49": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-50": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-51": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-52": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-53": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-54": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-55": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-56": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-57": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-58": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-59": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-60": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-61": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}, "KNOWN-62": {"level": 1, "hits": 2, "misses": 0, "at": 1797854372255}}}, "plan": {"days": {"1207": {"done": true, "at": 1}, "1209": {"done": true, "at": 1797432841707}, "1212": {"done": true, "at": 1797431772067}, "1213": {"done": true, "at": 1797246696354}, "1216": {"done": true, "at": 1797855213839}, "1218": {"done": true, "at": 1797468849904}}}, "scope": {"flashKnown": {"chi-10-a": {"known": true, "at": 1797856166007}, "chi-10-b": {"known": true, "at": 1797856166007}, "eng-7-text": {"known": true, "at": 1797856212116}, "eng-7-voc": {"known": true, "at": 1797856187468}, "eng-8-voc": {"known": true, "at": 1797856177849}, "eng-9-text": {"known": true, "at": 1797856182102}, "math-8-a": {"known": true, "at": 1797856206449}, "math-8-b": {"known": true, "at": 1797856206449}}}, "quizzes": {"chinese_b3_l10_strawberry": {"exists": true, "state": {"totalDone": 27, "bestScore": 100, "wrongMap": {}, "flashKnown": {"f0": {"known": true, "at": 1797656940000}, "f1": {"known": true, "at": 1797656940000}, "f2": {"known": true, "at": 1797656940000}, "f3": {"known": true, "at": 1797656940000}, "f4": {"known": true, "at": 1797656940000}, "f5": {"known": true, "at": 1797656940000}, "f6": {"known": true, "at": 1797656940000}, "f7": {"known": true, "at": 1797656940000}, "f8": {"known": true, "at": 1797656940000}, "f9": {"known": true, "at": 1797656940000}, "f10": {"known": true, "at": 1797656940000}, "f11": {"known": true, "at": 1797656940000}, "f12": {"known": true, "at": 1797656940000}, "f13": {"known": true, "at": 1797656940000}, "f14": {"known": true, "at": 1797656940000}, "f15": {"known": true, "at": 1797656940000}}}}, "chinese_b3_l10_strawberry_notes": {"exists": true, "state": {"totalDone": 5, "bestScore": 100, "wrongMap": {}, "flashKnown": {"f0": {"known": true, "at": 1797654360000}, "f1": {"known": true, "at": 1797654360000}, "f2": {"known": true, "at": 1797654360000}, "f3": {"known": true, "at": 1797654360000}, "f4": {"known": true, "at": 1797654360000}}}}}};
+
+function fmtTime(ms) {
+  if (!ms || ms < 1000000000000) return "—";
+  const d = new Date(ms);
+  const p = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+function fmtPlanDay(code) {
+  if (code && code.length === 4) return code.slice(0,2) + "/" + code.slice(2);
+  return code;
+}
+
+async function gasPost(url, body) {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+    body: JSON.stringify(body)
+  });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return await res.json();
+}
+
+function renderAll(data) {
+  // 1. Vocab
+  const vst = data.vocab || { daysDone: {}, wordStatus: {} };
+  const vDays = Object.keys(vst.daysDone || {}).filter(k => vst.daysDone[k] && vst.daysDone[k].done).sort();
+  const ws = vst.wordStatus || {};
+  const wEntries = Object.entries(ws);
+  const knownCount = wEntries.filter(([,v]) => (v.level || 0) >= 1).length;
+  const red1 = wEntries.filter(([,v]) => v.level === -1).sort((a,b) => a[0].localeCompare(b[0]));
+  const red2 = wEntries.filter(([,v]) => (v.level || 0) <= -2).sort((a,b) => a[0].localeCompare(b[0]));
+  const vLast = Math.max(
+    0,
+    ...Object.values(vst.daysDone || {}).map(v => v.at || 0),
+    ...Object.values(ws).map(v => v.at || 0)
+  );
+  const vPct = Math.round(vDays.length / TOTAL_VOCAB_DAYS * 1000) / 10;
+
+  document.getElementById("kpi-vocab-val").textContent = `${vDays.length} / ${TOTAL_VOCAB_DAYS} 天`;
+  document.getElementById("kpi-vocab-pct").textContent = `${vPct}%`;
+  document.getElementById("kpi-vocab-bar").style.width = `${Math.min(100, vPct)}%`;
+  document.getElementById("kpi-vocab-sub").textContent = `已熟記 ${knownCount} 字｜待加強 ${red1.length + red2.length} 字`;
+
+  document.getElementById("vocab-pills").innerHTML = `
+    <span class="pill pill-green">✅ 完成 ${vDays.length} 天</span>
+    <span class="pill pill-blue">📚 已測驗 ${wEntries.length} 字</span>
+    <span class="pill pill-green">🌟 已熟記 ${knownCount} 字</span>
+    <span class="pill pill-red">🔴🔴 頑固錯字 ${red2.length} 字</span>
+    <span class="pill pill-amber">🔴 紅點 ${red1.length} 字</span>
+    <span class="pill pill-gray">🕒 更新：${fmtTime(vLast)}</span>
+  `;
+
+  document.getElementById("vocab-days").innerHTML = vDays.length
+    ? vDays.map(d => `<span class="day-chip">✓ ${d}</span>`).join("")
+    : `<span class="empty-note">尚未有單字打卡紀錄</span>`;
+
+  const renderWordList = (arr, emptyMsg) => arr.length
+    ? arr.map(([id, v]) => {
+        const info = VOCAB_MAP[id];
+        const word = info ? info.w : id;
+        const pos = info && info.pos ? ` <em>${info.pos}</em>` : "";
+        const zh = info ? info.zh : "";
+        return `<li>
+          <div><span class="w-code">${id}</span><span class="w-en">${word}</span>${pos} <span class="w-zh">${zh}</span></div>
+          <span class="w-stat">對 ${v.hits||0}／錯 ${v.misses||0}</span>
+        </li>`;
+      }).join("")
+    : `<li class="empty-note">${emptyMsg}</li>`;
+
+  document.getElementById("vocab-red2").innerHTML = renderWordList(red2, "太棒了！目前沒有頑固錯字 🎉");
+  document.getElementById("vocab-red1").innerHTML = renderWordList(red1, "目前沒有紅點單字 🎉");
+
+  // 2. Plan
+  const pst = data.plan || { days: {} };
+  const pDays = Object.keys(pst.days || {}).filter(k => pst.days[k] && pst.days[k].done).sort();
+  const pLast = Math.max(0, ...Object.values(pst.days || {}).map(v => v.at || 0));
+  const pPct = Math.round(pDays.length / TOTAL_PLAN_DAYS * 1000) / 10;
+
+  document.getElementById("kpi-plan-val").textContent = `${pDays.length} / ${TOTAL_PLAN_DAYS} 天`;
+  document.getElementById("kpi-plan-pct").textContent = `${pPct}%`;
+  document.getElementById("kpi-plan-bar").style.width = `${Math.min(100, pPct)}%`;
+  document.getElementById("kpi-plan-sub").textContent = `最後更新：${fmtTime(pLast)}`;
+
+  document.getElementById("plan-pills").innerHTML = `
+    <span class="pill pill-green">✅ 已勾選 ${pDays.length} / ${TOTAL_PLAN_DAYS} 天（${pPct}%）</span>
+    <span class="pill pill-gray">🕒 最後更新：${fmtTime(pLast)}</span>
+  `;
+  document.getElementById("plan-days").innerHTML = pDays.length
+    ? pDays.map(d => `<span class="day-chip">✓ ${fmtPlanDay(d)}</span>`).join("")
+    : `<span class="empty-note">尚未勾選讀書計畫日期</span>`;
+
+  // 3. Scope (6 subjects, 58 items)
+  const fk = (data.scope && data.scope.flashKnown) || {};
+  const checkedSet = new Set(Object.keys(fk).filter(k => fk[k] && fk[k].known));
+  const sLast = Math.max(0, ...Object.values(fk).map(v => v.at || 0));
+  const sPct = Math.round(checkedSet.size / TOTAL_SCOPE_ITEMS * 1000) / 10;
+
+  document.getElementById("kpi-scope-val").textContent = `${checkedSet.size} / ${TOTAL_SCOPE_ITEMS} 小節`;
+  document.getElementById("kpi-scope-pct").textContent = `${sPct}%`;
+  document.getElementById("kpi-scope-bar").style.width = `${Math.min(100, sPct)}%`;
+  document.getElementById("kpi-scope-sub").textContent = `最後更新：${fmtTime(sLast)}`;
+
+  document.getElementById("scope-grid").innerHTML = SCOPE_SUBJECTS.map(subj => {
+    const doneItems = subj.items.filter(it => checkedSet.has(it.id));
+    const pct = subj.items.length ? Math.round(doneItems.length / subj.items.length * 100) : 0;
+    const tags = doneItems.length
+      ? doneItems.map(it => `<span class="done-tag">✓ ${it.id.toUpperCase()} ${it.label}</span>`).join("")
+      : `<span class="empty-note">尚未勾選小節</span>`;
+    return `
+      <div class="subj-box">
+        <div class="subj-top">
+          <span>${subj.name}</span>
+          <span>${doneItems.length} / ${subj.items.length}（${pct}%）</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%; --accent:#2563eb;"></div></div>
+        <div class="subj-items">${tags}</div>
+      </div>
+    `;
+  }).join("");
+
+  // 4. Quizzes
+  const qMap = data.quizzes || {};
+  let activeQuizCount = 0;
+  let totalDoneSum = 0;
+  let rowsHtml = "";
+
+  QUIZ_LIST.forEach(q => {
+    const rec = qMap[q.id];
+    const has = rec && rec.exists && rec.state;
+    if (has) {
+      activeQuizCount++;
+      const st = rec.state;
+      totalDoneSum += (st.totalDone || 0);
+      const known = Object.values(st.flashKnown || {}).filter(v => v && v.known).length;
+      const wrong = Object.values(st.wrongMap || {}).filter(v => v && v.wrong).length;
+      const qLast = Math.max(
+        0,
+        ...Object.values(st.flashKnown || {}).map(v => v.at || 0),
+        ...Object.values(st.wrongMap || {}).map(v => v.at || 0)
+      );
+      const best = st.bestScore || 0;
+      rowsHtml += `
+        <tr>
+          <td><span class="pill pill-blue">${q.subj}</span></td>
+          <td><a class="q-link" href="${q.href}">${q.title}</a></td>
+          <td><span class="pill pill-green">已進行</span></td>
+          <td>${st.totalDone || 0} 次</td>
+          <td class="${best >= 100 ? 'score-100' : ''}">${best} 分</td>
+          <td>${known} 張</td>
+          <td>${wrong > 0 ? `<span class="pill pill-red">${wrong} 題</span>` : '0 題'}</td>
+          <td>${fmtTime(qLast)}</td>
+        </tr>
+      `;
+    } else {
+      rowsHtml += `
+        <tr>
+          <td><span class="pill pill-gray">${q.subj}</span></td>
+          <td><a class="q-link" href="${q.href}">${q.title}</a></td>
+          <td><span class="pill pill-gray">尚無紀錄</span></td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+        </tr>
+      `;
+    }
+  });
+
+  const qPct = Math.round(activeQuizCount / QUIZ_LIST.length * 1000) / 10;
+  document.getElementById("kpi-quiz-val").textContent = `${activeQuizCount} / ${QUIZ_LIST.length} 項`;
+  document.getElementById("kpi-quiz-pct").textContent = `${qPct}%`;
+  document.getElementById("kpi-quiz-bar").style.width = `${Math.min(100, qPct)}%`;
+  document.getElementById("kpi-quiz-sub").textContent = `累計刷題 ${totalDoneSum} 次`;
+  document.getElementById("quiz-tbody").innerHTML = rowsHtml;
+
+  // 5. Dynamic Advice
+  const advice = [];
+  if (vDays.length > 0) {
+    const rate = wEntries.length ? Math.round(knownCount / wEntries.length * 100) : 0;
+    advice.push(`<strong>表現亮點</strong>：英 7～9 單字已累積完成 <strong>${vDays.length} 天</strong>，熟記率達 <strong>${rate}%</strong>（${knownCount}/${wEntries.length} 字）。`);
+  }
+  if (red2.length > 0) {
+    const topWords = red2.map(([id]) => VOCAB_MAP[id] ? VOCAB_MAP[id].w : id).join("、");
+    advice.push(`<strong>優先複習單字</strong>：目前有 <strong>${red2.length} 個頑固錯字</strong>（${topWords}）與 ${red1.length} 個紅點單字，建議下次 15 分鐘複習時優先清零。`);
+  }
+  const pendingChi = QUIZ_LIST.filter(q => q.subj === "國文" && !(qMap[q.id] && qMap[q.id].exists));
+  if (pendingChi.length > 0) {
+    advice.push(`<strong>國文科下一步</strong>：尚有 ${pendingChi.length} 個單元尚未開始作答，可優先挑戰 L11《赤壁賦》、L09《一點六米寬的樓梯》與形音義特訓。`);
+  }
+  const zeroSubjs = SCOPE_SUBJECTS.filter(s => s.items.every(it => !checkedSet.has(it.id))).map(s => s.name);
+  if (zeroSubjs.length > 0) {
+    advice.push(`<strong>期末考範圍提醒</strong>：${zeroSubjs.join("、")} 目前尚未勾選進度，若有完成複習記得前往「三段期末考範圍總覽」更新。`);
+  }
+  document.getElementById("advice-list").innerHTML = advice.map(a => `<li>${a}</li>`).join("");
+}
+
+async function loadAllCloud() {
+  const btn = document.getElementById("syncBtn");
+  const status = document.getElementById("syncStatus");
+  const student = (document.getElementById("studentName").value || "Nico").trim();
+  if (!student) return;
+  try { localStorage.setItem(STUDENT_KEY, student); } catch(e) {}
+
+  btn.disabled = true;
+  status.textContent = `正在從雲端同步「${student}」的最新進度…`;
+
+  try {
+    const tasks = [
+      gasPost(API_PLAN, { action: "get", student }),
+      gasPost(API_PLAN, { action: "plan_get", student }),
+      gasPost(API_QUIZ, { action: "quiz_get", student, quizId: "plan_115_1_final_scope" }),
+      ...QUIZ_LIST.map(q => gasPost(API_QUIZ, { action: "quiz_get", student, quizId: q.id }))
+    ];
+    const results = await Promise.all(tasks);
+    const vocabRes = results[0];
+    const planRes = results[1];
+    const scopeRes = results[2];
+    const quizzes = {};
+    QUIZ_LIST.forEach((q, idx) => {
+      const r = results[3 + idx];
+      if (r && r.ok && r.data) quizzes[q.id] = r.data;
+    });
+
+    renderAll({
+      vocab: vocabRes && vocabRes.ok && vocabRes.data ? vocabRes.data.state : {},
+      plan: planRes && planRes.ok && planRes.data ? planRes.data.state : {},
+      scope: scopeRes && scopeRes.ok && scopeRes.data ? scopeRes.data.state : {},
+      quizzes
+    });
+
+    status.textContent = `✅ 已同步「${student}」雲端最新資料（${fmtTime(Date.now())}）`;
+  } catch (err) {
+    console.error(err);
+    status.textContent = `⚠️ 雲端連線異常，目前顯示 ${INITIAL_SNAPSHOT.capturedAt} 快照資料`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// 初始化：先顯示快照，再自動背景拉取即時雲端資料
+(function init() {
+  try {
+    const saved = localStorage.getItem(STUDENT_KEY);
+    if (saved) document.getElementById("studentName").value = saved;
+  } catch(e) {}
+  renderAll(INITIAL_SNAPSHOT);
+  loadAllCloud();
+})();
+</script>
+</body>
+</html>
