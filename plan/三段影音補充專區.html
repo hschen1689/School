@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>115-1 高二上三段｜每日 30 分鐘影音補充專區</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #7c3aed;
+      --primary-dark: #4c1d95;
+      --chi: #be185d; --chi-bg: #fdf2f8; --chi-bd: #fbcfe8;
+      --eng: #6d28d9; --eng-bg: #f5f3ff; --eng-bd: #ddd6fe;
+      --math: #1d4ed8; --math-bg: #eff6ff; --math-bd: #bfdbfe;
+      --geo: #047857; --geo-bg: #ecfdf5; --geo-bd: #a7f3d0;
+      --his: #b45309; --his-bg: #fffbeb; --his-bd: #fde68a;
+      --civ: #0f766e; --civ-bg: #f0fdfa; --civ-bd: #99f6e4;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 26px 18px 64px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #312e81 0%, #6d28d9 55%, #db2777 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 26px 30px;
+      box-shadow: 0 10px 26px rgba(109, 40, 217, 0.22);
+      margin-bottom: 20px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .badge-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .badge.gold { background: #fef08a; color: #713f12; font-weight: 800; }
+
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-white { background: #fff; color: #4c1d95; }
+    .btn-ghost { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+
+    header.hero h1 { margin: 4px 0 6px; font-size: 1.72rem; }
+    header.hero p { margin: 0; opacity: 0.93; font-size: 0.94rem; }
+
+    /* Sticky Progress + Sync Card */
+    .progress-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+    .prog-label { min-width: 240px; }
+    .prog-label strong { color: var(--primary-dark); font-size: 0.98rem; }
+    .prog-time {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #059669;
+    }
+    .bar-wrap {
+      flex: 1;
+      min-width: 200px;
+      height: 13px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #7c3aed, #ec4899);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .reset-btn {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .reset-btn:hover { background: #e2e8f0; }
+
+    /* Sync Bar & Modal */
+    .sync-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      margin-top: 4px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 0.84rem;
+    }
+    .sync-left, .sync-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sync-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+    .sync-badge.ok { background: #dcfce7; color: #166534; }
+    .sync-badge.warn { background: #fef3c7; color: #92400e; }
+    .sync-badge.err { background: #fee2e2; color: #991b1b; }
+    .sync-btn {
+      background: #6d28d9;
+      color: #fff;
+      border: none;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sync-btn:hover { background: #5b21b6; }
+    .sync-btn-outline {
+      background: #fff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sync-btn-outline:hover { background: #f8fafc; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px 26px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.25);
+    }
+    .modal-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+    .modal-input:focus { outline: none; border-color: #7c3aed; }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .tab-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: #475569;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(124, 58, 237, 0.25);
+    }
+    .unwatched-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Tips Card */
+    .tips-strip {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 5px solid #7c3aed;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    /* Subject Section */
+    .subj-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .subj-header {
+      padding: 13px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .subj-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .subj-prog {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.85);
+      color: #334155;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .chi .subj-header { background: var(--chi-bg); border-bottom-color: var(--chi-bd); }
+    .chi .subj-header h2 { color: var(--chi); }
+    .eng .subj-header { background: var(--eng-bg); border-bottom-color: var(--eng-bd); }
+    .eng .subj-header h2 { color: var(--eng); }
+    .math .subj-header { background: var(--math-bg); border-bottom-color: var(--math-bd); }
+    .math .subj-header h2 { color: var(--math); }
+    .geo .subj-header { background: var(--geo-bg); border-bottom-color: var(--geo-bd); }
+    .geo .subj-header h2 { color: var(--geo); }
+    .his .subj-header { background: var(--his-bg); border-bottom-color: var(--his-bd); }
+    .his .subj-header h2 { color: var(--his); }
+    .civ .subj-header { background: var(--civ-bg); border-bottom-color: var(--civ-bd); }
+    .civ .subj-header h2 { color: var(--civ); }
+
+    .video-list {
+      list-style: none;
+      margin: 0;
+      padding: 14px 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .video-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .video-item.watched {
+      background: #f0fdf4;
+      border-color: #86efac;
+      opacity: 0.76;
+    }
+    .video-item.watched .v-title {
+      text-decoration: line-through;
+      color: #166534;
+    }
+
+    .v-check {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: #10b981;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .v-body { flex: 1; min-width: 0; }
+    .v-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tag-ch { background: #e0e7ff; color: #3730a3; }
+    .tag-dur { background: #f1f5f9; color: #334155; }
+    .tag-split { background: #fef3c7; color: #92400e; }
+    .tag-pick { background: #fce7f3; color: #9d174d; }
+
+    .v-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #0f172a;
+      margin-bottom: 3px;
+    }
+    .v-desc {
+      font-size: 0.85rem;
+      color: #475569;
+    }
+
+    .v-watch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      background: #dc2626;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-decoration: none;
+      white-space: nowrap;
+      align-self: center;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .v-watch-btn:hover { background: #b91c1c; transform: translateY(-1px); }
+
+    @media (max-width: 640px) {
+      .video-item { flex-wrap: wrap; }
+      .v-watch-btn { width: 100%; justify-content: center; margin-top: 6px; }
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="badge-group">
+          <span class="badge">115-1 高二上三段（期末考）</span>
+          <span class="badge gold">每天 30 分鐘加深加廣</span>
+          <span class="badge">6 科共 41 支精選影片</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-ghost" href="../index.html">🏠 各科總首頁</a>
+          <a class="btn btn-white" href="./改良版讀書計畫.html">📅 改良版讀書計畫</a>
+          <a class="btn btn-white" href="./三段期末考範圍總覽.html">📑 期末考範圍總覽</a>
+        </div>
+      </div>
+      <h1>🎬 三段每日 30 分鐘影音補充專區</h1>
+      <p>涵蓋國、英、數、地、歷、公全部 6 科！建議在讀該課前 1～2 天當作輕鬆預熱，超過 30 分鐘的影片分 2 天看完即可。</p>
+    </header>
+
+    <!-- Sticky Progress + Sync -->
+    <div class="progress-card">
+      <div class="prog-label">
+        <strong>已觀看進度</strong>
+        <span style="font-size: 0.86rem; color: var(--muted); margin-left: 6px;" id="progress-text">0 / 41 支（0%）</span>
+        <span class="prog-time" id="progress-mins">累計 0 分鐘</span>
+      </div>
+      <div class="bar-wrap"><div class="bar-fill" id="bar-fill"></div></div>
+      <button class="reset-btn" onclick="resetChecks()">重設紀錄</button>
+      <div class="sync-bar">
+        <div class="sync-left">
+          <span>👤 目前學生：</span>
+          <strong id="student-label">尚未設定</strong>
+          <button class="sync-btn-outline" onclick="openStudentModal(false)">🔄 切換學生</button>
+        </div>
+        <div class="sync-right">
+          <span id="sync-status" class="sync-badge">☁️ 準備中…</span>
+          <button class="sync-btn" onclick="syncNow(true)">☁️ 立即同步</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Student Entry Modal -->
+    <div id="student-modal" class="modal-backdrop" style="display:none;">
+      <div class="modal-card">
+        <h2 style="margin:0 0 6px; font-size:1.18rem; color:#4c1d95;">👋 設定學生身分（跨裝置雲端同步）</h2>
+        <p style="margin:0 0 14px; font-size:0.88rem; color:#64748b;">
+          輸入與<strong>讀書計畫／範圍總覽／單字系統</strong>相同的姓名或座號，已觀看勾選會自動同步到 Google 試算表！
+        </p>
+        <input type="text" id="student-input" class="modal-input" maxlength="30" placeholder="例如：Nico 或 20301" autocomplete="off" onkeydown="if(event.key==='Enter') confirmStudent()" />
+        <div id="student-err" style="color:#dc2626; font-size:0.82rem; min-height:20px; margin-top:6px;"></div>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
+          <button class="sync-btn-outline" id="btn-modal-cancel" onclick="closeStudentModal()" style="display:none; padding:8px 14px;">取消</button>
+          <button class="sync-btn" onclick="confirmStudent()" style="padding:8px 16px;">確認開始</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tips-strip">
+      💡 <strong>高效率看片 3 招</strong>：① 開 <strong>1.25x～1.5x 倍速</strong>，超過 30 分鐘分 2 天看；② 英文短片建議<strong>開英文字幕</strong>同時練英聽；③ 看完花 1 分鐘把最有印象的 <strong>3 個關鍵字</strong>寫在課本標題旁，隔天複習超有感！
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <div class="tabs" id="filter-tabs">
+        <button class="tab-btn active" data-filter="all">全部 (37)</button>
+        <button class="tab-btn" data-filter="chi">📖 國文 (7)</button>
+        <button class="tab-btn" data-filter="eng">🔤 英文 (7)</button>
+        <button class="tab-btn" data-filter="math">📐 數學 (4)</button>
+        <button class="tab-btn" data-filter="geo">🌍 地理 (6)</button>
+        <button class="tab-btn" data-filter="his">🏛️ 歷史 (7)</button>
+        <button class="tab-btn" data-filter="civ">⚖️ 公民 (10)</button>
+      </div>
+      <label class="unwatched-toggle">
+        <input type="checkbox" id="only-unwatched" /> 只看尚未觀看
+      </label>
+    </div>
+
+    <div id="sections-root"></div>
+
+    <footer>
+      115-1 高二上三段影音補充專區 ｜ 搭配：<a href="./改良版讀書計畫.html" style="color:#6d28d9; text-decoration:none; font-weight:600;">改良版讀書計畫.html</a> ｜ <a href="./三段期末考範圍總覽.html" style="color:#6d28d9; text-decoration:none; font-weight:600;">三段期末考範圍總覽.html</a>
+    </footer>
+  </div>
+
+  <script>
+    const CLOUD_API = "https://script.google.com/macros/s/AKfycbxtLSvq9YSI6ap7M7HOgCYKHvzV3hCNrb-sm6vZs8sX6MTIN6fvoPbH7dJVAUydqadK/exec";
+    const STUDENT_KEY = "eng_b3_l7_l9_current_student_v2";
+    const QUIZ_ID = "plan_115_1_final_videos";
+    const QUIZ_TITLE = "115-1高二上三段影音補充紀錄";
+    const LOCAL_PREFIX = "nico_115_1_final_videos_v1_";
+
+    const SECTIONS = [
+      {
+        code: "chi", cls: "chi", title: "📖 國文（翰林｜高中國文三）",
+        videos: [
+          { id: "v_chi_1", ch: "L9 一點六米寬的樓梯", mins: 17, dur: "17:18", title: "現代文作家專訪：一點六米寬的樓梯（顧玉玲）｜龍騰普高國文", desc: "顧玉玲老師本人親談移工故事與寫作背景，精準對應第 9 課與國寫情意題。", url: "https://www.youtube.com/watch?v=4wWKPdf2lMM" },
+          { id: "v_chi_2", ch: "L10 草莓與灰燼", mins: 62, dur: "61:55", split: "分 2～3 天看", title: "她揭開了「平庸之惡」的真相：漢娜．阿倫特｜一麟讀書", desc: "深入解析《草莓與灰燼——加害者的日常》背後核心概念「平庸的邪惡」。", url: "https://www.youtube.com/watch?v=Qk6Fp89c6Yg" },
+          { id: "v_chi_3", ch: "L11 赤壁賦", mins: 23, dur: "約 23 分", pick: "必看經典", title: "蘇東坡如何從失落到超脫？一條視頻讀懂赤壁賦人生三重境界｜意公子", desc: "從蘇軾生命歷程與主客問答切入，徹底打通〈赤壁賦〉核心哲思。", url: "https://www.youtube.com/watch?v=FhL47wbkp4o" },
+          { id: "v_chi_4", ch: "L11 赤壁賦", mins: 10, dur: "約 10 分", title: "蘇東坡是假豁達？人生如逆旅，我亦是行人｜意外藝術 EYArt", desc: "了解蘇軾黃州時期的心境轉折，對課文賞析與國寫都很加分。", url: "https://www.youtube.com/watch?v=X864otzv3oM" },
+          { id: "v_chi_5", ch: "L12 墨韓選讀・公輸", mins: 6, dur: "06:11", title: "墨子智鬥公輸盤！《公輸》非攻勝戰的戰國博弈｜6號叔叔", desc: "6 分鐘看懂墨子如何以邏輯與實戰推演說服楚王停戰。", url: "https://www.youtube.com/watch?v=HDBjiVynM5Q" },
+          { id: "v_chi_6", ch: "L12 墨韓選讀・猛狗社鼠", mins: 6, dur: "06:16", title: "猛狗與社鼠：政治寓言｜中華文化心靈教育", desc: "快速理解韓非子兩則核心寓言與法家治國思維。", url: "https://www.youtube.com/watch?v=Xs-6tshkEao" },
+          { id: "v_chi_7", ch: "L12 墨韓選讀全課", mins: 34, dur: "34:11", split: "分 2 天看", title: "文教(三)：墨韓選讀｜竹科實中 陳一綾老師（龍騰線上學堂）", desc: "高中名師完整導讀〈公輸〉與〈猛狗社鼠〉，考前觀念總整理。", url: "https://www.youtube.com/watch?v=cD3O8fPze7c" }
+        ]
+      },
+      {
+        code: "eng", cls: "eng", title: "🔤 英文（龍騰｜高中英文三）",
+        videos: [
+          { id: "v_eng_1", ch: "Ch12 分詞構句", mins: 7, dur: "約 6 分半", pick: "文法必看", title: "高中生必考三種分詞構句完整教學", desc: "快速掌握對等／從屬／形容詞子句改分詞構句的邏輯，省時高效。", url: "https://www.youtube.com/watch?v=6BSNCz5XERo" },
+          { id: "v_eng_2", ch: "Ch12 分詞構句", mins: 26, dur: "約 26 分", title: "英文文法(2)｜分詞構句完整解析｜雪薇英文", desc: "講解極細緻，適合花一整天 30 分鐘把分詞文法觀念徹底補齊。", url: "https://www.youtube.com/watch?v=C3n5lyOo6H8" },
+          { id: "v_eng_3", ch: "L7 肢體語言（精讀）", mins: 21, dur: "21:03", title: "Your Body Language May Shape Who You Are｜Amy Cuddy（TED）", desc: "開英文字幕練聽力！全球最經典肢體語言心理學演講。", url: "https://www.youtube.com/watch?v=Ks-_Mh1QhMc" },
+          { id: "v_eng_4", ch: "L7 肢體語言（精讀）", mins: 6, dur: "05:42", title: "The language of lying — Noah Zandan｜TED-Ed", desc: "輕鬆動畫短片，呼應 L7 課文觀察肢體線索與測謊主題。", url: "https://www.youtube.com/watch?v=H0-WkpmTPrM" },
+          { id: "v_eng_5", ch: "L8 Elephant Abuse", mins: 13, dur: "12:38", title: "Elephant rides in Thailand: Fun or cruel?｜DW Documentary", desc: "直接對應 L8 大象觀光與馴化背後的殘酷真相，同時累積背景字彙。", url: "https://www.youtube.com/watch?v=NxXl2xE52PI" },
+          { id: "v_eng_6", ch: "L8 Elephant Abuse", mins: 13, dur: "13:20", title: "Inside the Dark World of Captive Wildlife Tourism｜National Geographic", desc: "國家地理深度報導，延伸了解野生動物觀光倫理議題。", url: "https://www.youtube.com/watch?v=ITlo2ZBJOWU" },
+          { id: "v_eng_7", ch: "L9 Mazu Mania（精讀）", mins: 4, dur: "04:00", pick: "單字滿載", title: "Dajia Mazu Pilgrimage Draws Hundreds of Thousands｜TaiwanPlus News", desc: "全英文介紹台灣大甲媽祖遶境，幾乎把 L9 核心單字全數聽一遍！", url: "https://www.youtube.com/watch?v=PuO-e_g9IZw" }
+        ]
+      },
+      {
+        code: "math", cls: "math", title: "📐 數學 A（龍騰｜高中數學三 A）",
+        videos: [
+          { id: "v_math_1", ch: "單元08 平面向量", mins: 10, dur: "09:52", pick: "神級動畫", title: "Vectors｜Chapter 1, Essence of linear algebra（3Blue1Brown）", desc: "可開中文字幕！從幾何與座標直覺看懂「向量究竟是什麼」。", url: "https://www.youtube.com/watch?v=fNk_zzaMoSs" },
+          { id: "v_math_2", ch: "單元09 向量內積", mins: 14, dur: "14:12", title: "Dot products and duality｜Chapter 9（3Blue1Brown）", desc: "可開中文字幕！用投影動畫徹底打通內積（點積）的幾何意義。", url: "https://www.youtube.com/watch?v=LyGKycYT2v0" },
+          { id: "v_math_3", ch: "單元09 向量內積", mins: 14, dur: "13:32", title: "向量內積背後，竟然藏著宇宙的對稱性？｜漫士沉思錄", desc: "全中文超好懂解析，適合看完課本內積公式後建立直覺。", url: "https://www.youtube.com/watch?v=PA8q159lfWY" },
+          { id: "v_math_4", ch: "單元10 二元一次聯立方程式", mins: 10, dur: "10:03", pick: "打通行列式", title: "The determinant｜Chapter 6（3Blue1Brown）", desc: "可開中文字幕！秒懂二階行列式與面積、克拉瑪公式的幾何意義。", url: "https://www.youtube.com/watch?v=Ip3X9LOh2dk" }
+        ]
+      },
+      {
+        code: "geo", cls: "geo", title: "🌍 地理（龍騰｜高中地理二）",
+        videos: [
+          { id: "v_geo_1", ch: "6-1 臺灣自然環境", mins: 25, dur: "約 25 分", title: "台灣風土的終極解密：深度解構季風與北回歸線", desc: "把中央山脈、北回歸線、季風與物產人文串聯起來，比死背好吸收。", url: "https://www.youtube.com/watch?v=8-nltSms-G8" },
+          { id: "v_geo_2", ch: "6-2 臺灣多元族群", mins: 9, dur: "09:00", title: "108新課綱｜臺灣的多元族群｜臺北酷課雲", desc: "9 分鐘快速複習台灣原住民、漢人移民與新住民分布重點。", url: "https://www.youtube.com/watch?v=SmAnzvzekY0" },
+          { id: "v_geo_3", ch: "Ch6 地理探究・經濟", mins: 10, dur: "09:50", title: "產值將破3兆、排名世界第2，台灣No.1的半導體產業！｜志祺七七", desc: "對應 Ch6 地理探究「臺灣經濟發展與世界的關聯」，素養題最愛考。", url: "https://www.youtube.com/watch?v=7a6TW9lg4kk" },
+          { id: "v_geo_4", ch: "7-1 東北亞基礎", mins: 15, dur: "約 15 分", title: "地理重點整理：東北亞 日本 韓國 地形 氣候 經濟", desc: "快速複習日本與南北韓的地形氣候與產業基礎，銜接高中地理第 7 章。", url: "https://www.youtube.com/watch?v=s0JvZjbakMk" },
+          { id: "v_geo_5", ch: "7-2 東亞經濟轉型", mins: 23, dur: "22:47", pick: "對齊龍騰7-2", title: "ch7-2A 東亞經濟崛起與轉型的歷程｜北一女中開放式課程", desc: "直接對齊龍騰地理 7-2 雁行理論與日韓中經濟轉型歷程！", url: "https://www.youtube.com/watch?v=TFXYMXklGRI" },
+          { id: "v_geo_6", ch: "7-3 東亞人口問題", mins: 11, dur: "11:24", title: "中國為何要從「一胎化」走向「三胎政策」？｜志祺七七", desc: "對應 7-3 東亞人口紅利消失、少子化與高齡化挑戰。", url: "https://www.youtube.com/watch?v=aZ_x3-TP8yQ" }
+        ]
+      },
+      {
+        code: "his", cls: "his", title: "🏛️ 歷史（龍騰｜高中歷史二）",
+        videos: [
+          { id: "v_his_1", ch: "5-1 vs 5-2 中日對比", mins: 19, dur: "約 19 分", pick: "比較題必看", title: "「明治維新」vs「洋務運動」：差距到底在哪兒？｜李老詩TV", desc: "精準對應 5-1 中國與 5-2 日本的體制、財政、官僚比較題型。", url: "https://www.youtube.com/watch?v=dm3975pcUEk" },
+          { id: "v_his_2", ch: "5-2 日本的蛻變", mins: 26, dur: "約 26 分", title: "明治維新成功轉型的背後，日本付出了什麼樣的代價？｜英雄故事書 EP69", desc: "脈絡清晰生動，完整梳理幕末到明治現代化的轉型與衝突。", url: "https://www.youtube.com/watch?v=t6JxzfVK9jk" },
+          { id: "v_his_3", ch: "5-2 輕鬆記憶版", mins: 24, dur: "約 24 分", title: "明治維新導致日本內戰？！怎麼讓日本變東亞惡霸？｜驚奇說 #153", desc: "節奏輕快有趣，適合不想太嚴肅時邊聽邊複習。", url: "https://www.youtube.com/watch?v=hC7bmXzMNw8" },
+          { id: "v_his_4", ch: "5-3／6-2 越南現代化", mins: 22, dur: "22:01", title: "共產國家的現代化！「越南特色」社會主義｜歷史哥精選", desc: "補足冷門但必考的越南現代化與革新開放脈絡。", url: "https://www.youtube.com/watch?v=5STAOMKkF-8" },
+          { id: "v_his_5", ch: "6-2 國共內戰與冷戰", mins: 6, dur: "06:00", title: "用世紀帝國解說：為什麼會有兩個中國 這70年間怎麼了？｜Cheap", desc: "6 分鐘超快理清國共內戰、兩岸分治與冷戰東亞格局。", url: "https://www.youtube.com/watch?v=AxMyUVJhiEM" },
+          { id: "v_his_6", ch: "6-2 韓戰與南北韓", mins: 17, dur: "16:33", pick: "冷戰必看", title: "曾經的親兄弟 南北韓是怎麼分裂的？【韓戰的歷史】｜Cheap", desc: "完整梳理朝鮮半島分裂、韓戰爆發與對台灣局勢的關鍵影響。", url: "https://www.youtube.com/watch?v=jQbhH-hg6zI" },
+          { id: "v_his_7", ch: "6-3 戰後東亞經濟", mins: 17, dur: "17:28", title: "長期領先、大幅落後到超車【台韓經濟60年爭霸戰】｜Cheap", desc: "一魚兩吃！同時複習歷史第 6 章東亞發展與地理 7-2 經濟轉型。", url: "https://www.youtube.com/watch?v=r69VJ6VGQQQ" }
+        ]
+      },
+      {
+        code: "civ", cls: "civ", title: "⚖️ 公民與社會（龍騰｜高中公民二）",
+        videos: [
+          { id: "v_civ_1", ch: "4-4 少年事件處理法", mins: 3, dur: "02:42", title: "觸法少年就得一生污點嗎？看法律如何關心你的年少輕狂！｜臺灣吧", desc: "3 分鐘趣味動畫入門少年保護優先精神。", url: "https://www.youtube.com/watch?v=XpMkkN8hxKA" },
+          { id: "v_civ_2", ch: "4-4 少年刑事司法", mins: 46, dur: "45:40", split: "分 2 天看", title: "少年刑事司法程序｜丹尼老師的公民教室", desc: "完整講解《少年事件處理法》保護事件 vs. 刑事案件流程。", url: "https://www.youtube.com/watch?v=7LsL1fy3dQY" },
+          { id: "v_civ_3", ch: "4-4 議起判讀・國民法官", mins: 5, dur: "05:01", title: "國民法官動畫新番 EP1 首部曲｜司法院 × 臺灣吧", desc: "輕鬆動畫秒懂國民法官參審門檻、資格與審理流程。", url: "https://www.youtube.com/watch?v=y8DDczmfy_g" },
+          { id: "v_civ_4", ch: "4-4 議起判讀・國民法官", mins: 8, dur: "08:08", title: "國民法官動畫新番 EP2 二部曲｜司法院 × 臺灣吧", desc: "接續 EP1，看懂合議庭評議與判決重點。", url: "https://www.youtube.com/watch?v=CG-84m1x_fk" },
+          { id: "v_civ_5", ch: "5-2 配偶財產制", mins: 14, dur: "約 14 分", title: "B3L6 民法（三）—婚姻財產制｜丹尼老師的公民教室", desc: "完整講解法定、分別、共同財產制與剩餘財產差額分配請求權。", url: "https://www.youtube.com/watch?v=V5h5UvVPq5Y" },
+          { id: "v_civ_6", ch: "5-3 繼承制度", mins: 20, dur: "約 20 分", pick: "超好懂", title: "B3L6 民法（四）—繼承制度｜丹尼老師的公民教室", desc: "用甄嬛傳人物舉例，把代位繼承、拋棄繼承與遺囑自由講得超清楚。", url: "https://www.youtube.com/watch?v=dUpWZhi6IEc" },
+          { id: "v_civ_7", ch: "5-3 遺產計算題", mins: 8, dur: "約 7 分半", pick: "段考必考", title: "民法繼承篇續集：應繼分、特留分計算", desc: "專門攻克段考最愛考的應繼分與特留分計算題型。", url: "https://www.youtube.com/watch?v=g7suw9D0pjs" },
+          { id: "v_civ_8", ch: "6-1 勞動參與保障", mins: 9, dur: "08:58", title: "龍騰乙 B2L6 勞動參與的保障｜丹尼老師的公民教室", desc: "直接對齊龍騰公民第 6 章！從生活案例切入勞動權益保障。", url: "https://www.youtube.com/watch?v=BhjAiqvGm3g" },
+          { id: "v_civ_9", ch: "6-2 契約自由原則", mins: 16, dur: "15:59", title: "B3L6 民法（二）—契約自由原則｜丹尼老師的公民教室", desc: "對應 6-2 契約自由與國家介入保障勞工的法律原理。", url: "https://www.youtube.com/watch?v=znO5lj9mEA4" },
+          { id: "v_civ_10", ch: "6-1/6-2 勞動三權", mins: 13, dur: "12:55", title: "勞動參與與勞工權益：工會、罷工與勞動三權別搞混！｜周妤", desc: "一次分清團結權、團體協商權、團體爭議權與勞基法考點。", url: "https://www.youtube.com/watch?v=6n5ekEISrYQ" }
+        ]
+      }
+    ];
+
+    const ALL_VIDEOS = SECTIONS.flatMap(s => s.videos);
+    const VIDEO_MAP = Object.fromEntries(ALL_VIDEOS.map(v => [v.id, v]));
+
+    let currentStudent = "";
+    let currentFilter = "all";
+    let onlyUnwatched = false;
+    let state = { totalDone: 0, bestScore: 0, wrongMap: {}, flashKnown: {}, note: "", noteAt: 0, resetAt: 0 };
+    let syncTimer = null;
+    let isSyncing = false;
+
+    const root = document.getElementById("sections-root");
+    const progressText = document.getElementById("progress-text");
+    const progressMins = document.getElementById("progress-mins");
+    const barFill = document.getElementById("bar-fill");
+    const studentLabel = document.getElementById("student-label");
+    const syncStatusEl = document.getElementById("sync-status");
+
+    // Update filter tab counts dynamically
+    document.querySelector('[data-filter="all"]').textContent = `全部 (${ALL_VIDEOS.length})`;
+    SECTIONS.forEach(s => {
+      const btn = document.querySelector(`[data-filter="${s.code}"]`);
+      if (btn) btn.textContent = btn.textContent.replace(/\(\d+\)/, `(${s.videos.length})`);
+    });
+
+    function isWatched(id) {
+      const rec = (state.flashKnown || {})[id];
+      return !!(rec && rec.known && (rec.at || 0) >= (state.resetAt || 0));
+    }
+
+    function render() {
+      root.innerHTML = SECTIONS
+        .filter(s => currentFilter === "all" || currentFilter === s.code)
+        .map(s => {
+          const doneCount = s.videos.filter(v => isWatched(v.id)).length;
+          const visible = s.videos.filter(v => !onlyUnwatched || !isWatched(v.id));
+          if (onlyUnwatched && visible.length === 0) return "";
+          const itemsHtml = visible.map(v => {
+            const w = isWatched(v.id);
+            return `
+              <li class="video-item ${w ? "watched" : ""}">
+                <input type="checkbox" class="v-check" data-id="${v.id}" ${w ? "checked" : ""} />
+                <div class="v-body">
+                  <div class="v-top">
+                    <span class="tag tag-ch">${v.ch}</span>
+                    <span class="tag tag-dur">⏱️ ${v.dur}</span>
+                    ${v.split ? `<span class="tag tag-split">✂️ ${v.split}</span>` : ""}
+                    ${v.pick ? `<span class="tag tag-pick">⭐ ${v.pick}</span>` : ""}
+                  </div>
+                  <div class="v-title">${v.title}</div>
+                  <div class="v-desc">${v.desc}</div>
+                </div>
+                <a class="v-watch-btn" href="${v.url}" target="_blank" rel="noopener">▶ 前往觀看</a>
+              </li>
+            `;
+          }).join("");
+
+          return `
+            <section class="subj-section ${s.cls}">
+              <div class="subj-header">
+                <h2>${s.title}</h2>
+                <span class="subj-prog">已看 ${doneCount} / ${s.videos.length} 支</span>
+              </div>
+              <ul class="video-list">${itemsHtml}</ul>
+            </section>
+          `;
+        }).join("") || `<div style="text-align:center; padding:40px; color:#64748b;">🎉 目前篩選條件下已全部觀看完成！</div>`;
+
+      root.querySelectorAll(".v-check").forEach(cb => {
+        cb.addEventListener("change", () => {
+          if (!state.flashKnown) state.flashKnown = {};
+          state.flashKnown[cb.dataset.id] = { known: cb.checked, at: Date.now() };
+          updateStats();
+          render();
+          scheduleSync();
+        });
+      });
+    }
+
+    function updateStats() {
+      const watchedList = ALL_VIDEOS.filter(v => isWatched(v.id));
+      const done = watchedList.length;
+      const total = ALL_VIDEOS.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const mins = watchedList.reduce((acc, v) => acc + (v.mins || 0), 0);
+      state.totalDone = done;
+      state.bestScore = pct;
+      progressText.textContent = `${done} / ${total} 支（${pct}%）`;
+      progressMins.textContent = `累計 ${mins} 分鐘`;
+      barFill.style.width = pct + "%";
+    }
+
+    function localKey(stu) { return LOCAL_PREFIX + (stu || "_guest"); }
+    function loadLocal(stu) {
+      try {
+        const raw = localStorage.getItem(localKey(stu));
+        if (raw) return JSON.parse(raw);
+      } catch {}
+      return { totalDone: 0, bestScore: 0, wrongMap: {}, flashKnown: {}, note: "", noteAt: 0, resetAt: 0 };
+    }
+    function saveLocal() {
+      try { localStorage.setItem(localKey(currentStudent), JSON.stringify(state)); } catch {}
+    }
+
+    function setSyncBadge(text, cls) {
+      syncStatusEl.textContent = text;
+      syncStatusEl.className = "sync-badge" + (cls ? " " + cls : "");
+    }
+
+    async function cloudCall(payload) {
+      const res = await fetch(CLOUD_API, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (!json || !json.ok) throw new Error((json && json.error) || "雲端回應異常");
+      return json.data;
+    }
+
+    function scheduleSync() {
+      saveLocal();
+      if (!currentStudent) return;
+      setSyncBadge("☁️ 等待同步…", "warn");
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => syncNow(false), 700);
+    }
+
+    async function loadFromCloud() {
+      if (!currentStudent) return;
+      setSyncBadge("☁️ 載入雲端…", "warn");
+      try {
+        const data = await cloudCall({ action: "quiz_get", student: currentStudent, quizId: QUIZ_ID });
+        if (data && data.exists && data.state) {
+          const synced = await cloudCall({ action: "quiz_sync", student: currentStudent, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state });
+          if (synced && synced.state) state = synced.state;
+          saveLocal();
+          updateStats();
+          render();
+        } else if (Object.keys(state.flashKnown || {}).length > 0) {
+          await syncNow(false);
+        }
+        setSyncBadge("☁️ 已同步", "ok");
+      } catch {
+        setSyncBadge("☁️ 離線模式（本機已存）", "warn");
+      }
+    }
+
+    async function syncNow(manual) {
+      if (!currentStudent) { if (manual) openStudentModal(false); return; }
+      if (isSyncing) return;
+      isSyncing = true;
+      setSyncBadge("☁️ 同步中…", "warn");
+      try {
+        const data = await cloudCall({ action: "quiz_sync", student: currentStudent, quizId: QUIZ_ID, quizTitle: QUIZ_TITLE, state });
+        if (data && data.state) {
+          state = data.state;
+          saveLocal();
+          updateStats();
+          render();
+        }
+        const now = new Date();
+        setSyncBadge(`☁️ 已同步 ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`, "ok");
+      } catch {
+        setSyncBadge("☁️ 同步失敗（本機已存）", "err");
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    function openStudentModal(isFirst) {
+      const modal = document.getElementById("student-modal");
+      const input = document.getElementById("student-input");
+      document.getElementById("student-err").textContent = "";
+      input.value = currentStudent || "";
+      document.getElementById("btn-modal-cancel").style.display = isFirst ? "none" : "inline-block";
+      modal.style.display = "flex";
+      setTimeout(() => input.focus(), 50);
+    }
+    function closeStudentModal() { document.getElementById("student-modal").style.display = "none"; }
+    function confirmStudent() {
+      const val = document.getElementById("student-input").value.trim().slice(0, 30);
+      if (!val) { document.getElementById("student-err").textContent = "請輸入姓名或座號。"; return; }
+      currentStudent = val;
+      try { localStorage.setItem(STUDENT_KEY, val); } catch {}
+      studentLabel.textContent = val;
+      closeStudentModal();
+      state = loadLocal(val);
+      updateStats();
+      render();
+      loadFromCloud();
+    }
+
+    function resetChecks() {
+      if (!confirm("確定要清除所有已觀看紀錄嗎？（雲端也會同步清空）")) return;
+      state = { totalDone: 0, bestScore: 0, wrongMap: {}, flashKnown: {}, note: "", noteAt: 0, resetAt: Date.now() };
+      updateStats();
+      render();
+      scheduleSync();
+    }
+
+    // Filter events
+    document.querySelectorAll("#filter-tabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filter-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+    });
+    document.getElementById("only-unwatched").addEventListener("change", e => {
+      onlyUnwatched = e.target.checked;
+      render();
+    });
+
+    // Init
+    (function init() {
+      let stu = "";
+      try { stu = (localStorage.getItem(STUDENT_KEY) || "").trim(); } catch {}
+      if (stu) {
+        currentStudent = stu;
+        studentLabel.textContent = stu;
+        state = loadLocal(stu);
+        updateStats();
+        render();
+        loadFromCloud();
+      } else {
+        state = loadLocal("");
+        updateStats();
+        render();
+        setSyncBadge("☁️ 尚未設定學生", "warn");
+        openStudentModal(true);
+      }
+    })();
+  </script>
+</body>
+</html>
