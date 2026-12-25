@@ -44,6 +44,67 @@ header {
   padding: 34px 20px 30px;
   text-align: center;
   border-bottom: 5px solid #5eead4;
+  position: relative;
+}
+
+/* TRAFFIC-LIGHT PACE BADGE (TOP-RIGHT) */
+.pace-badge {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  text-align: left;
+  backdrop-filter: blur(6px);
+  z-index: 10;
+}
+.pace-badge.green { background: rgba(21, 128, 61, 0.94); color: #f0fdf4; border-color: #86efac; }
+.pace-badge.yellow { background: rgba(217, 119, 6, 0.95); color: #fffbeb; border-color: #fde68a; }
+.pace-badge.red { background: rgba(185, 28, 28, 0.95); color: #fef2f2; border-color: #fca5a5; }
+.pace-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.28);
+}
+.pace-badge.green .pace-dot { background: #4ade80; }
+.pace-badge.yellow .pace-dot { background: #fde047; }
+.pace-badge.red .pace-dot { background: #f87171; animation: pulse-red 1.4s infinite; }
+@keyframes pulse-red {
+  0% { box-shadow: 0 0 0 0 rgba(254, 202, 202, 0.75); }
+  70% { box-shadow: 0 0 0 9px rgba(254, 202, 202, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(254, 202, 202, 0); }
+}
+.pace-text-main { font-size: 0.92rem; line-height: 1.25; }
+.pace-text-sub { font-size: 0.74rem; font-weight: 600; opacity: 0.92; margin-top: 2px; }
+
+.kpi-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+.kpi-light.green { background: #dcfce7; color: #166534; }
+.kpi-light.yellow { background: #fef3c7; color: #92400e; }
+.kpi-light.red { background: #fee2e2; color: #991b1b; }
+
+@media (max-width: 820px) {
+  .pace-badge {
+    position: static;
+    margin: 0 auto 12px;
+    justify-content: center;
+  }
 }
 .nav-links {
   display: flex;
@@ -427,6 +488,13 @@ footer {
 <body>
 
 <header>
+  <div id="overall-pace-badge" class="pace-badge yellow" title="依 12/7～1/17 時間進度與實際完成率自動計算">
+    <span class="pace-dot"></span>
+    <div>
+      <div class="pace-text-main" id="pace-main">進度計算中…</div>
+      <div class="pace-text-sub" id="pace-sub">距離段考 -- 天</div>
+    </div>
+  </div>
   <div class="nav-links">
     <a class="nav-pill" href="../index.html">← 返回各科總首頁</a>
     <a class="nav-pill" href="./index.html">📅 讀書計畫導覽</a>
@@ -834,6 +902,55 @@ function renderAll(data) {
   document.getElementById("kpi-quiz-bar").style.width = `${Math.min(100, qPct)}%`;
   document.getElementById("kpi-quiz-sub").textContent = `累計刷題 ${totalDoneSum} 次`;
   document.getElementById("quiz-tbody").innerHTML = rowsHtml;
+
+  // 4.5 Traffic-Light Pace Evaluation (紅 / 黃 / 綠)
+  const startDt = new Date(2026, 11, 7);   // 2026-12-07
+  const examDt  = new Date(2027, 0, 18);   // 2027-01-18
+  const nowDt   = new Date();
+  const todayMidnight = new Date(nowDt.getFullYear(), nowDt.getMonth(), nowDt.getDate());
+  const elapsedDays = Math.max(0, Math.min(42, Math.floor((todayMidnight - startDt) / 86400000) + 1));
+  const daysLeft = Math.max(0, Math.ceil((examDt - todayMidnight) / 86400000));
+
+  const expDayPct   = Math.round(elapsedDays / 42 * 1000) / 10;       // 單字 & 讀書計畫應達%
+  const expScopePct = Math.min(100, Math.round(elapsedDays / 33 * 1000) / 10); // 三段範圍一刷目標 1/8 (第33天)
+
+  const evalLight = (actual, expected) => {
+    const gap = actual - expected;
+    if (gap >= -10) return { color: "green",  icon: "🟢", label: "正常", gap };
+    if (gap >= -25) return { color: "yellow", icon: "🟡", label: "微落後", gap };
+    return { color: "red", icon: "🔴", label: "告急", gap };
+  };
+
+  const vLight = evalLight(vPct, expDayPct);
+  const pLight = evalLight(pPct, expDayPct);
+  const sLight = evalLight(sPct, expScopePct);
+
+  // Update each KPI card top-right badge
+  const setKpiLight = (elId, pctVal, lightObj) => {
+    const el = document.getElementById(elId);
+    if (el) el.innerHTML = `<span class="kpi-light ${lightObj.color}">${lightObj.icon} ${pctVal}%</span>`;
+  };
+  setKpiLight("kpi-vocab-pct", vPct, vLight);
+  setKpiLight("kpi-plan-pct",  pPct, pLight);
+  setKpiLight("kpi-scope-pct", sPct, sLight);
+
+  // Overall top-right header badge: red if scope or plan is red (or >=2 reds), yellow if any yellow/red, else green
+  let overallColor = "green", overallTitle = "🟢 進度正常";
+  if (sLight.color === "red" || pLight.color === "red") {
+    overallColor = "red";
+    overallTitle = "🔴 進度告急";
+  } else if (vLight.color === "red" || sLight.color === "yellow" || pLight.color === "yellow" || vLight.color === "yellow") {
+    overallColor = "yellow";
+    overallTitle = "🟡 進度微落後";
+  }
+  const avgActual = Math.round((vPct + pPct + sPct) / 3);
+  const avgExp    = Math.round((expDayPct + expDayPct + expScopePct) / 3);
+  const badgeEl = document.getElementById("overall-pace-badge");
+  if (badgeEl) {
+    badgeEl.className = `pace-badge ${overallColor}`;
+    document.getElementById("pace-main").textContent = overallTitle;
+    document.getElementById("pace-sub").textContent = `距段考 ${daysLeft} 天｜實達 ${avgActual}%（應達 ${avgExp}%）`;
+  }
 
   // 5. Dynamic Advice
   const advice = [];
