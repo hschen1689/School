@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>考前衝刺｜5.2 配偶財產制（SVG板書簡要版）</title>
+<style>
+:root {
+  --bg: #f3f6fa; --card: #ffffff; --primary: #1a3d6e; --teal: #0f766e;
+  --danger: #b91c1c; --ink: #1e293b; --border: #e2e8f0;
+  --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.65; padding-bottom: 50px;
+}
+.top-nav {
+  background: #142a4a; color: #fff; padding: 10px 20px;
+  position: sticky; top: 0; z-index: 100;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.brand { font-weight: 900; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+.badge-fast { background: #ffe066; color: #1a2a3a; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; font-weight: 900; }
+.nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.nav-links a {
+  color: #fff; text-decoration: none; font-size: 0.84rem; padding: 5px 11px;
+  border-radius: 7px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+}
+.nav-links a.active, .nav-links a:hover { background: #fff; color: #142a4a; font-weight: 800; }
+.btn-quiz {
+  background: #facc15; color: #1e293b; border: none; padding: 5px 12px;
+  border-radius: 7px; font-size: 0.84rem; font-weight: 800; cursor: pointer;
+}
+.btn-quiz.active { background: #ef4444; color: #fff; }
+.container { max-width: 1060px; margin: 22px auto; padding: 0 16px; }
+.banner {
+  background: linear-gradient(135deg, #1e352f 0%, #6d28d9 100%);
+  color: #fff; border-radius: 14px; padding: 22px 26px; margin-bottom: 22px;
+  border-left: 6px solid #ffe066;
+}
+.banner h1 { font-size: 1.5rem; font-weight: 900; margin-bottom: 6px; }
+.banner p { font-size: 0.92rem; opacity: 0.92; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 22px; margin-bottom: 24px; box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 1.2rem; font-weight: 900; color: var(--primary);
+  margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.src-tag { background: #1e352f; color: #ffe066; font-size: 0.74rem; padding: 3px 10px; border-radius: 6px; font-weight: 700; }
+.svg-wrap { width: 100%; overflow-x: auto; margin-bottom: 14px; }
+svg.board {
+  width: 100%; min-width: 780px; height: auto; display: block;
+  border-radius: 12px; border: 6px solid #8c6239; background: #1e352f;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+}
+.trap-box {
+  background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid var(--danger);
+  border-radius: 10px; padding: 12px 16px; margin-top: 12px; font-size: 0.92rem;
+}
+.k { background: #fef08a; color: #854d0e; padding: 1px 5px; border-radius: 4px; font-weight: 800; }
+body.quiz .k { background: #334155; color: transparent; cursor: pointer; user-select: none; }
+body.quiz .k.rev { background: #dcfce7; color: #166534; }
+details.qa {
+  border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px;
+  margin-bottom: 8px; background: #fafcff;
+}
+details.qa summary { font-weight: 800; cursor: pointer; color: var(--primary); }
+details.qa p { margin-top: 6px; color: var(--teal); font-weight: 700; font-size: 0.93rem; }
+@media print { .top-nav { display: none; } body { background: #fff; } .card { box-shadow: none; page-break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="brand">
+    <span class="badge-fast">⚡ 考前衝刺（SVG板書簡要版）</span>
+    <span>Ch5 民法與日常生活</span>
+  </div>
+  <div class="nav-links">
+    <a href="L2_5_1(簡要版).html">📘 5.1 簡要版</a>
+    <a href="L2_5_2(簡要版).html" class="active">💍 5.2 衝刺簡要版</a>
+    <a href="L2_5_2.html">📄 5.2 完整版</a>
+    <a href="L2_5_2(流程圖填空講義).html">📐 5.2 填空講義</a>
+    <a href="L2_5_2(手寫筆記右側手抄補充版).html">✍️ 右側手抄補充版</a>
+    <button class="btn-quiz" id="qBtn" onclick="toggleQ()">🎯 遮罩自測</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="banner">
+    <h1>5.2 配偶財產制（SVG 黑板時間軸衝刺版）</h1>
+    <p>一張 SVG 黑板完整對照「法定財產制（含剩餘財產 5 步驟公式）」、「分別財產制」與「共同財產制（特有財產不計入）」，另附 5-1 補遺「所有權 vs. 著作權」秒殺口訣！</p>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>壹、5-2 三大配偶財產制時間軸與計算公式（SVG 黑板速覽）</span>
+      <span class="src-tag">手寫來源：S__25985051_0 ～ 5053_0.jpg</span>
+    </div>
+    <div class="svg-wrap">
+      <svg class="board" viewBox="0 0 980 390" xmlns="http://www.w3.org/2000/svg">
+        <text x="24" y="34" fill="#ffe066" font-size="19.5" font-weight="900">5-2 配偶財產制（法定財產制 vs. 約定財產制：分別制／共同制）</text>
+        <line x1="20" y1="46" x2="960" y2="46" stroke="rgba(255,255,255,0.28)" stroke-dasharray="6,4"/>
+
+        <!-- Left: 法定財產制 -->
+        <rect x="20" y="60" width="520" height="310" rx="10" fill="rgba(255,255,255,0.06)" stroke="#ffe066"/>
+        <text x="34" y="88" fill="#ffe066" font-size="16.5" font-weight="900">一、法定財產制（未特別約定時自動適用）</text>
+        <!-- Timeline -->
+        <line x1="40" y1="114" x2="490" y2="114" stroke="#8ce99a" stroke-width="2.5"/>
+        <polygon points="490,109 500,114 490,119" fill="#8ce99a"/>
+        <circle cx="150" cy="114" r="5" fill="#ff99ac"/>
+        <circle cx="380" cy="114" r="5" fill="#ff99ac"/>
+        <text x="128" y="104" fill="#ff99ac" font-size="12.5" font-weight="800">結婚 ♡</text>
+        <text x="340" y="104" fill="#ff99ac" font-size="12.5" font-weight="800">離婚／死亡 💔</text>
+        <text x="55" y="132" fill="#cbd5e1" font-size="11.5">婚前各自所有</text>
+        <text x="200" y="132" fill="#8ce99a" font-size="11.5" font-weight="700">婚後各自所有、管理、處分</text>
+        <text x="392" y="132" fill="#ffe066" font-size="11.5" font-weight="800">剩餘財產分配！</text>
+
+        <text x="34" y="160" fill="#fff" font-size="13.5" font-weight="700">(一) 婚前／婚後財產：各自所有、管理、處分</text>
+        <text x="34" y="182" fill="#fff" font-size="13.5" font-weight="700">(二) 婚後財產互負報告義務（防脫產）</text>
+        <text x="34" y="204" fill="#8ce99a" font-size="13.5" font-weight="700">(三) 自由處分金：協議一定金額自由支配（肯定家務價值＆經濟自主）</text>
+
+        <rect x="34" y="218" width="492" height="138" rx="8" fill="rgba(255,224,102,0.12)" stroke="#ffe066"/>
+        <text x="46" y="242" fill="#ffe066" font-size="14.5" font-weight="900">(四) 剩餘財產差額分配請求權（目的：婚姻共同協力｜時機：離婚、死亡）</text>
+        <text x="46" y="266" fill="#fff" font-size="13.5" font-weight="700">① 只算「婚後財產」（婚前財產不算）</text>
+        <text x="46" y="288" fill="#ff99ac" font-size="13.5" font-weight="800">② 扣除 4 項：繼承、無償取得（受贈）、慰撫金、婚後債務</text>
+        <text x="46" y="310" fill="#8ce99a" font-size="13.5" font-weight="800">③（多 － 少）　➔　④ ÷ 2　➔　⑤ 少 ──請求──▶ 多</text>
+        <text x="46" y="338" fill="#cbd5e1" font-size="12">＊若婚後債務 ＞ 婚後財產，該方剩餘財產以 0 元計算（不會變負數！）</text>
+
+        <!-- Right: 約定財產制 -->
+        <rect x="556" y="60" width="404" height="196" rx="10" fill="rgba(255,255,255,0.06)" stroke="#8ce99a"/>
+        <text x="570" y="88" fill="#8ce99a" font-size="16" font-weight="900">二、約定財產制（書面＋法院登記）</text>
+
+        <text x="570" y="116" fill="#ffe066" font-size="14" font-weight="800">(一) 分別財產制</text>
+        <text x="580" y="136" fill="#e2e8f0" font-size="12.5">各自 ── 約定 ── 各自 ── 消滅(X)</text>
+        <text x="580" y="156" fill="#ff99ac" font-size="13" font-weight="800">☆ 無財產分配（各自保留，無請求權）</text>
+
+        <text x="570" y="186" fill="#ffe066" font-size="14" font-weight="800">(二) 共同財產制</text>
+        <text x="580" y="206" fill="#e2e8f0" font-size="12.5">除特有財產外合併「公同共有」（處分須他方同意）</text>
+        <text x="580" y="226" fill="#8ce99a" font-size="13" font-weight="800">消滅時：約定後增加的財產平分</text>
+        <text x="580" y="244" fill="#ff99ac" font-size="12.5" font-weight="800">☆ 特有財產不計入（個人用／職業用／書面聲明贈物）</text>
+
+        <!-- Bottom Right: 5-1 補遺 -->
+        <rect x="556" y="268" width="404" height="102" rx="10" fill="rgba(255,153,172,0.1)" stroke="#ff99ac"/>
+        <text x="570" y="292" fill="#ff99ac" font-size="14.5" font-weight="900">5-1 補遺：所有權 vs. 著作權（ex 買漫畫）</text>
+        <text x="570" y="316" fill="#fff" font-size="12.5">• 所有權：有體物 ➔ 買方取得（可讀、借、轉賣）</text>
+        <text x="570" y="336" fill="#ffe066" font-size="12.5">• 著作權：無體創作 ➔ 作者享有，不因買書移轉！</text>
+        <text x="570" y="356" fill="#8ce99a" font-size="12">• 公共利益：☆所有權社會化 ＆ ☆禁止權利濫用(§148)</text>
+      </svg>
+    </div>
+
+    <div class="trap-box">
+      ⚠️ <strong>三大段考陷阱</strong>：① 剩餘財產分配時，<strong>繼承遺產、無償受贈、車禍精神慰撫金</strong>都要「<strong>扣除</strong>」，因為不是婚姻共同協力賺來的！② 若一方婚後負債大於財產，剩餘財產以 <strong>0</strong> 計，不能用負數拉大差額！③ <strong>分別財產制</strong>離婚時<strong>完全沒有</strong>剩餘財產分配請求權！
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>✅ 考前 30 秒自我檢測（點擊展開答案）</span></div>
+    <details class="qa">
+      <summary>1. 買了一本實體漫畫書，買方可以借給同學或賣給二手書店，但為什麼不能掃描上傳網路？</summary>
+      <p>答：買方取得的是實體書（有體物）的「所有權」；但漫畫內容（無體創作）的「著作權」仍歸作者享有，不因買賣書本而移轉。</p>
+    </details>
+    <details class="qa">
+      <summary>2. 法定財產制中的「自由處分金」有哪兩大立法目的？</summary>
+      <p>答：① 肯定家務勞動價值；② 保障婚姻中的經濟自主。</p>
+    </details>
+    <details class="qa">
+      <summary>3. 【計算題】甲乙採法定財產制，離婚時甲婚後財產 600 萬（含繼承 200 萬）、無負債；乙婚後財產 100 萬、無負債。誰可向誰請求多少？</summary>
+      <p>答：甲扣除繼承 200 萬後剩餘財產為 400 萬；乙為 100 萬。(400－100)÷2＝150 萬 ➔ 乙可向甲請求 150 萬元！</p>
+    </details>
+    <details class="qa">
+      <summary>4. 「分別財產制」與「共同財產制」在婚姻關係消滅時，財產分配有何不同？</summary>
+      <p>答：分別財產制「無財產分配」（各自保留）；共同財產制則是取回訂約前財產，「約定後增加的財產平分」（但特有財產不計入）。</p>
+    </details>
+  </section>
+</main>
+
+<script>
+function toggleQ() {
+  const b = document.body, btn = document.getElementById('qBtn');
+  b.classList.toggle('quiz');
+  btn.classList.toggle('active');
+  btn.textContent = b.classList.contains('quiz') ? '👁 顯示答案' : '🎯 遮罩自測';
+  if (b.classList.contains('quiz')) document.querySelectorAll('.k').forEach(e => e.classList.remove('rev'));
+}
+document.addEventListener('click', e => {
+  if (document.body.classList.contains('quiz') && e.target.classList.contains('k')) e.target.classList.toggle('rev');
+});
+</script>
+</body>
+</html>

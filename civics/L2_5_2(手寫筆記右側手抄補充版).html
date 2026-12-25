@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5-2 配偶財產制｜手寫筆記「左邊不動・右邊空白手抄補充版」</title>
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #d8dce3;
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    color: #1e293b; padding-bottom: 40px;
+  }
+  .toolbar {
+    position: sticky; top: 0; z-index: 100;
+    background: #1a3d6e; color: #fff; padding: 10px 18px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  .toolbar strong { font-size: 1rem; }
+  .toolbar-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.14);
+    color: #fff; padding: 5px 12px; border-radius: 6px; font-size: 0.86rem;
+    font-weight: 700; cursor: pointer; text-decoration: none;
+  }
+  .btn.primary { background: #eab308; color: #1e293b; border-color: #eab308; }
+  .legend {
+    max-width: 210mm; margin: 14px auto 0; background: #fffbeb;
+    border: 1px solid #fde68a; border-left: 5px solid #d97706;
+    border-radius: 8px; padding: 10px 16px; font-size: 0.9rem; line-height: 1.6;
+  }
+  .sheet {
+    width: 210mm; min-height: 297mm; margin: 12px auto;
+    background: #fffdf8; box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+    padding: 12mm 12mm 12mm 18mm; position: relative; page-break-after: always;
+    background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, #cbd5e1 31px, #cbd5e1 32px);
+    background-position: 0 24mm;
+  }
+  .sheet::before {
+    content: ""; position: absolute; left: 5mm; top: 14mm; bottom: 14mm; width: 7mm;
+    background-image: radial-gradient(circle, #cbd5e1 3.2mm, transparent 3.5mm);
+    background-size: 7mm 13mm; background-repeat: repeat-y;
+  }
+  .sheet-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 2px solid #64748b; padding-bottom: 6px; margin-bottom: 10px; background: #fffdf8;
+  }
+  .sheet-head h1 { font-size: 1.2rem; color: #0f172a; font-weight: 900; }
+  .sheet-head .meta { font-size: 0.85rem; color: #64748b; font-weight: 700; }
+  .col-labels { display: grid; grid-template-columns: 44% 56%; gap: 14px; margin-bottom: 8px; background: #fffdf8; }
+  .col-tag-l { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 4px 10px; border-radius: 6px; font-size: 0.82rem; font-weight: 800; }
+  .col-tag-r { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; padding: 4px 10px; border-radius: 6px; font-size: 0.82rem; font-weight: 800; }
+  .pair {
+    display: grid; grid-template-columns: 44% 56%; gap: 14px;
+    padding: 7px 0; border-bottom: 1px dashed rgba(148,163,184,0.55); align-items: start;
+  }
+  .left { color: #475569; font-size: 0.94rem; line-height: 1.72; padding-right: 8px; border-right: 2px dotted #94a3b8; }
+  .left .hd { color: #0f172a; font-weight: 900; font-size: 1.02rem; }
+  .left .blue-orig { color: #0369a1; font-weight: 700; }
+  .right {
+    font-family: "DFKai-SB", "標楷體", "BiauKai", "Noto Sans TC", serif;
+    color: #1d4ed8; font-size: 1rem; line-height: 1.68;
+    background: rgba(239, 246, 255, 0.55); padding: 5px 10px; border-radius: 6px; border-left: 3px solid #2563eb;
+  }
+  .right .red { color: #b91c1c; font-weight: 800; }
+  .right .green { color: #0f766e; font-weight: 800; }
+  .right .tag {
+    display: inline-block; font-family: "Noto Sans TC", sans-serif;
+    font-size: 0.72rem; font-weight: 800; padding: 0 5px; border-radius: 4px;
+    background: #dbeafe; color: #1e40af; margin-right: 4px; vertical-align: 1px;
+  }
+  .right .tag.r { background: #fee2e2; color: #991b1b; }
+  .right .tag.g { background: #ccfbf1; color: #115e59; }
+  .extra-bottom {
+    margin-top: 12px; border: 2px dashed #2563eb; background: rgba(239, 246, 255, 0.7);
+    border-radius: 8px; padding: 10px 14px;
+    font-family: "DFKai-SB", "標楷體", "BiauKai", "Noto Sans TC", serif;
+    color: #1d4ed8; font-size: 0.98rem; line-height: 1.68;
+  }
+  .extra-bottom h3 { font-family: "Noto Sans TC", sans-serif; font-size: 0.92rem; color: #1e3a8a; margin-bottom: 6px; }
+  .extra-bottom .red { color: #b91c1c; font-weight: 800; }
+  @media print { body { background: #fff; padding: 0; } .toolbar, .legend { display: none !important; } .sheet { margin: 0; box-shadow: none; } }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <strong>✍️ 5-2 配偶財產制｜手寫筆記「左邊不動・右邊空白手抄補充版」</strong>
+  <div class="toolbar-btns">
+    <button class="btn primary" onclick="window.print()">🖨 列印對照（A4 直式）</button>
+    <a class="btn" href="L2_5_2.html">💍 5.2 完整版</a>
+    <a class="btn" href="L2_5_2(簡要版).html">⚡ 5.2 簡要版</a>
+    <a class="btn" href="L2_5_2(流程圖填空講義).html">📐 5.2 填空講義</a>
+    <a class="btn" href="L2_5_1-5_2(條列背誦版).html">📋 5.1–5.2 背誦版</a>
+  </div>
+</div>
+
+<div class="legend">
+  💡 <strong>使用方式</strong>：左半邊對應您 <code>S__25985052_0.jpg</code> 與 <code>S__25985053_0.jpg</code> 原文（<strong>完全不動</strong>），右半邊對齊高度提供<strong>藍字（法條與白話實例）</strong>、<strong>紅字（段考計算陷阱）</strong>，可直接手抄至活頁紙右邊空白處！
+</div>
+
+<!-- PAGE 1 (對應 S__25985052_0.jpg) -->
+<section class="sheet">
+  <div class="sheet-head">
+    <h1>Page 1｜5-2 配偶財產制（對應 S__25985052_0.jpg）</h1>
+    <span class="meta">左邊原本手寫不動 ➔ 右邊空白處照抄補充</span>
+  </div>
+  <div class="col-labels">
+    <div class="col-tag-l">📄 左邊：你原本的手寫筆記（不動）</div>
+    <div class="col-tag-r">✍️ 右邊：空白處建議手抄補充（對齊高度）</div>
+  </div>
+
+  <div class="pair">
+    <div class="left"><span class="blue-orig">☆ 禁止權利濫用</span></div>
+    <div class="right"><span class="tag">民法§148</span>行使權利不得違背公益，或以<b>損害他人為主要目的</b>（ex 故意蓋無用高牆擋鄰居陽光）。</div>
+  </div>
+
+  <div class="pair">
+    <div class="left">
+      <div class="hd">5-2 配偶財產制</div>
+      <b>一、法定財產制</b><br>
+      ── 結婚(♡) ── 離婚(💔) ──▶<br>
+      (一) 婚前／婚後財產 <span class="blue-orig">各自所有、管理、處分</span>
+    </div>
+    <div class="right">
+      <span class="tag">預設適用</span>結婚未特別約定時<b>自動適用</b>。<br>
+      <span class="tag">債務</span>婚前／婚後債務亦<b>各自負責清償</b>（夫債不須妻還）。
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="left">(二) 婚後財產<span class="blue-orig">互負報告義務</span></div>
+    <div class="right"><span class="tag">民法§1022</span>目的：避免一方暗中隱匿或脫產，保障未來分配權益。</div>
+  </div>
+
+  <div class="pair">
+    <div class="left">
+      (三) 自由處分金<br>
+      1. 雙方協議<span class="blue-orig">一定金額供一方自由支配</span><br>
+      2. 目的：肯定家務勞動價值、保障婚姻中的經濟自主
+    </div>
+    <div class="right">
+      <span class="tag">民法§1018-1</span>於「家庭生活費用」以外另行協議之零用金。<br>
+      <span class="green">※ 特別保障無薪全職家管配偶！</span>
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="left">
+      (四) 剩餘財產差額分配請求權<br>
+      1. 目的：婚姻為共同協力<br>
+      2. 時機：離婚、死亡等<br>
+      3. 計算：<br>
+      (1) <span class="blue-orig">婚後財產</span><br>
+      (2) <span class="blue-orig">扣除 繼承、無償取得、慰撫金、債</span><br>
+      (3) 多 － 少<br>
+      (4) ÷ 2<br>
+      (5) 少 ──請求──▶ 多
+    </div>
+    <div class="right">
+      <span class="tag">民法§1030-1</span><br>
+      <span class="tag r">陷阱 1</span><b>婚前財產不算</b>！但婚前房屋在婚後收的「租金（孳息）」算婚後財產。<br>
+      <span class="tag r">陷阱 2</span>為何扣繼承／無償／慰撫金？因<b>非屬婚姻共同協力</b>所得！<br>
+      <span class="tag r">陷阱 3</span><span class="red">★債務 ＞ 財產時，剩餘財產以 0 計</span>（不可為負數！）。<br>
+      <span class="tag g">速算例</span>甲婚後 1000 萬（含繼承 200 萬、債 200 萬）➔ 剩 600 萬；乙剩 200 萬 ➔ (600－200)÷2＝<span class="red">200 萬（乙向甲請求）</span>。
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 2 (對應 S__25985053_0.jpg) -->
+<section class="sheet">
+  <div class="sheet-head">
+    <h1>Page 2｜約定財產制（對應 S__25985053_0.jpg）</h1>
+    <span class="meta">左邊原本手寫不動 ➔ 右邊＆下方空白處照抄補充</span>
+  </div>
+  <div class="col-labels">
+    <div class="col-tag-l">📄 左邊：你原本的手寫筆記（不動）</div>
+    <div class="col-tag-r">✍️ 右邊：空白處建議手抄補充（對齊高度）</div>
+  </div>
+
+  <div class="pair">
+    <div class="left">
+      <b>二、約定財產制</b><br>
+      <b>(一) 分別財產制</b><br>
+      各自 ── 約定 ── 各自 ── X ──▶<br>
+      <span class="blue-orig">☆ 無財產分配</span>
+    </div>
+    <div class="right">
+      <span class="tag">成立要件</span>約定財產制須「<b>書面契約</b>」；須向<b>法院登記</b>才可對抗第三人。<br>
+      <span class="tag r">重點</span>離婚／死亡時各自拿回名下財產，<span class="red">無剩餘財產差額分配請求權</span>（適合經濟獨立、高風險創業者）。
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="left">
+      <b>(二) 共同財產制</b><br>
+      ── 約定 ── 共同財產 ── X ──▶<br>
+      <span class="blue-orig">約定後增加的財產平分</span><br>
+      <span class="blue-orig">☆ 特有財產不計入</span>
+    </div>
+    <div class="right">
+      <span class="tag">存續中</span>除特有財產外合併為夫妻「<b>公同共有</b>」，<span class="red">處分共同財產須經他方同意</span>！<br>
+      <span class="tag">消滅時</span>訂約前財產各自取回，<b>訂約後增加之共同財產原則各得一半</b>。<br>
+      <span class="tag g">特有財產 3 類（§1031-1）</span><br>
+      ① <b>個人專用物</b>（貼身衣物、眼鏡）<br>
+      ② <b>職業必需物</b>（醫師聽診器、廚師刀）<br>
+      ③ <b>贈與人書面聲明</b>為特有財產之贈物
+    </div>
+  </div>
+
+  <div class="extra-bottom">
+    <h3>✨ Page 2 下方空白處建議加抄：三大財產制「離婚時怎麼分」一句話口訣</h3>
+    1. <b>法定財產制</b>：只算<b>婚後</b>（扣繼承／無償／慰撫金／債），<span class="red">（多－少）÷ 2</span>，少向多請求。<br>
+    2. <b>分別財產制</b>：<span class="red">完全不分配</span>，各自保留名下財產。<br>
+    3. <b>共同財產制</b>：訂約前各自取回，<b>約定後增加的財產平分</b>（<span class="red">特有財產不計入</span>）。
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L2_5_2｜5.2 配偶財產制（含 5-1 補遺：所有權 vs. 著作權）— 公民與社會筆記</title>
+<style>
+:root {
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --board-bg: #1e352f;
+  --board-border: #8c6239;
+  --board-text: #f5f7f0;
+  --chalk-yellow: #ffe066;
+  --chalk-pink: #ff99ac;
+  --chalk-blue: #8ce99a;
+  --primary: #1a3d6e;
+  --accent: #2563eb;
+  --accent-light: #eff6ff;
+  --teal: #0f766e;
+  --teal-light: #f0fdfa;
+  --amber: #b45309;
+  --amber-light: #fffbeb;
+  --danger: #b91c1c;
+  --danger-light: #fef2f2;
+  --ink: #1e293b;
+  --ink-muted: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.7; padding-bottom: 60px;
+}
+.top-nav {
+  background: var(--primary); color: #fff; padding: 12px 24px;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; }
+.brand-badge {
+  background: var(--chalk-yellow); color: #1a2a3a; font-size: 0.75rem;
+  padding: 2px 8px; border-radius: 999px; font-weight: 900;
+}
+.nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nav-link {
+  color: #fff; text-decoration: none; font-size: 0.86rem; padding: 6px 12px;
+  border-radius: 8px; background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25); transition: all 0.15s;
+}
+.nav-link:hover, .nav-link.active { background: #fff; color: var(--primary); font-weight: 700; }
+.btn-quiz-mode {
+  background: #eab308; color: #1e293b; border: none; padding: 6px 14px;
+  border-radius: 8px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+}
+.btn-quiz-mode.active { background: #ef4444; color: #fff; }
+.container { max-width: 1040px; margin: 28px auto; padding: 0 18px; }
+.hero {
+  background: linear-gradient(135deg, #6d28d9 0%, #1a3d6e 100%);
+  color: #fff; border-radius: 16px; padding: 28px 32px; margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.hero-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.tag { font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.18); font-weight: 600; }
+.hero h1 { font-size: 1.75rem; font-weight: 900; margin-bottom: 8px; }
+.hero p { font-size: 0.95rem; opacity: 0.92; }
+.toc-bar {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 20px; margin-bottom: 24px; display: flex; align-items: center;
+  gap: 10px; flex-wrap: wrap; box-shadow: var(--shadow);
+}
+.toc-label { font-weight: 800; font-size: 0.88rem; color: var(--primary); }
+.toc-chip {
+  text-decoration: none; font-size: 0.85rem; color: var(--ink); background: var(--bg);
+  padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border);
+}
+.toc-chip:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.section-card {
+  background: var(--card); border-radius: 16px; border: 1px solid var(--border);
+  padding: 28px; margin-bottom: 28px; box-shadow: var(--shadow);
+}
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px; border-bottom: 2px solid var(--border);
+  padding-bottom: 14px; margin-bottom: 20px;
+}
+.section-title { font-size: 1.35rem; font-weight: 900; color: var(--primary); }
+.badge-board {
+  background: #1e352f; color: var(--chalk-yellow); font-size: 0.76rem;
+  padding: 3px 10px; border-radius: 6px; font-weight: 700; border: 1px solid var(--board-border);
+}
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin: 14px 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 14px 0; }
+.info-card {
+  background: #f8fafc; border: 1px solid var(--border);
+  border-left: 5px solid var(--primary); border-radius: 10px; padding: 16px 18px;
+}
+.info-card.warn { border-left-color: var(--danger); background: var(--danger-light); }
+.info-card.ok { border-left-color: var(--teal); background: var(--teal-light); }
+.info-card.amber { border-left-color: var(--amber); background: var(--amber-light); }
+.info-card h4 { font-size: 1.04rem; margin-bottom: 8px; color: var(--primary); }
+.info-card.warn h4 { color: var(--danger); }
+.info-card.ok h4 { color: var(--teal); }
+.info-card.amber h4 { color: var(--amber); }
+.info-card ul, .info-card ol { padding-left: 18px; font-size: 0.93rem; }
+.info-card li { margin-bottom: 6px; }
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+th, td { border: 1px solid var(--border); padding: 11px 14px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; color: var(--primary); font-weight: 800; }
+tr:nth-child(even) td { background: #fafcff; }
+.key-term {
+  background: #fef08a; color: #854d0e; padding: 1px 6px; border-radius: 4px;
+  font-weight: 800; transition: all 0.2s;
+}
+body.quiz-mode .key-term {
+  background: #334155; color: transparent; cursor: pointer; user-select: none;
+  border-bottom: 2px dashed #94a3b8;
+}
+body.quiz-mode .key-term.revealed { background: #dcfce7; color: #166534; }
+h3.sub-title {
+  font-size: 1.12rem; font-weight: 800; color: var(--ink);
+  margin: 22px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent);
+}
+.callout {
+  background: var(--accent-light); border: 1px solid #bfdbfe; border-radius: 10px;
+  padding: 14px 18px; margin: 14px 0; font-size: 0.93rem;
+}
+.callout-title { font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+.calc-box {
+  background: #fffbeb; border: 2px solid #f59e0b; border-radius: 12px;
+  padding: 18px 20px; margin: 14px 0; font-size: 0.94rem;
+}
+.calc-box h4 { color: #92400e; margin-bottom: 8px; font-size: 1.05rem; }
+@media print {
+  .top-nav, .toc-bar, .btn-quiz-mode { display: none !important; }
+  body { background: #fff; padding: 0; }
+  .section-card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="brand">
+    <span class="brand-badge">高中公民 第二冊</span>
+    <span>Ch.5 民法與日常生活（5-2 配偶財產制）</span>
+  </div>
+  <div class="nav-actions">
+    <a href="L2_5_1.html" class="nav-link">📘 5.1 所有權</a>
+    <a href="L2_5_2.html" class="nav-link active">💍 5.2 配偶財產制</a>
+    <a href="L2_5_2(簡要版).html" class="nav-link">⚡ 5.2 簡要版</a>
+    <a href="L2_5_2(流程圖填空講義).html" class="nav-link">📐 5.2 填空講義</a>
+    <a href="L2_5_1-5_2(條列背誦版).html" class="nav-link">📋 5.1–5.2 背誦版</a>
+    <a href="L2_5_2(手寫筆記右側手抄補充版).html" class="nav-link">✍️ 右側手抄補充版</a>
+    <button class="btn-quiz-mode" id="quizBtn" onclick="toggleQuizMode()">🎯 開啟遮罩自測模式</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="hero-meta">
+      <span class="tag">✍️ 手寫筆記來源：S__25985051_0、5052_0、5053_0.jpg</span>
+      <span class="tag">⭐ 法定財產制・剩餘財產差額分配實戰計算・約定財產制</span>
+    </div>
+    <h1>5.2 配偶財產制（含 5-1 補遺：所有權 vs. 著作權＆公共利益）</h1>
+    <p>完整整理手寫筆記「5-1 四、限制（所有權移轉、所有權 vs. 著作權、所有權社會化與禁止權利濫用）」及「5-2 配偶財產制」：法定財產制四大內涵、自由處分金、剩餘財產差額分配請求權 5 步驟公式與實戰計算題、分別財產制與共同財產制完整比較！</p>
+  </section>
+
+  <nav class="toc-bar">
+    <span class="toc-label">⚡ 快速跳轉：</span>
+    <a href="#sec-0" class="toc-chip">零、5-1 補遺：所有權限制與著作權對照</a>
+    <a href="#sec-1" class="toc-chip">壹、法定財產制（四大重點與自由處分金）</a>
+    <a href="#sec-2" class="toc-chip">貳、剩餘財產差額分配請求權（5 步驟＋算題）</a>
+    <a href="#sec-3" class="toc-chip">參、約定財產制（分別制 vs. 共同制）</a>
+    <a href="#sec-4" class="toc-chip">肆、三大配偶財產制一眼比較表</a>
+  </nav>
+
+  <!-- ==================== 零、5-1 補遺 ==================== -->
+  <section class="section-card" id="sec-0">
+    <div class="section-header">
+      <h2 class="section-title">零、5-1 補遺：四、所有權的限制（移轉・著作權對照・公共利益）</h2>
+      <span class="badge-board">手寫筆記 S__25985051_0 下半 ＆ 5052_0 首行</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="info-card">
+        <h4>(一) 所有權移轉 ＆ (三) 所有權 vs. 公共利益</h4>
+        <ul>
+          <li><strong>所有權移轉要件</strong>：
+            <ul>
+              <li><strong>動產</strong>：<span class="key-term">交付（占有）</span>生效（民法 §761）。</li>
+              <li><strong>不動產</strong>：<span class="key-term">書面登記</span>生效（民法 §758）。</li>
+            </ul>
+          </li>
+          <li><strong>所有權 vs. 公共利益</strong>：
+            <ul>
+              <li><strong><span class="key-term">所有權社會化</span></strong>：所有權並非絕對無限制，須兼顧社會公益（如土地徵收、建築與環保法規）。</li>
+              <li><strong><span class="key-term">禁止權利濫用</span></strong>（民法 §148）：行使權利不得違反公共利益，或以<strong>損害他人為主要目的</strong>（例如故意在自家蓋一堵無用的高牆擋住鄰居陽光）。</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="info-card amber">
+        <h4>(二) 所有權 vs. 著作權（手寫實例：買一本漫畫）</h4>
+        <table style="margin-top:6px;">
+          <thead>
+            <tr><th>比較項目</th><th>所有權</th><th>著作權</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>權利客體</strong></td><td><span class="key-term">有體物</span>（實體漫畫書）</td><td><span class="key-term">無體創作</span>（故事與圖畫）</td></tr>
+            <tr><td><strong>權利主體（歸屬）</strong></td><td><strong>買方取得</strong>（可 read 閱讀、borrow 出借、resell 轉賣）</td><td><strong>作者享有</strong>，<span class="key-term">不因買賣書本而移轉</span>（不得盜印／上傳）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 壹、法定財產制 ==================== -->
+  <section class="section-card" id="sec-1">
+    <div class="section-header">
+      <h2 class="section-title">壹、一、法定財產制（未特別約定時自動適用）</h2>
+      <span class="badge-board">手寫筆記 S__25985052_0.jpg</span>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">💍 適用原則</div>
+      <p>夫妻結婚時若未以書面契約另行約定並向法院登記，一律自動適用「<strong><span class="key-term">法定財產制</span></strong>」（我國絕大多數夫妻均採此制）。</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="info-card">
+        <h4>(一) 財產歸屬與管理</h4>
+        <p style="font-size:0.93rem;">將夫妻財產區分為「<strong><span class="key-term">婚前財產</span></strong>」與「<strong><span class="key-term">婚後財產</span></strong>」，不論婚前或婚後，原則上均由夫妻<strong><span class="key-term">各自所有、各自管理、使用、收益及處分</span></strong>（也各自對自己的債務負清償責任）。</p>
+      </div>
+      <div class="info-card ok">
+        <h4>(二) <span class="key-term">婚後財產互負報告義務</span></h4>
+        <p style="font-size:0.93rem;">為避免一方暗中隱匿或脫產，影響未來剩餘財產分配，夫妻就其<strong>婚後財產</strong>負有互相報告之義務（民法 §1022）。</p>
+      </div>
+      <div class="info-card amber">
+        <h4>(三) <span class="key-term">自由處分金</span>（民法 §1018-1）</h4>
+        <ul>
+          <li><strong>做法</strong>：夫妻於家庭生活費用外，得<strong>協議一定數額之金錢</strong>，供夫或妻一方<strong>自由支配</strong>。</li>
+          <li><strong>兩大目的</strong>：① <strong><span class="key-term">肯定家務勞動價值</span></strong>；② <strong><span class="key-term">保障婚姻中的經濟自主</span></strong>（特別保障無薪全職家管配偶）。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 貳、剩餘財產差額分配請求權 ==================== -->
+  <section class="section-card" id="sec-2">
+    <div class="section-header">
+      <h2 class="section-title">貳、(四) 剩餘財產差額分配請求權（必考 5 步驟＋實戰算題！）</h2>
+      <span class="badge-board">手寫筆記 S__25985052_0 下半｜民法 §1030-1</span>
+    </div>
+
+    <ul>
+      <li><strong>1. 立法目的</strong>：肯定「<strong><span class="key-term">婚姻為共同協力</span></strong>」（一方在外工作賺錢，往往仰賴另一方操持家務、照顧子女的協力貢獻）。</li>
+      <li><strong>2. 行使時機</strong>：法定財產制關係消滅時——例如<strong><span class="key-term">離婚</span></strong>、<strong><span class="key-term">配偶一方死亡</span></strong>、或改用約定財產制等。</li>
+      <li><strong>3. 計算 5 步驟（手寫筆記口訣必背！）</strong>：
+        <ol style="padding-left:22px; margin-top:6px;">
+          <li><strong>(1) 只算「<span class="key-term">婚後財產</span>」</strong>（婚前原有財產不列入計算！但婚前財產在婚後產生的「孳息」，如婚前房子婚後收的租金，屬婚後財產）。</li>
+          <li><strong>(2) 扣除四大項目</strong>：扣除「<strong><span class="key-term">因繼承取得</span></strong>」、「<strong><span class="key-term">其他無償取得</span></strong>（如受贈與、中獎？⚠️注意：無償受贈扣除，但買彩券中獎非無償）」、「<strong><span class="key-term">慰撫金</span></strong>（精神損害賠償）」以及「<strong><span class="key-term">婚後債務</span></strong>」 ➔ 得出各自的「<strong>剩餘財產</strong>」（若債務大於財產，剩餘財產以 <strong>0</strong> 計，不會是負數！）。</li>
+          <li><strong>(3) <span class="key-term">多 － 少</span></strong>（計算雙方剩餘財產的差額）。</li>
+          <li><strong>(4) <span class="key-term">÷ 2</span></strong>（差額平均分配）。</li>
+          <li><strong>(5) <span class="key-term">少 ──(請求)──▶ 多</span></strong>（剩餘財產較少的一方，向較多的一方請求差額的一半）。</li>
+        </ol>
+      </li>
+    </ul>
+
+    <div class="calc-box">
+      <h4>🧮 大考必考實戰算題（跟著 5 步驟算一次！）</h4>
+      <p><strong>題目</strong>：大雄與靜香採<strong>法定財產制</strong>，離婚時財產狀況如下：<br>
+      ‧ <strong>大雄</strong>：婚前存款 200 萬；婚後薪資存款 <strong>1,000 萬</strong>；婚後繼承父親遺產 300 萬；婚後車貸 <strong>200 萬</strong>。<br>
+      ‧ <strong>靜香</strong>：婚前存款 100 萬；婚後存款 <strong>200 萬</strong>；婚後車禍獲賠精神慰撫金 50 萬；無債務。<br>
+      <strong>問</strong>：誰可以向誰請求多少「剩餘財產差額分配」？</p>
+      <hr style="border:none; border-top:1px dashed #d97706; margin:10px 0;">
+      <p><strong>解析（套用筆記 5 步驟）</strong>：<br>
+      (1)(2) 只算婚後財產，並扣除繼承、無償、慰撫金、債務：<br>
+      　• <strong>大雄剩餘財產</strong>：1,000 萬（婚後薪資）－ 200 萬（車貸）＝ <strong>800 萬</strong>（婚前 200 萬、繼承 300 萬皆不計）<br>
+      　• <strong>靜香剩餘財產</strong>：<strong>200 萬</strong>（婚前 100 萬、慰撫金 50 萬皆不計）<br>
+      (3) 多 － 少：800 萬 － 200 萬 ＝ <strong>600 萬</strong><br>
+      (4) ÷ 2：600 萬 ÷ 2 ＝ <strong>300 萬</strong><br>
+      (5) 少 ➔ 多：<strong>靜香可向大雄請求 <span class="key-term">300 萬元</span></strong>！（分配後兩人婚後剩餘財產皆為 500 萬）</p>
+    </div>
+  </section>
+
+  <!-- ==================== 參、約定財產制 ==================== -->
+  <section class="section-card" id="sec-3">
+    <div class="section-header">
+      <h2 class="section-title">參、二、約定財產制（須書面契約＋向法院登記）</h2>
+      <span class="badge-board">手寫筆記 S__25985052_0 末行 ＆ 5053_0.jpg</span>
+    </div>
+
+    <p style="margin-bottom:12px;">夫妻得於結婚前或結婚後，以<strong><span class="key-term">書面契約</span></strong>選用下列兩種約定財產制之一；若要對抗第三人，須向<strong>法院辦理登記</strong>。</p>
+
+    <div class="grid-2">
+      <div class="info-card">
+        <h4>(一) <span class="key-term">分別財產制</span>（各自獨立・最單純）</h4>
+        <ul>
+          <li><strong>時間軸</strong>：<code>各自 ── 約定 ── 各自 ── 消滅(X)</code></li>
+          <li><strong>運作方式</strong>：夫妻各保有其財產之所有權，各自管理、使用、收益及處分，債務亦各自清償。</li>
+          <li><strong>消滅時結果</strong>：<strong><span class="key-term">☆ 無財產分配</span></strong>（離婚或一方死亡時，各自拿回自己名下財產，<strong>無剩餘財產差額分配請求權</strong>）。</li>
+        </ul>
+      </div>
+
+      <div class="info-card ok">
+        <h4>(二) <span class="key-term">共同財產制</span>（合併共有・特有財產除外）</h4>
+        <ul>
+          <li><strong>運作方式</strong>：除「<strong><span class="key-term">特有財產</span></strong>」外，夫妻財產及所得合併為<strong>共同財產</strong>，屬於夫妻<strong><span class="key-term">公同共有</span></strong>（處分共同財產須經他方同意！）。</li>
+          <li><strong>消滅時結果</strong>：訂約前原有財產各自取回；<strong><span class="key-term">約定後增加的財產平分</span></strong>（各得一半），但<strong><span class="key-term">☆ 特有財產不計入</span></strong>。</li>
+          <li><strong>什麼是「特有財產」（民法 §1031-1，3 種必背）？</strong>
+            <ol>
+              <li>專供夫或妻個人使用之物（如貼身衣物、個人眼鏡）。</li>
+              <li>夫或妻職業上必需之物（如醫師聽診器、廚師專用刀）。</li>
+              <li>夫或妻所受之贈物，經贈與人以書面聲明為其特有財產者。</li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 肆、三大財產制比較表 ==================== -->
+  <section class="section-card" id="sec-4">
+    <div class="section-header">
+      <h2 class="section-title">肆、三大配偶財產制一眼秒殺比較表</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">比較項目</th>
+            <th style="width:28%;">法定財產制（預設）</th>
+            <th style="width:27%;">分別財產制（約定）</th>
+            <th style="width:27%;">共同財產制（約定）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>成立方式</strong></td>
+            <td>結婚未特別約定時<strong>自動適用</strong></td>
+            <td>書面約定（登記始得對抗第三人）</td>
+            <td>書面約定（登記始得對抗第三人）</td>
+          </tr>
+          <tr>
+            <td><strong>婚姻存續中財產歸屬</strong></td>
+            <td>婚前／婚後均<strong>各自所有、管理、處分</strong></td>
+            <td>完全<strong>各自所有、管理、處分</strong></td>
+            <td>除<strong>特有財產</strong>外，合併為夫妻<strong>公同共有</strong>（處分須經他方同意）</td>
+          </tr>
+          <tr>
+            <td><strong>關係消滅時（離婚／死亡）</strong></td>
+            <td>有<strong><span class="key-term">剩餘財產差額分配請求權</span></strong>（婚後扣繼承／無償／慰撫金／債，(多－少)÷2）</td>
+            <td><strong><span class="key-term">無財產分配</span></strong>（各自保留名下財產）</td>
+            <td>取回訂約前財產；<strong><span class="key-term">約定後增加的財產平分</span></strong>（特有財產不計入）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<script>
+function toggleQuizMode() {
+  const body = document.body, btn = document.getElementById('quizBtn');
+  body.classList.toggle('quiz-mode');
+  if (body.classList.contains('quiz-mode')) {
+    btn.classList.add('active');
+    btn.textContent = '👁️ 結束自測（顯示全部答案）';
+    document.querySelectorAll('.key-term').forEach(el => el.classList.remove('revealed'));
+  } else {
+    btn.classList.remove('active');
+    btn.textContent = '🎯 開啟遮罩自測模式';
+  }
+}
+document.addEventListener('click', e => {
+  if (document.body.classList.contains('quiz-mode') && e.target.classList.contains('key-term')) {
+    e.target.classList.toggle('revealed');
+  }
+});
+</script>
+</body>
+</html>

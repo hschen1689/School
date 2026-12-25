@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2 CH5｜5-1 所有權 ＆ 5-2 配偶財產制 條列式考前背誦筆記</title>
+<style>
+  :root {
+    --bg: #f5f7fb; --card: #ffffff; --primary: #1a3d6e; --accent: #2563eb;
+    --teal: #0f766e; --amber: #b45309; --danger: #b91c1c; --ink: #1e293b;
+    --muted: #64748b; --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.75; font-size: 15.5px; padding-bottom: 48px;
+  }
+  .toolbar {
+    position: sticky; top: 0; z-index: 100; background: var(--primary); color: #fff;
+    padding: 10px 20px; display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .toolbar-left { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+  .badge-top { background: #ffe066; color: #1e293b; font-size: 0.78rem; padding: 2px 8px; border-radius: 999px; font-weight: 900; }
+  .toolbar-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn {
+    border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.12);
+    color: #fff; padding: 5px 12px; border-radius: 7px; font-size: 0.86rem;
+    font-weight: 700; cursor: pointer; text-decoration: none;
+  }
+  .btn-mask { background: #eab308; color: #1e293b; border-color: #eab308; }
+  .btn-mask.active { background: #ef4444; color: #fff; border-color: #ef4444; }
+  .container { max-width: 920px; margin: 24px auto; padding: 0 16px; }
+  .toc {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 16px; margin-bottom: 20px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  }
+  .toc strong { color: var(--primary); font-size: 0.9rem; margin-right: 4px; }
+  .toc a { text-decoration: none; color: var(--ink); background: #f1f5f9; padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+  .toc a:hover { background: var(--primary); color: #fff; }
+  .part {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px 28px; margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(15,23,42,0.05);
+  }
+  .part-title {
+    font-size: 1.28rem; font-weight: 900; color: var(--primary);
+    border-bottom: 3px solid var(--primary); padding-bottom: 8px; margin-bottom: 16px;
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+  }
+  .part-title small { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+  h3 {
+    font-size: 1.06rem; font-weight: 800; color: #0f172a; background: #f1f5f9;
+    border-left: 5px solid var(--primary); padding: 6px 12px;
+    border-radius: 0 6px 6px 0; margin: 18px 0 10px;
+  }
+  h3:first-of-type { margin-top: 6px; }
+  ol.lv1, ul.lv1 { padding-left: 22px; margin-bottom: 8px; }
+  ol.lv1 > li, ul.lv1 > li { margin-bottom: 8px; }
+  ul.lv2 { padding-left: 22px; margin-top: 4px; }
+  .k {
+    background: #fef08a; color: #713f12; padding: 1px 6px; border-radius: 4px;
+    font-weight: 800; border-bottom: 2px solid #eab308; transition: all 0.15s;
+  }
+  body.mask .k { background: #334155; color: transparent; border-bottom: 2px dashed #64748b; cursor: pointer; user-select: none; }
+  body.mask .k.show { background: #dcfce7; color: #166534; border-bottom: 2px solid #22c55e; }
+  body.blank-print .k { background: transparent !important; color: transparent !important; border-bottom: 1.5px solid #1e293b !important; border-radius: 0; padding: 0 8px; }
+  .formula { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 5px solid var(--accent); padding: 10px 14px; border-radius: 8px; margin: 8px 0; font-weight: 700; }
+  @media print {
+    @page { size: A4 portrait; margin: 11mm 13mm; }
+    body { background: #fff; font-size: 10pt; line-height: 1.52; padding: 0; }
+    .toolbar, .toc { display: none !important; }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+    .part { box-shadow: none; border: 1px solid #bbb; padding: 12px 16px; margin-bottom: 12px; break-inside: avoid; }
+    h3 { background: #eee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .k { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-left">
+    <span class="badge-top">第五課條列背誦</span>
+    <span>B2 CH5｜5-1 所有權 ＆ 5-2 配偶財產制</span>
+  </div>
+  <div class="toolbar-btns">
+    <button class="btn btn-mask" id="maskBtn" onclick="toggleMask()">🎯 開啟遮罩背誦</button>
+    <button class="btn" onclick="printBlank()">🖨 列印手寫填空卷</button>
+    <button class="btn" onclick="window.print()">🖨 列印完整背誦版</button>
+    <a class="btn" href="L2_5_2(流程圖填空講義).html">📐 5.2 填空講義</a>
+    <a class="btn" href="L2_5_2(手寫筆記右側手抄補充版).html">✍️ 5.2 右側手抄版</a>
+  </div>
+</header>
+
+<main class="container">
+  <nav class="toc">
+    <strong>⚡ 快速跳轉：</strong>
+    <a href="#p1">壹、5-1 所有權（體系・特性・保障・著作權對照）</a>
+    <a href="#p2">貳、5-2 配偶財產制（法定・分別・共同）</a>
+    <a href="#p3">參、考前 12 句秒殺金句</a>
+  </nav>
+
+  <!-- 壹、5-1 所有權 -->
+  <section class="part" id="p1">
+    <div class="part-title">
+      <span>壹、5-1 所有權（體系、四大特性、保障與限制）</span>
+      <small>手寫筆記 5-1-1、5-1-2、S__25985051</small>
+    </div>
+    <h3>一、財產權分類、定義與移轉</h3>
+    <ol class="lv1">
+      <li><strong>財產權</strong>：<span class="k">物權</span>（完全物權＝所有權；定限物權＝抵押權等）、<span class="k">債權</span>、<span class="k">智慧財產權</span>；物權採<span class="k">物權法定主義</span>（§757）。</li>
+      <li><strong>所有權權能（§765）</strong>：積極（<span class="k">使用、收益、處分</span>）＋消極（<span class="k">排除他人干涉</span>），須於「法令限制範圍內」行使。</li>
+      <li><strong>所有權移轉</strong>：<span class="k">動產</span>➔<span class="k">交付（占有）</span>生效；<span class="k">不動產</span>（土地及其定著物）➔<span class="k">書面登記</span>生效。</li>
+      <li><strong>所有權 vs. 著作權（買一本漫畫）</strong>：所有權客體為<span class="k">有體物</span>（買方取得：read/borrow/resell）；著作權客體為<span class="k">無體創作</span>（作者享有，<span class="k">不因買賣書本而移轉</span>）。</li>
+      <li><strong>公共利益限制</strong>：<span class="k">所有權社會化</span>（徵收、法規限制）、<span class="k">禁止權利濫用</span>（§148）。</li>
+    </ol>
+    <h3>二、四大特性 ＆ 物上請求權（§767）</h3>
+    <ul class="lv1">
+      <li><strong>四大特性</strong>：① <span class="k">直接支配性</span>（無須他人同意）；② <span class="k">保護絕對性（對世性）</span>（債權為<span class="k">相對性</span>）；③ <span class="k">排他性（一物一權）</span>（<span class="k">共有</span>不違反）；④ <span class="k">優先性</span>（所有權＞債權；例外：<span class="k">買賣不破租賃</span> §425）。</li>
+      <li><strong><span class="k">物上請求權</span>（不須對方有故意或過失）</strong>：① <span class="k">所有物返還</span>（無權占有）；② <span class="k">所有權妨害防止</span>（尚未發生，有之虞）；③ <span class="k">所有權妨害除去</span>（已經發生）。（※ 毀損求償金錢➔侵權 §184，須故意過失）</li>
+    </ul>
+  </section>
+
+  <!-- 貳、5-2 配偶財產制 -->
+  <section class="part" id="p2">
+    <div class="part-title">
+      <span>貳、5-2 配偶財產制（法定財產制 vs. 約定財產制）</span>
+      <small>手寫筆記 S__25985052、S__25985053</small>
+    </div>
+    <h3>一、法定財產制（未特別約定時自動適用）</h3>
+    <ol class="lv1">
+      <li><strong>(一) 婚前／婚後財產</strong>：<span class="k">各自所有、管理、處分</span>（債務亦各自清償）。</li>
+      <li><strong>(二) 婚後財產互負<span class="k">報告義務</span></strong>（§1022，避免一方脫產）。</li>
+      <li><strong>(三) <span class="k">自由處分金</span>（§1018-1）</strong>：雙方協議一定金額供一方自由支配 ➔ 目的：① 肯定<span class="k">家務勞動價值</span>；② 保障婚姻中的<span class="k">經濟自主</span>。</li>
+      <li><strong>(四) <span class="k">剩餘財產差額分配請求權</span>（§1030-1）</strong>：
+        <ul class="lv2">
+          <li><strong>目的</strong>：肯定<span class="k">婚姻為共同協力</span>；<strong>時機</strong>：<span class="k">離婚、死亡</span>等法定財產制消滅時。</li>
+          <li><strong>5 步驟計算公式</strong>：
+            (1) 只算<span class="k">婚後財產</span> ➔ (2) 扣除<span class="k">繼承、無償取得、慰撫金、債務</span>（負數以 0 計） ➔ (3) <span class="k">多 － 少</span> ➔ (4) <span class="k">÷ 2</span> ➔ (5) <span class="k">少向多請求</span>！
+          </li>
+        </ul>
+      </li>
+    </ol>
+
+    <h3>二、約定財產制（書面契約＋向法院登記對抗第三人）</h3>
+    <ol class="lv1">
+      <li><strong>(一) <span class="k">分別財產制</span></strong>：婚前婚後皆各自所有、管理、處分；關係消滅時<strong><span class="k">無財產分配</span></strong>（各自保留）。</li>
+      <li><strong>(二) <span class="k">共同財產制</span></strong>：除<span class="k">特有財產</span>外合併為夫妻<strong><span class="k">公同共有</span></strong>（處分須他方同意）；關係消滅時取回訂約前財產，<strong><span class="k">約定後增加的財產平分</span></strong>，但<span class="k">特有財產不計入</span>（① 個人專用物、② 職業必需物、③ 書面聲明贈物）。</li>
+    </ol>
+  </section>
+
+  <!-- 參、12 句秒殺金句 -->
+  <section class="part" id="p3">
+    <div class="part-title"><span>參、考前 60 秒：5-1 ＆ 5-2 必考 12 句秒殺金句</span></div>
+    <ol class="lv1">
+      <li>物權採<span class="k">物權法定主義</span>；動產<span class="k">交付生效</span>、不動產<span class="k">書面登記生效</span>。</li>
+      <li>物權具<span class="k">對世性</span>，債權具<span class="k">相對性</span>；<span class="k">共有</span>不違反一物一權。</li>
+      <li>一屋二賣看<span class="k">優先性</span>（所有權＞債權），例外為<span class="k">買賣不破租賃</span>。</li>
+      <li><span class="k">物上請求權</span>（返還／妨害防止／妨害除去）<strong>不須對方有故意或過失</strong>。</li>
+      <li>買實體漫畫只取得<span class="k">所有權</span>（有體物），<span class="k">著作權</span>（無體創作）仍屬作者，不因買賣移轉。</li>
+      <li>行使所有權受<span class="k">所有權社會化</span>與<span class="k">禁止權利濫用</span>（§148）限制。</li>
+      <li>未特別約定一律適用<span class="k">法定財產制</span>，婚前婚後財產皆<strong>各自所有、管理、處分</strong>。</li>
+      <li><span class="k">自由處分金</span>目的：肯定<span class="k">家務勞動價值</span>、保障婚姻<span class="k">經濟自主</span>。</li>
+      <li><span class="k">剩餘財產差額分配</span>時機為<strong>離婚、死亡</strong>，只算<span class="k">婚後財產</span>。</li>
+      <li>剩餘財產計算必扣 4 項：<span class="k">繼承、無償取得、慰撫金、債務</span>（剩餘財產不為負數，最低為 0）。</li>
+      <li><span class="k">分別財產制</span>離婚時<span class="k">無財產分配</span>。</li>
+      <li><span class="k">共同財產制</span>消滅時<strong>約定後增加的財產平分</strong>，但<span class="k">特有財產不計入</span>。</li>
+    </ol>
+  </section>
+</main>
+
+<script>
+function toggleMask() {
+  document.body.classList.remove('blank-print');
+  const isMask = document.body.classList.toggle('mask');
+  const btn = document.getElementById('maskBtn');
+  btn.classList.toggle('active', isMask);
+  btn.textContent = isMask ? '👁 顯示全部答案' : '🎯 開啟遮罩背誦';
+  if (isMask) document.querySelectorAll('.k').forEach(el => el.classList.remove('show'));
+}
+document.addEventListener('click', e => {
+  if (document.body.classList.contains('mask') && e.target.classList.contains('k')) e.target.classList.toggle('show');
+});
+function printBlank() {
+  document.body.classList.remove('mask');
+  document.body.classList.add('blank-print');
+  window.print();
+  setTimeout(() => document.body.classList.remove('blank-print'), 500);
+}
+</script>
+</body>
+</html>
