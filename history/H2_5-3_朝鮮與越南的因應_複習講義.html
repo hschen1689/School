@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5-3 朝鮮與越南的因應｜歷史複習講義</title>
+<style>
+:root {
+  --bg: #fdfaf5;
+  --card: #ffffff;
+  --primary: #92400e;
+  --accent: #b45309;
+  --accent-soft: #fef3c7;
+  --teal: #0f766e;
+  --danger: #b91c1c;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --border: #e8d7c3;
+  --shadow: 0 4px 14px rgba(43, 20, 4, 0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;
+  line-height: 1.7; padding-bottom: 56px;
+}
+.top-nav {
+  background: #2b1404; color: #fff; padding: 10px 18px;
+  position: sticky; top: 0; z-index: 100;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+}
+.brand { font-weight: 900; font-size: 0.98rem; display: flex; align-items: center; gap: 8px; }
+.badge-fast { background: #fde047; color: #451a03; font-size: 0.72rem; padding: 2px 9px; border-radius: 999px; font-weight: 900; }
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.nav-links a {
+  color: #fff; text-decoration: none; font-size: 0.82rem; padding: 5px 10px;
+  border-radius: 7px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+}
+.nav-links a.active, .nav-links a:hover { background: #fff; color: #451a03; font-weight: 800; }
+.nav-links a.quiz-jump { background: #047857; border-color: #10b981; font-weight: 800; }
+.nav-links a.quiz-jump:hover { background: #059669; color: #fff; }
+.btn-tool {
+  background: #facc15; color: #451a03; border: none; padding: 5px 11px;
+  border-radius: 7px; font-size: 0.82rem; font-weight: 800; cursor: pointer; font-family: inherit;
+}
+.btn-tool.active { background: #ef4444; color: #fff; }
+.btn-print {
+  background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+  padding: 5px 10px; border-radius: 7px; font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.container { max-width: 1040px; margin: 22px auto; padding: 0 16px; }
+.banner {
+  background: linear-gradient(135deg, #2b1404 0%, #78350f 60%, #b45309 100%);
+  color: #fff; border-radius: 16px; padding: 22px 26px; margin-bottom: 22px;
+  border-left: 6px solid #fde047; box-shadow: 0 8px 22px rgba(43,20,4,0.18);
+}
+.banner .meta { font-size: 0.82rem; color: #fde68a; font-weight: 700; margin-bottom: 4px; }
+.banner h1 { font-size: 1.55rem; font-weight: 900; margin-bottom: 6px; }
+.banner p { font-size: 0.93rem; opacity: 0.94; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px 22px; margin-bottom: 20px; box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 1.15rem; font-weight: 900; color: var(--primary);
+  margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent-soft);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.src-tag { background: #2b1404; color: #fde047; font-size: 0.74rem; padding: 3px 10px; border-radius: 6px; font-weight: 700; }
+.svg-wrap { width: 100%; overflow-x: auto; margin-bottom: 10px; }
+svg.board {
+  width: 100%; min-width: 780px; height: auto; display: block;
+  border-radius: 12px; border: 6px solid #8c6239; background: #1e352f;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+}
+h3.sub { font-size: 1rem; color: #78350f; margin: 14px 0 6px; font-weight: 800; }
+ul.pts { padding-left: 20px; margin: 6px 0 10px; }
+ul.pts li { margin-bottom: 6px; font-size: 0.94rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 10px 0; }
+th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+th { background: #fef3c7; color: #78350f; font-weight: 800; }
+tr:nth-child(even) td { background: #fffdf9; }
+.k { background: #fef08a; color: #854d0e; padding: 1px 6px; border-radius: 4px; font-weight: 800; transition: 0.15s; }
+body.quiz .k { background: #334155; color: transparent; cursor: pointer; user-select: none; }
+body.quiz .k:hover { background: #475569; }
+body.quiz .k.rev { background: #dcfce7; color: #166534; }
+.trap-box {
+  background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid var(--danger);
+  border-radius: 10px; padding: 12px 16px; margin-top: 12px; font-size: 0.92rem; line-height: 1.75;
+}
+.tip-box {
+  background: #f0fdfa; border: 1px solid #99f6e4; border-left: 5px solid var(--teal);
+  border-radius: 10px; padding: 11px 15px; margin-top: 10px; font-size: 0.91rem;
+}
+details.qa {
+  border: 1px solid var(--border); border-radius: 9px; padding: 10px 14px;
+  margin-bottom: 8px; background: #fffdf9;
+}
+details.qa summary { font-weight: 800; cursor: pointer; color: var(--primary); font-size: 0.95rem; }
+details.qa p { margin-top: 7px; color: var(--teal); font-weight: 700; font-size: 0.92rem; }
+.bottom-actions {
+  display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;
+}
+.action-btn {
+  flex: 1; min-width: 220px; text-align: center; padding: 13px 16px; border-radius: 12px;
+  font-weight: 800; font-size: 0.96rem; text-decoration: none; display: inline-block;
+}
+.action-quiz { background: #047857; color: #fff; }
+.action-quiz:hover { background: #065f46; }
+.action-next { background: #92400e; color: #fff; }
+.action-next:hover { background: #78350f; }
+@media print {
+  .top-nav, .bottom-actions { display: none; }
+  body { background: #fff; }
+  .card { box-shadow: none; page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="brand">
+    <span class="badge-fast">📖 龍騰版複習講義</span>
+    <span>高二上三段歷史（二）</span>
+  </div>
+  <div class="nav-links">
+    <a href="./index.html">← 歷史首頁</a>
+    <a href="./H2_5-1_中國的危機與轉變_複習講義.html">5-1 中國</a>
+    <a href="./H2_5-2_日本的蛻變_複習講義.html">5-2 日本</a>
+    <a href="./H2_5-3_朝鮮與越南的因應_複習講義.html" class="active">5-3 朝越</a>
+    <a href="./H2_6-1_二戰的東亞局勢_複習講義.html">6-1 二戰</a>
+    <a href="./H2_6-2_共產主義在東亞的發展_複習講義.html">6-2 共產</a>
+    <a href="./H2_6-3_區域統合與未來展望_複習講義.html">6-3 統合</a>
+    <a href="./H2_5-3_朝鮮與越南的因應_互動測驗.html" class="quiz-jump">📝 本節測驗</a>
+    <button class="btn-tool" id="qBtn" onclick="toggleQ()">🎯 遮罩自測</button>
+    <button class="btn-print" onclick="window.print()">🖨️ 列印</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="banner">
+    <div class="meta">115-1 高二上三段｜龍騰歷史（二）第三篇 第 5 章 p.128～135</div>
+    <h1>5-3 朝鮮與越南的因應</h1>
+    <p>對照清朝兩大傳統藩屬國：朝鮮從大院君鎖國、開化派分裂、甲午改革到日本殖民（武斷→文化→皇民化）；越南從阮朝明命帝禁教、清法戰爭到法屬殖民與菁英分歧。</p>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>壹、全景脈絡圖（SVG 黑板速覽）</span>
+      <span class="src-tag">依龍騰教學講義結構整理</span>
+    </div>
+    <div class="svg-wrap">
+      <svg class="board" viewBox="0 0 980 340" xmlns="http://www.w3.org/2000/svg">
+  <text x="24" y="34" fill="#ffe066" font-size="19" font-weight="900">5-3 朝鮮與越南的因應（兩大清朝藩屬國的殖民命運對照）</text>
+  <line x1="20" y1="46" x2="960" y2="46" stroke="rgba(255,255,255,0.28)" stroke-dasharray="6,4"/>
+  <rect x="20" y="60" width="465" height="260" rx="10" fill="rgba(255,255,255,0.06)" stroke="#ffe066"/>
+  <text x="34" y="86" fill="#ffe066" font-size="15.5" font-weight="800">壹、朝鮮 ➔ 日本殖民（1910 日韓合併）</text>
+  <text x="34" y="112" fill="#e2e8f0" font-size="12.5">• 1784 李承薰平壤天主教祈禱所→禮儀之爭鎮壓</text>
+  <text x="34" y="132" fill="#e2e8f0" font-size="12.5">• 1860s 興宣大院君鎖國排外(斥和碑)</text>
+  <text x="34" y="152" fill="#8ce99a" font-size="12.5">• 1875 江華島事件(雲揚艦)→《江華條約》開港</text>
+  <text x="34" y="172" fill="#e2e8f0" font-size="12.5">• 開化派分裂：溫和(閔妃) vs 激進(開化黨/1884 甲申政變→天津條約)</text>
+  <text x="34" y="192" fill="#ffe066" font-size="12.5">• 1894 東學黨→甲午戰爭＆甲午改革(廢科舉/身分/陽曆/停清年號)</text>
+  <text x="34" y="212" fill="#e2e8f0" font-size="12.5">• 民間：義兵、徐載弼《獨立新聞》＆獨立門、1909 安重根刺伊藤博文</text>
+  <text x="34" y="238" fill="#ff99ac" font-size="13" font-weight="800">日本殖民三階段：</text>
+  <text x="42" y="258" fill="#ff99ac" font-size="12.5">① 1910 武斷統治：總督府大權＋憲兵警察</text>
+  <text x="42" y="278" fill="#8ce99a" font-size="12.5">② 1919 三一運動後➔文化政治：有限出版、京城帝大</text>
+  <text x="42" y="298" fill="#ffe066" font-size="12.5">③ 1930s 皇民化(內鮮一體)：1937宮城遙拜→38志願兵→40改名→43徵兵</text>
+
+  <rect x="500" y="60" width="460" height="260" rx="10" fill="rgba(255,255,255,0.06)" stroke="#7dd3fc"/>
+  <text x="514" y="86" fill="#7dd3fc" font-size="15.5" font-weight="800">貳、越南 ➔ 法國殖民（1885 清法戰爭後）</text>
+  <text x="514" y="112" fill="#e2e8f0" font-size="12.5">• 17C 法傳教士「羅德」研發羅馬拼音越南語</text>
+  <text x="514" y="132" fill="#e2e8f0" font-size="12.5">• 19C 阮福映在法教士協助下建阮朝(初期寬容)</text>
+  <text x="514" y="152" fill="#8ce99a" font-size="12.5">• 明命帝改革：儒家行政、富國強兵、1833 禁教</text>
+  <text x="514" y="172" fill="#e2e8f0" font-size="12.5">• 1858 法藉迫害教徒入侵 → 1885 清法戰爭(諒山)正式接管</text>
+  <text x="514" y="196" fill="#ffe066" font-size="12.5" font-weight="700">• 法國殖民策略(為掠奪資源，不重教育民主)：</text>
+  <text x="522" y="216" fill="#e2e8f0" font-size="12.5">  交通網、醫藥、丈量土地發身分證、羅馬拼音官方語(放棄漢字)</text>
+  <text x="514" y="244" fill="#ff99ac" font-size="13" font-weight="800">越南菁英兩大路線：</text>
+  <text x="522" y="264" fill="#8ce99a" font-size="12.5">• 改革派【潘周楨】：透過法國推動現代化、工商業與共和</text>
+  <text x="522" y="284" fill="#ffe066" font-size="12.5">• 抗法派【潘佩珠】：傾向日本、東渡留洋、武裝解放(仿孫中山)</text>
+  <text x="514" y="306" fill="#cbd5e1" font-size="12">• 社會變遷：新興階級、汽車地位象徵、法越融合建築與飲食</text>
+</svg>
+    </div>
+    <div class="tip-box">💡 <strong>複習小撇步</strong>：先看黑板掌握「時代因果」，再點右上角 <strong>「🎯 遮罩自測」</strong> 把黃色關鍵字全部蓋住，邊看邊點開抽考自己，最後直接按下方按鈕刷本節 18 題測驗！</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>貳、朝鮮的因應：開港、甲午改革與日本殖民三階段</span>
+      <span class="src-tag">18C末～1943</span>
+    </div>
+    <ul class="pts">
+<li><strong>西風與鎖國</strong>：18 世紀末西學經中國傳入，1784 年<span class="k">李承薰</span>於平壤建天主教祈禱所卻因反祭祖遭鎮壓。1860s 高宗生父<span class="k">興宣大院君</span>立「<span class="k">斥和碑</span>」嚴格鎖國排外。</li>
+<li><strong>開港與開化派分裂</strong>：1875 年日軍「<span class="k">雲揚艦</span>」砲轟江華島，迫簽《<span class="k">日朝修好條約（江華條約）</span>》（開港、領事裁判權）。開化派分裂為溫和派（<span class="k">閔妃／明成皇后</span>）與激進派（親日<span class="k">開化黨</span>），1884 年<span class="k">甲申政變</span>引發清軍干涉，中日簽《<span class="k">天津條約</span>》（雙方撤兵、日後有事可同時出兵）。</li>
+<li><strong>東學黨與甲午改革（1894）</strong>：<span class="k">東學黨起義</span>引發甲午戰爭，日本透過親日開化黨推動「<span class="k">甲午改革</span>」（廢科舉與身分賤民、改陽曆、斷髮令、停用清年號）。民間反彈興起<span class="k">義兵運動</span>，<span class="k">徐載弼</span>辦《<span class="k">獨立新聞</span>》、組「<span class="k">獨立協會</span>」建獨立門；1909 年<span class="k">安重根</span>刺殺伊藤博文。</li>
+</ul>
+<table>
+<tr><th>日本殖民階段</th><th>時間</th><th>統治重點與代表措施</th></tr>
+<tr><td><strong>一、武斷統治</strong></td><td>1910–1919</td><td>設<span class="k">朝鮮總督府</span>集行政立法司法軍事大權於一身，採<span class="k">憲兵警察制度</span>高壓鎮壓；出於戰略利益建交通、金融與醫院。</td></tr>
+<tr><td><strong>二、文化政治</strong></td><td>1919–1930s</td><td>1919/3/1 受威爾遜「民族自決」影響爆發<span class="k">三一運動</span>，迫使日本改採懷柔：容許有限出版自由、設<span class="k">京城帝國大學</span>（今首爾大學前身）。</td></tr>
+<tr><td><strong>三、皇民化運動</strong></td><td>1930s–1945</td><td>因應戰時體制推行「<span class="k">內鮮一體</span>」：1937 國民精神總動員（正午<span class="k">宮城遙拜</span>）→ 1938 志願兵 → 1940 <span class="k">創氏改名</span> → 1943 實施徵兵。</td></tr>
+</table>
+  </section>
+  <section class="card">
+    <div class="card-title">
+      <span>參、越南的抉擇：阮朝改革、法國殖民與菁英分歧</span>
+      <span class="src-tag">17C～20C初</span>
+    </div>
+    <ul class="pts">
+<li><strong>傳教士與阮朝</strong>：17 世紀法籍傳教士<span class="k">羅德</span>研發以羅馬字母拼寫越南語。19 世紀<span class="k">阮福映</span>在法教士協助下建立<span class="k">阮朝</span>；繼任的<span class="k">明命帝</span>重建儒家行政、富國強兵並於 <span class="k">1833 年下令禁教</span>。</li>
+<li><strong>法國入侵與殖民</strong>：1858 年法國以迫害教徒為由出兵，<span class="k">1885 年清法戰爭</span>（諒山激戰）後正式接管越南。殖民措施：擴大交通網、引進醫藥、丈量土地發身分證擴大貨幣經濟、以<span class="k">羅馬拼音越南語</span>為官方語言（放棄漢字），但目的在掠奪資源，並未提升教育與民主素養。</li>
+</ul>
+<table>
+<tr><th>越南菁英派別</th><th>代表人物</th><th>核心主張與行動</th></tr>
+<tr><td><strong>改革派（合作）</strong></td><td><span class="k">潘周楨</span></td><td>主張透過法國推動現代化：發展工商業、改革法律開辦學校、學習法國以<span class="k">共和</span>取代君主。</td></tr>
+<tr><td><strong>抗法派（反殖民）</strong></td><td><span class="k">潘佩珠</span></td><td>傾向日本、支持<span class="k">武裝解放</span>（仿效孫中山革命）：爭取日援、發起「<span class="k">東渡留洋（東遊）計畫</span>」、撰文喚醒民族意識（後遭押回終生監禁）。</td></tr>
+</table>
+<ul class="pts">
+<li><strong>社會生活變遷</strong>：形成新社會階級（企業家譯員教師／工人／底層人力車夫清道夫），汽車成為地位象徵，出現法越融合的建築與菜餚，並全面改用羅馬拼音新書寫系統。</li>
+</ul>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>⚠️ 段考高頻陷阱與秒殺重點</span></div>
+    <div class="trap-box">① <strong>朝鮮殖民三階段與臺灣超像</strong>：1910 武斷統治 → 1919 三一運動後轉文化政治 → 1930s 皇民化（37宮城遙拜、38志願兵、40改名、43徵兵）！<br>② <strong>潘周楨（溫和親法共和改革）vs. 潘佩珠（激進親日東遊武裝）</strong>名字只有一字之差，段考必考辨析！<br>③ <strong>清朝傳統朝貢體系徹底瓦解的兩大戰役</strong>：1885 清法戰爭（失越南）＋ 1894–95 甲午戰爭（失朝鮮）！</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>✅ 考前 30 秒自我檢測（點擊展開答案）</span></div>
+    <details class="qa">
+      <summary>1. 朝鮮「甲午改革」的主導者與核心目的是什麼？</summary>
+      <p>答：由日本扶植的「親日開化黨」主導，實質目的是排除清朝影響、為日本併吞朝鮮鋪路。</p>
+    </details>
+    <details class="qa">
+      <summary>2. 1919 年韓國「三一運動」的國際背景與對日本統治政策的影響？</summary>
+      <p>答：受一戰後威爾遜「民族自決」風潮鼓舞；雖遭鎮壓失敗，但迫使日本從武斷統治改採「文化政治」（有限出版自由、設京城帝大）。</p>
+    </details>
+    <details class="qa">
+      <summary>3. 17 世紀研發羅馬拼音越南語的傳教士是誰？法國殖民時期如何運用它？</summary>
+      <p>答：法籍傳教士「羅德」；法國將其定為官方語言促使越南放棄漢字，意在切斷與中華文化圈連結。</p>
+    </details>
+    <div class="bottom-actions">
+      <a class="action-btn action-quiz" href="./H2_5-3_朝鮮與越南的因應_互動測驗.html">📝 馬上刷本節 18 題互動測驗 →</a>
+      <a class="action-btn action-next" href="./H2_6-1_二戰的東亞局勢_複習講義.html">前往下一節講義：6-1 二戰 →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+function toggleQ() {
+  document.body.classList.toggle('quiz');
+  const on = document.body.classList.contains('quiz');
+  const btn = document.getElementById('qBtn');
+  btn.classList.toggle('active', on);
+  btn.textContent = on ? '👁️ 顯示全部答案' : '🎯 遮罩自測';
+  document.querySelectorAll('.k').forEach(el => el.classList.remove('rev'));
+}
+document.addEventListener('click', e => {
+  if (document.body.classList.contains('quiz') && e.target.classList.contains('k')) {
+    e.target.classList.toggle('rev');
+  }
+});
+</script>
+</body>
+</html>

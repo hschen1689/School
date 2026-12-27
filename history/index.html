@@ -71,10 +71,16 @@ main { max-width: 960px; width: 100%; margin: 32px auto; padding: 0 20px; flex: 
 .card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
 .card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
 .card-footer {
-  display: flex; justify-content: space-between; align-items: center;
-  padding-top: 10px; border-top: 1px dashed var(--border); font-size: 0.82rem; color: var(--muted);
+  display: flex; gap: 8px; padding-top: 12px; border-top: 1px dashed var(--border);
 }
-.go { color: var(--accent); font-weight: 800; }
+.btn-link {
+  flex: 1; text-align: center; text-decoration: none; padding: 8px 10px;
+  border-radius: 9px; font-size: 0.84rem; font-weight: 800; transition: 0.15s;
+}
+.btn-note { background: var(--accent-soft); color: var(--accent-dark); border: 1px solid #fcd34d; }
+.btn-note:hover { background: #fde68a; }
+.btn-quiz { background: #047857; color: #fff; }
+.btn-quiz:hover { background: #065f46; }
 footer { text-align: center; padding: 18px; font-size: 0.84rem; color: var(--muted); }
 </style>
 </head>
@@ -86,66 +92,84 @@ footer { text-align: center; padding: 18px; font-size: 0.84rem; color: var(--mut
     <a class="top-pill" href="../plan/學習進度總覽.html">📊 學習進度總覽</a>
   </div>
   <div class="badge">115-1 高二上三段｜龍騰歷史（二）第三篇 Ch.5～Ch.6</div>
-  <h1>高中歷史（二）三段互動測驗導覽</h1>
-  <p>每小節 18 題精選刷題（練習即時解析／模擬小考）× 10 張秒背閃卡，自動雲端同步錯題本！</p>
+  <h1>高中歷史（二）三段複習講義 ＆ 互動測驗</h1>
+  <p>每小節皆附「📖 龍騰版複習講義（SVG黑板＋遮罩自測）」與「📝 18題互動測驗 × 10張閃卡」，先讀再刷效率翻倍！</p>
 </header>
 <main>
     <section class="unit-section">
       <h2 class="unit-title">第 5 章：邁向現代化的東亞（p.102～135）</h2>
       <div class="grid">
-        <a class="card" href="./H2_5-1_中國的危機與轉變_互動測驗.html">
+        <div class="card">
           <div>
             <span class="tag">5-1</span>
             <h3>中國的危機與轉變</h3>
-            <p>鴉片戰爭、不平等條約、自強維新、辛亥革命與五四新文化運動。</p>
+            <p>西風東漸、白蓮教、鴉片與英法聯軍、自強維新、辛亥、五四與國共分合。</p>
           </div>
-          <div class="card-footer"><span>18 題 × 10 閃卡</span><span class="go">進入測驗 →</span></div>
-        </a>
-        <a class="card" href="./H2_5-2_日本的蛻變_互動測驗.html">
+          <div class="card-footer">
+            <a class="btn-link btn-note" href="./H2_5-1_中國的危機與轉變_複習講義.html">📖 複習講義</a>
+            <a class="btn-link btn-quiz" href="./H2_5-1_中國的危機與轉變_互動測驗.html">📝 互動測驗</a>
+          </div>
+        </div>
+        <div class="card">
           <div>
             <span class="tag">5-2</span>
             <h3>日本的蛻變</h3>
-            <p>黑船來航、倒幕、明治維新、脫亞入歐、甲午日俄戰爭與大正民主。</p>
+            <p>鎖國與蘭學、黑船來航、明治維新、西南戰爭、自由民權、甲午日俄與軍國逆流。</p>
           </div>
-          <div class="card-footer"><span>18 題 × 10 閃卡</span><span class="go">進入測驗 →</span></div>
-        </a>
-        <a class="card" href="./H2_5-3_朝鮮與越南的因應_互動測驗.html">
+          <div class="card-footer">
+            <a class="btn-link btn-note" href="./H2_5-2_日本的蛻變_複習講義.html">📖 複習講義</a>
+            <a class="btn-link btn-quiz" href="./H2_5-2_日本的蛻變_互動測驗.html">📝 互動測驗</a>
+          </div>
+        </div>
+        <div class="card">
           <div>
             <span class="tag">5-3</span>
             <h3>朝鮮與越南的因應</h3>
-            <p>江華條約、日韓併合與三一運動；清法戰爭、法屬印度支那與胡志明。</p>
+            <p>江華條約、甲午改革、日本殖民三階段；阮朝禁教、清法戰爭與潘周楨／潘佩珠。</p>
           </div>
-          <div class="card-footer"><span>18 題 × 10 閃卡</span><span class="go">進入測驗 →</span></div>
-        </a>
+          <div class="card-footer">
+            <a class="btn-link btn-note" href="./H2_5-3_朝鮮與越南的因應_複習講義.html">📖 複習講義</a>
+            <a class="btn-link btn-quiz" href="./H2_5-3_朝鮮與越南的因應_互動測驗.html">📝 互動測驗</a>
+          </div>
+        </div>
       </div>
     </section>
     <section class="unit-section">
       <h2 class="unit-title">第 6 章：近代東亞局勢的發展（p.136～172）</h2>
       <div class="grid">
-        <a class="card" href="./H2_6-1_二戰的東亞局勢_互動測驗.html">
+        <div class="card">
           <div>
             <span class="tag">6-1</span>
             <h3>第二次世界大戰的東亞局勢</h3>
-            <p>九一八、七七抗戰、大東亞共榮圈、珍珠港、開羅宣言與和平憲法。</p>
+            <p>九一八、盧溝橋、大東亞共榮圈、珍珠港、五地人民戰火處境與東京審判。</p>
           </div>
-          <div class="card-footer"><span>18 題 × 10 閃卡</span><span class="go">進入測驗 →</span></div>
-        </a>
-        <a class="card" href="./H2_6-2_共產主義在東亞的發展_互動測驗.html">
+          <div class="card-footer">
+            <a class="btn-link btn-note" href="./H2_6-1_二戰的東亞局勢_複習講義.html">📖 複習講義</a>
+            <a class="btn-link btn-quiz" href="./H2_6-1_二戰的東亞局勢_互動測驗.html">📝 互動測驗</a>
+          </div>
+        </div>
+        <div class="card">
           <div>
             <span class="tag">6-2</span>
             <h3>共產主義在東亞的發展</h3>
-            <p>兩岸分治、大躍進文革與改革開放、韓戰、越戰與紅色高棉。</p>
+            <p>國共內戰、大躍進文革與改革開放、中美蘇日外交、韓戰、越戰、九三○與赤柬。</p>
           </div>
-          <div class="card-footer"><span>18 題 × 10 閃卡</span><span class="go">進入測驗 →</span></div>
-        </a>
-        <a class="card" href="./H2_6-3_區域統合與未來展望_互動測驗.html">
+          <div class="card-footer">
+            <a class="btn-link btn-note" href="./H2_6-2_共產主義在東亞的發展_複習講義.html">📖 複習講義</a>
+            <a class="btn-link btn-quiz" href="./H2_6-2_共產主義在東亞的發展_互動測驗.html">📝 互動測驗</a>
+          </div>
+        </div>
+        <div class="card">
           <div>
             <span class="tag">6-3</span>
             <h3>區域統合與未來展望</h3>
-            <p>ASEAN、APEC、東協加三、RCEP/CPTPP、政冷經熱與歷史和解。</p>
+            <p>東南亞公約（SEATO）、東協（ASEAN）、APEC（中華臺北）與中日韓歷史和解。</p>
           </div>
-          <div class="card-footer"><span>18 題 × 10 閃卡</span><span class="go">進入測驗 →</span></div>
-        </a>
+          <div class="card-footer">
+            <a class="btn-link btn-note" href="./H2_6-3_區域統合與未來展望_複習講義.html">📖 複習講義</a>
+            <a class="btn-link btn-quiz" href="./H2_6-3_區域統合與未來展望_互動測驗.html">📝 互動測驗</a>
+          </div>
+        </div>
       </div>
     </section>
 </main>

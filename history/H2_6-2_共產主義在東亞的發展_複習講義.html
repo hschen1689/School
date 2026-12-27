@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6-2 共產主義在東亞的發展｜歷史複習講義</title>
+<style>
+:root {
+  --bg: #fdfaf5;
+  --card: #ffffff;
+  --primary: #92400e;
+  --accent: #b45309;
+  --accent-soft: #fef3c7;
+  --teal: #0f766e;
+  --danger: #b91c1c;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --border: #e8d7c3;
+  --shadow: 0 4px 14px rgba(43, 20, 4, 0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;
+  line-height: 1.7; padding-bottom: 56px;
+}
+.top-nav {
+  background: #2b1404; color: #fff; padding: 10px 18px;
+  position: sticky; top: 0; z-index: 100;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+}
+.brand { font-weight: 900; font-size: 0.98rem; display: flex; align-items: center; gap: 8px; }
+.badge-fast { background: #fde047; color: #451a03; font-size: 0.72rem; padding: 2px 9px; border-radius: 999px; font-weight: 900; }
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.nav-links a {
+  color: #fff; text-decoration: none; font-size: 0.82rem; padding: 5px 10px;
+  border-radius: 7px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+}
+.nav-links a.active, .nav-links a:hover { background: #fff; color: #451a03; font-weight: 800; }
+.nav-links a.quiz-jump { background: #047857; border-color: #10b981; font-weight: 800; }
+.nav-links a.quiz-jump:hover { background: #059669; color: #fff; }
+.btn-tool {
+  background: #facc15; color: #451a03; border: none; padding: 5px 11px;
+  border-radius: 7px; font-size: 0.82rem; font-weight: 800; cursor: pointer; font-family: inherit;
+}
+.btn-tool.active { background: #ef4444; color: #fff; }
+.btn-print {
+  background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+  padding: 5px 10px; border-radius: 7px; font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.container { max-width: 1040px; margin: 22px auto; padding: 0 16px; }
+.banner {
+  background: linear-gradient(135deg, #2b1404 0%, #78350f 60%, #b45309 100%);
+  color: #fff; border-radius: 16px; padding: 22px 26px; margin-bottom: 22px;
+  border-left: 6px solid #fde047; box-shadow: 0 8px 22px rgba(43,20,4,0.18);
+}
+.banner .meta { font-size: 0.82rem; color: #fde68a; font-weight: 700; margin-bottom: 4px; }
+.banner h1 { font-size: 1.55rem; font-weight: 900; margin-bottom: 6px; }
+.banner p { font-size: 0.93rem; opacity: 0.94; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px 22px; margin-bottom: 20px; box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 1.15rem; font-weight: 900; color: var(--primary);
+  margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent-soft);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.src-tag { background: #2b1404; color: #fde047; font-size: 0.74rem; padding: 3px 10px; border-radius: 6px; font-weight: 700; }
+.svg-wrap { width: 100%; overflow-x: auto; margin-bottom: 10px; }
+svg.board {
+  width: 100%; min-width: 780px; height: auto; display: block;
+  border-radius: 12px; border: 6px solid #8c6239; background: #1e352f;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+}
+h3.sub { font-size: 1rem; color: #78350f; margin: 14px 0 6px; font-weight: 800; }
+ul.pts { padding-left: 20px; margin: 6px 0 10px; }
+ul.pts li { margin-bottom: 6px; font-size: 0.94rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 10px 0; }
+th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+th { background: #fef3c7; color: #78350f; font-weight: 800; }
+tr:nth-child(even) td { background: #fffdf9; }
+.k { background: #fef08a; color: #854d0e; padding: 1px 6px; border-radius: 4px; font-weight: 800; transition: 0.15s; }
+body.quiz .k { background: #334155; color: transparent; cursor: pointer; user-select: none; }
+body.quiz .k:hover { background: #475569; }
+body.quiz .k.rev { background: #dcfce7; color: #166534; }
+.trap-box {
+  background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid var(--danger);
+  border-radius: 10px; padding: 12px 16px; margin-top: 12px; font-size: 0.92rem; line-height: 1.75;
+}
+.tip-box {
+  background: #f0fdfa; border: 1px solid #99f6e4; border-left: 5px solid var(--teal);
+  border-radius: 10px; padding: 11px 15px; margin-top: 10px; font-size: 0.91rem;
+}
+details.qa {
+  border: 1px solid var(--border); border-radius: 9px; padding: 10px 14px;
+  margin-bottom: 8px; background: #fffdf9;
+}
+details.qa summary { font-weight: 800; cursor: pointer; color: var(--primary); font-size: 0.95rem; }
+details.qa p { margin-top: 7px; color: var(--teal); font-weight: 700; font-size: 0.92rem; }
+.bottom-actions {
+  display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;
+}
+.action-btn {
+  flex: 1; min-width: 220px; text-align: center; padding: 13px 16px; border-radius: 12px;
+  font-weight: 800; font-size: 0.96rem; text-decoration: none; display: inline-block;
+}
+.action-quiz { background: #047857; color: #fff; }
+.action-quiz:hover { background: #065f46; }
+.action-next { background: #92400e; color: #fff; }
+.action-next:hover { background: #78350f; }
+@media print {
+  .top-nav, .bottom-actions { display: none; }
+  body { background: #fff; }
+  .card { box-shadow: none; page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="brand">
+    <span class="badge-fast">📖 龍騰版複習講義</span>
+    <span>高二上三段歷史（二）</span>
+  </div>
+  <div class="nav-links">
+    <a href="./index.html">← 歷史首頁</a>
+    <a href="./H2_5-1_中國的危機與轉變_複習講義.html">5-1 中國</a>
+    <a href="./H2_5-2_日本的蛻變_複習講義.html">5-2 日本</a>
+    <a href="./H2_5-3_朝鮮與越南的因應_複習講義.html">5-3 朝越</a>
+    <a href="./H2_6-1_二戰的東亞局勢_複習講義.html">6-1 二戰</a>
+    <a href="./H2_6-2_共產主義在東亞的發展_複習講義.html" class="active">6-2 共產</a>
+    <a href="./H2_6-3_區域統合與未來展望_複習講義.html">6-3 統合</a>
+    <a href="./H2_6-2_共產主義在東亞的發展_互動測驗.html" class="quiz-jump">📝 本節測驗</a>
+    <button class="btn-tool" id="qBtn" onclick="toggleQ()">🎯 遮罩自測</button>
+    <button class="btn-print" onclick="window.print()">🖨️ 列印</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="banner">
+    <div class="meta">115-1 高二上三段｜龍騰歷史（二）第三篇 第 6 章 p.149～160</div>
+    <h1>6-2 共產主義在東亞的發展</h1>
+    <p>從國共內戰與中共建政、毛澤東時代（土改→一五計畫→反右→大躍進→文革）、鄧小平改革開放與對外關係大洗牌，到北韓、越南、印尼與柬埔寨共產主義的演變。</p>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>壹、全景脈絡圖（SVG 黑板速覽）</span>
+      <span class="src-tag">依龍騰教學講義結構整理</span>
+    </div>
+    <div class="svg-wrap">
+      <svg class="board" viewBox="0 0 980 350" xmlns="http://www.w3.org/2000/svg">
+  <text x="24" y="34" fill="#ffe066" font-size="19" font-weight="900">6-2 共產主義在東亞的發展（1945 戰後 ～ 當代）</text>
+  <line x1="20" y1="46" x2="960" y2="46" stroke="rgba(255,255,255,0.28)" stroke-dasharray="6,4"/>
+  <rect x="20" y="60" width="235" height="270" rx="10" fill="rgba(255,255,255,0.06)" stroke="#ffe066"/>
+  <text x="32" y="86" fill="#ffe066" font-size="14.5" font-weight="800">一、國共內戰(1945-49)</text>
+  <text x="32" y="112" fill="#e2e8f0" font-size="12">• 抗戰中共「七分發展」鄉村包圍城市</text>
+  <text x="32" y="132" fill="#e2e8f0" font-size="12">• 1945/8 重慶會談《雙十會談紀要》</text>
+  <text x="32" y="152" fill="#e2e8f0" font-size="12">• 1945底 馬歇爾調停→46/1 政協失敗</text>
+  <text x="32" y="172" fill="#ff99ac" font-size="12">• 1946 內戰爆發 / 1947 動員戡亂</text>
+  <text x="32" y="194" fill="#ffe066" font-size="12" font-weight="700">• 1948-49 遼瀋、徐蚌、平津三大戰役</text>
+  <text x="32" y="216" fill="#8ce99a" font-size="12">• 1949/10/1 中華人民共和國建國</text>
+  <text x="32" y="236" fill="#8ce99a" font-size="12">• 1949/12 中華民國政府遷抵臺北</text>
+  <text x="32" y="264" fill="#cbd5e1" font-size="11.5">＊粟裕名言：農民小推車＋大連砲彈</text>
+  <text x="32" y="284" fill="#cbd5e1" font-size="11.5">＊中共為高度集權「黨國體制」</text>
+
+  <rect x="268" y="60" width="248" height="270" rx="10" fill="rgba(255,255,255,0.06)" stroke="#ff99ac"/>
+  <text x="280" y="86" fill="#ff99ac" font-size="14.5" font-weight="800">二、毛澤東→鄧小平政經</text>
+  <text x="280" y="110" fill="#e2e8f0" font-size="12">• 1950 土改、鎮反、抗美援朝、三反五反</text>
+  <text x="280" y="130" fill="#e2e8f0" font-size="12">• 1953-57 一五計畫(統購統銷/糧票)</text>
+  <text x="280" y="150" fill="#ffe066" font-size="12">• 1957 反右派鬥爭(大鳴大放整肅)</text>
+  <text x="280" y="170" fill="#ff99ac" font-size="12">• 1958 大躍進＆人民公社→三年大饑荒</text>
+  <text x="280" y="188" fill="#cbd5e1" font-size="11.5">  (劉少奇評：三分天災，七分人禍)</text>
+  <text x="280" y="210" fill="#ff99ac" font-size="12" font-weight="700">• 1966-76 文革(紅衛兵/破四舊/四人幫)</text>
+  <text x="280" y="234" fill="#8ce99a" font-size="12" font-weight="700">• 1978/12 鄧小平改革開放(經右政左)</text>
+  <text x="280" y="254" fill="#8ce99a" font-size="12">  包產到戶＋經濟特區(批華國鋒兩凡是)</text>
+  <text x="280" y="274" fill="#ffe066" font-size="12">• 1989 六四天安門(悼胡耀邦)→鎮壓</text>
+  <text x="280" y="294" fill="#8ce99a" font-size="12">• 1992 南巡講話→江/胡/習時代</text>
+
+  <rect x="528" y="60" width="210" height="270" rx="10" fill="rgba(255,255,255,0.06)" stroke="#7dd3fc"/>
+  <text x="540" y="86" fill="#7dd3fc" font-size="14.5" font-weight="800">三、中共對外關係</text>
+  <text x="540" y="114" fill="#ffe066" font-size="12.5" font-weight="700">• 中蘇：友→惡→和</text>
+  <text x="548" y="134" fill="#e2e8f0" font-size="11.5">1950 友好同盟(一邊倒)</text>
+  <text x="548" y="152" fill="#ff99ac" font-size="11.5">赫魯雪夫修正主義/1969珍寶島</text>
+  <text x="548" y="170" fill="#8ce99a" font-size="11.5">1989 戈巴契夫訪京正常化</text>
+  <text x="540" y="196" fill="#ffe066" font-size="12.5" font-weight="700">• 中美：敵→和</text>
+  <text x="548" y="216" fill="#e2e8f0" font-size="11.5">1971 乒乓外交→72 上海公報</text>
+  <text x="548" y="234" fill="#e2e8f0" font-size="11.5">1978 建交公報→82 八一七公報</text>
+  <text x="540" y="260" fill="#ffe066" font-size="12.5" font-weight="700">• 中日：建交與摩擦</text>
+  <text x="548" y="280" fill="#e2e8f0" font-size="11.5">1972 聯合聲明建交</text>
+  <text x="548" y="298" fill="#e2e8f0" font-size="11.5">1978 和平友好條約(80s爭議)</text>
+
+  <rect x="750" y="60" width="210" height="270" rx="10" fill="rgba(255,255,255,0.06)" stroke="#8ce99a"/>
+  <text x="762" y="86" fill="#8ce99a" font-size="14.5" font-weight="800">四、東亞各國共產</text>
+  <text x="762" y="114" fill="#ffe066" font-size="12.5" font-weight="700">• 朝鮮(北韓)：</text>
+  <text x="770" y="134" fill="#e2e8f0" font-size="11.5">1948分治→1950-53韓戰</text>
+  <text x="770" y="152" fill="#e2e8f0" font-size="11.5">金日成→金正日→金正恩(核武)</text>
+  <text x="762" y="180" fill="#ffe066" font-size="12.5" font-weight="700">• 越南：</text>
+  <text x="770" y="200" fill="#e2e8f0" font-size="11.5">1954 日內瓦北緯17度分治</text>
+  <text x="770" y="218" fill="#e2e8f0" font-size="11.5">61美參戰→73撤→75西貢淪陷</text>
+  <text x="770" y="236" fill="#8ce99a" font-size="11.5">79中越戰爭 / 86革新開放</text>
+  <text x="762" y="264" fill="#ffe066" font-size="12.5" font-weight="700">• 其他地區：</text>
+  <text x="770" y="284" fill="#e2e8f0" font-size="11.5">日共(工運學運)</text>
+  <text x="770" y="302" fill="#ff99ac" font-size="11.5">印尼1965九三○事件(蘇哈托排華)</text>
+  <text x="770" y="320" fill="#ff99ac" font-size="11.5">柬埔寨1975波帕赤柬百萬屠殺</text>
+</svg>
+    </div>
+    <div class="tip-box">💡 <strong>複習小撇步</strong>：先看黑板掌握「時代因果」，再點右上角 <strong>「🎯 遮罩自測」</strong> 把黃色關鍵字全部蓋住，邊看邊點開抽考自己，最後直接按下方按鈕刷本節 18 題測驗！</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>貳、國共內戰與中華人民共和國政經演變</span>
+      <span class="src-tag">1945～當代</span>
+    </div>
+    <ul class="pts">
+<li><strong>從協商到內戰（1945–1949）</strong>：蘇聯依雅爾達協定占東北並將日軍武器交中共。1945/8 <span class="k">重慶會談</span>簽《雙十會談紀要》、年底美國<span class="k">馬歇爾</span>調停、1946/1 <span class="k">政治協商會議</span>皆破局。1946 內戰爆發、1947 動員戡亂，1948–49 <span class="k">遼瀋、徐蚌、平津</span>三大戰役國軍精銳盡失，1949/10/1 中共建國於北京、12 月國府遷臺北。</li>
+<li><strong>建政初期鞏固（1949–1957）</strong>：穩定物價推人民幣、1950 <span class="k">土地改革</span>（分五農村階級鬥爭地主）、<span class="k">鎮壓反革命</span>、1950/10 <span class="k">抗美援朝</span>、<span class="k">三反五反</span>（官員／資本家）；1953–57「<span class="k">第一個五年計畫</span>」採<span class="k">統購統銷</span>（糧票憑票購物）與農業合作社。</li>
+</ul>
+<table>
+<tr><th>關鍵運動／時期</th><th>年代</th><th>核心內容與歷史後果</th></tr>
+<tr><td><strong>反右派鬥爭</strong></td><td>1957</td><td>先鼓勵知識分子「<span class="k">大鳴大放</span>」，旋即整肅批評者入獄勞改。</td></tr>
+<tr><td><strong>大躍進＆人民公社</strong></td><td>1958–1961</td><td>喊「超英趕美」、公共食堂「<span class="k">一大二公</span>」、土法煉鋼（廢鐵＋砍樹生態浩劫）與浮誇風 → 釀成<span class="k">三年大饑荒</span>。劉少奇評「<span class="k">三分天災，七分人禍</span>」，毛退居二線。</td></tr>
+<tr><td><strong>文化大革命</strong></td><td>1966–1976</td><td>毛發《<span class="k">五一六通知</span>》指劉少奇、鄧小平為「<span class="k">走資派</span>」，動員<span class="k">紅衛兵</span>奪權、「<span class="k">破四舊立四新</span>」、知青上山下鄉；1971 林彪墜機，江青「<span class="k">四人幫</span>」得勢；1976 毛死華國鋒捕四人幫結束。</td></tr>
+<tr><td><strong>鄧小平改革開放</strong></td><td>1978/12 起</td><td>取代華國鋒（批「<span class="k">兩個凡是</span>」），原則為「<span class="k">四個堅持、經右政左</span>」：農村採<span class="k">包產到戶</span>、沿海設<span class="k">經濟特區</span>。通膨貪汙引爆 1986 學潮（胡耀邦下台）與 <span class="k">1989 六四天安門事件</span>遭武力鎮壓；1992「<span class="k">南巡講話</span>」重振經濟（後歷江澤民、胡錦濤和諧社會、習近平反貪腐）。</td></tr>
+</table>
+  </section>
+  <section class="card">
+    <div class="card-title">
+      <span>參、中共對外關係與東亞其他國家共產主義</span>
+      <span class="src-tag">冷戰外交＆區域史</span>
+    </div>
+    <table>
+<tr><th>雙邊／區域</th><th>關鍵事件與演變脈絡</th></tr>
+<tr><td><strong>中蘇關係</strong></td><td>建國初期「<span class="k">一邊倒</span>」簽 1950《中蘇友好同盟互助條約》→ 1953 赫魯雪夫掌權轉與美緩和，中共批蘇「<span class="k">修正主義</span>」，1969 爆<span class="k">珍寶島衝突</span> → 1989/5 <span class="k">戈巴契夫</span>訪京才恢復正常。</td></tr>
+<tr><td><strong>中美關係</strong></td><td>韓戰後敵視 → 因中蘇交惡與美越戰失利：1971 <span class="k">乒乓外交</span> → 1972 尼克森訪華簽《<span class="k">上海公報</span>》→ 1978《<span class="k">建交公報</span>》→ 1982《<span class="k">八一七公報</span>》（承諾漸減對臺軍售）。</td></tr>
+<tr><td><strong>中日關係</strong></td><td>1960s 半官方經貿 → 1972《<span class="k">中日聯合聲明</span>》建交 → 1978《<span class="k">中日和平友好條約</span>》→ 1980s 因教科書與釣魚臺爭議屢生波折。</td></tr>
+<tr><td><strong>朝鮮半島</strong></td><td>1948 南（大韓民國）北（朝鮮民主主義人民共和國）分治 → <span class="k">1950–1953 韓戰</span>（美軍聯軍 vs 中共志願軍）。北韓由<span class="k">金日成→金正日→金正恩</span>家族世襲，計畫經濟致糧荒、人權與核武危機。</td></tr>
+<tr><td><strong>越南</strong></td><td>1930 胡志明創越共 → 1954《<span class="k">日內瓦協定</span>》以<span class="k">北緯 17 度</span>分北越（胡志明）與南越（吳廷琰）→ 1961 美介入越戰 → 1973 撤軍 → <span class="k">1975 西貢淪陷</span>統一 → 1979 因柬埔寨爆<span class="k">中越戰爭</span> → <span class="k">1986 革新開放</span>（南海仍有主權爭議）。</td></tr>
+<tr><td><strong>日／印尼／柬埔寨</strong></td><td>日本共產黨結合工運學運；印尼 <span class="k">1965 九三○事件</span>蘇哈托推翻親共蘇卡諾，爆發反共屠殺與<span class="k">排華</span>（20 萬人死）；柬埔寨 <span class="k">1975 波帕（波布）</span>赤柬建共產公社致逾百萬人喪生。</td></tr>
+</table>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>⚠️ 段考高頻陷阱與秒殺重點</span></div>
+    <div class="trap-box">① <strong>中共「三個公報」年代與內容</strong>：1972 上海公報（尼克森）→ 1978 建交公報（1979 生效）→ 1982 八一七公報（漸減對臺軍售）！<br>② <strong>華國鋒「兩個凡是」vs. 鄧小平「四個堅持、經右政左」</strong>：鄧並非政治民主化，而是經濟開放、政治堅持中共一黨領導。<br>③ <strong>1965 印尼「九三○事件」</strong>由親西方的蘇哈托推翻蘇卡諾，並伴隨大規模反共屠殺與排華（常與 1975 柬埔寨赤柬一起考）！</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>✅ 考前 30 秒自我檢測（點擊展開答案）</span></div>
+    <details class="qa">
+      <summary>1. 毛澤東為何會在 1966 年發動文化大革命？直接目標是誰？</summary>
+      <p>答：因大躍進造成三年大饑荒被迫退居二線，為向劉少奇、鄧小平（「走資派」）奪回權力，發《五一六通知》動員紅衛兵批鬥。</p>
+    </details>
+    <details class="qa">
+      <summary>2. 1970 年代美中關係為何突然破冰？請說出關鍵四個里程碑。</summary>
+      <p>答：背景為中蘇交惡與美國越戰失利；里程碑：1971 乒乓外交 → 1972 尼克森上海公報 → 1978 建交公報 → 1982 八一七公報。</p>
+    </details>
+    <details class="qa">
+      <summary>3. 1979 年為何同為共產國家的中國與越南會爆發大規模軍事衝突？</summary>
+      <p>答：因柬埔寨問題（中國支援赤柬紅色高棉，越南出兵推翻赤柬），雙方於 1979 年爆發中越戰爭。</p>
+    </details>
+    <div class="bottom-actions">
+      <a class="action-btn action-quiz" href="./H2_6-2_共產主義在東亞的發展_互動測驗.html">📝 馬上刷本節 18 題互動測驗 →</a>
+      <a class="action-btn action-next" href="./H2_6-3_區域統合與未來展望_複習講義.html">前往下一節講義：6-3 統合 →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+function toggleQ() {
+  document.body.classList.toggle('quiz');
+  const on = document.body.classList.contains('quiz');
+  const btn = document.getElementById('qBtn');
+  btn.classList.toggle('active', on);
+  btn.textContent = on ? '👁️ 顯示全部答案' : '🎯 遮罩自測';
+  document.querySelectorAll('.k').forEach(el => el.classList.remove('rev'));
+}
+document.addEventListener('click', e => {
+  if (document.body.classList.contains('quiz') && e.target.classList.contains('k')) {
+    e.target.classList.toggle('rev');
+  }
+});
+</script>
+</body>
+</html>

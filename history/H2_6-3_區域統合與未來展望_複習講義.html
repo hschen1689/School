@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6-3 區域統合與未來展望｜歷史複習講義</title>
+<style>
+:root {
+  --bg: #fdfaf5;
+  --card: #ffffff;
+  --primary: #92400e;
+  --accent: #b45309;
+  --accent-soft: #fef3c7;
+  --teal: #0f766e;
+  --danger: #b91c1c;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --border: #e8d7c3;
+  --shadow: 0 4px 14px rgba(43, 20, 4, 0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;
+  line-height: 1.7; padding-bottom: 56px;
+}
+.top-nav {
+  background: #2b1404; color: #fff; padding: 10px 18px;
+  position: sticky; top: 0; z-index: 100;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+}
+.brand { font-weight: 900; font-size: 0.98rem; display: flex; align-items: center; gap: 8px; }
+.badge-fast { background: #fde047; color: #451a03; font-size: 0.72rem; padding: 2px 9px; border-radius: 999px; font-weight: 900; }
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.nav-links a {
+  color: #fff; text-decoration: none; font-size: 0.82rem; padding: 5px 10px;
+  border-radius: 7px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+}
+.nav-links a.active, .nav-links a:hover { background: #fff; color: #451a03; font-weight: 800; }
+.nav-links a.quiz-jump { background: #047857; border-color: #10b981; font-weight: 800; }
+.nav-links a.quiz-jump:hover { background: #059669; color: #fff; }
+.btn-tool {
+  background: #facc15; color: #451a03; border: none; padding: 5px 11px;
+  border-radius: 7px; font-size: 0.82rem; font-weight: 800; cursor: pointer; font-family: inherit;
+}
+.btn-tool.active { background: #ef4444; color: #fff; }
+.btn-print {
+  background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+  padding: 5px 10px; border-radius: 7px; font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.container { max-width: 1040px; margin: 22px auto; padding: 0 16px; }
+.banner {
+  background: linear-gradient(135deg, #2b1404 0%, #78350f 60%, #b45309 100%);
+  color: #fff; border-radius: 16px; padding: 22px 26px; margin-bottom: 22px;
+  border-left: 6px solid #fde047; box-shadow: 0 8px 22px rgba(43,20,4,0.18);
+}
+.banner .meta { font-size: 0.82rem; color: #fde68a; font-weight: 700; margin-bottom: 4px; }
+.banner h1 { font-size: 1.55rem; font-weight: 900; margin-bottom: 6px; }
+.banner p { font-size: 0.93rem; opacity: 0.94; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px 22px; margin-bottom: 20px; box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 1.15rem; font-weight: 900; color: var(--primary);
+  margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent-soft);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.src-tag { background: #2b1404; color: #fde047; font-size: 0.74rem; padding: 3px 10px; border-radius: 6px; font-weight: 700; }
+.svg-wrap { width: 100%; overflow-x: auto; margin-bottom: 10px; }
+svg.board {
+  width: 100%; min-width: 780px; height: auto; display: block;
+  border-radius: 12px; border: 6px solid #8c6239; background: #1e352f;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+}
+h3.sub { font-size: 1rem; color: #78350f; margin: 14px 0 6px; font-weight: 800; }
+ul.pts { padding-left: 20px; margin: 6px 0 10px; }
+ul.pts li { margin-bottom: 6px; font-size: 0.94rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 10px 0; }
+th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+th { background: #fef3c7; color: #78350f; font-weight: 800; }
+tr:nth-child(even) td { background: #fffdf9; }
+.k { background: #fef08a; color: #854d0e; padding: 1px 6px; border-radius: 4px; font-weight: 800; transition: 0.15s; }
+body.quiz .k { background: #334155; color: transparent; cursor: pointer; user-select: none; }
+body.quiz .k:hover { background: #475569; }
+body.quiz .k.rev { background: #dcfce7; color: #166534; }
+.trap-box {
+  background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid var(--danger);
+  border-radius: 10px; padding: 12px 16px; margin-top: 12px; font-size: 0.92rem; line-height: 1.75;
+}
+.tip-box {
+  background: #f0fdfa; border: 1px solid #99f6e4; border-left: 5px solid var(--teal);
+  border-radius: 10px; padding: 11px 15px; margin-top: 10px; font-size: 0.91rem;
+}
+details.qa {
+  border: 1px solid var(--border); border-radius: 9px; padding: 10px 14px;
+  margin-bottom: 8px; background: #fffdf9;
+}
+details.qa summary { font-weight: 800; cursor: pointer; color: var(--primary); font-size: 0.95rem; }
+details.qa p { margin-top: 7px; color: var(--teal); font-weight: 700; font-size: 0.92rem; }
+.bottom-actions {
+  display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;
+}
+.action-btn {
+  flex: 1; min-width: 220px; text-align: center; padding: 13px 16px; border-radius: 12px;
+  font-weight: 800; font-size: 0.96rem; text-decoration: none; display: inline-block;
+}
+.action-quiz { background: #047857; color: #fff; }
+.action-quiz:hover { background: #065f46; }
+.action-next { background: #92400e; color: #fff; }
+.action-next:hover { background: #78350f; }
+@media print {
+  .top-nav, .bottom-actions { display: none; }
+  body { background: #fff; }
+  .card { box-shadow: none; page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="brand">
+    <span class="badge-fast">📖 龍騰版複習講義</span>
+    <span>高二上三段歷史（二）</span>
+  </div>
+  <div class="nav-links">
+    <a href="./index.html">← 歷史首頁</a>
+    <a href="./H2_5-1_中國的危機與轉變_複習講義.html">5-1 中國</a>
+    <a href="./H2_5-2_日本的蛻變_複習講義.html">5-2 日本</a>
+    <a href="./H2_5-3_朝鮮與越南的因應_複習講義.html">5-3 朝越</a>
+    <a href="./H2_6-1_二戰的東亞局勢_複習講義.html">6-1 二戰</a>
+    <a href="./H2_6-2_共產主義在東亞的發展_複習講義.html">6-2 共產</a>
+    <a href="./H2_6-3_區域統合與未來展望_複習講義.html" class="active">6-3 統合</a>
+    <a href="./H2_6-3_區域統合與未來展望_互動測驗.html" class="quiz-jump">📝 本節測驗</a>
+    <button class="btn-tool" id="qBtn" onclick="toggleQ()">🎯 遮罩自測</button>
+    <button class="btn-print" onclick="window.print()">🖨️ 列印</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="banner">
+    <div class="meta">115-1 高二上三段｜龍騰歷史（二）第三篇 第 6 章 p.161～166</div>
+    <h1>6-3 區域統合與未來展望</h1>
+    <p>精準辨析東亞三大區域組織（SEATO 東南亞公約組織、ASEAN 東南亞國家協會、APEC 亞太經合會）的成立背景、運作演變與臺灣參與情形，並思考東亞歷史和解與和平展望。</p>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>壹、全景脈絡圖（SVG 黑板速覽）</span>
+      <span class="src-tag">依龍騰教學講義結構整理</span>
+    </div>
+    <div class="svg-wrap">
+      <svg class="board" viewBox="0 0 980 320" xmlns="http://www.w3.org/2000/svg">
+  <text x="24" y="34" fill="#ffe066" font-size="19" font-weight="900">6-3 區域統合與未來展望（三大組織演變 × 東亞和平反思）</text>
+  <line x1="20" y1="46" x2="960" y2="46" stroke="rgba(255,255,255,0.28)" stroke-dasharray="6,4"/>
+  <rect x="20" y="60" width="295" height="240" rx="10" fill="rgba(255,255,255,0.06)" stroke="#ff99ac"/>
+  <text x="34" y="88" fill="#ff99ac" font-size="15.5" font-weight="800">1. 東南亞公約組織 (SEATO)</text>
+  <text x="34" y="114" fill="#ffe066" font-size="13" font-weight="700">1954 成立 ➔ 1977 解散</text>
+  <text x="34" y="138" fill="#e2e8f0" font-size="12.5">• 目的：美國圍堵亞洲共產擴張</text>
+  <text x="34" y="160" fill="#e2e8f0" font-size="12.5">• 缺陷：軍事須「全體同意」→未介入越戰</text>
+  <text x="34" y="182" fill="#8ce99a" font-size="12.5">• 成就：社會文化交流成效顯著</text>
+  <text x="34" y="206" fill="#ff99ac" font-size="12.5">• 解散：1970s 美中緩和，成員陸續與</text>
+  <text x="42" y="226" fill="#ff99ac" font-size="12.5">  中共建交退出 → 1977 正式解散</text>
+
+  <rect x="335" y="60" width="310" height="240" rx="10" fill="rgba(255,255,255,0.06)" stroke="#8ce99a"/>
+  <text x="349" y="88" fill="#8ce99a" font-size="15.5" font-weight="800">2. 東南亞國家協會 (ASEAN)</text>
+  <text x="349" y="114" fill="#ffe066" font-size="13" font-weight="700">1967 成立 ➔ 東亞最具規模組織</text>
+  <text x="349" y="138" fill="#e2e8f0" font-size="12.5">• 目的：解決二戰後區域衝突、促合作</text>
+  <text x="349" y="162" fill="#8ce99a" font-size="12.5">• 2005/12 第一屆「東亞高峰會」</text>
+  <text x="349" y="184" fill="#8ce99a" font-size="12.5">• 2006「東協加六」(納太平洋與南亞)</text>
+  <text x="349" y="206" fill="#ffe066" font-size="12.5">• 2011 啟動 RCEP（區域全面經濟夥伴）</text>
+  <text x="357" y="226" fill="#e2e8f0" font-size="12">  與歐盟、北美自貿區鼎足而立</text>
+  <text x="349" y="252" fill="#ff99ac" font-size="12.5" font-weight="700">＊臺灣：受中共阻撓迄今未能參與</text>
+
+  <rect x="665" y="60" width="295" height="240" rx="10" fill="rgba(255,255,255,0.06)" stroke="#7dd3fc"/>
+  <text x="679" y="88" fill="#7dd3fc" font-size="15.5" font-weight="800">3. 亞太經合會 (APEC)＆展望</text>
+  <text x="679" y="114" fill="#ffe066" font-size="13" font-weight="700">1989 成立（現有 21 成員經濟體）</text>
+  <text x="679" y="138" fill="#e2e8f0" font-size="12.5">• 目的：減少貿易壁壘、開放多邊貿易</text>
+  <text x="679" y="160" fill="#e2e8f0" font-size="12.5">• 地位：冷戰後最大環太平洋經貿平台</text>
+  <text x="679" y="184" fill="#8ce99a" font-size="12.5" font-weight="700">• 1991 中華民國以 Chinese Taipei 加入</text>
+  <line x1="679" y1="204" x2="946" y2="204" stroke="rgba(255,255,255,0.25)"/>
+  <text x="679" y="228" fill="#ffe066" font-size="13" font-weight="700">展望未來：歷史記憶與和平</text>
+  <text x="679" y="250" fill="#e2e8f0" font-size="12">• 反思近代東亞戰火之殘酷</text>
+  <text x="679" y="270" fill="#8ce99a" font-size="12">• 中日韓學者合編《東亞近現代史》</text>
+</svg>
+    </div>
+    <div class="tip-box">💡 <strong>複習小撇步</strong>：先看黑板掌握「時代因果」，再點右上角 <strong>「🎯 遮罩自測」</strong> 把黃色關鍵字全部蓋住，邊看邊點開抽考自己，最後直接按下方按鈕刷本節 18 題測驗！</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>貳、東亞三大區域組織超級比較表</span>
+      <span class="src-tag">段考必考對照</span>
+    </div>
+    <table>
+<tr><th>組織名稱</th><th>成立時間</th><th>性質與宗旨</th><th>演變與限制／成就</th><th>臺灣參與情況</th></tr>
+<tr><td><strong>東南亞公約組織<br>（SEATO）</strong></td><td><span class="k">1954 年</span></td><td>美國為<span class="k">圍堵亞洲共產擴張</span>所設之軍事集體防衛組織（與北約、美日安保、中美共同防禦同屬冷戰圍堵網）。</td><td>軍事行動須<span class="k">全體同意</span>故未能介入越戰；但<span class="k">社會文化</span>成就顯著。1970s 美中緩和、成員陸續與中共建交，<span class="k">1977 年正式解散</span>。</td><td>未加入（臺灣另簽 1954 中美共同防禦條約）。</td></tr>
+<tr><td><strong>東南亞國家協會<br>（ASEAN／東協）</strong></td><td><span class="k">1967 年</span></td><td>解決二戰以來持續發生的區域衝突，促進東南亞和平與合作，現為東亞最具規模國際組織。</td><td>2005/12 召開第一屆<span class="k">東亞高峰會</span>；2006「<span class="k">東協加六</span>」（納中、日、韓、印、澳、紐）；2011 啟動<span class="k">區域全面經濟夥伴協定（RCEP）</span>談判，與歐盟、北美自貿區鼎足而立。</td><td>因中共阻撓，中華民國迄今<span class="k">無法參與</span>。</td></tr>
+<tr><td><strong>亞洲太平洋經濟合作會議<br>（APEC）</strong></td><td><span class="k">1989 年</span></td><td>相互依存、減少區域貿易壁壘、開放多邊貿易，冷戰後環太平洋最大經貿合作平台（現有 <span class="k">21 個成員經濟體</span>）。</td><td>採共識決與平等尊重原則，推動亞太區域貿易投資自由化與高層對話。</td><td><span class="k">1991 年</span>中華民國以「<span class="k">Chinese Taipei</span>」名義正式加入！</td></tr>
+</table>
+  </section>
+  <section class="card">
+    <div class="card-title">
+      <span>參、展望未來：歷史記憶和解與東亞和平</span>
+      <span class="src-tag">素養題核心</span>
+    </div>
+    <ul class="pts">
+<li><strong>戰爭反思</strong>：近代以來東亞屢陷帝國侵略、殖民剝削與冷戰熱戰（抗戰、韓戰、越戰），無數百姓流離失所，歷史研究與學習讓我們深刻認識戰爭的殘酷。</li>
+<li><strong>歷史記憶對話的嘗試</strong>：為化解二戰與殖民遺留的教科書及民族主義摩擦，中、日、韓三國歷史學者曾跨國合作編纂《<span class="k">東亞近現代史</span>》，嘗試以多元視角促進東亞青年世代的相互理解。</li>
+<li><strong>共同課題</strong>：東亞各國在經濟供應鏈高度互賴，但仍存在領土海域、歷史詮釋與體制差異；如何在尊重彼此主權與人權的前提下避免戰爭、維護區域和平，是當代東亞公民共同的責任。</li>
+</ul>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>⚠️ 段考高頻陷阱與秒殺重點</span></div>
+    <div class="trap-box">① <strong>SEATO（1954 成立、1977 解散）vs. ASEAN（1967 成立、至今存續）</strong>：名字都很像「東南亞」，段考最愛把「1977 解散」或「無法介入越戰」張冠李戴！<br>② <strong>臺灣有加入的是 1991 年的 APEC（Chinese Taipei）</strong>；尚未加入的是東協／RCEP！<br>③ <strong>SEATO 的考點陷阱</strong>：雖然軍事上因「全體同意制」未能介入越戰，但講義特別強調它在「<strong>社會文化方面成效頗為顯著</strong>」！</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>✅ 考前 30 秒自我檢測（點擊展開答案）</span></div>
+    <details class="qa">
+      <summary>1. 東南亞公約組織（SEATO）為何未能介入越戰？又為何在 1977 年解散？</summary>
+      <p>答：因軍事行動須「全體會員同意」導致無法介入越戰；1970 年代美中緩和後，成員陸續與中共建交退出，遂於 1977 年解散。</p>
+    </details>
+    <details class="qa">
+      <summary>2. 東協（ASEAN）從 2005 到 2011 年有哪些重要擴張里程碑？</summary>
+      <p>答：2005/12 第一屆東亞高峰會 → 2006「東協加六」→ 2011 啟動 RCEP（區域全面經濟夥伴協定）談判。</p>
+    </details>
+    <details class="qa">
+      <summary>3. 臺灣何時、以何種名義加入 APEC？</summary>
+      <p>答：1991 年以「Chinese Taipei（中華臺北）」經濟體名義正式加入。</p>
+    </details>
+    <div class="bottom-actions">
+      <a class="action-btn action-quiz" href="./H2_6-3_區域統合與未來展望_互動測驗.html">📝 馬上刷本節 18 題互動測驗 →</a>
+      <a class="action-btn action-next" href="./H2_5-1_中國的危機與轉變_複習講義.html">回到第一節講義：5-1 中國 →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+function toggleQ() {
+  document.body.classList.toggle('quiz');
+  const on = document.body.classList.contains('quiz');
+  const btn = document.getElementById('qBtn');
+  btn.classList.toggle('active', on);
+  btn.textContent = on ? '👁️ 顯示全部答案' : '🎯 遮罩自測';
+  document.querySelectorAll('.k').forEach(el => el.classList.remove('rev'));
+}
+document.addEventListener('click', e => {
+  if (document.body.classList.contains('quiz') && e.target.classList.contains('k')) {
+    e.target.classList.toggle('rev');
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5-1 中國的危機與轉變｜歷史複習講義</title>
+<style>
+:root {
+  --bg: #fdfaf5;
+  --card: #ffffff;
+  --primary: #92400e;
+  --accent: #b45309;
+  --accent-soft: #fef3c7;
+  --teal: #0f766e;
+  --danger: #b91c1c;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --border: #e8d7c3;
+  --shadow: 0 4px 14px rgba(43, 20, 4, 0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;
+  line-height: 1.7; padding-bottom: 56px;
+}
+.top-nav {
+  background: #2b1404; color: #fff; padding: 10px 18px;
+  position: sticky; top: 0; z-index: 100;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+}
+.brand { font-weight: 900; font-size: 0.98rem; display: flex; align-items: center; gap: 8px; }
+.badge-fast { background: #fde047; color: #451a03; font-size: 0.72rem; padding: 2px 9px; border-radius: 999px; font-weight: 900; }
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.nav-links a {
+  color: #fff; text-decoration: none; font-size: 0.82rem; padding: 5px 10px;
+  border-radius: 7px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+}
+.nav-links a.active, .nav-links a:hover { background: #fff; color: #451a03; font-weight: 800; }
+.nav-links a.quiz-jump { background: #047857; border-color: #10b981; font-weight: 800; }
+.nav-links a.quiz-jump:hover { background: #059669; color: #fff; }
+.btn-tool {
+  background: #facc15; color: #451a03; border: none; padding: 5px 11px;
+  border-radius: 7px; font-size: 0.82rem; font-weight: 800; cursor: pointer; font-family: inherit;
+}
+.btn-tool.active { background: #ef4444; color: #fff; }
+.btn-print {
+  background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+  padding: 5px 10px; border-radius: 7px; font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.container { max-width: 1040px; margin: 22px auto; padding: 0 16px; }
+.banner {
+  background: linear-gradient(135deg, #2b1404 0%, #78350f 60%, #b45309 100%);
+  color: #fff; border-radius: 16px; padding: 22px 26px; margin-bottom: 22px;
+  border-left: 6px solid #fde047; box-shadow: 0 8px 22px rgba(43,20,4,0.18);
+}
+.banner .meta { font-size: 0.82rem; color: #fde68a; font-weight: 700; margin-bottom: 4px; }
+.banner h1 { font-size: 1.55rem; font-weight: 900; margin-bottom: 6px; }
+.banner p { font-size: 0.93rem; opacity: 0.94; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px 22px; margin-bottom: 20px; box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 1.15rem; font-weight: 900; color: var(--primary);
+  margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent-soft);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.src-tag { background: #2b1404; color: #fde047; font-size: 0.74rem; padding: 3px 10px; border-radius: 6px; font-weight: 700; }
+.svg-wrap { width: 100%; overflow-x: auto; margin-bottom: 10px; }
+svg.board {
+  width: 100%; min-width: 780px; height: auto; display: block;
+  border-radius: 12px; border: 6px solid #8c6239; background: #1e352f;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+}
+h3.sub { font-size: 1rem; color: #78350f; margin: 14px 0 6px; font-weight: 800; }
+ul.pts { padding-left: 20px; margin: 6px 0 10px; }
+ul.pts li { margin-bottom: 6px; font-size: 0.94rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 10px 0; }
+th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+th { background: #fef3c7; color: #78350f; font-weight: 800; }
+tr:nth-child(even) td { background: #fffdf9; }
+.k { background: #fef08a; color: #854d0e; padding: 1px 6px; border-radius: 4px; font-weight: 800; transition: 0.15s; }
+body.quiz .k { background: #334155; color: transparent; cursor: pointer; user-select: none; }
+body.quiz .k:hover { background: #475569; }
+body.quiz .k.rev { background: #dcfce7; color: #166534; }
+.trap-box {
+  background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid var(--danger);
+  border-radius: 10px; padding: 12px 16px; margin-top: 12px; font-size: 0.92rem; line-height: 1.75;
+}
+.tip-box {
+  background: #f0fdfa; border: 1px solid #99f6e4; border-left: 5px solid var(--teal);
+  border-radius: 10px; padding: 11px 15px; margin-top: 10px; font-size: 0.91rem;
+}
+details.qa {
+  border: 1px solid var(--border); border-radius: 9px; padding: 10px 14px;
+  margin-bottom: 8px; background: #fffdf9;
+}
+details.qa summary { font-weight: 800; cursor: pointer; color: var(--primary); font-size: 0.95rem; }
+details.qa p { margin-top: 7px; color: var(--teal); font-weight: 700; font-size: 0.92rem; }
+.bottom-actions {
+  display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;
+}
+.action-btn {
+  flex: 1; min-width: 220px; text-align: center; padding: 13px 16px; border-radius: 12px;
+  font-weight: 800; font-size: 0.96rem; text-decoration: none; display: inline-block;
+}
+.action-quiz { background: #047857; color: #fff; }
+.action-quiz:hover { background: #065f46; }
+.action-next { background: #92400e; color: #fff; }
+.action-next:hover { background: #78350f; }
+@media print {
+  .top-nav, .bottom-actions { display: none; }
+  body { background: #fff; }
+  .card { box-shadow: none; page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="brand">
+    <span class="badge-fast">📖 龍騰版複習講義</span>
+    <span>高二上三段歷史（二）</span>
+  </div>
+  <div class="nav-links">
+    <a href="./index.html">← 歷史首頁</a>
+    <a href="./H2_5-1_中國的危機與轉變_複習講義.html" class="active">5-1 中國</a>
+    <a href="./H2_5-2_日本的蛻變_複習講義.html">5-2 日本</a>
+    <a href="./H2_5-3_朝鮮與越南的因應_複習講義.html">5-3 朝越</a>
+    <a href="./H2_6-1_二戰的東亞局勢_複習講義.html">6-1 二戰</a>
+    <a href="./H2_6-2_共產主義在東亞的發展_複習講義.html">6-2 共產</a>
+    <a href="./H2_6-3_區域統合與未來展望_複習講義.html">6-3 統合</a>
+    <a href="./H2_5-1_中國的危機與轉變_互動測驗.html" class="quiz-jump">📝 本節測驗</a>
+    <button class="btn-tool" id="qBtn" onclick="toggleQ()">🎯 遮罩自測</button>
+    <button class="btn-print" onclick="window.print()">🖨️ 列印</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="banner">
+    <div class="meta">115-1 高二上三段｜龍騰歷史（二）第三篇 第 5 章 p.104～117</div>
+    <h1>5-1 中國的危機與轉變</h1>
+    <p>從明末西風東漸、清末內憂外患與三階段自救改革（器物→制度→思想），到民初政局動盪、五四啟蒙、國共分合與近代都市社會變遷。</p>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>壹、全景脈絡圖（SVG 黑板速覽）</span>
+      <span class="src-tag">依龍騰教學講義結構整理</span>
+    </div>
+    <div class="svg-wrap">
+      <svg class="board" viewBox="0 0 980 340" xmlns="http://www.w3.org/2000/svg">
+  <text x="24" y="34" fill="#ffe066" font-size="19" font-weight="900">5-1 中國的危機與轉變（16世紀末 ～ 1936 西安事變）</text>
+  <line x1="20" y1="46" x2="960" y2="46" stroke="rgba(255,255,255,0.28)" stroke-dasharray="6,4"/>
+  <rect x="20" y="60" width="220" height="260" rx="10" fill="rgba(255,255,255,0.06)" stroke="#ffe066"/>
+  <text x="32" y="86" fill="#ffe066" font-size="15" font-weight="800">一、西風東漸＆內憂外患</text>
+  <text x="32" y="112" fill="#8ce99a" font-size="12.5">• 利瑪竇(1583)排佛趨儒、徐光啟</text>
+  <text x="32" y="132" fill="#e2e8f0" font-size="12.5">• 湯若望《時憲曆》任欽天監</text>
+  <text x="32" y="152" fill="#ff99ac" font-size="12.5">• 禮儀之爭→雍正禁教、乾隆廣州</text>
+  <text x="32" y="176" fill="#ffe066" font-size="12.5" font-weight="700">1796 白蓮教之亂(由盛轉衰)</text>
+  <text x="32" y="198" fill="#e2e8f0" font-size="12.5">• 1840 鴉片戰爭→《南京條約》</text>
+  <text x="32" y="218" fill="#e2e8f0" font-size="12.5">• 1857-60 兩次英法聯軍(入內地)</text>
+  <text x="32" y="238" fill="#e2e8f0" font-size="12.5">• 俄國《璦琿》《中俄北京》割地</text>
+  <text x="32" y="262" fill="#8ce99a" font-size="12.5">• 太平天國＆回變→地方＞中央</text>
+  <text x="32" y="282" fill="#8ce99a" font-size="12.5">  漢人督撫(曾/李)＞滿人</text>
+
+  <rect x="255" y="60" width="235" height="260" rx="10" fill="rgba(255,255,255,0.06)" stroke="#8ce99a"/>
+  <text x="267" y="86" fill="#8ce99a" font-size="15" font-weight="800">二、晚清自救三部曲</text>
+  <text x="267" y="112" fill="#ffe066" font-size="13" font-weight="700">1. 器物：自強運動(1861)</text>
+  <text x="275" y="132" fill="#e2e8f0" font-size="12">魏源《海國圖志》/張之洞中體西用</text>
+  <text x="275" y="150" fill="#e2e8f0" font-size="12">輪船招商局、江南製造、同文館</text>
+  <text x="275" y="168" fill="#ff99ac" font-size="12">➔ 1894 甲午慘敗《馬關條約》破產</text>
+  <text x="267" y="194" fill="#ffe066" font-size="13" font-weight="700">2. 制度：戊戌＆立憲/革命</text>
+  <text x="275" y="214" fill="#e2e8f0" font-size="12">1898 戊戌變法(康梁《波蘭分滅記》)</text>
+  <text x="275" y="232" fill="#e2e8f0" font-size="12">1900 義和團→八國聯軍＆東南互保</text>
+  <text x="275" y="250" fill="#e2e8f0" font-size="12">1901 庚子新政 / 1905 廢科舉</text>
+  <text x="275" y="268" fill="#ff99ac" font-size="12">1906 預備立憲→皇族內閣(9/13貴族)</text>
+  <text x="275" y="290" fill="#8ce99a" font-size="12.5" font-weight="700">➔ 立憲派倒向革命(1911 辛亥)</text>
+
+  <rect x="505" y="60" width="230" height="260" rx="10" fill="rgba(255,255,255,0.06)" stroke="#ff99ac"/>
+  <text x="517" y="86" fill="#ff99ac" font-size="15" font-weight="800">三、民國動盪＆國共分合</text>
+  <text x="517" y="112" fill="#e2e8f0" font-size="12.5">• 1912 臨時約法(內閣制防袁)</text>
+  <text x="517" y="132" fill="#e2e8f0" font-size="12.5">• 1913 二次革命(宋教仁案)</text>
+  <text x="517" y="152" fill="#e2e8f0" font-size="12.5">• 1915 袁稱帝→護國軍討袁</text>
+  <text x="517" y="172" fill="#e2e8f0" font-size="12.5">• 府院之爭(黎vs段)→張勳復辟</text>
+  <text x="517" y="192" fill="#e2e8f0" font-size="12.5">• 1917 護法南北分裂→軍閥混戰</text>
+  <text x="517" y="216" fill="#ffe066" font-size="12.5" font-weight="700">3. 思想：新文化(1915)＆五四(1919)</text>
+  <text x="517" y="236" fill="#8ce99a" font-size="12">《新青年》德賽先生、白話文、救亡</text>
+  <text x="517" y="258" fill="#e2e8f0" font-size="12.5">• 1924 聯俄容共(黃埔)→1927 清黨</text>
+  <text x="517" y="278" fill="#e2e8f0" font-size="12.5">• 1930 剿共(長征)→1936 西安事變</text>
+  <text x="517" y="298" fill="#ffe066" font-size="12">➔ 停止內戰、國共二次合作抗日</text>
+
+  <rect x="750" y="60" width="210" height="260" rx="10" fill="rgba(255,255,255,0.06)" stroke="#7dd3fc"/>
+  <text x="762" y="86" fill="#7dd3fc" font-size="15" font-weight="800">四、社會文化變遷</text>
+  <text x="762" y="114" fill="#ffe066" font-size="13" font-weight="700">• 傳教士活動</text>
+  <text x="770" y="134" fill="#e2e8f0" font-size="12">醫院、學校(李提摩太山西大學堂)</text>
+  <text x="770" y="152" fill="#ff99ac" font-size="12">中西謠言→教案頻傳</text>
+  <text x="762" y="180" fill="#ffe066" font-size="13" font-weight="700">• 新興通商城市(上海)</text>
+  <text x="770" y="200" fill="#e2e8f0" font-size="12">外灘「東方華爾街」、有軌電車</text>
+  <text x="770" y="218" fill="#e2e8f0" font-size="12">《點石齋畫報》、報刊傳播新思想</text>
+  <text x="770" y="236" fill="#e2e8f0" font-size="12">跑馬場、先施百貨、百樂門</text>
+  <text x="762" y="264" fill="#ffe066" font-size="13" font-weight="700">• 婦女地位提升</text>
+  <text x="770" y="284" fill="#8ce99a" font-size="12">易卜生《玩偶之家》娜拉成偶像</text>
+  <text x="770" y="302" fill="#8ce99a" font-size="12">五四後男女合校、婚姻＆經濟獨立</text>
+</svg>
+    </div>
+    <div class="tip-box">💡 <strong>複習小撇步</strong>：先看黑板掌握「時代因果」，再點右上角 <strong>「🎯 遮罩自測」</strong> 把黃色關鍵字全部蓋住，邊看邊點開抽考自己，最後直接按下方按鈕刷本節 18 題測驗！</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>貳、西風東漸與清朝由盛轉衰</span>
+      <span class="src-tag">明末～1860</span>
+    </div>
+    <ul class="pts">
+<li><strong>傳教士來華</strong>：以天主教<span class="k">耶穌會</span>為主，以<span class="k">澳門</span>為前哨站。1583 年<span class="k">利瑪竇</span>來華採「<span class="k">排佛趨儒</span>」、允許敬天祭祖拜孔，以科學知識爭取士大夫認同（代表人物：<span class="k">徐光啟</span>），但影響限於上層社會。明末<span class="k">湯若望</span>編修《崇禎曆書》（清稱《<span class="k">時憲曆</span>》），順治帝任其為<span class="k">欽天監</span>。</li>
+<li><strong>清廷禁教與鎖國</strong>：羅馬教宗禁止教徒祭祖拜孔引發禮儀之爭，康熙僅准守「<span class="k">利瑪竇規矩</span>」者居留；<span class="k">雍正</span>因傳教士捲入皇位繼承之爭正式禁教；<span class="k">乾隆</span>限縮於<span class="k">廣州一口通商</span>，中西交流趨於沉寂。</li>
+<li><strong>內憂起點</strong>：1796 年川楚地區爆發<span class="k">白蓮教之亂</span>，暴露清軍腐朽、耗費巨額軍費，成為清朝<span class="k">由盛轉衰</span>的關鍵。</li>
+</ul>
+<table>
+<tr><th>戰爭／時間</th><th>導火線／藉口</th><th>條約與關鍵主權喪失</th><th>歷史影響</th></tr>
+<tr><td><strong>鴉片戰爭</strong><br>1840–1842</td><td>道光派<span class="k">林則徐</span>廣州禁煙銷煙</td><td>《<span class="k">南京條約</span>》：賠 2100 萬銀元、廢公行、五口通商、割香港、官方平等、秉公議稅；附約《五口通商章程》《虎門條約》：<span class="k">領事裁判權</span>、<span class="k">協定關稅</span>、<span class="k">片面最惠國待遇</span></td><td>國門正式開放，被迫納入近代國際條約體系，喪失財稅與司法主權。</td></tr>
+<tr><td><strong>第一次英法聯軍</strong><br>1857–1858</td><td>修約遭拒；英藉<span class="k">亞羅船事件</span>、法藉<span class="k">廣西馬賴神父教案</span></td><td>《<span class="k">天津條約</span>》：公使駐京、內地遊歷傳教、長江內河航行權、<span class="k">臺灣開港</span>；《通商稅則善後條約》使鴉片貿易合法</td><td>列強勢力由沿海深入中國內地。</td></tr>
+<tr><td><strong>第二次英法聯軍</strong><br>1860</td><td>換約衝突，焚毀<span class="k">圓明園</span></td><td>《<span class="k">北京條約</span>》；俄國趁火打劫簽 1858《<span class="k">璦琿條約</span>》（黑龍江以北）與 1860《<span class="k">中俄北京條約</span>》（烏蘇里江以東）</td><td>清廷設<span class="k">總理各國事務衙門</span>，展開自強運動。</td></tr>
+</table>
+<ul class="pts">
+<li><strong>太平天國與回變</strong>：太平天國重創東南經濟，回變破壞西北；結果造成清廷權威大降，形成「<span class="k">地方＞中央</span>」「<span class="k">漢人＞滿人</span>」（曾國藩湘軍、李鴻章淮軍崛起）的權力結構轉變。</li>
+</ul>
+  </section>
+  <section class="card">
+    <div class="card-title">
+      <span>參、晚清自救改革與帝國瓦解</span>
+      <span class="src-tag">1861～1911</span>
+    </div>
+    <ul class="pts">
+<li><strong>洋務思潮與路線之爭</strong>：<span class="k">林則徐</span>首倡向西方學習；<span class="k">魏源</span>著《<span class="k">海國圖志</span>》提出「<span class="k">師夷長技以制夷</span>」（清廷未採納，反深刻影響日、朝）。朝廷內部洋務派（曾國藩、李鴻章）與保守派（<span class="k">倭仁</span>「立國在人心不在藝」）對立，<span class="k">張之洞</span>調和提出「<span class="k">中學為體，西學為用</span>」。</li>
+<li><strong>自強運動（1861 起）</strong>：民生設<span class="k">輪船招商局</span>（日後演變為臺灣陽明海運）；軍事設<span class="k">江南製造總局</span>、<span class="k">福州船政局</span>與北洋艦隊；教育設<span class="k">同文館</span>、廣方言館並派 120 名幼童留學；外交設總理衙門。至 1894–1895 <span class="k">甲午戰爭</span>北洋艦隊覆滅宣告失敗！</li>
+<li><strong>甲午與瓜分危機</strong>：《<span class="k">馬關條約</span>》承認朝鮮獨立、割臺澎與遼東半島（經<span class="k">俄德法三國干涉還遼</span>贖回）、允許<span class="k">通商口岸設廠</span>（重創民族工業）。引發列強瓜分風潮，直到 1899 年美國國務卿<span class="k">海約翰</span>提出「<span class="k">門戶開放政策</span>」（英國構想）才暫免瓜分。</li>
+<li><strong>戊戌變法（1898）</strong>：<span class="k">康有為</span>進呈《<span class="k">波蘭分滅記</span>》說服光緒帝，與梁啟超推動政治體制改革，因觸動既得利益者遭慈禧政變終結。</li>
+<li><strong>義和團與庚子新政</strong>：1900 年義和團仇外殺教士引發<span class="k">八國聯軍</span>；東南督撫拒奉宣戰令簽「<span class="k">東南互保</span>」，保全東南卻凸顯中央權威崩解。1901 年慈禧推動<span class="k">庚子新政</span>（編練新軍、振興實業、1905 廢科舉），1906 年宣布<span class="k">預備立憲</span>，但 1911 年「<span class="k">皇族內閣</span>」（13 人中 9 人為貴族）令立憲派徹底失望轉向革命。</li>
+<li><strong>進化論與兩大路線</strong>：1898 年<span class="k">嚴復</span>引進進化論（物競天擇、適者生存）。<span class="k">立憲派</span>（康、梁）以日本勝俄主張君主立憲；<span class="k">革命黨</span>（孫中山）主張推翻帝制直接建立民主共和與種族革命。</li>
+</ul>
+  </section>
+  <section class="card">
+    <div class="card-title">
+      <span>肆、民國的挑戰、國共分合與社會文化轉型</span>
+      <span class="src-tag">1912～1936</span>
+    </div>
+    <table>
+<tr><th>時期／事件</th><th>核心爭點與經過</th><th>關鍵結果</th></tr>
+<tr><td><strong>民初憲政危機</strong><br>1912–1917</td><td>孫中山（總統制）vs <span class="k">宋教仁</span>（內閣制）；《<span class="k">中華民國臨時約法</span>》採內閣制防袁世凱。1913 宋教仁被刺與善後大借款引發<span class="k">二次革命</span>；1915 袁稱帝引發<span class="k">護國軍</span>；袁死後黎元洪與段祺瑞爆<span class="k">府院之爭</span>（是否參一戰）釀<span class="k">張勳復辟</span>；1917 孫中山廣州組<span class="k">護法軍政府</span></td><td>南北分裂、1920 起北方軍閥混戰，直到 <span class="k">1928 年北伐完成</span>才形式統一。</td></tr>
+<tr><td><strong>新文化與五四</strong><br>1915／1919</td><td>1915《<span class="k">新青年</span>》以北大為大本營，倡<span class="k">德先生（民主）</span>、<span class="k">賽先生（科學）</span>、白話文並引進馬克思主義；1919 巴黎和會將山東權益予日爆發<span class="k">五四運動</span>（外爭主權，內除國賊）</td><td>親日官員免職、中國拒簽和約（1921 <span class="k">華盛頓會議</span>解決山東問題）；推動婦女解放（易卜生《<span class="k">玩偶之家</span>》娜拉成偶像，五四後男女合校、經濟與婚姻自主）。</td></tr>
+<tr><td><strong>國共合作與分裂</strong><br>1921–1936</td><td>1921 中共於上海成立；孫中山「以俄為師」採<span class="k">聯俄容共</span>（蘇聯顧問<span class="k">鮑羅廷</span>、創黃埔軍校蔣中正任校長）→ 1927/4 蔣發動<span class="k">清黨</span> → 1930 起<span class="k">剿共</span>（中共兩萬五千里長征，毛澤東掌權）→ 1935 中共〈<span class="k">八一宣言</span>〉倡停內戰抗日 → 1936 張學良、楊虎城發動<span class="k">西安事變</span></td><td>蔣同意停止剿共，國共重啟第二次合作共同抗日，中共獲喘息壯大契機。</td></tr>
+</table>
+<ul class="pts">
+<li><strong>近代都市與社會變遷</strong>：傳教士以醫學辦醫院育嬰堂、設學校（如<span class="k">李提摩太</span>創山西大學堂），同時也因文化誤解教案頻傳。通商口岸興起新興城市，以<span class="k">上海</span>最具代表（外灘「<span class="k">東方華爾街</span>」、有軌電車、《<span class="k">點石齋畫報</span>》、跑馬場、先施百貨、百樂門），成為新思想與近代消費文化中心。</li>
+</ul>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>⚠️ 段考高頻陷阱與秒殺重點</span></div>
+    <div class="trap-box">① <strong>《海國圖志》作者是魏源</strong>（不是林則徐），清廷冷落卻影響了日本幕末菁英（吉田松陰）！<br>② <strong>「臺灣開港通商」是 1858《天津條約》</strong>（英法聯軍），不是《南京條約》五口通商！<br>③ <strong>1911 皇族內閣（13 人中 9 貴族）</strong>是讓「立憲派」徹底倒向革命的最後一根稻草。<br>④ <strong>山東問題</strong>在 1919 巴黎和會拒簽成懸案，真正解決是在 <strong>1921 華盛頓會議</strong>！</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>✅ 考前 30 秒自我檢測（點擊展開答案）</span></div>
+    <details class="qa">
+      <summary>1. 清朝由盛轉衰的關鍵內亂是哪一場？造成「地方＞中央、漢人＞滿人」又是哪一場？</summary>
+      <p>答：由盛轉衰＝1796 川楚白蓮教之亂；地方＞中央、漢人＞滿人＝太平天國之亂（曾國藩湘軍、李鴻章淮軍崛起）。</p>
+    </details>
+    <details class="qa">
+      <summary>2. 自強運動、戊戌變法、新文化運動分別對應中國現代化的哪三個層次？</summary>
+      <p>答：器物（自強運動）→ 制度（戊戌變法／立憲／辛亥革命）→ 思想文化（新文化運動）。</p>
+    </details>
+    <details class="qa">
+      <summary>3. 「聯俄容共 → 清黨 → 剿共長征 → 西安事變」的時間與轉折意義？</summary>
+      <p>答：1924 聯俄容共建黨軍 → 1927 蔣清黨分裂 → 1930 剿共迫中共長征（毛掌權）→ 1936 西安事變促成國共二次合作抗日。</p>
+    </details>
+    <div class="bottom-actions">
+      <a class="action-btn action-quiz" href="./H2_5-1_中國的危機與轉變_互動測驗.html">📝 馬上刷本節 18 題互動測驗 →</a>
+      <a class="action-btn action-next" href="./H2_5-2_日本的蛻變_複習講義.html">前往下一節講義：5-2 日本 →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+function toggleQ() {
+  document.body.classList.toggle('quiz');
+  const on = document.body.classList.contains('quiz');
+  const btn = document.getElementById('qBtn');
+  btn.classList.toggle('active', on);
+  btn.textContent = on ? '👁️ 顯示全部答案' : '🎯 遮罩自測';
+  document.querySelectorAll('.k').forEach(el => el.classList.remove('rev'));
+}
+document.addEventListener('click', e => {
+  if (document.body.classList.contains('quiz') && e.target.classList.contains('k')) {
+    e.target.classList.toggle('rev');
+  }
+});
+</script>
+</body>
+</html>

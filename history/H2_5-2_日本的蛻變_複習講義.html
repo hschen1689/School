@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5-2 日本的蛻變｜歷史複習講義</title>
+<style>
+:root {
+  --bg: #fdfaf5;
+  --card: #ffffff;
+  --primary: #92400e;
+  --accent: #b45309;
+  --accent-soft: #fef3c7;
+  --teal: #0f766e;
+  --danger: #b91c1c;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --border: #e8d7c3;
+  --shadow: 0 4px 14px rgba(43, 20, 4, 0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;
+  line-height: 1.7; padding-bottom: 56px;
+}
+.top-nav {
+  background: #2b1404; color: #fff; padding: 10px 18px;
+  position: sticky; top: 0; z-index: 100;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+}
+.brand { font-weight: 900; font-size: 0.98rem; display: flex; align-items: center; gap: 8px; }
+.badge-fast { background: #fde047; color: #451a03; font-size: 0.72rem; padding: 2px 9px; border-radius: 999px; font-weight: 900; }
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.nav-links a {
+  color: #fff; text-decoration: none; font-size: 0.82rem; padding: 5px 10px;
+  border-radius: 7px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+}
+.nav-links a.active, .nav-links a:hover { background: #fff; color: #451a03; font-weight: 800; }
+.nav-links a.quiz-jump { background: #047857; border-color: #10b981; font-weight: 800; }
+.nav-links a.quiz-jump:hover { background: #059669; color: #fff; }
+.btn-tool {
+  background: #facc15; color: #451a03; border: none; padding: 5px 11px;
+  border-radius: 7px; font-size: 0.82rem; font-weight: 800; cursor: pointer; font-family: inherit;
+}
+.btn-tool.active { background: #ef4444; color: #fff; }
+.btn-print {
+  background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+  padding: 5px 10px; border-radius: 7px; font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.container { max-width: 1040px; margin: 22px auto; padding: 0 16px; }
+.banner {
+  background: linear-gradient(135deg, #2b1404 0%, #78350f 60%, #b45309 100%);
+  color: #fff; border-radius: 16px; padding: 22px 26px; margin-bottom: 22px;
+  border-left: 6px solid #fde047; box-shadow: 0 8px 22px rgba(43,20,4,0.18);
+}
+.banner .meta { font-size: 0.82rem; color: #fde68a; font-weight: 700; margin-bottom: 4px; }
+.banner h1 { font-size: 1.55rem; font-weight: 900; margin-bottom: 6px; }
+.banner p { font-size: 0.93rem; opacity: 0.94; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px 22px; margin-bottom: 20px; box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 1.15rem; font-weight: 900; color: var(--primary);
+  margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent-soft);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.src-tag { background: #2b1404; color: #fde047; font-size: 0.74rem; padding: 3px 10px; border-radius: 6px; font-weight: 700; }
+.svg-wrap { width: 100%; overflow-x: auto; margin-bottom: 10px; }
+svg.board {
+  width: 100%; min-width: 780px; height: auto; display: block;
+  border-radius: 12px; border: 6px solid #8c6239; background: #1e352f;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+}
+h3.sub { font-size: 1rem; color: #78350f; margin: 14px 0 6px; font-weight: 800; }
+ul.pts { padding-left: 20px; margin: 6px 0 10px; }
+ul.pts li { margin-bottom: 6px; font-size: 0.94rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 10px 0; }
+th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+th { background: #fef3c7; color: #78350f; font-weight: 800; }
+tr:nth-child(even) td { background: #fffdf9; }
+.k { background: #fef08a; color: #854d0e; padding: 1px 6px; border-radius: 4px; font-weight: 800; transition: 0.15s; }
+body.quiz .k { background: #334155; color: transparent; cursor: pointer; user-select: none; }
+body.quiz .k:hover { background: #475569; }
+body.quiz .k.rev { background: #dcfce7; color: #166534; }
+.trap-box {
+  background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid var(--danger);
+  border-radius: 10px; padding: 12px 16px; margin-top: 12px; font-size: 0.92rem; line-height: 1.75;
+}
+.tip-box {
+  background: #f0fdfa; border: 1px solid #99f6e4; border-left: 5px solid var(--teal);
+  border-radius: 10px; padding: 11px 15px; margin-top: 10px; font-size: 0.91rem;
+}
+details.qa {
+  border: 1px solid var(--border); border-radius: 9px; padding: 10px 14px;
+  margin-bottom: 8px; background: #fffdf9;
+}
+details.qa summary { font-weight: 800; cursor: pointer; color: var(--primary); font-size: 0.95rem; }
+details.qa p { margin-top: 7px; color: var(--teal); font-weight: 700; font-size: 0.92rem; }
+.bottom-actions {
+  display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;
+}
+.action-btn {
+  flex: 1; min-width: 220px; text-align: center; padding: 13px 16px; border-radius: 12px;
+  font-weight: 800; font-size: 0.96rem; text-decoration: none; display: inline-block;
+}
+.action-quiz { background: #047857; color: #fff; }
+.action-quiz:hover { background: #065f46; }
+.action-next { background: #92400e; color: #fff; }
+.action-next:hover { background: #78350f; }
+@media print {
+  .top-nav, .bottom-actions { display: none; }
+  body { background: #fff; }
+  .card { box-shadow: none; page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="brand">
+    <span class="badge-fast">📖 龍騰版複習講義</span>
+    <span>高二上三段歷史（二）</span>
+  </div>
+  <div class="nav-links">
+    <a href="./index.html">← 歷史首頁</a>
+    <a href="./H2_5-1_中國的危機與轉變_複習講義.html">5-1 中國</a>
+    <a href="./H2_5-2_日本的蛻變_複習講義.html" class="active">5-2 日本</a>
+    <a href="./H2_5-3_朝鮮與越南的因應_複習講義.html">5-3 朝越</a>
+    <a href="./H2_6-1_二戰的東亞局勢_複習講義.html">6-1 二戰</a>
+    <a href="./H2_6-2_共產主義在東亞的發展_複習講義.html">6-2 共產</a>
+    <a href="./H2_6-3_區域統合與未來展望_複習講義.html">6-3 統合</a>
+    <a href="./H2_5-2_日本的蛻變_互動測驗.html" class="quiz-jump">📝 本節測驗</a>
+    <button class="btn-tool" id="qBtn" onclick="toggleQ()">🎯 遮罩自測</button>
+    <button class="btn-print" onclick="window.print()">🖨️ 列印</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="banner">
+    <div class="meta">115-1 高二上三段｜龍騰歷史（二）第三篇 第 5 章 p.118～127</div>
+    <h1>5-2 日本的蛻變</h1>
+    <p>從江戶鎖國與南蠻學／蘭學、黑船扣關與大政奉還，到明治維新全面現代化、西南戰爭與自由民權運動、對外擴張，再到戰間期大正民主與軍國主義逆流。</p>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>壹、全景脈絡圖（SVG 黑板速覽）</span>
+      <span class="src-tag">依龍騰教學講義結構整理</span>
+    </div>
+    <div class="svg-wrap">
+      <svg class="board" viewBox="0 0 980 330" xmlns="http://www.w3.org/2000/svg">
+  <text x="24" y="34" fill="#ffe066" font-size="19" font-weight="900">5-2 日本的蛻變（1633 鎖國 ～ 1930s 軍國主義）</text>
+  <line x1="20" y1="46" x2="960" y2="46" stroke="rgba(255,255,255,0.28)" stroke-dasharray="6,4"/>
+  <rect x="20" y="60" width="295" height="250" rx="10" fill="rgba(255,255,255,0.06)" stroke="#ffe066"/>
+  <text x="34" y="86" fill="#ffe066" font-size="15" font-weight="800">一、近世挑戰與開國</text>
+  <text x="34" y="112" fill="#e2e8f0" font-size="12.5">• 1633 鎖國令(防天主教＆島原之亂)</text>
+  <text x="34" y="132" fill="#e2e8f0" font-size="12.5">  僅留長崎與中國、新教荷蘭貿易</text>
+  <text x="34" y="154" fill="#8ce99a" font-size="12.5">• 16C「南蠻學」→ 鎖國期「蘭學」</text>
+  <text x="34" y="174" fill="#8ce99a" font-size="12.5">  杉田玄白《解體新書》＆《海國圖志》</text>
+  <text x="34" y="198" fill="#ffe066" font-size="12.5" font-weight="700">• 1853-54 培里黑船→《神奈川條約》</text>
+  <text x="34" y="218" fill="#e2e8f0" font-size="12.5">  開下田、函館，給予美國最惠國待遇</text>
+  <text x="34" y="242" fill="#ff99ac" font-size="12.5">• 攘夷派(西鄉隆盛) vs 開國派(勝海舟)</text>
+  <text x="34" y="266" fill="#8ce99a" font-size="13" font-weight="800">➔ 1867 江戶幕府「大政奉還」</text>
+
+  <rect x="332" y="60" width="320" height="250" rx="10" fill="rgba(255,255,255,0.06)" stroke="#8ce99a"/>
+  <text x="346" y="86" fill="#8ce99a" font-size="15" font-weight="800">二、明治維新(1868)與擴張</text>
+  <text x="346" y="112" fill="#e2e8f0" font-size="12.5">• 政：廢藩置縣、廢身分制、立憲國會</text>
+  <text x="346" y="132" fill="#e2e8f0" font-size="12.5">• 軍教：徵兵制(德陸英海)、義務教育</text>
+  <text x="346" y="152" fill="#e2e8f0" font-size="12.5">• 生活：和洋折衷(咖哩/鹿鳴館/報刊)</text>
+  <text x="346" y="174" fill="#ff99ac" font-size="12.5">• 1877 西南戰爭(西鄉隆盛)→武士終結</text>
+  <text x="346" y="196" fill="#ffe066" font-size="12.5">• 自由民權：自由黨(板垣/法1院) vs</text>
+  <text x="346" y="214" fill="#ffe066" font-size="12.5">  立憲改進黨(大隈/英2院)</text>
+  <text x="346" y="238" fill="#7dd3fc" font-size="12.5">• 擴張：征韓論→1874 牡丹社→1879 琉球</text>
+  <text x="346" y="258" fill="#7dd3fc" font-size="12.5">  福澤諭吉「脫亞入歐」</text>
+  <text x="346" y="278" fill="#ff99ac" font-size="12.5" font-weight="700">➔ 1894 甲午勝清 → 1904 日俄勝俄</text>
+
+  <rect x="668" y="60" width="292" height="250" rx="10" fill="rgba(255,255,255,0.06)" stroke="#ff99ac"/>
+  <text x="682" y="86" fill="#ff99ac" font-size="15" font-weight="800">三、民主浪潮與軍國逆流</text>
+  <text x="682" y="114" fill="#ffe066" font-size="13" font-weight="700">1. 社會主義與大正民主</text>
+  <text x="682" y="134" fill="#e2e8f0" font-size="12.5">• 幸德秋水組社會民主黨→治安警察法</text>
+  <text x="682" y="154" fill="#8ce99a" font-size="12.5">• 1912–1926「大正民主」</text>
+  <text x="682" y="174" fill="#e2e8f0" font-size="12.5">  刊物與政黨政治興盛、多元思潮並起</text>
+  <text x="682" y="202" fill="#ff99ac" font-size="13" font-weight="700">2. 軍國主義興起三大催化</text>
+  <text x="682" y="224" fill="#e2e8f0" font-size="12.5">• 1917 俄國共產政權建立(警覺左派)</text>
+  <text x="682" y="244" fill="#e2e8f0" font-size="12.5">• 1918「米騷動」全國暴動內閣辭職</text>
+  <text x="682" y="264" fill="#e2e8f0" font-size="12.5">• 1930s 經濟大恐慌→向外侵略解困</text>
+  <text x="682" y="290" fill="#ffe066" font-size="12.5" font-weight="800">➔ 右派軍部得勢，走上二戰侵略路</text>
+</svg>
+    </div>
+    <div class="tip-box">💡 <strong>複習小撇步</strong>：先看黑板掌握「時代因果」，再點右上角 <strong>「🎯 遮罩自測」</strong> 把黃色關鍵字全部蓋住，邊看邊點開抽考自己，最後直接按下方按鈕刷本節 18 題測驗！</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>貳、鎖國、蘭學與黑船叩關</span>
+      <span class="src-tag">1633～1867</span>
+    </div>
+    <ul class="pts">
+<li><strong>1633 年鎖國令</strong>：幕府擔憂天主教「唯一神」與「人人平等」衝擊專制權威，加上「<span class="k">島原之亂</span>」，遂禁止日人出海，僅准中國與信奉新教的<span class="k">荷蘭</span>商船至<span class="k">長崎</span>貿易。</li>
+<li><strong>西學吸收兩階段</strong>：16 世紀葡、西傳入地理航海與飲食（長崎蛋糕、金平糖）稱「<span class="k">南蠻學</span>」；鎖國期透過荷蘭人吸收的西學稱「<span class="k">蘭學</span>」（如<span class="k">杉田玄白</span>翻譯《<span class="k">解體新書</span>》、《紅毛雜話》）。鴉片戰爭後魏源《海國圖志》傳入，激發<span class="k">吉田松陰</span>等幕末「尊王反幕」菁英（安政大獄遭處死）。</li>
+<li><strong>黑船叩關與大政奉還</strong>：1853 年美將<span class="k">培里</span>入江戶灣，1854 年簽《<span class="k">日美親善條約（神奈川條約）</span>》（開下田、函館並予美最惠國待遇）。國內分化為<span class="k">攘夷派</span>（<span class="k">西鄉隆盛</span>：還政天皇、攘擊外敵）與<span class="k">開國派</span>（<span class="k">勝海舟</span>：幕府改革、開國通商），最終 <span class="k">1867 年</span>江戶幕府奏請「<span class="k">大政奉還</span>」。</li>
+</ul>
+  </section>
+  <section class="card">
+    <div class="card-title">
+      <span>參、明治維新：全面現代化、反彈與對外擴張</span>
+      <span class="src-tag">1868～1905</span>
+    </div>
+    <table>
+<tr><th>面向</th><th>核心改革與社會現象</th></tr>
+<tr><td><strong>政治・軍事・教育</strong></td><td>1868 起推行<span class="k">廢藩置縣</span>（中央集權）、廢止身分制、公布憲法改行<span class="k">君主立憲</span>與內閣國會；採<span class="k">徵兵制</span>（師法<span class="k">德國陸軍、英國海軍</span>）；推行義務教育與派留學生。</td></tr>
+<tr><td><strong>生活與衍生問題</strong></td><td>「<span class="k">和洋折衷</span>」（日式咖哩飯、鹿鳴館舞會、紅磚西式建築、電燈鐵路報刊、強化時間觀念與衛生）；但也衍生勞工低薪高工時、都市化使<span class="k">霍亂、肺結核</span>等傳染病蔓延。</td></tr>
+<tr><td><strong>反對聲音（武士＆民權）</strong></td><td>武士失俸祿、農民賦稅與兵役加重 → 1877 年西鄉隆盛發動「<span class="k">西南戰爭</span>」（日本最後內戰），明治政府軍獲勝宣告<span class="k">武士時代結束</span>並驗證徵兵制成功。知識分子反官僚壟斷掀起<span class="k">自由民權運動</span>。</td></tr>
+</table>
+<table>
+<tr><th>自由民權兩大政黨</th><th>代表人物</th><th>主張與仿效對象</th><th>歷史意義</th></tr>
+<tr><td><strong>自由黨</strong></td><td><span class="k">板垣退助</span></td><td>激進改革；仿<span class="k">法國一院制</span>國會、全民普選</td><td rowspan="2">促使明治政府開設民選議院、制定憲法，並為日後「大正民主」奠基。</td></tr>
+<tr><td><strong>立憲改進黨</strong></td><td><span class="k">大隈重信</span></td><td>穩健改革；仿<span class="k">英國二院制</span>國會、限制選民資格</td></tr>
+</table>
+<ul class="pts">
+<li><strong>對外擴張四步曲</strong>：① 西鄉隆盛倡「<span class="k">征韓論</span>」（安置武士＋防俄），大久保利通考量風險轉而於 <span class="k">1874 年牡丹社事件</span>出兵臺灣，並於 <span class="k">1879 年併吞琉球</span>設沖繩縣；② 1880s <span class="k">福澤諭吉</span>倡「<span class="k">脫亞入歐論</span>」，奠定軍國擴張思想；③ <span class="k">1894 甲午戰爭</span>勝清排除清在朝鮮勢力；④ <span class="k">1904 日俄戰爭</span>（遠因大津事件、爭中國東北）勝俄，歐美不再小覷日本。</li>
+</ul>
+  </section>
+  <section class="card">
+    <div class="card-title">
+      <span>肆、大正民主與軍國主義逆流</span>
+      <span class="src-tag">1910～1930s</span>
+    </div>
+    <ul class="pts">
+<li><strong>社會主義與打壓</strong>：資本主義致貧富不均，<span class="k">幸德秋水</span>等左派鼓動工運、創社會民主黨，遭政府以《<span class="k">治安警察法</span>》限制（1910 年以暗殺天皇罪名處死）。</li>
+<li><strong>大正民主（1912–1926）</strong>：刊物與知識普及，政黨政治、自由主義、擴大議會權能等多元主張並起；但開放言論同時也讓右派軍國主義者獲得發聲空間。</li>
+<li><strong>軍國主義興起三大主因</strong>：① <span class="k">1917 俄國共產政權建立</span>（政府高度警惕左派）；② <span class="k">1918 米騷動</span>（一戰後米價暴漲引發全國暴動、燒毀神戶鈴木商店、內閣辭職）；③ <span class="k">1930 年代經濟大恐慌</span>波及日本，右派軍方得勢，主張向外擴張解決內部經濟困境！</li>
+</ul>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>⚠️ 段考高頻陷阱與秒殺重點</span></div>
+    <div class="trap-box">① <strong>南蠻學（16C 葡西）vs. 蘭學（鎖國期荷蘭）</strong>切勿搞混；《解體新書》是蘭學代表！<br>② <strong>自由黨（板垣退助＝法國一院制普選）vs. 立憲改進黨（大隈重信＝英國二院制限制選舉）</strong>是段考經典配對題！<br>③ <strong>1877 西南戰爭</strong>由西鄉隆盛領導，是日本最後一場內戰，結果宣告武士時代終結、證明徵兵制成功。<br>④ <strong>1918 米騷動</strong>是一戰後米價暴漲引發的全國抗爭，加速日本政府打壓左派並轉向軍國主義。</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>✅ 考前 30 秒自我檢測（點擊展開答案）</span></div>
+    <details class="qa">
+      <summary>1. 江戶幕府 1633 年頒布鎖國令的宗教原因與例外貿易對象是？</summary>
+      <p>答：防範天主教「唯一神」「人人平等」威脅幕府權威（加上島原之亂）；僅留長崎與中國、新教荷蘭貿易。</p>
+    </details>
+    <details class="qa">
+      <summary>2. 明治政府原本討論「征韓論」，為何先轉而出兵臺灣（1874 牡丹社事件）？</summary>
+      <p>答：大久保利通顧忌征韓恐招致俄國出兵，而清廷曾稱臺灣「生番乃化外之民」，風險較低；隨後 1879 併吞琉球設沖繩縣。</p>
+    </details>
+    <details class="qa">
+      <summary>3. 1912–1926 大正民主之後，哪三個事件催化了日本軍國主義抬頭？</summary>
+      <p>答：1917 俄國共產政權建立、1918 米騷動、1930 年代世界經濟大恐慌。</p>
+    </details>
+    <div class="bottom-actions">
+      <a class="action-btn action-quiz" href="./H2_5-2_日本的蛻變_互動測驗.html">📝 馬上刷本節 18 題互動測驗 →</a>
+      <a class="action-btn action-next" href="./H2_5-3_朝鮮與越南的因應_複習講義.html">前往下一節講義：5-3 朝越 →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+function toggleQ() {
+  document.body.classList.toggle('quiz');
+  const on = document.body.classList.contains('quiz');
+  const btn = document.getElementById('qBtn');
+  btn.classList.toggle('active', on);
+  btn.textContent = on ? '👁️ 顯示全部答案' : '🎯 遮罩自測';
+  document.querySelectorAll('.k').forEach(el => el.classList.remove('rev'));
+}
+document.addEventListener('click', e => {
+  if (document.body.classList.contains('quiz') && e.target.classList.contains('k')) {
+    e.target.classList.toggle('rev');
+  }
+});
+</script>
+</body>
+</html>

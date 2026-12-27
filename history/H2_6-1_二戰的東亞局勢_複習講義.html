@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6-1 第二次世界大戰的東亞局勢｜歷史複習講義</title>
+<style>
+:root {
+  --bg: #fdfaf5;
+  --card: #ffffff;
+  --primary: #92400e;
+  --accent: #b45309;
+  --accent-soft: #fef3c7;
+  --teal: #0f766e;
+  --danger: #b91c1c;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --border: #e8d7c3;
+  --shadow: 0 4px 14px rgba(43, 20, 4, 0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;
+  line-height: 1.7; padding-bottom: 56px;
+}
+.top-nav {
+  background: #2b1404; color: #fff; padding: 10px 18px;
+  position: sticky; top: 0; z-index: 100;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+}
+.brand { font-weight: 900; font-size: 0.98rem; display: flex; align-items: center; gap: 8px; }
+.badge-fast { background: #fde047; color: #451a03; font-size: 0.72rem; padding: 2px 9px; border-radius: 999px; font-weight: 900; }
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.nav-links a {
+  color: #fff; text-decoration: none; font-size: 0.82rem; padding: 5px 10px;
+  border-radius: 7px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+}
+.nav-links a.active, .nav-links a:hover { background: #fff; color: #451a03; font-weight: 800; }
+.nav-links a.quiz-jump { background: #047857; border-color: #10b981; font-weight: 800; }
+.nav-links a.quiz-jump:hover { background: #059669; color: #fff; }
+.btn-tool {
+  background: #facc15; color: #451a03; border: none; padding: 5px 11px;
+  border-radius: 7px; font-size: 0.82rem; font-weight: 800; cursor: pointer; font-family: inherit;
+}
+.btn-tool.active { background: #ef4444; color: #fff; }
+.btn-print {
+  background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+  padding: 5px 10px; border-radius: 7px; font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.container { max-width: 1040px; margin: 22px auto; padding: 0 16px; }
+.banner {
+  background: linear-gradient(135deg, #2b1404 0%, #78350f 60%, #b45309 100%);
+  color: #fff; border-radius: 16px; padding: 22px 26px; margin-bottom: 22px;
+  border-left: 6px solid #fde047; box-shadow: 0 8px 22px rgba(43,20,4,0.18);
+}
+.banner .meta { font-size: 0.82rem; color: #fde68a; font-weight: 700; margin-bottom: 4px; }
+.banner h1 { font-size: 1.55rem; font-weight: 900; margin-bottom: 6px; }
+.banner p { font-size: 0.93rem; opacity: 0.94; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px 22px; margin-bottom: 20px; box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 1.15rem; font-weight: 900; color: var(--primary);
+  margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent-soft);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.src-tag { background: #2b1404; color: #fde047; font-size: 0.74rem; padding: 3px 10px; border-radius: 6px; font-weight: 700; }
+.svg-wrap { width: 100%; overflow-x: auto; margin-bottom: 10px; }
+svg.board {
+  width: 100%; min-width: 780px; height: auto; display: block;
+  border-radius: 12px; border: 6px solid #8c6239; background: #1e352f;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+}
+h3.sub { font-size: 1rem; color: #78350f; margin: 14px 0 6px; font-weight: 800; }
+ul.pts { padding-left: 20px; margin: 6px 0 10px; }
+ul.pts li { margin-bottom: 6px; font-size: 0.94rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 10px 0; }
+th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+th { background: #fef3c7; color: #78350f; font-weight: 800; }
+tr:nth-child(even) td { background: #fffdf9; }
+.k { background: #fef08a; color: #854d0e; padding: 1px 6px; border-radius: 4px; font-weight: 800; transition: 0.15s; }
+body.quiz .k { background: #334155; color: transparent; cursor: pointer; user-select: none; }
+body.quiz .k:hover { background: #475569; }
+body.quiz .k.rev { background: #dcfce7; color: #166534; }
+.trap-box {
+  background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid var(--danger);
+  border-radius: 10px; padding: 12px 16px; margin-top: 12px; font-size: 0.92rem; line-height: 1.75;
+}
+.tip-box {
+  background: #f0fdfa; border: 1px solid #99f6e4; border-left: 5px solid var(--teal);
+  border-radius: 10px; padding: 11px 15px; margin-top: 10px; font-size: 0.91rem;
+}
+details.qa {
+  border: 1px solid var(--border); border-radius: 9px; padding: 10px 14px;
+  margin-bottom: 8px; background: #fffdf9;
+}
+details.qa summary { font-weight: 800; cursor: pointer; color: var(--primary); font-size: 0.95rem; }
+details.qa p { margin-top: 7px; color: var(--teal); font-weight: 700; font-size: 0.92rem; }
+.bottom-actions {
+  display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;
+}
+.action-btn {
+  flex: 1; min-width: 220px; text-align: center; padding: 13px 16px; border-radius: 12px;
+  font-weight: 800; font-size: 0.96rem; text-decoration: none; display: inline-block;
+}
+.action-quiz { background: #047857; color: #fff; }
+.action-quiz:hover { background: #065f46; }
+.action-next { background: #92400e; color: #fff; }
+.action-next:hover { background: #78350f; }
+@media print {
+  .top-nav, .bottom-actions { display: none; }
+  body { background: #fff; }
+  .card { box-shadow: none; page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="brand">
+    <span class="badge-fast">📖 龍騰版複習講義</span>
+    <span>高二上三段歷史（二）</span>
+  </div>
+  <div class="nav-links">
+    <a href="./index.html">← 歷史首頁</a>
+    <a href="./H2_5-1_中國的危機與轉變_複習講義.html">5-1 中國</a>
+    <a href="./H2_5-2_日本的蛻變_複習講義.html">5-2 日本</a>
+    <a href="./H2_5-3_朝鮮與越南的因應_複習講義.html">5-3 朝越</a>
+    <a href="./H2_6-1_二戰的東亞局勢_複習講義.html" class="active">6-1 二戰</a>
+    <a href="./H2_6-2_共產主義在東亞的發展_複習講義.html">6-2 共產</a>
+    <a href="./H2_6-3_區域統合與未來展望_複習講義.html">6-3 統合</a>
+    <a href="./H2_6-1_二戰的東亞局勢_互動測驗.html" class="quiz-jump">📝 本節測驗</a>
+    <button class="btn-tool" id="qBtn" onclick="toggleQ()">🎯 遮罩自測</button>
+    <button class="btn-print" onclick="window.print()">🖨️ 列印</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="banner">
+    <div class="meta">115-1 高二上三段｜龍騰歷史（二）第三篇 第 6 章 p.138～148</div>
+    <h1>6-1 第二次世界大戰的東亞局勢</h1>
+    <p>完整掌握日本侵略時間軸（九一八→盧溝橋→珍珠港→中途島→原爆投降）、戰火下中／日／臺／朝／東南亞五地人民處境，以及戰後遠東國際軍事法庭審判與戰爭責任。</p>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>壹、全景脈絡圖（SVG 黑板速覽）</span>
+      <span class="src-tag">依龍騰教學講義結構整理</span>
+    </div>
+    <div class="svg-wrap">
+      <svg class="board" viewBox="0 0 980 340" xmlns="http://www.w3.org/2000/svg">
+  <text x="24" y="34" fill="#ffe066" font-size="19" font-weight="900">6-1 第二次世界大戰的東亞局勢（1931 ～ 1948 東京審判）</text>
+  <line x1="20" y1="46" x2="960" y2="46" stroke="rgba(255,255,255,0.28)" stroke-dasharray="6,4"/>
+  <rect x="20" y="60" width="320" height="260" rx="10" fill="rgba(255,255,255,0.06)" stroke="#ffe066"/>
+  <text x="34" y="86" fill="#ffe066" font-size="15" font-weight="800">一、日本擴張與戰局轉折</text>
+  <text x="34" y="112" fill="#e2e8f0" font-size="12.5">• 1931 九一八(不抵抗)→1932 滿洲國</text>
+  <text x="34" y="132" fill="#e2e8f0" font-size="12.5">• 1932 一二八(十九路軍/淞滬停戰)</text>
+  <text x="34" y="152" fill="#ff99ac" font-size="12.5" font-weight="700">• 1937/7/7 盧溝橋→全面抗戰＆遷重慶</text>
+  <text x="34" y="172" fill="#e2e8f0" font-size="12.5">  四行倉庫破三月亡華 / 12月南京大屠殺</text>
+  <text x="34" y="192" fill="#e2e8f0" font-size="12.5">• 1938 東亞新秩序(1940 汪精衛南京)</text>
+  <text x="34" y="212" fill="#e2e8f0" font-size="12.5">• 1940 大東亞共榮圈(進駐維琪法屬越)</text>
+  <text x="34" y="236" fill="#ffe066" font-size="12.5" font-weight="700">• 1941/12 珍珠港(美禁油)→歐亞合流</text>
+  <text x="34" y="258" fill="#8ce99a" font-size="12.5">• 蔣任中緬印統帥、廢不平等、入安理會</text>
+  <text x="34" y="278" fill="#8ce99a" font-size="12.5">• 1942/6 中途島逆轉→美軍跳島反攻</text>
+  <text x="34" y="298" fill="#ff99ac" font-size="12.5" font-weight="700">• 1945/8 廣島長崎原爆→8/15 無條件投降</text>
+
+  <rect x="355" y="60" width="380" height="260" rx="10" fill="rgba(255,255,255,0.06)" stroke="#8ce99a"/>
+  <text x="369" y="86" fill="#8ce99a" font-size="15" font-weight="800">二、戰火下的五地人民</text>
+  <text x="369" y="114" fill="#ffe066" font-size="12.5" font-weight="700">• 中國：</text>
+  <text x="415" y="114" fill="#e2e8f0" font-size="12.5">三光作戰、731部隊、1938花園口決堤</text>
+  <text x="380" y="134" fill="#e2e8f0" font-size="12.5">五千萬難民帶動西南、淪陷區畸形繁榮、強化認同</text>
+  <text x="369" y="158" fill="#ffe066" font-size="12.5" font-weight="700">• 日本：</text>
+  <text x="415" y="158" fill="#e2e8f0" font-size="12.5">1937 近衛內閣國民精神總動員、物資債券</text>
+  <text x="380" y="178" fill="#e2e8f0" font-size="12.5">在學徵兵＆未婚女性軍需廠、盟軍轟炸與原爆</text>
+  <text x="369" y="202" fill="#ffe066" font-size="12.5" font-weight="700">• 臺灣：</text>
+  <text x="415" y="202" fill="#e2e8f0" font-size="12.5">軍伕軍屬、高砂義勇隊、臺灣特設勤勞團</text>
+  <text x="380" y="222" fill="#ff99ac" font-size="12.5">南洋臺僑因日籍遭英荷視為「敵國人民」拘留</text>
+  <text x="369" y="246" fill="#ffe066" font-size="12.5" font-weight="700">• 朝鮮：</text>
+  <text x="415" y="246" fill="#e2e8f0" font-size="12.5">皇民化(內鮮一體/誓詞/改名/日語)＆強制勞工</text>
+  <text x="369" y="274" fill="#ffe066" font-size="12.5" font-weight="700">• 東南亞：</text>
+  <text x="428" y="274" fill="#e2e8f0" font-size="12.5">日占激發抗日(胡志明越盟)或藉日抗歐，</text>
+  <text x="380" y="294" fill="#8ce99a" font-size="12.5">戰後持續反殖民，最終相繼實現獨立！</text>
+
+  <rect x="750" y="60" width="210" height="260" rx="10" fill="rgba(255,255,255,0.06)" stroke="#ff99ac"/>
+  <text x="764" y="86" fill="#ff99ac" font-size="15" font-weight="800">三、戰爭責任追究</text>
+  <text x="764" y="118" fill="#ffe066" font-size="13" font-weight="700">1. 遠東國際軍事法庭</text>
+  <text x="772" y="140" fill="#e2e8f0" font-size="12">1946–1948（東京審判）</text>
+  <text x="772" y="160" fill="#e2e8f0" font-size="12">審甲級戰犯(決策者)→25人判刑</text>
+  <text x="764" y="190" fill="#ffe066" font-size="13" font-weight="700">2. 各盟國乙丙級審判</text>
+  <text x="772" y="212" fill="#e2e8f0" font-size="12">約 4,000 人定罪</text>
+  <text x="772" y="232" fill="#ff99ac" font-size="12">包含被迫參戰的臺灣＆朝鮮人</text>
+  <text x="764" y="262" fill="#ffe066" font-size="13" font-weight="700">3. 道歉與賠償訴求</text>
+  <text x="772" y="284" fill="#8ce99a" font-size="12">慰安婦、臺籍軍人軍屬、</text>
+  <text x="772" y="302" fill="#8ce99a" font-size="12">中朝強制勞動賠償至今未歇</text>
+</svg>
+    </div>
+    <div class="tip-box">💡 <strong>複習小撇步</strong>：先看黑板掌握「時代因果」，再點右上角 <strong>「🎯 遮罩自測」</strong> 把黃色關鍵字全部蓋住，邊看邊點開抽考自己，最後直接按下方按鈕刷本節 18 題測驗！</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>貳、日本在亞洲的侵略與二戰終結</span>
+      <span class="src-tag">1931～1945</span>
+    </div>
+    <table>
+<tr><th>時間／事件</th><th>關鍵經過與戰略意涵</th></tr>
+<tr><td><strong>1931 九一八事變</strong></td><td>日軍藉口保護南滿鐵路與旅大租借地占領東北；張學良採不抵抗、申訴國聯無效；1932 扶植溥儀建<span class="k">滿洲國</span>。</td></tr>
+<tr><td><strong>1932 一二八事變</strong></td><td>日藉僧侶遭毆進犯上海；國軍<span class="k">第十九路軍</span>奮戰，列強調停簽《<span class="k">淞滬停戰協定</span>》。</td></tr>
+<tr><td><strong>1937/7/7 盧溝橋事變</strong></td><td>日藉士兵失蹤砲轟宛平縣城，全面抗戰爆發。上海淞滬會戰<span class="k">四行倉庫八百壯士</span>粉碎「三月亡華」；國府以空間換時間遷都<span class="k">重慶</span>；12 月爆<span class="k">南京大屠殺</span>（30 萬人）。</td></tr>
+<tr><td><strong>1938 東亞新秩序＆<br>1940 大東亞共榮圈</strong></td><td>武漢會戰後日占中國東半部，1940 扶植<span class="k">汪精衛</span>建南京國民政府；同年提出「<span class="k">大東亞共榮圈</span>」口號，並與德國傀儡<span class="k">法國維琪政府</span>協議進駐法屬越南。</td></tr>
+<tr><td><strong>1941/12 珍珠港事件</strong></td><td>美國對日實施<span class="k">鋼鐵與石油禁運</span>，日偷襲夏威夷珍珠港引爆太平洋戰爭，<span class="k">歐亞戰場合流</span>！中國加入同盟國，蔣中正任<span class="k">中緬印戰區</span>統帥，歐美廢不平等條約，戰後中國成聯合國安理會常任理事國。</td></tr>
+<tr><td><strong>1942/6 中途島～<br>1945/8/15 投降</strong></td><td><span class="k">中途島戰役</span>逆轉戰局，美軍採「<span class="k">跳島戰略</span>」進逼日本本土；1945/8 美投廣島、長崎原子彈，8/15 天皇宣布無條件投降。</td></tr>
+</table>
+  </section>
+  <section class="card">
+    <div class="card-title">
+      <span>參、戰火下東亞各地人民的處境與戰爭責任</span>
+      <span class="src-tag">社會史必考</span>
+    </div>
+    <ul class="pts">
+<li><strong>中國</strong>：日軍在華北採焦土「<span class="k">三光作戰</span>」、東北設<span class="k">731 部隊</span>進行活人生化實驗；國府為阻日軍西進於 <span class="k">1938 年花園口決堤</span>致近百萬人罹難。約五千萬難民西遷帶動西南發展；滿洲國與汪政權淪陷區因治安相對穩定出現茶館煙館林立的「<span class="k">畸形繁榮</span>」；抗戰整體強化了中國人的民族認同。</li>
+<li><strong>日本</strong>：1937 年<span class="k">近衛內閣</span>推「<span class="k">國民精神總動員</span>」（盡忠報國、舉國一致、堅忍持久），發行債券回收金屬；太平洋戰爭後擴大徵召在學生、未婚女性入軍需工廠；1944–45 遭盟軍廣泛轟炸與原爆放射線後遺症。</li>
+<li><strong>臺灣</strong>：初期派赴中國任軍伕軍屬；太平洋戰爭後招募<span class="k">高砂義勇隊</span>、<span class="k">臺灣特設勤勞團</span>赴東南亞。戰前移居南洋的臺灣人因具日本籍，遭英、荷殖民當局視為「<span class="k">敵國人民</span>」強制拘留！</li>
+<li><strong>朝鮮與東南亞</strong>：朝鮮受「<span class="k">內鮮一體</span>」皇民化（背皇國臣民誓詞、創氏改名、說日語）與強制勞工徵用。東南亞既有反日組織（如胡志明<span class="k">越南獨立同盟會</span>），亦有民族領袖藉日抗歐，戰後相繼推翻西方殖民實現獨立。</li>
+<li><strong>戰爭責任</strong>：1946–48「<span class="k">遠東國際軍事法庭</span>」審判甲級戰犯（25 名判刑）；各盟國另判約 4,000 名乙丙級戰犯（含臺灣、朝鮮人）。慰安婦、臺籍軍人軍屬與中朝強制勞工的道歉賠償爭議延續至今。</li>
+</ul>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>⚠️ 段考高頻陷阱與秒殺重點</span></div>
+    <div class="trap-box">① <strong>1938 花園口決堤</strong>是「國民政府」為阻日軍沿黃河西進自行炸毀（常考與日軍三光作戰、731 部隊區分）！<br>② <strong>南洋臺僑的雙重悲劇</strong>：因屬日本國籍，在東南亞遭英荷視為「敵國人民」拘留；戰後又有臺籍軍人被盟國判為乙丙級戰犯。<br>③ <strong>甲級戰犯（決策者，遠東國際軍事法庭 25 人）vs. 乙丙級戰犯（各盟國單獨審判，約 4,000 人含臺朝人）</strong>。</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>✅ 考前 30 秒自我檢測（點擊展開答案）</span></div>
+    <details class="qa">
+      <summary>1. 1941 年日本為何決定偷襲珍珠港？這對中國抗戰有何重大影響？</summary>
+      <p>答：因日本進駐法屬越南遭美實施鋼鐵與石油禁運；珍珠港後歐亞戰場合流、中國正式加入同盟國獲美援、英美廢不平等條約。</p>
+    </details>
+    <details class="qa">
+      <summary>2. 二戰期間中國淪陷區為何會出現茶館菜館林立的「畸形繁榮」？</summary>
+      <p>答：滿洲國與汪精衛政權掌握半數中國都會區、治安較前線穩定，加上戰時不確定心理使民眾藉娛樂消費逃避現實。</p>
+    </details>
+    <details class="qa">
+      <summary>3. 戰後「遠東國際軍事法庭」與各盟國審判的對象有何不同？</summary>
+      <p>答：遠東國際軍事法庭（1946–48）審判甲級戰犯（高層決策者 25 人）；各盟國單獨審判乙丙級戰犯（約 4,000 人，包含臺灣與朝鮮人）。</p>
+    </details>
+    <div class="bottom-actions">
+      <a class="action-btn action-quiz" href="./H2_6-1_二戰的東亞局勢_互動測驗.html">📝 馬上刷本節 18 題互動測驗 →</a>
+      <a class="action-btn action-next" href="./H2_6-2_共產主義在東亞的發展_複習講義.html">前往下一節講義：6-2 共產 →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+function toggleQ() {
+  document.body.classList.toggle('quiz');
+  const on = document.body.classList.contains('quiz');
+  const btn = document.getElementById('qBtn');
+  btn.classList.toggle('active', on);
+  btn.textContent = on ? '👁️ 顯示全部答案' : '🎯 遮罩自測';
+  document.querySelectorAll('.k').forEach(el => el.classList.remove('rev'));
+}
+document.addEventListener('click', e => {
+  if (document.body.classList.contains('quiz') && e.target.classList.contains('k')) {
+    e.target.classList.toggle('rev');
+  }
+});
+</script>
+</body>
+</html>
