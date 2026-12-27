@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6-1 臺灣自然環境的特殊性｜地理複習講義</title>
+<style>
+:root {
+  --bg: #f4faf7;
+  --card: #ffffff;
+  --primary: #065f46;
+  --accent: #047857;
+  --accent-soft: #d1fae5;
+  --teal: #0f766e;
+  --danger: #b91c1c;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --border: #cbe3da;
+  --shadow: 0 4px 14px rgba(6, 44, 34, 0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;
+  line-height: 1.7; padding-bottom: 56px;
+}
+.top-nav {
+  background: #062c22; color: #fff; padding: 10px 18px;
+  position: sticky; top: 0; z-index: 100;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+}
+.brand { font-weight: 900; font-size: 0.98rem; display: flex; align-items: center; gap: 8px; }
+.badge-fast { background: #fde047; color: #062c22; font-size: 0.72rem; padding: 2px 9px; border-radius: 999px; font-weight: 900; }
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.nav-links a {
+  color: #fff; text-decoration: none; font-size: 0.82rem; padding: 5px 10px;
+  border-radius: 7px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+}
+.nav-links a.active, .nav-links a:hover { background: #fff; color: #062c22; font-weight: 800; }
+.nav-links a.quiz-jump { background: #1d4ed8; border-color: #60a5fa; font-weight: 800; }
+.nav-links a.quiz-jump:hover { background: #2563eb; color: #fff; }
+.btn-tool {
+  background: #facc15; color: #062c22; border: none; padding: 5px 11px;
+  border-radius: 7px; font-size: 0.82rem; font-weight: 800; cursor: pointer; font-family: inherit;
+}
+.btn-tool.active { background: #ef4444; color: #fff; }
+.btn-print {
+  background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+  padding: 5px 10px; border-radius: 7px; font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.container { max-width: 1040px; margin: 22px auto; padding: 0 16px; }
+.banner {
+  background: linear-gradient(135deg, #062c22 0%, #065f46 58%, #047857 100%);
+  color: #fff; border-radius: 16px; padding: 22px 26px; margin-bottom: 22px;
+  border-left: 6px solid #fde047; box-shadow: 0 8px 22px rgba(6,44,34,0.18);
+}
+.banner .meta { font-size: 0.82rem; color: #a7f3d0; font-weight: 700; margin-bottom: 4px; }
+.banner h1 { font-size: 1.55rem; font-weight: 900; margin-bottom: 6px; }
+.banner p { font-size: 0.93rem; opacity: 0.94; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px 22px; margin-bottom: 20px; box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 1.15rem; font-weight: 900; color: var(--primary);
+  margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent-soft);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.src-tag { background: #062c22; color: #fde047; font-size: 0.74rem; padding: 3px 10px; border-radius: 6px; font-weight: 700; }
+.svg-wrap { width: 100%; overflow-x: auto; margin-bottom: 10px; }
+svg.board {
+  width: 100%; min-width: 780px; height: auto; display: block;
+  border-radius: 12px; border: 6px solid #8c6239; background: #1e352f;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+}
+ul.pts { padding-left: 20px; margin: 6px 0 10px; }
+ul.pts li { margin-bottom: 6px; font-size: 0.94rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 10px 0; }
+th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+th { background: #d1fae5; color: #065f46; font-weight: 800; }
+tr:nth-child(even) td { background: #f8fdfb; }
+.k { background: #fef08a; color: #854d0e; padding: 1px 6px; border-radius: 4px; font-weight: 800; transition: 0.15s; }
+body.quiz .k { background: #334155; color: transparent; cursor: pointer; user-select: none; }
+body.quiz .k:hover { background: #475569; }
+body.quiz .k.rev { background: #dcfce7; color: #166534; }
+.trap-box {
+  background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid var(--danger);
+  border-radius: 10px; padding: 12px 16px; margin-top: 12px; font-size: 0.92rem; line-height: 1.75;
+}
+.tip-box {
+  background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 5px solid var(--accent);
+  border-radius: 10px; padding: 11px 15px; margin-top: 10px; font-size: 0.91rem;
+}
+details.qa {
+  border: 1px solid var(--border); border-radius: 9px; padding: 10px 14px;
+  margin-bottom: 8px; background: #f8fdfb;
+}
+details.qa summary { font-weight: 800; cursor: pointer; color: var(--primary); font-size: 0.95rem; }
+details.qa p { margin-top: 7px; color: #1e3a8a; font-weight: 700; font-size: 0.92rem; }
+.bottom-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.action-btn {
+  flex: 1; min-width: 220px; text-align: center; padding: 13px 16px; border-radius: 12px;
+  font-weight: 800; font-size: 0.96rem; text-decoration: none; display: inline-block;
+}
+.action-quiz { background: #1d4ed8; color: #fff; }
+.action-quiz:hover { background: #1e40af; }
+.action-next { background: #047857; color: #fff; }
+.action-next:hover { background: #065f46; }
+@media print {
+  .top-nav, .bottom-actions { display: none; }
+  body { background: #fff; }
+  .card { box-shadow: none; page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="brand">
+    <span class="badge-fast">📖 龍騰版複習講義</span>
+    <span>高二上三段地理（二）</span>
+  </div>
+  <div class="nav-links">
+    <a href="./index.html">← 地理首頁</a>
+    <a href="./G2_6-1_臺灣自然環境的特殊性_複習講義.html" class="active">6-1 自然環境</a>
+    <a href="./G2_6-2_臺灣的多元族群_複習講義.html">6-2 多元族群</a>
+    <a href="./G2_6-3_移民文化與臺灣經濟探究_複習講義.html">6-3 文化經濟</a>
+    <a href="./G2_7-1_東亞文化圈環境背景_複習講義.html">7-1 東亞環境</a>
+    <a href="./G2_7-2_東亞經濟崛起與轉型_複習講義.html">7-2 經濟轉型</a>
+    <a href="./G2_7-3_東亞人口環境與區域合作_複習講義.html">7-3 人口合作</a>
+    <a href="./G2_6-1_臺灣自然環境的特殊性_互動測驗.html" class="quiz-jump">📝 本節測驗</a>
+    <button class="btn-tool" id="qBtn" onclick="toggleQ()">🎯 遮罩自測</button>
+    <button class="btn-print" onclick="window.print()">🖨️ 列印</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="banner">
+    <div class="meta">115-1 高二上三段｜龍騰地理（二）第 6 章 p.129～137（含活動 6-1）</div>
+    <h1>6-1 臺灣自然環境的特殊性</h1>
+    <p>掌握臺灣的戰略位置、板塊造山與四大海岸、北回歸線季風氣候（竹風蘭雨＆焚風）、河川水文災害，以及「國家公園與永續發展」核心概念。</p>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>壹、全景架構圖（SVG 黑板速覽）</span>
+      <span class="src-tag">依龍騰地理（二）課綱整理</span>
+    </div>
+    <div class="svg-wrap">
+      <svg class="board" viewBox="0 0 980 330" xmlns="http://www.w3.org/2000/svg">
+  <text x="24" y="34" fill="#ffe066" font-size="19" font-weight="900">6-1 臺灣自然環境的特殊性（位置 × 板塊地形 × 季風氣候 × 災害永續）</text>
+  <line x1="20" y1="46" x2="960" y2="46" stroke="rgba(255,255,255,0.28)" stroke-dasharray="6,4"/>
+  <rect x="20" y="60" width="295" height="250" rx="10" fill="rgba(255,255,255,0.06)" stroke="#ffe066"/>
+  <text x="34" y="86" fill="#ffe066" font-size="15" font-weight="800">一、位置與板塊地形</text>
+  <text x="34" y="112" fill="#8ce99a" font-size="12.5">• 歐亞板塊 × 菲律賓海板塊聚合擠壓</text>
+  <text x="34" y="132" fill="#e2e8f0" font-size="12.5">• 蓬萊造山運動→五大山脈(中央偏東)</text>
+  <text x="34" y="152" fill="#ff99ac" font-size="12.5">• 板塊縫合帶：花東縱谷</text>
+  <text x="34" y="176" fill="#ffe066" font-size="13" font-weight="700">四大海岸＆離島成因：</text>
+  <text x="34" y="196" fill="#e2e8f0" font-size="12.5">北岬灣｜西沙岸｜東斷層｜南珊瑚礁</text>
+  <text x="34" y="216" fill="#e2e8f0" font-size="12.5">澎湖(玄武岩)｜蘭嶼綠島(火山島)</text>
+  <text x="34" y="236" fill="#e2e8f0" font-size="12.5">小琉球(珊瑚礁)｜金門馬祖(大陸島)</text>
+  <text x="34" y="264" fill="#7dd3fc" font-size="12">• 高山垂直氣候帶→特有種＆孑遺生物</text>
+
+  <rect x="332" y="60" width="315" height="250" rx="10" fill="rgba(255,255,255,0.06)" stroke="#8ce99a"/>
+  <text x="346" y="86" fill="#8ce99a" font-size="15" font-weight="800">二、季風氣候與水文</text>
+  <text x="346" y="112" fill="#ffe066" font-size="12.5" font-weight="700">• 北回歸線(23.5°N)橫貫嘉義、花蓮</text>
+  <text x="346" y="132" fill="#e2e8f0" font-size="12.5">  以北：副熱帶季風｜以南：熱帶季風</text>
+  <text x="346" y="154" fill="#8ce99a" font-size="12.5">• 北部全年有雨(冬迎東北季風：竹風蘭雨)</text>
+  <text x="346" y="174" fill="#8ce99a" font-size="12.5">• 南部夏雨冬乾(冬處中央山脈背風側)</text>
+  <text x="346" y="196" fill="#e2e8f0" font-size="12.5">• 5-6月梅雨(滯留鋒)｜夏秋颱風豪雨</text>
+  <text x="346" y="216" fill="#ff99ac" font-size="12.5">• 臺東「焚風」：翻山背風側乾絕熱下沉</text>
+  <text x="346" y="242" fill="#ffe066" font-size="12.5" font-weight="700">• 年雨2500mm仍缺水三大原因：</text>
+  <text x="354" y="262" fill="#e2e8f0" font-size="12">① 豐枯季懸殊 ② 坡陡流急 ③ 人口稠密</text>
+  <text x="354" y="282" fill="#7dd3fc" font-size="12">河川：西長多平原、東短促湍急</text>
+
+  <rect x="664" y="60" width="296" height="250" rx="10" fill="rgba(255,255,255,0.06)" stroke="#ff99ac"/>
+  <text x="678" y="86" fill="#ff99ac" font-size="15" font-weight="800">三、天然災害與國家公園</text>
+  <text x="678" y="114" fill="#ffe066" font-size="13" font-weight="700">• 兩大人為加劇災害：</text>
+  <text x="686" y="136" fill="#e2e8f0" font-size="12.5">土石流：鬆散土石＋陡坡＋瞬間豪雨</text>
+  <text x="686" y="156" fill="#e2e8f0" font-size="12.5">地層下陷(雲彰屏)：超抽地下水→鹽化</text>
+  <text x="678" y="186" fill="#8ce99a" font-size="13" font-weight="700">• 活動 6-1：國家公園與永續</text>
+  <text x="686" y="208" fill="#e2e8f0" font-size="12">三大功能：保育、育樂、學術研究</text>
+  <text x="686" y="228" fill="#e2e8f0" font-size="12">核心衝突：生態保育 vs 觀光開發/生計</text>
+  <text x="686" y="250" fill="#ffe066" font-size="12.5">➔ 解方：生態旅遊、總量管制、</text>
+  <text x="694" y="270" fill="#ffe066" font-size="12.5">  環境敏感區分級與原漢共管</text>
+</svg>
+    </div>
+    <div class="tip-box">💡 <strong>複習小撇步</strong>：先看黑板建立「空間與因果邏輯」，再點右上角 <strong>「🎯 遮罩自測」</strong> 把黃色關鍵字蓋起來抽考自己，讀完立刻點下方按鈕刷本節 18 題測驗！</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>貳、地理區位、板塊地形與四大海岸</span>
+      <span class="src-tag">p.129～132</span>
+    </div>
+    <ul class="pts">
+<li><strong>相對位置優勢與挑戰</strong>：臺灣位居歐亞大陸東緣、西太平洋<span class="k">花綵列島</span>中樞，是東北亞與東南亞海空航運要衝，既具經貿轉運優勢，也身處大國地緣戰略競逐核心。</li>
+<li><strong>板塊造山與山脈</strong>：<span class="k">歐亞板塊</span>與<span class="k">菲律賓海板塊</span>聚合擠壓（<span class="k">蓬萊造山運動</span>），形成五大山脈（雪山、玉山、阿里山、中央、海岸山脈）；<span class="k">中央山脈</span>偏東成為全島水系分水嶺（西河較長沖積平原、東河短促流急）；<span class="k">花東縱谷</span>為兩大板塊陸地縫合帶。</li>
+<li><strong>生物多樣性</strong>：山地面積占三分之二、海拔落差近 4,000 公尺，造就熱帶至寒帶的<span class="k">垂直氣候與植群帶</span>，孕育極高比例的特有種與冰河孑遺生物（如櫻花鉤吻鮭）。</li>
+</ul>
+<table>
+<tr><th>海岸位置</th><th>海岸類型</th><th>形成作用與代表景觀</th></tr>
+<tr><td><strong>北部海岸</strong></td><td><span class="k">岬灣海岸</span>（岩岸）</td><td>山脈入海、差異侵蝕；多海蝕崖、海蝕平台（野柳女王頭、富貴角、基隆港）。</td></tr>
+<tr><td><strong>西部海岸</strong></td><td><span class="k">沙岸（洲潟海岸）</span></td><td>河川泥沙堆積、坡緩水淺；多沙洲、潟湖（七股潟湖、王功潮間帶、外傘頂洲）。</td></tr>
+<tr><td><strong>東部海岸</strong></td><td><span class="k">斷層海岸</span></td><td>板塊擠壓斷層直落太平洋；峭壁險峻、水深坡陡（蘇花清水斷崖）。</td></tr>
+<tr><td><strong>南部海岸</strong></td><td><span class="k">珊瑚礁海岸</span></td><td>黑潮暖流經過、水溫＞20°C 清澈淺海；發達裙礁（恆春半島墾丁、小琉球）。</td></tr>
+</table>
+  </section>
+  <section class="card">
+    <div class="card-title">
+      <span>參、季風氣候、水資源危機與國家公園永續</span>
+      <span class="src-tag">p.133～137</span>
+    </div>
+    <ul class="pts">
+<li><strong>氣候分界與季風</strong>：<span class="k">北回歸線（23.5°N）</span>通過嘉義、花蓮，以北為副熱帶季風、以南為熱帶季風。冬季盛行<span class="k">東北季風</span>，基隆、宜蘭處迎風面多雨，新竹因地形狹管風強（「<span class="k">竹風蘭雨</span>」）；南部冬季處背風側故<span class="k">夏雨冬乾</span>。</li>
+<li><strong>特殊天氣現象</strong>：5–6 月冷暖氣團對峙形成<span class="k">梅雨（滯留鋒）</span>；夏秋颱風帶來豪雨，氣流翻越中央山脈後於背風側（如臺東）下沉乾絕熱增溫形成乾熱的<span class="k">焚風</span>。</li>
+<li><strong>水資源與災害</strong>：年雨量雖達 2,500mm，因<span class="k">豐枯季懸殊、坡陡流急、人口稠密</span>仍屬缺水地區。地質破碎＋陡坡＋豪雨易釀<span class="k">土石流</span>；雲彰屏沿海養殖與農工超抽地下水致<span class="k">地層下陷</span>、海水倒灌與土壤鹽化。</li>
+<li><strong>活動 6-1：國家公園與永續發展</strong>：國家公園兼具<span class="k">生態保育、環境教育育樂、學術研究</span>三大功能（如玉山、太魯閣、墾丁、陽明山、雪霸、金門、東沙環礁、台江、澎湖南方四島）。面對保育與觀光／居民生計衝突，須推動<span class="k">分區管制、總量管制、生態旅遊與原漢共管</span>。</li>
+</ul>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>⚠️ 段考高頻陷阱與秒殺重點</span></div>
+    <div class="trap-box">① <strong>離島成因速記</strong>：澎湖＝玄武岩方山（熔岩台地）；蘭嶼、綠島、龜山島＝火山島；小琉球＝珊瑚礁島；金門、馬祖＝大陸島（花崗岩）！<br>② <strong>焚風位置</strong>：颱風在臺灣北部／西部時，西南氣流翻山到東部造成<strong>臺東焚風</strong>；東北季風或東側氣流翻山也可能造成西部局部焚風，關鍵是「<strong>背風側下沉增溫</strong>」！<br>③ <strong>臺灣缺水不是因為雨量少</strong>（臺灣雨量是世界平均近 3 倍），而是「時空分布不均＋坡陡流急＋人口密度高」。</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>✅ 考前 30 秒自我檢測（點擊展開答案）</span></div>
+    <details class="qa">
+      <summary>1. 臺灣四大海岸類型與代表景觀各是什麼？</summary>
+      <p>答：北岬灣（野柳）、西沙岸洲潟（七股潟湖）、東斷層（清水斷崖）、南珊瑚礁（墾丁）。</p>
+    </details>
+    <details class="qa">
+      <summary>2. 為什麼基隆全年有雨，而高雄卻夏雨冬乾？</summary>
+      <p>答：冬季盛行東北季風，基隆位於迎風面多地形雨；高雄位於中央山脈背風側故冬季乾旱。</p>
+    </details>
+    <details class="qa">
+      <summary>3. 土石流發生的三大必要條件為何？</summary>
+      <p>答：① 充足鬆散土石（地震破碎） ② 陡峭坡度 ③ 瞬間大量降雨（颱風豪雨）。</p>
+    </details>
+    <div class="bottom-actions">
+      <a class="action-btn action-quiz" href="./G2_6-1_臺灣自然環境的特殊性_互動測驗.html">📝 馬上刷本節 18 題互動測驗 →</a>
+      <a class="action-btn action-next" href="./G2_6-2_臺灣的多元族群_複習講義.html">前往下一節講義：6-2 多元族群 →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+function toggleQ() {
+  document.body.classList.toggle('quiz');
+  const on = document.body.classList.contains('quiz');
+  const btn = document.getElementById('qBtn');
+  btn.classList.toggle('active', on);
+  btn.textContent = on ? '👁️ 顯示全部答案' : '🎯 遮罩自測';
+  document.querySelectorAll('.k').forEach(el => el.classList.remove('rev'));
+}
+document.addEventListener('click', e => {
+  if (document.body.classList.contains('quiz') && e.target.classList.contains('k')) {
+    e.target.classList.toggle('rev');
+  }
+});
+</script>
+</body>
+</html>

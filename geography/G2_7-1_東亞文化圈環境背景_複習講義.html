@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7-1 東亞文化圈形成的環境背景｜地理複習講義</title>
+<style>
+:root {
+  --bg: #f4faf7;
+  --card: #ffffff;
+  --primary: #065f46;
+  --accent: #047857;
+  --accent-soft: #d1fae5;
+  --teal: #0f766e;
+  --danger: #b91c1c;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --border: #cbe3da;
+  --shadow: 0 4px 14px rgba(6, 44, 34, 0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;
+  line-height: 1.7; padding-bottom: 56px;
+}
+.top-nav {
+  background: #062c22; color: #fff; padding: 10px 18px;
+  position: sticky; top: 0; z-index: 100;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+}
+.brand { font-weight: 900; font-size: 0.98rem; display: flex; align-items: center; gap: 8px; }
+.badge-fast { background: #fde047; color: #062c22; font-size: 0.72rem; padding: 2px 9px; border-radius: 999px; font-weight: 900; }
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.nav-links a {
+  color: #fff; text-decoration: none; font-size: 0.82rem; padding: 5px 10px;
+  border-radius: 7px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+}
+.nav-links a.active, .nav-links a:hover { background: #fff; color: #062c22; font-weight: 800; }
+.nav-links a.quiz-jump { background: #1d4ed8; border-color: #60a5fa; font-weight: 800; }
+.nav-links a.quiz-jump:hover { background: #2563eb; color: #fff; }
+.btn-tool {
+  background: #facc15; color: #062c22; border: none; padding: 5px 11px;
+  border-radius: 7px; font-size: 0.82rem; font-weight: 800; cursor: pointer; font-family: inherit;
+}
+.btn-tool.active { background: #ef4444; color: #fff; }
+.btn-print {
+  background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+  padding: 5px 10px; border-radius: 7px; font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.container { max-width: 1040px; margin: 22px auto; padding: 0 16px; }
+.banner {
+  background: linear-gradient(135deg, #062c22 0%, #065f46 58%, #047857 100%);
+  color: #fff; border-radius: 16px; padding: 22px 26px; margin-bottom: 22px;
+  border-left: 6px solid #fde047; box-shadow: 0 8px 22px rgba(6,44,34,0.18);
+}
+.banner .meta { font-size: 0.82rem; color: #a7f3d0; font-weight: 700; margin-bottom: 4px; }
+.banner h1 { font-size: 1.55rem; font-weight: 900; margin-bottom: 6px; }
+.banner p { font-size: 0.93rem; opacity: 0.94; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px 22px; margin-bottom: 20px; box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 1.15rem; font-weight: 900; color: var(--primary);
+  margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent-soft);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.src-tag { background: #062c22; color: #fde047; font-size: 0.74rem; padding: 3px 10px; border-radius: 6px; font-weight: 700; }
+.svg-wrap { width: 100%; overflow-x: auto; margin-bottom: 10px; }
+svg.board {
+  width: 100%; min-width: 780px; height: auto; display: block;
+  border-radius: 12px; border: 6px solid #8c6239; background: #1e352f;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+}
+ul.pts { padding-left: 20px; margin: 6px 0 10px; }
+ul.pts li { margin-bottom: 6px; font-size: 0.94rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 10px 0; }
+th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+th { background: #d1fae5; color: #065f46; font-weight: 800; }
+tr:nth-child(even) td { background: #f8fdfb; }
+.k { background: #fef08a; color: #854d0e; padding: 1px 6px; border-radius: 4px; font-weight: 800; transition: 0.15s; }
+body.quiz .k { background: #334155; color: transparent; cursor: pointer; user-select: none; }
+body.quiz .k:hover { background: #475569; }
+body.quiz .k.rev { background: #dcfce7; color: #166534; }
+.trap-box {
+  background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid var(--danger);
+  border-radius: 10px; padding: 12px 16px; margin-top: 12px; font-size: 0.92rem; line-height: 1.75;
+}
+.tip-box {
+  background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 5px solid var(--accent);
+  border-radius: 10px; padding: 11px 15px; margin-top: 10px; font-size: 0.91rem;
+}
+details.qa {
+  border: 1px solid var(--border); border-radius: 9px; padding: 10px 14px;
+  margin-bottom: 8px; background: #f8fdfb;
+}
+details.qa summary { font-weight: 800; cursor: pointer; color: var(--primary); font-size: 0.95rem; }
+details.qa p { margin-top: 7px; color: #1e3a8a; font-weight: 700; font-size: 0.92rem; }
+.bottom-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.action-btn {
+  flex: 1; min-width: 220px; text-align: center; padding: 13px 16px; border-radius: 12px;
+  font-weight: 800; font-size: 0.96rem; text-decoration: none; display: inline-block;
+}
+.action-quiz { background: #1d4ed8; color: #fff; }
+.action-quiz:hover { background: #1e40af; }
+.action-next { background: #047857; color: #fff; }
+.action-next:hover { background: #065f46; }
+@media print {
+  .top-nav, .bottom-actions { display: none; }
+  body { background: #fff; }
+  .card { box-shadow: none; page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="brand">
+    <span class="badge-fast">📖 龍騰版複習講義</span>
+    <span>高二上三段地理（二）</span>
+  </div>
+  <div class="nav-links">
+    <a href="./index.html">← 地理首頁</a>
+    <a href="./G2_6-1_臺灣自然環境的特殊性_複習講義.html">6-1 自然環境</a>
+    <a href="./G2_6-2_臺灣的多元族群_複習講義.html">6-2 多元族群</a>
+    <a href="./G2_6-3_移民文化與臺灣經濟探究_複習講義.html">6-3 文化經濟</a>
+    <a href="./G2_7-1_東亞文化圈環境背景_複習講義.html" class="active">7-1 東亞環境</a>
+    <a href="./G2_7-2_東亞經濟崛起與轉型_複習講義.html">7-2 經濟轉型</a>
+    <a href="./G2_7-3_東亞人口環境與區域合作_複習講義.html">7-3 人口合作</a>
+    <a href="./G2_7-1_東亞文化圈環境背景_互動測驗.html" class="quiz-jump">📝 本節測驗</a>
+    <button class="btn-tool" id="qBtn" onclick="toggleQ()">🎯 遮罩自測</button>
+    <button class="btn-print" onclick="window.print()">🖨️ 列印</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="banner">
+    <div class="meta">115-1 高二上三段｜龍騰地理（二）第 7 章 p.157～162（含活動 7-1）</div>
+    <h1>7-1 東亞文化圈形成的環境背景</h1>
+    <p>理解東亞半封閉天然屏障、中國三級階梯與秦嶺淮河、季風氣候「雨熱同期」與日本海冬季豪雪、黑潮親潮漁場，以及漢字儒家稻作文化圈的空間脈絡。</p>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>壹、全景架構圖（SVG 黑板速覽）</span>
+      <span class="src-tag">依龍騰地理（二）課綱整理</span>
+    </div>
+    <div class="svg-wrap">
+      <svg class="board" viewBox="0 0 980 330" xmlns="http://www.w3.org/2000/svg">
+  <text x="24" y="34" fill="#ffe066" font-size="19" font-weight="900">7-1 東亞文化圈形成的環境背景（自然屏障 × 季風稻作 × 文化圈要素）</text>
+  <line x1="20" y1="46" x2="960" y2="46" stroke="rgba(255,255,255,0.28)" stroke-dasharray="6,4"/>
+  <rect x="20" y="60" width="315" height="250" rx="10" fill="rgba(255,255,255,0.06)" stroke="#ffe066"/>
+  <text x="34" y="86" fill="#ffe066" font-size="15" font-weight="800">一、東亞地形與天然屏障</text>
+  <text x="34" y="112" fill="#8ce99a" font-size="12.5">• 範圍：中、日、南韓、北韓、蒙古、臺</text>
+  <text x="34" y="134" fill="#e2e8f0" font-size="12.5">• 半封閉屏障：西青藏高原＆沙漠、</text>
+  <text x="42" y="152" fill="#e2e8f0" font-size="12.5">  北蒙古高原、東太平洋→獨立文化圈</text>
+  <text x="34" y="176" fill="#ffe066" font-size="12.5" font-weight="700">• 中國：西高東低「三級階梯」</text>
+  <text x="42" y="196" fill="#e2e8f0" font-size="12">  利大河東流與海洋水氣深入內陸</text>
+  <text x="34" y="218" fill="#7dd3fc" font-size="12.5">• 日本：板塊交界多火山地震(溫泉木構)</text>
+  <text x="34" y="238" fill="#7dd3fc" font-size="12.5">• 朝鮮半島：古老安定地塊、東北高西南低</text>
+  <text x="34" y="258" fill="#ff99ac" font-size="12.5">• 蒙古＆西北：深居內陸乾燥→遊牧文化</text>
+
+  <rect x="350" y="60" width="305" height="250" rx="10" fill="rgba(255,255,255,0.06)" stroke="#8ce99a"/>
+  <text x="364" y="86" fill="#8ce99a" font-size="15" font-weight="800">二、季風氣候與洋流</text>
+  <text x="364" y="112" fill="#ffe066" font-size="12.5" font-weight="700">• 成因：最大陸地×最大海洋海陸差異</text>
+  <text x="364" y="134" fill="#8ce99a" font-size="12.5">• 優勢：「雨熱同期」契合水稻高產</text>
+  <text x="364" y="154" fill="#ff99ac" font-size="12.5">• 缺點：季風年際變化大→水旱災頻繁</text>
+  <text x="364" y="180" fill="#ffe066" font-size="12.5" font-weight="700">• 秦嶺—淮河分界(1月0°C / 750mm)：</text>
+  <text x="372" y="200" fill="#e2e8f0" font-size="12">  以北：溫帶季風、旱作小麥</text>
+  <text x="372" y="218" fill="#e2e8f0" font-size="12">  以南：副熱帶季風、水田稻作</text>
+  <text x="364" y="244" fill="#7dd3fc" font-size="12.5">• 日本海側冬雪：西北季風過海吸濕抬升</text>
+  <text x="364" y="264" fill="#7dd3fc" font-size="12.5">• 北海道漁場：黑潮(暖)×親潮(寒)交會</text>
+
+  <rect x="670" y="60" width="290" height="250" rx="10" fill="rgba(255,255,255,0.06)" stroke="#7dd3fc"/>
+  <text x="684" y="86" fill="#7dd3fc" font-size="15" font-weight="800">三、東亞文化圈與稻作社會</text>
+  <text x="684" y="114" fill="#ffe066" font-size="13" font-weight="700">四大共同文化要素：</text>
+  <text x="692" y="136" fill="#8ce99a" font-size="13" font-weight="800">漢字・儒家・大乘佛教・律令</text>
+  <text x="684" y="160" fill="#e2e8f0" font-size="12.5">• 日常共性：稻米、筷子、茶、農曆節慶</text>
+  <text x="684" y="184" fill="#e2e8f0" font-size="12.5">• 水田水利與換工→群體合作、宗族倫理</text>
+  <text x="684" y="206" fill="#e2e8f0" font-size="12.5">• 本土創新：日本假名/神道、韓國諺文</text>
+  <text x="684" y="230" fill="#ffe066" font-size="12.5" font-weight="700">• 活動 7-1：世界文化圈認識</text>
+  <text x="692" y="250" fill="#e2e8f0" font-size="12">  以語言、宗教、歷史劃分(如東亞、</text>
+  <text x="692" y="268" fill="#e2e8f0" font-size="12">  歐洲、伊斯蘭、印度、拉美文化圈)</text>
+  <text x="692" y="288" fill="#ff99ac" font-size="12">  →重視教育科舉傳統影響現代東亞</text>
+</svg>
+    </div>
+    <div class="tip-box">💡 <strong>複習小撇步</strong>：先看黑板建立「空間與因果邏輯」，再點右上角 <strong>「🎯 遮罩自測」</strong> 把黃色關鍵字蓋起來抽考自己，讀完立刻點下方按鈕刷本節 18 題測驗！</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>貳、東亞自然環境與區域差異</span>
+      <span class="src-tag">p.157～160</span>
+    </div>
+    <table>
+<tr><th>分區</th><th>地形與氣候特徵</th><th>對人文與生計的影響</th></tr>
+<tr><td><strong>中國東部</strong></td><td>地勢<span class="k">西高東低三級階梯</span>；以<span class="k">秦嶺—淮河</span>（1 月 0°C、年雨 750mm）分界，北溫帶季風、南副熱帶季風。</td><td>南稻北麥；季風「<span class="k">雨熱同期</span>」支撐高人口密度，但季風不穩致水旱災頻仍。</td></tr>
+<tr><td><strong>日本列島</strong></td><td>四大板塊交界多火山地震；冬季西北季風經日本海吸濕，於<span class="k">日本海側（裏日本）</span>降豪雪；外海<span class="k">黑潮與親潮</span>交會。</td><td>發展溫泉、抗震木構與防災文化；北海道成世界級漁場、深化海洋飲食；島國利於篩選吸收外來文化。</td></tr>
+<tr><td><strong>朝鮮半島</strong></td><td>古老安定地塊（少火山地震），地勢<span class="k">東北高、西南低</span>，平原集中西部與南部。</td><td>北接東北、南望日本，成為中日之間的文化與地緣「<span class="k">橋梁</span>」。</td></tr>
+<tr><td><strong>蒙古＆西北</strong></td><td>深居內陸＋高山阻隔海洋水氣，屬<span class="k">溫帶草原與乾燥沙漠氣候</span>。</td><td>發展出逐水草而居的<span class="k">遊牧文化</span>（蒙古包、畜牧），與東部農耕圈迥異。</td></tr>
+</table>
+  </section>
+  <section class="card">
+    <div class="card-title">
+      <span>參、東亞文化圈形成與活動 7-1（世界文化圈）</span>
+      <span class="src-tag">p.160～162</span>
+    </div>
+    <ul class="pts">
+<li><strong>半封閉地理單元</strong>：西有青藏高原與塔克拉瑪干沙漠、北有蒙古高原、東臨太平洋，使東亞得以與歐洲、西亞、印度保持相對獨立發展，形成以中華文化為核心的「<span class="k">東亞文化圈（漢字文化圈）</span>」。</li>
+<li><strong>四大共同文化要素</strong>：<span class="k">漢字、儒家思想、大乘佛教、律令制度</span>（外加米食、筷子、茶飲與農曆節慶）。日、韓吸收後皆進行<span class="k">本土化創新</span>（日本假名、神道融合；韓國創制諺文）。</li>
+<li><strong>水田稻作與社會性格</strong>：精耕細作與大規模水利灌溉需要集體協作，與儒家家庭倫理、重視教育（科舉傳統）相輔相成，深刻影響現代東亞高素質人力與升學風氣。</li>
+<li><strong>活動 7-1：世界文化圈的認識</strong>：地理學常依<span class="k">語言、宗教、歷史淵源與生活方式</span>將全球劃分為不同文化圈（東亞、東南亞、印度、伊斯蘭、歐洲、盎格魯美洲、拉丁美洲、漠南非洲等），認識文化圈有助於理解各區價值觀與跨國互動。</li>
+</ul>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>⚠️ 段考高頻陷阱與秒殺重點</span></div>
+    <div class="trap-box">① <strong>秦嶺—淮河兩大指標</strong>：1 月 0°C 等溫線 ＋ 年雨量 750mm 等雨量線（北旱作小麥、南水田稻作）！<br>② <strong>日本冬季多雪的是「日本海側（裏日本）」</strong>，太平洋側冬季處背風側反而晴朗乾燥！<br>③ <strong>朝鮮半島是「古老安定地塊」</strong>，不像日本多火山地震（別被地圖相鄰騙了）！</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>✅ 考前 30 秒自我檢測（點擊展開答案）</span></div>
+    <details class="qa">
+      <summary>1. 東亞文化圈（漢字文化圈）的四大共同要素是什麼？</summary>
+      <p>答：漢字、儒家思想、大乘佛教、律令制度。</p>
+    </details>
+    <details class="qa">
+      <summary>2. 為什麼日本北海道外海會形成世界著名的漁場？</summary>
+      <p>答：黑潮（暖流）與親潮（寒流）交會，海水擾動帶來豐富營養鹽與浮游生物，冷暖魚群匯聚。</p>
+    </details>
+    <details class="qa">
+      <summary>3. 為什麼蒙古國雖位在東亞，卻不是稻作文化而是遊牧文化？</summary>
+      <p>答：因深居歐亞大陸內陸且受高山阻隔，海洋水氣難以到達，呈現溫帶草原與乾燥沙漠氣候。</p>
+    </details>
+    <div class="bottom-actions">
+      <a class="action-btn action-quiz" href="./G2_7-1_東亞文化圈環境背景_互動測驗.html">📝 馬上刷本節 18 題互動測驗 →</a>
+      <a class="action-btn action-next" href="./G2_7-2_東亞經濟崛起與轉型_複習講義.html">前往下一節講義：7-2 經濟轉型 →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+function toggleQ() {
+  document.body.classList.toggle('quiz');
+  const on = document.body.classList.contains('quiz');
+  const btn = document.getElementById('qBtn');
+  btn.classList.toggle('active', on);
+  btn.textContent = on ? '👁️ 顯示全部答案' : '🎯 遮罩自測';
+  document.querySelectorAll('.k').forEach(el => el.classList.remove('rev'));
+}
+document.addEventListener('click', e => {
+  if (document.body.classList.contains('quiz') && e.target.classList.contains('k')) {
+    e.target.classList.toggle('rev');
+  }
+});
+</script>
+</body>
+</html>

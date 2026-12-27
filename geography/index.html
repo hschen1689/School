@@ -71,10 +71,16 @@ main { max-width: 960px; width: 100%; margin: 32px auto; padding: 0 20px; flex: 
 .card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
 .card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
 .card-footer {
-  display: flex; justify-content: space-between; align-items: center;
-  padding-top: 10px; border-top: 1px dashed var(--border); font-size: 0.82rem; color: var(--muted);
+  display: flex; gap: 8px; padding-top: 12px; border-top: 1px dashed var(--border);
 }
-.go { color: var(--accent); font-weight: 800; }
+.btn-link {
+  flex: 1; text-align: center; text-decoration: none; padding: 8px 10px;
+  border-radius: 9px; font-size: 0.84rem; font-weight: 800; transition: 0.15s;
+}
+.btn-note { background: var(--accent-soft); color: var(--accent-dark); border: 1px solid #6ee7b7; }
+.btn-note:hover { background: #a7f3d0; }
+.btn-quiz { background: #1d4ed8; color: #fff; }
+.btn-quiz:hover { background: #1e40af; }
 footer { text-align: center; padding: 18px; font-size: 0.84rem; color: var(--muted); }
 </style>
 </head>
@@ -86,66 +92,84 @@ footer { text-align: center; padding: 18px; font-size: 0.84rem; color: var(--mut
     <a class="top-pill" href="../plan/學習進度總覽.html">📊 學習進度總覽</a>
   </div>
   <div class="badge">115-1 高二上三段｜龍騰地理（二）Ch.6～Ch.7</div>
-  <h1>高中地理（二）三段互動測驗導覽</h1>
-  <p>每小節 18 題精選刷題（練習即時解析／模擬小考）× 10 張秒背閃卡，自動雲端同步錯題本！</p>
+  <h1>高中地理（二）三段複習講義 ＆ 互動測驗</h1>
+  <p>每小節皆附「📖 龍騰版複習講義（SVG黑板＋遮罩自測）」與「📝 18題互動測驗 × 10張閃卡」，先讀再刷效率翻倍！</p>
 </header>
 <main>
     <section class="unit-section">
       <h2 class="unit-title">第 6 章：世界舞臺中的臺灣（p.126～153）</h2>
       <div class="grid">
-        <a class="card" href="./G2_6-1_臺灣自然環境的特殊性_互動測驗.html">
+        <div class="card">
           <div>
-            <span class="tag">6-1</span>
+            <span class="tag">6-1＋活動</span>
             <h3>臺灣自然環境的特殊性</h3>
-            <p>板塊造山、四大海岸、季風焚風與水文土石流災害。</p>
+            <p>板塊造山、四大海岸、季風焚風、水文土石流災害與國家公園永續。</p>
           </div>
-          <div class="card-footer"><span>18 題 × 10 閃卡</span><span class="go">進入測驗 →</span></div>
-        </a>
-        <a class="card" href="./G2_6-2_臺灣的多元族群_互動測驗.html">
+          <div class="card-footer">
+            <a class="btn-link btn-note" href="./G2_6-1_臺灣自然環境的特殊性_複習講義.html">📖 複習講義</a>
+            <a class="btn-link btn-quiz" href="./G2_6-1_臺灣自然環境的特殊性_互動測驗.html">📝 互動測驗</a>
+          </div>
+        </div>
+        <div class="card">
           <div>
-            <span class="tag">6-2</span>
+            <span class="tag">6-2＋活動</span>
             <h3>臺灣的多元族群</h3>
-            <p>南島語族、16 族分布、閩客拓墾地名與新住民移工。</p>
+            <p>南島語族、16 族分布、閩客拓墾地名、眷村、新住民移工與偏見反思。</p>
           </div>
-          <div class="card-footer"><span>18 題 × 10 閃卡</span><span class="go">進入測驗 →</span></div>
-        </a>
-        <a class="card" href="./G2_6-3_移民文化與臺灣經濟探究_互動測驗.html">
+          <div class="card-footer">
+            <a class="btn-link btn-note" href="./G2_6-2_臺灣的多元族群_複習講義.html">📖 複習講義</a>
+            <a class="btn-link btn-quiz" href="./G2_6-2_臺灣的多元族群_互動測驗.html">📝 互動測驗</a>
+          </div>
+        </div>
+        <div class="card">
           <div>
             <span class="tag">6-3＋探究</span>
             <h3>移民文化兼容並蓄 ＆ 臺灣經濟探究</h3>
-            <p>信仰在地化、文化地景融合、戰後經濟四階段與半導體群聚。</p>
+            <p>信仰在地化、文化地景融合、戰後經濟四階段、竹科群聚與微笑曲線。</p>
           </div>
-          <div class="card-footer"><span>18 題 × 10 閃卡</span><span class="go">進入測驗 →</span></div>
-        </a>
+          <div class="card-footer">
+            <a class="btn-link btn-note" href="./G2_6-3_移民文化與臺灣經濟探究_複習講義.html">📖 複習講義</a>
+            <a class="btn-link btn-quiz" href="./G2_6-3_移民文化與臺灣經濟探究_互動測驗.html">📝 互動測驗</a>
+          </div>
+        </div>
       </div>
     </section>
     <section class="unit-section">
       <h2 class="unit-title">第 7 章：東亞文化圈的形成與發展（p.154～183）</h2>
       <div class="grid">
-        <a class="card" href="./G2_7-1_東亞文化圈環境背景_互動測驗.html">
+        <div class="card">
           <div>
-            <span class="tag">7-1</span>
+            <span class="tag">7-1＋活動</span>
             <h3>東亞文化圈形成的環境背景</h3>
-            <p>三級階梯、秦嶺淮河、季風稻作、日本洋流與漢字儒家文化圈。</p>
+            <p>三級階梯、秦嶺淮河、季風稻作、日本洋流與漢字儒家／世界文化圈。</p>
           </div>
-          <div class="card-footer"><span>18 題 × 10 閃卡</span><span class="go">進入測驗 →</span></div>
-        </a>
-        <a class="card" href="./G2_7-2_東亞經濟崛起與轉型_互動測驗.html">
+          <div class="card-footer">
+            <a class="btn-link btn-note" href="./G2_7-1_東亞文化圈環境背景_複習講義.html">📖 複習講義</a>
+            <a class="btn-link btn-quiz" href="./G2_7-1_東亞文化圈環境背景_互動測驗.html">📝 互動測驗</a>
+          </div>
+        </div>
+        <div class="card">
           <div>
-            <span class="tag">7-2</span>
+            <span class="tag">7-2＋活動</span>
             <h3>經濟崛起與轉型的歷程</h3>
-            <p>雁行理論、太平洋工業帶、亞洲四小龍、中國改革開放與產業轉型。</p>
+            <p>雁行理論、太平洋工業帶、亞洲四小龍、日韓中三國轉型與水平競爭。</p>
           </div>
-          <div class="card-footer"><span>18 題 × 10 閃卡</span><span class="go">進入測驗 →</span></div>
-        </a>
-        <a class="card" href="./G2_7-3_東亞人口環境與區域合作_互動測驗.html">
+          <div class="card-footer">
+            <a class="btn-link btn-note" href="./G2_7-2_東亞經濟崛起與轉型_複習講義.html">📖 複習講義</a>
+            <a class="btn-link btn-quiz" href="./G2_7-2_東亞經濟崛起與轉型_互動測驗.html">📝 互動測驗</a>
+          </div>
+        </div>
+        <div class="card">
           <div>
             <span class="tag">7-3＋探究</span>
             <h3>人口與環境問題 ＆ 區域競爭合作</h3>
-            <p>少子超高齡化、跨國沙塵暴與霧霾、RCEP/CPTPP 與海域競合。</p>
+            <p>少子超高齡化、跨國沙塵暴與霧霾、南水北調、RCEP/CPTPP 與海域競合。</p>
           </div>
-          <div class="card-footer"><span>18 題 × 10 閃卡</span><span class="go">進入測驗 →</span></div>
-        </a>
+          <div class="card-footer">
+            <a class="btn-link btn-note" href="./G2_7-3_東亞人口環境與區域合作_複習講義.html">📖 複習講義</a>
+            <a class="btn-link btn-quiz" href="./G2_7-3_東亞人口環境與區域合作_互動測驗.html">📝 互動測驗</a>
+          </div>
+        </div>
       </div>
     </section>
 </main>

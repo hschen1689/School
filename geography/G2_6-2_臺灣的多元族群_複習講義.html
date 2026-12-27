@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6-2 臺灣的多元族群｜地理複習講義</title>
+<style>
+:root {
+  --bg: #f4faf7;
+  --card: #ffffff;
+  --primary: #065f46;
+  --accent: #047857;
+  --accent-soft: #d1fae5;
+  --teal: #0f766e;
+  --danger: #b91c1c;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --border: #cbe3da;
+  --shadow: 0 4px 14px rgba(6, 44, 34, 0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;
+  line-height: 1.7; padding-bottom: 56px;
+}
+.top-nav {
+  background: #062c22; color: #fff; padding: 10px 18px;
+  position: sticky; top: 0; z-index: 100;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+}
+.brand { font-weight: 900; font-size: 0.98rem; display: flex; align-items: center; gap: 8px; }
+.badge-fast { background: #fde047; color: #062c22; font-size: 0.72rem; padding: 2px 9px; border-radius: 999px; font-weight: 900; }
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.nav-links a {
+  color: #fff; text-decoration: none; font-size: 0.82rem; padding: 5px 10px;
+  border-radius: 7px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+}
+.nav-links a.active, .nav-links a:hover { background: #fff; color: #062c22; font-weight: 800; }
+.nav-links a.quiz-jump { background: #1d4ed8; border-color: #60a5fa; font-weight: 800; }
+.nav-links a.quiz-jump:hover { background: #2563eb; color: #fff; }
+.btn-tool {
+  background: #facc15; color: #062c22; border: none; padding: 5px 11px;
+  border-radius: 7px; font-size: 0.82rem; font-weight: 800; cursor: pointer; font-family: inherit;
+}
+.btn-tool.active { background: #ef4444; color: #fff; }
+.btn-print {
+  background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+  padding: 5px 10px; border-radius: 7px; font-size: 0.82rem; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.container { max-width: 1040px; margin: 22px auto; padding: 0 16px; }
+.banner {
+  background: linear-gradient(135deg, #062c22 0%, #065f46 58%, #047857 100%);
+  color: #fff; border-radius: 16px; padding: 22px 26px; margin-bottom: 22px;
+  border-left: 6px solid #fde047; box-shadow: 0 8px 22px rgba(6,44,34,0.18);
+}
+.banner .meta { font-size: 0.82rem; color: #a7f3d0; font-weight: 700; margin-bottom: 4px; }
+.banner h1 { font-size: 1.55rem; font-weight: 900; margin-bottom: 6px; }
+.banner p { font-size: 0.93rem; opacity: 0.94; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px 22px; margin-bottom: 20px; box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 1.15rem; font-weight: 900; color: var(--primary);
+  margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent-soft);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.src-tag { background: #062c22; color: #fde047; font-size: 0.74rem; padding: 3px 10px; border-radius: 6px; font-weight: 700; }
+.svg-wrap { width: 100%; overflow-x: auto; margin-bottom: 10px; }
+svg.board {
+  width: 100%; min-width: 780px; height: auto; display: block;
+  border-radius: 12px; border: 6px solid #8c6239; background: #1e352f;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+}
+ul.pts { padding-left: 20px; margin: 6px 0 10px; }
+ul.pts li { margin-bottom: 6px; font-size: 0.94rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 10px 0; }
+th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+th { background: #d1fae5; color: #065f46; font-weight: 800; }
+tr:nth-child(even) td { background: #f8fdfb; }
+.k { background: #fef08a; color: #854d0e; padding: 1px 6px; border-radius: 4px; font-weight: 800; transition: 0.15s; }
+body.quiz .k { background: #334155; color: transparent; cursor: pointer; user-select: none; }
+body.quiz .k:hover { background: #475569; }
+body.quiz .k.rev { background: #dcfce7; color: #166534; }
+.trap-box {
+  background: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid var(--danger);
+  border-radius: 10px; padding: 12px 16px; margin-top: 12px; font-size: 0.92rem; line-height: 1.75;
+}
+.tip-box {
+  background: #ecfdf5; border: 1px solid #a7f3d0; border-left: 5px solid var(--accent);
+  border-radius: 10px; padding: 11px 15px; margin-top: 10px; font-size: 0.91rem;
+}
+details.qa {
+  border: 1px solid var(--border); border-radius: 9px; padding: 10px 14px;
+  margin-bottom: 8px; background: #f8fdfb;
+}
+details.qa summary { font-weight: 800; cursor: pointer; color: var(--primary); font-size: 0.95rem; }
+details.qa p { margin-top: 7px; color: #1e3a8a; font-weight: 700; font-size: 0.92rem; }
+.bottom-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.action-btn {
+  flex: 1; min-width: 220px; text-align: center; padding: 13px 16px; border-radius: 12px;
+  font-weight: 800; font-size: 0.96rem; text-decoration: none; display: inline-block;
+}
+.action-quiz { background: #1d4ed8; color: #fff; }
+.action-quiz:hover { background: #1e40af; }
+.action-next { background: #047857; color: #fff; }
+.action-next:hover { background: #065f46; }
+@media print {
+  .top-nav, .bottom-actions { display: none; }
+  body { background: #fff; }
+  .card { box-shadow: none; page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="brand">
+    <span class="badge-fast">📖 龍騰版複習講義</span>
+    <span>高二上三段地理（二）</span>
+  </div>
+  <div class="nav-links">
+    <a href="./index.html">← 地理首頁</a>
+    <a href="./G2_6-1_臺灣自然環境的特殊性_複習講義.html">6-1 自然環境</a>
+    <a href="./G2_6-2_臺灣的多元族群_複習講義.html" class="active">6-2 多元族群</a>
+    <a href="./G2_6-3_移民文化與臺灣經濟探究_複習講義.html">6-3 文化經濟</a>
+    <a href="./G2_7-1_東亞文化圈環境背景_複習講義.html">7-1 東亞環境</a>
+    <a href="./G2_7-2_東亞經濟崛起與轉型_複習講義.html">7-2 經濟轉型</a>
+    <a href="./G2_7-3_東亞人口環境與區域合作_複習講義.html">7-3 人口合作</a>
+    <a href="./G2_6-2_臺灣的多元族群_互動測驗.html" class="quiz-jump">📝 本節測驗</a>
+    <button class="btn-tool" id="qBtn" onclick="toggleQ()">🎯 遮罩自測</button>
+    <button class="btn-print" onclick="window.print()">🖨️ 列印</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="banner">
+    <div class="meta">115-1 高二上三段｜龍騰地理（二）第 6 章 p.138～142（含活動 6-2）</div>
+    <h1>6-2 臺灣的多元族群</h1>
+    <p>從南島語族原鄉（16 族原住民族與傳統生態知識 TEK）、明清閩客拓墾空間格局與地名、1949 戰後眷村，到當代新住民與外籍移工生活圈，並反思生活中的族群偏見。</p>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>壹、全景架構圖（SVG 黑板速覽）</span>
+      <span class="src-tag">依龍騰地理（二）課綱整理</span>
+    </div>
+    <div class="svg-wrap">
+      <svg class="board" viewBox="0 0 980 330" xmlns="http://www.w3.org/2000/svg">
+  <text x="24" y="34" fill="#ffe066" font-size="19" font-weight="900">6-2 臺灣的多元族群（四大族群浪潮 × 空間分布 × 多元文化反思）</text>
+  <line x1="20" y1="46" x2="960" y2="46" stroke="rgba(255,255,255,0.28)" stroke-dasharray="6,4"/>
+  <rect x="20" y="60" width="230" height="250" rx="10" fill="rgba(255,255,255,0.06)" stroke="#ffe066"/>
+  <text x="32" y="86" fill="#ffe066" font-size="15" font-weight="800">1. 原住民族(南島語族)</text>
+  <text x="32" y="112" fill="#8ce99a" font-size="12.5">• 臺灣為南島語族擴散原鄉</text>
+  <text x="32" y="132" fill="#e2e8f0" font-size="12.5">  (北臺/南紐/東復活節/西馬達)</text>
+  <text x="32" y="154" fill="#e2e8f0" font-size="12.5">• 官方認定 16 族(阿美族最多)</text>
+  <text x="32" y="174" fill="#e2e8f0" font-size="12.5">• 達悟(蘭嶼飛魚祭TEK)、</text>
+  <text x="32" y="192" fill="#e2e8f0" font-size="12.5">  排灣魯凱(石板屋)、平埔地名</text>
+  <text x="32" y="216" fill="#ff99ac" font-size="12.5">• 原住民保留地＆傳統領域共管</text>
+  <text x="32" y="238" fill="#7dd3fc" font-size="12.5">• 都會原住民(就業教育推拉力)</text>
+
+  <rect x="264" y="60" width="235" height="250" rx="10" fill="rgba(255,255,255,0.06)" stroke="#8ce99a"/>
+  <text x="276" y="86" fill="#8ce99a" font-size="15" font-weight="800">2. 明清漢人(閩＆客)</text>
+  <text x="276" y="114" fill="#ffe066" font-size="13" font-weight="700">空間口訣：</text>
+  <text x="276" y="136" fill="#8ce99a" font-size="13" font-weight="800">海口泉・內山漳・山腳客</text>
+  <text x="276" y="160" fill="#e2e8f0" font-size="12.5">• 客家多居桃竹苗丘陵＆高屏六堆</text>
+  <text x="276" y="180" fill="#e2e8f0" font-size="12.5">  (宗族夥房、伯公土地公信仰)</text>
+  <text x="276" y="204" fill="#ffe066" font-size="12.5" font-weight="700">拓墾地名線索：</text>
+  <text x="276" y="224" fill="#e2e8f0" font-size="12">• 營(左營/新營)＝明鄭軍屯</text>
+  <text x="276" y="242" fill="#e2e8f0" font-size="12">• 股/份/犁(五股/六張犁)＝合股開墾</text>
+  <text x="276" y="260" fill="#e2e8f0" font-size="12">• 柵/城(木柵/土城)＝早期防禦</text>
+  <text x="276" y="278" fill="#e2e8f0" font-size="12">• 平埔音譯：艋舺、北投、打狗、麻豆</text>
+
+  <rect x="513" y="60" width="215" height="250" rx="10" fill="rgba(255,255,255,0.06)" stroke="#7dd3fc"/>
+  <text x="525" y="86" fill="#7dd3fc" font-size="15" font-weight="800">3. 戰後外省移民</text>
+  <text x="525" y="114" fill="#e2e8f0" font-size="12.5">• 1949 前後隨國府遷臺</text>
+  <text x="525" y="136" fill="#ffe066" font-size="12.5" font-weight="700">• 代表聚落：眷村</text>
+  <text x="525" y="158" fill="#e2e8f0" font-size="12">  多位於都市邊緣、營區或車站旁</text>
+  <text x="525" y="180" fill="#e2e8f0" font-size="12">• 融合中國各省飲食與方言</text>
+  <text x="525" y="200" fill="#8ce99a" font-size="12">  (如牛肉麵成為臺灣在地創新)</text>
+  <text x="525" y="224" fill="#e2e8f0" font-size="12">• 今日多轉型文創園區與歷史保存</text>
+
+  <rect x="742" y="60" width="218" height="250" rx="10" fill="rgba(255,255,255,0.06)" stroke="#ff99ac"/>
+  <text x="754" y="86" fill="#ff99ac" font-size="15" font-weight="800">4. 新住民＆外籍移工</text>
+  <text x="754" y="112" fill="#ffe066" font-size="12.5" font-weight="700">• 1990s 起東南亞＆陸配</text>
+  <text x="754" y="132" fill="#e2e8f0" font-size="12">  東南亞籍以「越南」最多</text>
+  <text x="754" y="154" fill="#ffe066" font-size="12.5" font-weight="700">• 外籍移工兩大類：</text>
+  <text x="754" y="174" fill="#e2e8f0" font-size="12">  產業移工(製造營造漁工)</text>
+  <text x="754" y="192" fill="#e2e8f0" font-size="12">  社福移工(家庭看護與長照)</text>
+  <text x="754" y="214" fill="#8ce99a" font-size="12">• 移工生活圈：北車、中壢、</text>
+  <text x="762" y="232" fill="#8ce99a" font-size="12">  臺中東協廣場(文化地景再現)</text>
+  <text x="754" y="256" fill="#ff99ac" font-size="12" font-weight="700">• 活動 6-2：破除刻板印象＆</text>
+  <text x="762" y="274" fill="#ff99ac" font-size="12">  培育雙語新二代文化紅利</text>
+</svg>
+    </div>
+    <div class="tip-box">💡 <strong>複習小撇步</strong>：先看黑板建立「空間與因果邏輯」，再點右上角 <strong>「🎯 遮罩自測」</strong> 把黃色關鍵字蓋起來抽考自己，讀完立刻點下方按鈕刷本節 18 題測驗！</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>貳、臺灣四大族群浪潮與空間特徵</span>
+      <span class="src-tag">p.138～141</span>
+    </div>
+    <table>
+<tr><th>族群浪潮</th><th>時間／來源</th><th>空間分布與文化地景</th></tr>
+<tr><td><strong>原住民族</strong></td><td>數千年前即定居；<span class="k">南島語族</span>擴散原鄉（「出臺灣說」）</td><td>官方認定 <span class="k">16 族</span>（<span class="k">阿美族</span>人口最多）。達悟族居蘭嶼（<span class="k">飛魚祭</span>展現<span class="k">傳統生態知識 TEK</span>）；排灣、魯凱建<span class="k">石板屋</span>；西部平原原為平埔族群（留存艋舺、北投、打狗、麻豆地名）。近年因原鄉就業不足出現「<span class="k">都會原住民</span>」；政府劃設<span class="k">原住民保留地</span>保障土地權。</td></tr>
+<tr><td><strong>明清漢人移民</strong></td><td>17–19 世紀來自福建、廣東</td><td>依抵臺先後與環境適應呈「<span class="k">海口泉、內山漳、山腳客</span>」：泉州多居沿海港口、漳州多居內陸平原、客家多居<span class="k">桃竹苗丘陵</span>與<span class="k">高屏六堆</span>（宗族合院<span class="k">夥房</span>、伯公信仰）。</td></tr>
+<tr><td><strong>戰後移民</strong></td><td>1949 年前後隨國民政府來臺</td><td>集中於都市邊緣、軍營或車站旁形成「<span class="k">眷村</span>」，帶來中國各地麵食方言與生活文化。</td></tr>
+<tr><td><strong>新住民與外籍移工</strong></td><td>1990 年代起（東南亞、中國大陸）</td><td>東南亞婚姻新住民以<span class="k">越南</span>最多；外籍移工分<span class="k">產業移工</span>（製造營造）與<span class="k">社福移工</span>（因應高齡化長照）。交通樞紐（臺北車站、桃園中壢、臺中東協廣場）形成東南亞<span class="k">移工生活圈（族裔飛地）</span>。</td></tr>
+</table>
+  </section>
+  <section class="card">
+    <div class="card-title">
+      <span>參、活動 6-2：隱藏在生活中的偏見與多元文化</span>
+      <span class="src-tag">素養題必考</span>
+    </div>
+    <ul class="pts">
+<li><strong>日常刻板印象的反思</strong>：過去社會常將特定族群標籤化（例如以「外籍新娘」「外勞」等帶有從屬或歧視意味的稱呼，或對原住民、新住民抱持單一職業或語言偏見）。</li>
+<li><strong>正向轉化為國家紅利</strong>：改稱「<span class="k">新住民</span>」「<span class="k">移工</span>」展現平權尊重；將東南亞語言納入國中小母語選修、推動原民語與母語復振，將<span class="k">新住民二代</span>的雙語跨文化背景轉化為臺灣連結東南亞（新南向）的珍貴人才優勢！</li>
+</ul>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>⚠️ 段考高頻陷阱與秒殺重點</span></div>
+    <div class="trap-box">① <strong>南島語族分布四極</strong>：北臺灣、南紐西蘭、東復活節島、西馬達加斯加（涵蓋太平洋與印度洋，不含中國大陸與日本）！<br>② <strong>地名判讀必考</strong>：平埔族音譯（艋舺、北投、打狗、麻豆）vs. 明鄭軍屯（左營、新營、林鳳營）vs. 清代合股開墾（五股、頭份、六張犁）vs. 防禦設施（木柵、土城、頭城）！<br>③ <strong>美濃、內埔是高屏「六堆」客家聚落</strong>，不是荷蘭時期聚落。</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>✅ 考前 30 秒自我檢測（點擊展開答案）</span></div>
+    <details class="qa">
+      <summary>1. 為何語言學與考古學普遍視臺灣為「南島語族」擴散原鄉？</summary>
+      <p>答：臺灣雖面積不大，卻保有南島語系最多樣化、最古老的語言分支，支持由臺灣向東南亞與太平洋擴散的「出臺灣說」。</p>
+    </details>
+    <details class="qa">
+      <summary>2. 「海口泉、內山漳、山腳客」反映何種地理與歷史因素？</summary>
+      <p>答：反映清代漢人抵臺的先後順序（泉漳較早占據沿海與平原，客家較晚轉往丘陵山腳）與原鄉生計技能。</p>
+    </details>
+    <details class="qa">
+      <summary>3. 臺中東協廣場、中壢火車站商圈為何成為移工週末重要聚點？</summary>
+      <p>答：火車站交通便利、易於同鄉集結，逐漸聚集東南亞餐飲、雜貨、匯兌與社群交流，形成文化景觀的空間再現。</p>
+    </details>
+    <div class="bottom-actions">
+      <a class="action-btn action-quiz" href="./G2_6-2_臺灣的多元族群_互動測驗.html">📝 馬上刷本節 18 題互動測驗 →</a>
+      <a class="action-btn action-next" href="./G2_6-3_移民文化與臺灣經濟探究_複習講義.html">前往下一節講義：6-3 文化經濟 →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+function toggleQ() {
+  document.body.classList.toggle('quiz');
+  const on = document.body.classList.contains('quiz');
+  const btn = document.getElementById('qBtn');
+  btn.classList.toggle('active', on);
+  btn.textContent = on ? '👁️ 顯示全部答案' : '🎯 遮罩自測';
+  document.querySelectorAll('.k').forEach(el => el.classList.remove('rev'));
+}
+document.addEventListener('click', e => {
+  if (document.body.classList.contains('quiz') && e.target.classList.contains('k')) {
+    e.target.classList.toggle('rev');
+  }
+});
+</script>
+</body>
+</html>
