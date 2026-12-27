@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高二上三段 數學（三）A 單元 08～10 圖解定義與公式講義</title>
+<style>
+  :root {
+    --bg: #f4f7fc;
+    --card: #ffffff;
+    --hero1: #0c1b3a;
+    --hero2: #18336b;
+    --accent: #1d4ed8;
+    --accent-dark: #1e40af;
+    --accent-soft: #dbeafe;
+    --teal: #0f766e;
+    --teal-soft: #ccfbf1;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --rose: #be123c;
+    --rose-soft: #ffe4e6;
+    --violet: #6d28d9;
+    --violet-soft: #ede9fe;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --border: #d7e2f2;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    padding-bottom: 64px;
+  }
+
+  /* Header */
+  header.hero {
+    background: linear-gradient(135deg, var(--hero1) 0%, var(--hero2) 60%, #2563eb 100%);
+    color: #fff;
+    padding: 30px 18px 32px;
+    text-align: center;
+    border-bottom: 5px solid #60a5fa;
+  }
+  .top-nav {
+    display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .top-pill {
+    color: #fff; text-decoration: none; font-size: 0.84rem; font-weight: 700;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3);
+    padding: 5px 13px; border-radius: 999px; transition: background 0.15s;
+  }
+  .top-pill:hover { background: rgba(255,255,255,0.26); }
+  .badge {
+    display: inline-block; background: rgba(254, 240, 138, 0.2); color: #fef08a;
+    border: 1px solid rgba(254, 240, 138, 0.5); border-radius: 999px;
+    padding: 4px 14px; font-size: 0.84rem; font-weight: 700; margin-bottom: 10px;
+  }
+  header.hero h1 { font-size: 1.85rem; margin-bottom: 6px; letter-spacing: 0.5px; }
+  header.hero p { font-size: 0.96rem; color: rgba(255,255,255,0.88); max-width: 680px; margin: 0 auto; }
+
+  /* Container */
+  .wrap { max-width: 980px; margin: 20px auto 0; padding: 0 16px; }
+
+  /* Sticky Toolbar */
+  .toolbar {
+    position: sticky; top: 8px; z-index: 100;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+    border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 10px 14px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    margin-bottom: 22px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  .toc { display: flex; gap: 6px; flex-wrap: wrap; }
+  .toc a {
+    text-decoration: none; font-size: 0.84rem; font-weight: 700;
+    padding: 5px 12px; border-radius: 999px; transition: transform 0.12s;
+  }
+  .toc a:hover { transform: translateY(-1px); }
+  .toc a.t-u8 { background: var(--accent-soft); color: var(--accent-dark); }
+  .toc a.t-u9 { background: var(--teal-soft); color: var(--teal); }
+  .toc a.t-u10 { background: var(--violet-soft); color: var(--violet); }
+  .toc a.t-sum { background: var(--amber-soft); color: var(--amber); }
+  .tool-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tbtn {
+    border: 1px solid var(--border); background: #f8fafc; color: var(--ink);
+    border-radius: 8px; padding: 5px 11px; font-size: 0.82rem; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+  }
+  .tbtn:hover { background: #e2e8f0; }
+  .tbtn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* Chapter Banner */
+  .chapter-banner {
+    border-radius: 16px; padding: 18px 22px; margin: 28px 0 16px;
+    color: #fff; display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px; scroll-margin-top: 84px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+  }
+  .chapter-banner.u8 { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
+  .chapter-banner.u9 { background: linear-gradient(135deg, #115e59, #0d9488); }
+  .chapter-banner.u10 { background: linear-gradient(135deg, #4c1d95, #7c3aed); }
+  .chapter-banner.sum { background: linear-gradient(135deg, #92400e, #d97706); }
+  .chapter-banner h2 { font-size: 1.38rem; margin-bottom: 3px; }
+  .chapter-banner p { font-size: 0.9rem; opacity: 0.9; }
+  .quiz-link {
+    background: rgba(255,255,255,0.2); color: #fff; text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.4); padding: 7px 14px; border-radius: 10px;
+    font-size: 0.85rem; font-weight: 700; white-space: nowrap;
+  }
+  .quiz-link:hover { background: rgba(255,255,255,0.32); }
+
+  /* Concept Card */
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px 22px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding-bottom: 10px;
+    border-bottom: 2px solid #edf2fa;
+  }
+  .card-head h3 { font-size: 1.15rem; color: var(--hero2); display: flex; align-items: center; gap: 8px; }
+  .num-pill {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 28px; height: 28px; padding: 0 8px; border-radius: 999px;
+    font-size: 0.82rem; font-weight: 800; color: #fff; background: var(--accent);
+  }
+  .u9-num { background: var(--teal); }
+  .u10-num { background: var(--violet); }
+  .tag-mini {
+    font-size: 0.76rem; font-weight: 700; padding: 2px 10px; border-radius: 999px;
+    background: var(--amber-soft); color: var(--amber);
+  }
+  .tag-hot { background: var(--rose-soft); color: var(--rose); }
+
+  /* Two-column layout: SVG left/top, explanation right */
+  .concept-grid {
+    display: grid; grid-template-columns: minmax(280px, 1.05fr) minmax(300px, 1.25fr);
+    gap: 18px; align-items: center;
+  }
+  @media (max-width: 760px) {
+    .concept-grid { grid-template-columns: 1fr; }
+  }
+  .fig-box {
+    background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px;
+    padding: 12px; text-align: center;
+  }
+  .fig-box svg { width: 100%; height: auto; max-width: 420px; display: block; margin: 0 auto; }
+  .fig-cap { font-size: 0.8rem; color: var(--muted); margin-top: 6px; font-weight: 600; }
+
+  /* Plain intuition & Formula boxes */
+  .intuition {
+    background: #f0f9ff; border-left: 4px solid #0284c7;
+    border-radius: 0 10px 10px 0; padding: 10px 14px; margin-bottom: 12px;
+    font-size: 0.93rem;
+  }
+  .intuition strong { color: #0369a1; }
+
+  .formula-box {
+    background: #fdfcff; border: 1.5px solid #bfdbfe; border-radius: 12px;
+    padding: 12px 15px; margin-bottom: 12px;
+  }
+  .formula-title {
+    font-size: 0.78rem; font-weight: 800; color: var(--accent-dark);
+    letter-spacing: 0.5px; margin-bottom: 6px; text-transform: uppercase;
+  }
+  .f-row {
+    font-size: 1.04rem; font-weight: 700; color: #0f172a;
+    padding: 4px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  }
+  .f-note { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+
+  /* Math typography helpers */
+  .vec {
+    display: inline-block; position: relative; font-weight: 800; font-style: italic;
+    padding: 0 1px;
+  }
+  .vec::before {
+    content: "→"; position: absolute; top: -0.68em; left: 50%; transform: translateX(-50%);
+    font-size: 0.65em; font-style: normal; font-weight: 700; line-height: 1;
+  }
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 3px; font-size: 0.9em; line-height: 1.25;
+  }
+  .frac .num { border-bottom: 1.6px solid currentColor; padding: 0 4px 1px; }
+  .frac .den { padding: 1px 4px 0; }
+  .det {
+    display: inline-grid; grid-template-columns: auto auto; column-gap: 10px; row-gap: 2px;
+    border-left: 2px solid #0f172a; border-right: 2px solid #0f172a;
+    padding: 2px 8px; vertical-align: middle; text-align: center;
+    font-size: 0.92em; line-height: 1.3; margin: 0 3px; background: #fff;
+  }
+
+  /* Mini Example */
+  .ex-box {
+    background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px;
+    padding: 10px 14px; font-size: 0.9rem; color: #14532d;
+  }
+  .ex-box strong { color: #15803d; }
+
+  /* Tip / Trap */
+  .trap-box {
+    background: var(--rose-soft); border-left: 4px solid var(--rose);
+    border-radius: 0 10px 10px 0; padding: 10px 14px; margin-top: 10px;
+    font-size: 0.88rem; color: #881337;
+  }
+
+  /* Mask mode (自測遮蔽公式) */
+  body.mask-mode .mask {
+    background: #cbd5e1 !important; color: transparent !important;
+    border-radius: 6px; padding: 1px 6px; cursor: pointer; user-select: none;
+    transition: background 0.15s;
+  }
+  body.mask-mode .mask * { color: transparent !important; border-color: transparent !important; background: transparent !important; }
+  body.mask-mode .mask:hover { background: #94a3b8 !important; }
+  body.mask-mode .mask.revealed {
+    background: #fef9c3 !important; color: inherit !important;
+  }
+  body.mask-mode .mask.revealed * { color: inherit !important; border-color: currentColor !important; }
+
+  /* Multi-column mini cards */
+  .three-col {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;
+    margin-top: 10px;
+  }
+  .mini-card {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px;
+  }
+  .mini-card h4 { font-size: 0.95rem; margin-bottom: 6px; color: var(--hero2); }
+  .mini-card p { font-size: 0.86rem; color: #334155; }
+
+  /* Summary Table */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%; border-collapse: collapse; font-size: 0.9rem; background: #fff;
+    border-radius: 10px; overflow: hidden;
+  }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: middle; }
+  th { background: #eff6ff; color: var(--hero2); font-weight: 800; }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  /* Bottom CTA */
+  .cta-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 14px;
+  }
+  .cta-card {
+    display: block; text-decoration: none; background: #fff; border: 1.5px solid var(--border);
+    border-radius: 12px; padding: 14px 16px; color: var(--ink); font-weight: 700;
+    transition: transform 0.14s, border-color 0.14s;
+  }
+  .cta-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .cta-card span { display: block; font-size: 0.8rem; color: var(--muted); font-weight: 500; margin-top: 3px; }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 28px; }
+
+  @media print {
+    body { background: #fff; padding-bottom: 0; }
+    .toolbar, .top-nav, .quiz-link, .cta-grid { display: none !important; }
+    .card, .chapter-banner { break-inside: avoid; box-shadow: none; }
+    header.hero { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="top-nav">
+    <a class="top-pill" href="./index.html">← 數學三段導覽</a>
+    <a class="top-pill" href="../plan/三段期末考範圍總覽.html">📑 三段範圍表</a>
+    <a class="top-pill" href="../index.html">🏠 各科總首頁</a>
+  </div>
+  <div class="badge">115-1 高二上三段｜龍騰數學（三）A 單元 08～10</div>
+  <h1>📐 平面向量 × 聯立方程式｜圖解定義與公式講義</h1>
+  <p>用「看圖就懂」的方式把三個單元的定義、幾何意義與必考公式一次打通，告別死背！</p>
+</header>
+
+<div class="wrap">
+  <!-- Sticky Toolbar -->
+  <div class="toolbar">
+    <nav class="toc">
+      <a class="t-u8" href="#u8">單元 08 平面向量</a>
+      <a class="t-u9" href="#u9">單元 09 向量的運算</a>
+      <a class="t-u10" href="#u10">單元 10 聯立方程式</a>
+      <a class="t-sum" href="#summary">⚡ 考前總表＆陷阱</a>
+    </nav>
+    <div class="tool-btns">
+      <button class="tbtn" id="btn-mask" onclick="toggleMask()">🙈 遮蔽公式自測</button>
+      <button class="tbtn" onclick="window.print()">🖨️ 列印講義</button>
+    </div>
+  </div>
+
+  <!-- ==================== 單元 08 ==================== -->
+  <div class="chapter-banner u8" id="u8">
+    <div>
+      <h2>📘 單元 08：平面向量（課本 p.135）</h2>
+      <p>核心主軸：什麼是向量？怎麼加減伸縮？怎麼用「分點、重心、線性組合」定位平面上的點？</p>
+    </div>
+    <a class="quiz-link" href="./M3A_U8_平面向量_互動測驗.html">去刷 U8 測驗 →</a>
+  </div>
+
+  <!-- 8-1 -->
+  <article class="card">
+    <div class="card-head">
+      <h3><span class="num-pill">8-1</span> 向量的定義、坐標表示與單位向量</h3>
+      <span class="tag-mini">基礎必懂</span>
+    </div>
+    <div class="concept-grid">
+      <div class="fig-box">
+        <svg viewBox="0 0 360 230" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+            </marker>
+            <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+            </marker>
+            <marker id="arrGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+            </marker>
+          </defs>
+          <!-- Grid -->
+          <g stroke="#e2e8f0" stroke-width="1">
+            <line x1="40" y1="30" x2="40" y2="200"/><line x1="90" y1="30" x2="90" y2="200"/>
+            <line x1="140" y1="30" x2="140" y2="200"/><line x1="190" y1="30" x2="190" y2="200"/>
+            <line x1="240" y1="30" x2="240" y2="200"/><line x1="290" y1="30" x2="290" y2="200"/>
+            <line x1="30" y1="50" x2="330" y2="50"/><line x1="30" y1="100" x2="330" y2="100"/>
+            <line x1="30" y1="150" x2="330" y2="150"/><line x1="30" y1="190" x2="330" y2="190"/>
+          </g>
+          <!-- Axes -->
+          <line x1="30" y1="190" x2="335" y2="190" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrGray)"/>
+          <line x1="40" y1="205" x2="40" y2="22" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrGray)"/>
+          <text x="338" y="194" font-size="12" fill="#475569" font-weight="700">x</text>
+          <text x="36" y="16" font-size="12" fill="#475569" font-weight="700">y</text>
+
+          <!-- Right triangle legs -->
+          <line x1="90" y1="150" x2="260" y2="150" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5,4"/>
+          <line x1="260" y1="150" x2="260" y2="60" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5,4"/>
+          <rect x="248" y="138" width="12" height="12" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+
+          <!-- Vector AB -->
+          <line x1="90" y1="150" x2="255" y2="63" stroke="#1d4ed8" stroke-width="3.2" marker-end="url(#arrBlue)"/>
+          <!-- Unit vector u -->
+          <line x1="90" y1="150" x2="132" y2="128" stroke="#0f766e" stroke-width="4" marker-end="url(#arrTeal)"/>
+
+          <!-- Points -->
+          <circle cx="90" cy="150" r="4.5" fill="#1e293b"/>
+          <circle cx="260" cy="60" r="4.5" fill="#1d4ed8"/>
+
+          <!-- Labels -->
+          <text x="58" y="170" font-size="12" fill="#1e293b" font-weight="700">起點 A(x₁, y₁)</text>
+          <text x="235" y="47" font-size="12" fill="#1d4ed8" font-weight="700">終點 B(x₂, y₂)</text>
+          <text x="155" y="170" font-size="12" fill="#b45309" font-weight="700">Δx = x₂ − x₁</text>
+          <text x="266" y="110" font-size="12" fill="#b45309" font-weight="700">Δy = y₂ − y₁</text>
+          <text x="148" y="92" font-size="13" fill="#1d4ed8" font-weight="800">AB = (Δx, Δy)</text>
+          <text x="115" y="116" font-size="11.5" fill="#0f766e" font-weight="800">單位向量 u (長=1)</text>
+        </svg>
+        <div class="fig-cap">向量就是「從起點走到終點的位移」，長度就是畢氏定理斜邊！</div>
+      </div>
+
+      <div>
+        <div class="intuition">
+          <strong>白話理解：</strong>向量是「<strong>有大小（長度）又有方向</strong>」的箭頭。不管箭頭平移到哪裡，只要「往右走幾格、往上走幾格」一樣，就是<strong>同一個向量</strong>！
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">必背公式（點擊遮蔽可自測）</div>
+          <div class="f-row">1. 坐標表示：<span class="vec">AB</span> = <span class="mask">(x₂ − x₁, y₂ − y₁)</span> <span class="f-note">（口訣：終點減起點）</span></div>
+          <div class="f-row">2. 向量長度：|<span class="vec">AB</span>| = <span class="mask">√[(x₂ − x₁)² + (y₂ − y₁)²]</span></div>
+          <div class="f-row">3. 同向單位向量：<span class="vec">u</span> = <span class="mask"><span class="frac"><span class="num"><span class="vec">v</span></span><span class="den">|<span class="vec">v</span>|</span></span></span> <span class="f-note">（反向加負號 −<span class="vec">v</span>/|<span class="vec">v</span>|）</span></div>
+        </div>
+        <div class="ex-box">
+          <strong>秒懂範例：</strong>A(2, −3)、B(−1, 1) ⇒ <span class="vec">AB</span> = (−1−2, 1−(−3)) = <b>(−3, 4)</b>；長度 = √(9+16) = <b>5</b>；同向單位向量 = <b>(−3/5, 4/5)</b>。
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 8-2 -->
+  <article class="card">
+    <div class="card-head">
+      <h3><span class="num-pill">8-2</span> 向量的加減法、係數積與平行條件</h3>
+      <span class="tag-mini tag-hot">減法口訣必考</span>
+    </div>
+    <div class="concept-grid">
+      <div class="fig-box">
+        <svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#1d4ed8"/></marker>
+            <marker id="aR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#be123c"/></marker>
+            <marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#0f766e"/></marker>
+          </defs>
+          <!-- Left: Addition & Parallelogram -->
+          <rect x="6" y="8" width="178" height="204" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="95" y="27" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">加法：首尾相接 / 平行四邊形</text>
+          <!-- Parallelogram dashed -->
+          <line x1="30" y1="165" x2="72" y2="85" stroke="#0f766e" stroke-width="2.5" marker-end="url(#aG)"/>
+          <line x1="72" y1="85" x2="162" y2="85" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="30" y1="165" x2="120" y2="165" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#aB)"/>
+          <line x1="120" y1="165" x2="162" y2="85" stroke="#0f766e" stroke-width="2.5" marker-end="url(#aG)"/>
+          <line x1="30" y1="165" x2="158" y2="88" stroke="#be123c" stroke-width="3" marker-end="url(#aR)"/>
+          <text x="20" y="182" font-size="11.5" font-weight="700" fill="#1e293b">A</text>
+          <text x="122" y="182" font-size="11.5" font-weight="700" fill="#1e293b">B</text>
+          <text x="166" y="84" font-size="11.5" font-weight="700" fill="#1e293b">C</text>
+          <text x="62" y="79" font-size="11.5" font-weight="700" fill="#1e293b">D</text>
+          <text x="70" y="181" font-size="11.5" font-weight="700" fill="#1d4ed8">a</text>
+          <text x="148" y="132" font-size="11.5" font-weight="700" fill="#0f766e">b</text>
+          <text x="90" y="118" font-size="12" font-weight="800" fill="#be123c">a + b</text>
+          <text x="95" y="202" text-anchor="middle" font-size="11" fill="#475569">對角頂點和相等：A+C = B+D</text>
+
+          <!-- Right: Subtraction -->
+          <rect x="196" y="8" width="178" height="204" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="285" y="27" text-anchor="middle" font-size="12.5" font-weight="800" fill="#be123c">減法：同起點，指向前面終點！</text>
+          <line x1="220" y1="165" x2="270" y2="75" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#aB)"/>
+          <line x1="220" y1="165" x2="345" y2="145" stroke="#0f766e" stroke-width="2.6" marker-end="url(#aG)"/>
+          <line x1="348" y1="144" x2="275" y2="77" stroke="#be123c" stroke-width="3.2" marker-end="url(#aR)"/>
+          <text x="210" y="180" font-size="11.5" font-weight="700" fill="#1e293b">A (同起點)</text>
+          <text x="266" y="65" font-size="12" font-weight="800" fill="#1d4ed8">B</text>
+          <text x="352" y="152" font-size="12" font-weight="800" fill="#0f766e">C</text>
+          <text x="315" y="102" font-size="12" font-weight="800" fill="#be123c">CB</text>
+          <text x="285" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">AB − AC = CB</text>
+        </svg>
+        <div class="fig-cap">左圖：首尾相接直接連；右圖：同起點相減，箭頭指向「被減數」的終點 B！</div>
+      </div>
+
+      <div>
+        <div class="intuition">
+          <strong>白話理解：</strong>坐標加減就像「x 歸 x、y 歸 y」分開算；乘上實數 t 就是把箭頭<strong>伸縮 t 倍</strong>（t &lt; 0 會反轉方向）。兩向量平行 ⇔ 箭頭方向相同或相反 ⇔ x、y 分量成比例！
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">必背公式與判別</div>
+          <div class="f-row">1. 拆解口訣：<span class="vec">AB</span> + <span class="vec">BC</span> = <span class="mask"><span class="vec">AC</span></span> ｜ <span class="vec">AB</span> − <span class="vec">AC</span> = <span class="mask"><span class="vec">CB</span></span></div>
+          <div class="f-row">2. 平行四邊形 ABCD 第四頂點：<span class="mask">A + C = B + D</span></div>
+          <div class="f-row">3. 兩非零向量平行（<span class="vec">a</span> // <span class="vec">b</span>）：<span class="mask"><span class="vec">b</span> = t<span class="vec">a</span> ⇔ x₁y₂ − x₂y₁ = 0</span></div>
+        </div>
+        <div class="ex-box">
+          <strong>秒懂範例：</strong><span class="vec">a</span> = (2, k) 與 <span class="vec">b</span> = (6, −9) 平行 ⇒ 2(−9) − 6k = 0 ⇒ <b>k = −3</b>。
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 8-3 -->
+  <article class="card">
+    <div class="card-head">
+      <h3><span class="num-pill">8-3</span> 分點公式、三點共線與重心</h3>
+      <span class="tag-mini tag-hot">段考超高頻</span>
+    </div>
+    <div class="concept-grid">
+      <div class="fig-box">
+        <svg viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="b1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#1d4ed8"/></marker>
+            <marker id="r1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#be123c"/></marker>
+          </defs>
+          <!-- Left: Section Formula -->
+          <rect x="6" y="6" width="192" height="218" rx="10" fill="#fff" stroke="#e2e8f0"/>
+          <text x="102" y="25" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">分點公式：交叉相乘！</text>
+          <line x1="30" y1="65" x2="178" y2="115" stroke="#334155" stroke-width="2.2"/>
+          <!-- Vectors from O -->
+          <line x1="88" y1="192" x2="33" y2="70" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#b1)"/>
+          <line x1="88" y1="192" x2="174" y2="118" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#b1)"/>
+          <line x1="88" y1="192" x2="115" y2="98" stroke="#be123c" stroke-width="3" marker-end="url(#r1)"/>
+          <!-- Cross arcs -->
+          <path d="M 65 70 Q 95 50 128 84" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="3,2"/>
+          <circle cx="30" cy="65" r="4" fill="#1d4ed8"/>
+          <circle cx="178" cy="115" r="4" fill="#1d4ed8"/>
+          <circle cx="117" cy="94" r="4.5" fill="#be123c"/>
+          <circle cx="88" cy="192" r="4" fill="#1e293b"/>
+          <text x="16" y="62" font-size="12" font-weight="800" fill="#1d4ed8">A</text>
+          <text x="182" y="119" font-size="12" font-weight="800" fill="#1d4ed8">B</text>
+          <text x="122" y="88" font-size="12.5" font-weight="800" fill="#be123c">P</text>
+          <text x="84" y="210" font-size="12" font-weight="800" fill="#1e293b">O</text>
+          <text x="68" y="75" font-size="12" font-weight="800" fill="#d97706">m</text>
+          <text x="150" y="99" font-size="12" font-weight="800" fill="#0f766e">n</text>
+          <text x="102" y="162" font-size="11" font-weight="700" fill="#be123c">離誰近，誰權重越大</text>
+
+          <!-- Right: Centroid -->
+          <rect x="206" y="6" width="168" height="218" rx="10" fill="#fff" stroke="#e2e8f0"/>
+          <text x="290" y="25" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f766e">三角形重心 G (2 : 1)</text>
+          <polygon points="290,48 224,182 356,182" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+          <!-- Medians -->
+          <line x1="290" y1="48" x2="290" y2="182" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="224" y1="182" x2="323" y2="115" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="356" y1="182" x2="257" y2="115" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <circle cx="290" cy="137" r="5" fill="#be123c"/>
+          <text x="285" y="42" font-size="12" font-weight="800" fill="#1e293b">A</text>
+          <text x="212" y="192" font-size="12" font-weight="800" fill="#1e293b">B</text>
+          <text x="358" y="192" font-size="12" font-weight="800" fill="#1e293b">C</text>
+          <text x="297" y="135" font-size="12.5" font-weight="800" fill="#be123c">G</text>
+          <text x="296" y="96" font-size="11" font-weight="700" fill="#0f766e">2</text>
+          <text x="296" y="166" font-size="11" font-weight="700" fill="#0f766e">1</text>
+          <text x="290" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">GA + GB + GC = 0</text>
+        </svg>
+        <div class="fig-cap">記法：P 越靠近 A（m 小、n 大），A 的權重 n/(m+n) 就越大，所以要「交叉相乘」！</div>
+      </div>
+
+      <div>
+        <div class="intuition">
+          <strong>白話理解：</strong>把線段 AB 想成翹翹板，支點 P 離 A 越近，A 端分配到的比例就越重。而只要 <strong>A、B、P 三點共線</strong>，兩個係數加起來一定剛好等於 <strong>1</strong>！
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">必背公式</div>
+          <div class="f-row">1. 分點公式（AP : PB = m : n）：<span class="vec">OP</span> = <span class="mask"><span class="frac"><span class="num">n<span class="vec">OA</span> + m<span class="vec">OB</span></span><span class="den">m + n</span></span></span></div>
+          <div class="f-row">2. 三點共線（<span class="vec">OP</span> = x<span class="vec">OA</span> + y<span class="vec">OB</span>）：<span class="mask">x + y = 1</span> <span class="f-note">（若在線段 AB 上，加 x≥0, y≥0）</span></div>
+          <div class="f-row">3. 重心 G：<span class="vec">OG</span> = <span class="mask"><span class="frac"><span class="num"><span class="vec">OA</span> + <span class="vec">OB</span> + <span class="vec">OC</span></span><span class="den">3</span></span></span> ｜ <span class="mask"><span class="vec">GA</span> + <span class="vec">GB</span> + <span class="vec">GC</span> = <span class="vec">0</span></span></div>
+        </div>
+        <div class="ex-box">
+          <strong>秒懂範例：</strong>A(1, −2)、B(6, 8)，AP : PB = 2 : 3 ⇒ P = (3A + 2B)/5 = <b>(3, 2)</b>。
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 8-4 -->
+  <article class="card">
+    <div class="card-head">
+      <h3><span class="num-pill">8-4</span> 平面向量基本定理與線性組合區域</h3>
+      <span class="tag-mini">斜坐標概念</span>
+    </div>
+    <div class="concept-grid">
+      <div class="fig-box">
+        <svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="ar84" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#1d4ed8"/></marker>
+          </defs>
+          <!-- Parallelogram OACB: O(55,175), A(225,175), B(115,55), C(285,55) -->
+          <polygon points="55,175 225,175 285,55 115,55" fill="#dbeafe" fill-opacity="0.55" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <!-- Inner Triangle OAB -->
+          <polygon points="55,175 225,175 115,55" fill="#fde68a" fill-opacity="0.72" stroke="#d97706" stroke-width="2"/>
+          <!-- Diagonal AB -->
+          <line x1="225" y1="175" x2="115" y2="55" stroke="#be123c" stroke-width="2.5"/>
+          <!-- Base vectors -->
+          <line x1="55" y1="175" x2="220" y2="175" stroke="#1d4ed8" stroke-width="3" marker-end="url(#ar84)"/>
+          <line x1="55" y1="175" x2="113" y2="60" stroke="#1d4ed8" stroke-width="3" marker-end="url(#ar84)"/>
+          <!-- Labels -->
+          <text x="40" y="188" font-size="12.5" font-weight="800" fill="#1e293b">O</text>
+          <text x="230" y="188" font-size="12.5" font-weight="800" fill="#1d4ed8">A (1, 0)</text>
+          <text x="92" y="45" font-size="12.5" font-weight="800" fill="#1d4ed8">B (0, 1)</text>
+          <text x="288" y="52" font-size="12" font-weight="700" fill="#1e40af">C (1, 1)</text>
+          <text x="108" y="145" font-size="12" font-weight="800" fill="#92400e">△OAB 內部</text>
+          <text x="108" y="160" font-size="10.5" font-weight="700" fill="#92400e">x&gt;0, y&gt;0, x+y&lt;1</text>
+          <text x="195" y="95" font-size="11.5" font-weight="800" fill="#1e40af">平行四邊形</text>
+          <text x="195" y="110" font-size="10.5" font-weight="700" fill="#1e40af">0≤x≤1, 0≤y≤1</text>
+          <text x="172" y="128" font-size="11" font-weight="800" fill="#be123c" transform="rotate(47 172 128)">線段 AB：x+y=1</text>
+        </svg>
+        <div class="fig-cap">把 OA、OB 當成新的斜坐標軸，(x, y) 決定點 P 落在哪一塊區域！</div>
+      </div>
+
+      <div>
+        <div class="intuition">
+          <strong>白話理解：</strong>只要兩個向量 <span class="vec">a</span>、<span class="vec">b</span> 不平行，平面上<strong>任何向量</strong>都能唯一寫成 x<span class="vec">a</span> + y<span class="vec">b</span>（把 (x, y) 當成沿著兩條斜軸走的步數）。
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">區域判別速查（<span class="vec">OP</span> = x<span class="vec">OA</span> + y<span class="vec">OB</span>）</div>
+          <div class="f-row">• 平行四邊形 OACB 內部含邊界：<span class="mask">0 ≤ x ≤ 1 且 0 ≤ y ≤ 1</span></div>
+          <div class="f-row">• △OAB 內部（不含邊界）：<span class="mask">x &gt; 0, y &gt; 0 且 x + y &lt; 1</span></div>
+          <div class="f-row">• 直線 AB 上：<span class="mask">x + y = 1</span></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 單元 09 ==================== -->
+  <div class="chapter-banner u9" id="u9">
+    <div>
+      <h2>📗 單元 09：平面向量的運算（課本 p.161）</h2>
+      <p>核心主軸：內積（垂直＆夾角）、正射影、柯西不等式、行列式面積、直線法向量與點線距！</p>
+    </div>
+    <a class="quiz-link" href="./M3A_U9_平面向量的運算_互動測驗.html">去刷 U9 測驗 →</a>
+  </div>
+
+  <!-- 9-1 -->
+  <article class="card">
+    <div class="card-head">
+      <h3><span class="num-pill u9-num">9-1</span> 向量內積的雙公式、夾角與垂直</h3>
+      <span class="tag-mini tag-hot">全章靈魂</span>
+    </div>
+    <div class="concept-grid">
+      <div class="fig-box">
+        <svg viewBox="0 0 380 185" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="mT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#0f766e"/></marker>
+            <marker id="mB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#1d4ed8"/></marker>
+          </defs>
+          <!-- Acute -->
+          <rect x="6" y="8" width="116" height="168" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+          <text x="64" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">銳角 (θ &lt; 90°)</text>
+          <line x1="24" y1="125" x2="104" y2="125" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#mB)"/>
+          <line x1="24" y1="125" x2="80" y2="62" stroke="#0f766e" stroke-width="2.6" marker-end="url(#mT)"/>
+          <path d="M 48 125 A 24 24 0 0 0 40 107" fill="none" stroke="#15803d" stroke-width="2"/>
+          <text x="52" y="114" font-size="11" font-weight="700" fill="#15803d">θ</text>
+          <text x="64" y="158" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">a · b &gt; 0</text>
+
+          <!-- Right -->
+          <rect x="132" y="8" width="116" height="168" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="190" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">垂直 (θ = 90°)</text>
+          <line x1="156" y1="125" x2="230" y2="125" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#mB)"/>
+          <line x1="156" y1="125" x2="156" y2="55" stroke="#0f766e" stroke-width="2.6" marker-end="url(#mT)"/>
+          <rect x="156" y="111" width="14" height="14" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>
+          <text x="190" y="158" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">a · b = 0</text>
+
+          <!-- Obtuse -->
+          <rect x="258" y="8" width="116" height="168" rx="10" fill="#fff1f2" stroke="#fda4af"/>
+          <text x="316" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="#be123c">鈍角 (θ &gt; 90°)</text>
+          <line x1="306" y1="125" x2="364" y2="125" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#mB)"/>
+          <line x1="306" y1="125" x2="270" y2="68" stroke="#0f766e" stroke-width="2.6" marker-end="url(#mT)"/>
+          <path d="M 326 125 A 20 20 0 0 0 295 108" fill="none" stroke="#be123c" stroke-width="2"/>
+          <text x="309" y="103" font-size="11" font-weight="700" fill="#be123c">θ</text>
+          <text x="316" y="158" text-anchor="middle" font-size="13" font-weight="800" fill="#be123c">a · b &lt; 0</text>
+        </svg>
+        <div class="fig-cap">內積算出來的是一個「數字（純量）」，正負號直接告訴你兩向量夾角是銳角、直角還是鈍角！</div>
+      </div>
+
+      <div>
+        <div class="intuition">
+          <strong>白話理解：</strong>內積有兩副面孔——「幾何面孔」看長度與夾角，「坐標面孔」把 x 相乘加 y 相乘。<strong>兩者相等</strong>就是求夾角 cosθ 的橋梁！
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">必背公式</div>
+          <div class="f-row">1. 內積雙公式：<span class="vec">a</span> · <span class="vec">b</span> = <span class="mask">|<span class="vec">a</span>||<span class="vec">b</span>|cosθ = x₁x₂ + y₁y₂</span></div>
+          <div class="f-row">2. 垂直充要條件：<span class="vec">a</span> ⊥ <span class="vec">b</span> ⇔ <span class="mask"><span class="vec">a</span> · <span class="vec">b</span> = 0（x₁x₂ + y₁y₂ = 0）</span></div>
+          <div class="f-row">3. 長度平方展開：|<span class="vec">a</span> ± <span class="vec">b</span>|² = <span class="mask">|<span class="vec">a</span>|² ± 2(<span class="vec">a</span>·<span class="vec">b</span>) + |<span class="vec">b</span>|²</span></div>
+        </div>
+        <div class="trap-box">
+          ⚠️ <strong>注意：</strong>內積沒有結合律！(<span class="vec">a</span>·<span class="vec">b</span>)<span class="vec">c</span> 平行 <span class="vec">c</span>，而 <span class="vec">a</span>(<span class="vec">b</span>·<span class="vec">c</span>) 平行 <span class="vec">a</span>，兩者通常不相等！
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 9-2 -->
+  <article class="card">
+    <div class="card-head">
+      <h3><span class="num-pill u9-num">9-2</span> 正射影（手電筒垂直照影子）</h3>
+      <span class="tag-mini tag-hot">易漏平方</span>
+    </div>
+    <div class="concept-grid">
+      <div class="fig-box">
+        <svg viewBox="0 0 360 215" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="pB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#1d4ed8"/></marker>
+            <marker id="pT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#0f766e"/></marker>
+            <marker id="pO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#ea580c"/></marker>
+          </defs>
+          <!-- Sun / Light rays -->
+          <text x="180" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#d97706">☀️ 垂直光線往下照</text>
+          <line x1="120" y1="32" x2="120" y2="54" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="3,2"/>
+          <line x1="190" y1="32" x2="190" y2="54" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="3,2"/>
+          <line x1="255" y1="32" x2="255" y2="54" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="3,2"/>
+
+          <!-- Vector b (ground) -->
+          <line x1="45" y1="162" x2="325" y2="162" stroke="#1d4ed8" stroke-width="3" marker-end="url(#pB)"/>
+          <!-- Vector a -->
+          <line x1="45" y1="162" x2="208" y2="68" stroke="#0f766e" stroke-width="3.2" marker-end="url(#pT)"/>
+          <!-- Drop perpendicular -->
+          <line x1="212" y1="65" x2="212" y2="162" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4"/>
+          <rect x="200" y="150" width="12" height="12" fill="none" stroke="#64748b" stroke-width="1.5"/>
+          <!-- Projection vector -->
+          <line x1="45" y1="162" x2="207" y2="162" stroke="#ea580c" stroke-width="5.5" marker-end="url(#pO)"/>
+
+          <!-- Angle arc -->
+          <path d="M 85 162 A 40 40 0 0 0 79 142" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+          <text x="92" y="150" font-size="12" font-weight="700" fill="#0f766e">θ</text>
+
+          <text x="115" y="102" font-size="13.5" font-weight="800" fill="#0f766e">a</text>
+          <text x="308" y="182" font-size="13.5" font-weight="800" fill="#1d4ed8">b (地面)</text>
+          <text x="128" y="186" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ea580c">a 在 b 上的正射影（影子向量）</text>
+          <text x="128" y="203" text-anchor="middle" font-size="11" fill="#64748b">長度 = |a| |cosθ| = |a·b| / |b|</text>
+        </svg>
+        <div class="fig-cap">把 b 當作地面，a 在 b 上投下的「橘色影子」就是正射影！</div>
+      </div>
+
+      <div>
+        <div class="intuition">
+          <strong>白話理解：</strong>「正射影」是<strong>向量</strong>（影子本身，有方向），「正射影長」才是<strong>數字</strong>（影子的長度）。記住：投到誰身上，分母就是誰的長度！
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">必背公式（分母差別要看清！）</div>
+          <div class="f-row">1. <span class="vec">a</span> 在 <span class="vec">b</span> 上的<strong>正射影（向量）</strong>：<span class="mask"><span class="frac"><span class="num"><span class="vec">a</span> · <span class="vec">b</span></span><span class="den">|<span class="vec">b</span>|²</span></span> <span class="vec">b</span></span></div>
+          <div class="f-row">2. <span class="vec">a</span> 在 <span class="vec">b</span> 上的<strong>正射影長（純量）</strong>：<span class="mask"><span class="frac"><span class="num">|<span class="vec">a</span> · <span class="vec">b</span>|</span><span class="den">|<span class="vec">b</span>|</span></span></span></div>
+        </div>
+        <div class="ex-box">
+          <strong>秒懂範例：</strong><span class="vec">a</span> = (4, 2) 在 <span class="vec">b</span> = (1, 1) 上的正射影：<span class="vec">a</span>·<span class="vec">b</span> = 6，|<span class="vec">b</span>|² = 2 ⇒ (6/2)(1, 1) = <b>(3, 3)</b>。
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 9-3 -->
+  <article class="card">
+    <div class="card-head">
+      <h3><span class="num-pill u9-num">9-3</span> 柯西不等式與行列式面積公式</h3>
+      <span class="tag-mini tag-hot">求極值＆面積神器</span>
+    </div>
+    <div class="concept-grid">
+      <div class="fig-box">
+        <svg viewBox="0 0 380 210" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="cB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#1d4ed8"/></marker>
+            <marker id="cT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#0f766e"/></marker>
+          </defs>
+          <!-- Left: Cauchy intuition -->
+          <rect x="6" y="8" width="180" height="194" rx="10" fill="#fff" stroke="#e2e8f0"/>
+          <text x="96" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="#6d28d9">柯西不等式由來</text>
+          <text x="96" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">|u·v| = |u||v| |cosθ|</text>
+          <rect x="26" y="68" width="140" height="32" rx="8" fill="#ede9fe" stroke="#c4b5fd"/>
+          <text x="96" y="89" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">因為 |cosθ| ≤ 1</text>
+          <text x="96" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">所以 |u|²|v|² ≥ (u·v)²</text>
+          <line x1="26" y1="138" x2="166" y2="138" stroke="#e2e8f0"/>
+          <text x="96" y="158" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be123c">等號成立條件：</text>
+          <text x="96" y="177" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">cosθ = ±1 ⇔ u // v</text>
+          <text x="96" y="193" text-anchor="middle" font-size="11" fill="#64748b">(x/a = y/b 成比例)</text>
+
+          <!-- Right: Area -->
+          <rect x="194" y="8" width="180" height="194" rx="10" fill="#fff" stroke="#e2e8f0"/>
+          <text x="284" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">平行四邊形 vs 三角形面積</text>
+          <polygon points="212,158 318,158 358,74 252,74" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+          <polygon points="212,158 318,158 252,74" fill="#fef08a" fill-opacity="0.75"/>
+          <line x1="318" y1="158" x2="252" y2="74" stroke="#b45309" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <line x1="212" y1="158" x2="313" y2="158" stroke="#1d4ed8" stroke-width="2.8" marker-end="url(#cB)"/>
+          <line x1="212" y1="158" x2="250" y2="79" stroke="#0f766e" stroke-width="2.8" marker-end="url(#cT)"/>
+          <text x="262" y="174" font-size="11.5" font-weight="800" fill="#1d4ed8">a = (x₁, y₁)</text>
+          <text x="200" y="112" font-size="11.5" font-weight="800" fill="#0f766e">b</text>
+          <text x="260" y="138" font-size="11" font-weight="800" fill="#92400e">△ = 一半!</text>
+          <text x="284" y="194" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">平行四邊形 = |x₁y₂ − x₂y₁|</text>
+        </svg>
+        <div class="fig-cap">左圖：柯西不等式就是「|cosθ| ≤ 1」的平方變身；右圖：三角形面積別忘記乘 1/2！</div>
+      </div>
+
+      <div>
+        <div class="formula-box">
+          <div class="formula-title">必背公式</div>
+          <div class="f-row">1. 柯西不等式：<span class="mask">(a² + b²)(x² + y²) ≥ (ax + by)²</span></div>
+          <div class="f-row"><span class="f-note">　等號成立 ⇔ <span class="mask">x/a = y/b（兩向量平行）</span></span></div>
+          <div class="f-row">2. 平行四邊形面積：<span class="mask">|x₁y₂ − x₂y₁|</span> ＝ <span class="mask">√(|<span class="vec">a</span>|²|<span class="vec">b</span>|² − (<span class="vec">a</span>·<span class="vec">b</span>)²)</span></div>
+          <div class="f-row">3. 三角形面積：<span class="mask"><span class="frac"><span class="num">1</span><span class="den">2</span></span> |x₁y₂ − x₂y₁|</span></div>
+        </div>
+        <div class="ex-box">
+          <strong>秒懂範例：</strong>已知 x² + y² = 10，求 3x + y 最大值 ⇒ (3²+1²)(x²+y²) ≥ (3x+y)² ⇒ 100 ≥ (3x+y)² ⇒ 最大值 <b>10</b>。
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 9-4 -->
+  <article class="card">
+    <div class="card-head">
+      <h3><span class="num-pill u9-num">9-4</span> 直線法向量、方向向量與點到直線距離</h3>
+      <span class="tag-mini">幾何應用必考</span>
+    </div>
+    <div class="concept-grid">
+      <div class="fig-box">
+        <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="dB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#1d4ed8"/></marker>
+            <marker id="dR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#be123c"/></marker>
+            <marker id="dT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#0f766e"/></marker>
+          </defs>
+          <!-- Line L -->
+          <line x1="25" y1="168" x2="335" y2="90" stroke="#1e293b" stroke-width="2.6"/>
+          <text x="235" y="138" font-size="12" font-weight="800" fill="#1e293b">L : ax + by + c = 0</text>
+          <!-- Direction vector v along L -->
+          <line x1="65" y1="158" x2="142" y2="139" stroke="#0f766e" stroke-width="3.2" marker-end="url(#dT)"/>
+          <text x="85" y="176" font-size="11.5" font-weight="800" fill="#0f766e">方向向量 v = (b, −a)</text>
+          <!-- Normal vector n perpendicular to L -->
+          <line x1="155" y1="135" x2="138" y2="68" stroke="#1d4ed8" stroke-width="3" marker-end="url(#dB)"/>
+          <rect x="142" y="125" width="10" height="10" fill="none" stroke="#1d4ed8" stroke-width="1.5" transform="rotate(-14 155 135)"/>
+          <text x="58" y="64" font-size="11.5" font-weight="800" fill="#1d4ed8">法向量 n = (a, b) ⊥ L</text>
+          <!-- Point P and distance d -->
+          <circle cx="235" cy="40" r="4.5" fill="#be123c"/>
+          <text x="245" y="44" font-size="12" font-weight="800" fill="#be123c">P(x₀, y₀)</text>
+          <line x1="235" y1="45" x2="253" y2="110" stroke="#be123c" stroke-width="2.4" stroke-dasharray="4,3"/>
+          <text x="252" y="80" font-size="13" font-weight="800" fill="#be123c">d</text>
+        </svg>
+        <div class="fig-cap">ax + by + c = 0 的係數 (a, b) 直接就是垂直於直線的「法向量」！</div>
+      </div>
+
+      <div>
+        <div class="intuition">
+          <strong>白話理解：</strong>點到直線距離的分子是「<strong>把點代入直線取絕對值</strong>」，分母是「<strong>法向量的長度</strong>」。求兩平行線距離前，一定要先把 x、y 係數化成一模一樣！
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">必背公式</div>
+          <div class="f-row">1. 法向量 <span class="vec">n</span> = <span class="mask">(a, b)</span> ｜ 方向向量 <span class="vec">v</span> = <span class="mask">(b, −a) 或 (−b, a)</span></div>
+          <div class="f-row">2. 點 P(x₀, y₀) 到直線 L 距離：d = <span class="mask"><span class="frac"><span class="num">|ax₀ + by₀ + c|</span><span class="den">√(a² + b²)</span></span></span></div>
+          <div class="f-row">3. 兩平行線距離（先同係數 a, b）：d = <span class="mask"><span class="frac"><span class="num">|c₁ − c₂|</span><span class="den">√(a² + b²)</span></span></span></div>
+        </div>
+        <div class="trap-box">
+          ⚠️ <strong>超高頻陷阱：</strong>L₁：6x + 8y − 3 = 0 與 L₂：3x + 4y + 6 = 0，<strong>不能</strong>直接 |6−(−3)|！要先將 L₂ 乘 2 變成 6x + 8y + 12 = 0，再算 |12−(−3)|/10 = <b>3/2</b>。
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== 單元 10 ==================== -->
+  <div class="chapter-banner u10" id="u10">
+    <div>
+      <h2>📙 單元 10：二元一次聯立方程式（課本 p.186）</h2>
+      <p>核心主軸：二階行列式計算與四大性質、克拉瑪公式、兩直線「相交／重合／平行」參數討論！</p>
+    </div>
+    <a class="quiz-link" href="./M3A_U10_二元一次聯立方程式_互動測驗.html">去刷 U10 測驗 →</a>
+  </div>
+
+  <!-- 10-1 -->
+  <article class="card">
+    <div class="card-head">
+      <h3><span class="num-pill u10-num">10-1</span> 二階行列式的定義與四大性質</h3>
+      <span class="tag-mini">大數速算必備</span>
+    </div>
+    <div class="concept-grid">
+      <div class="fig-box">
+        <svg viewBox="0 0 360 205" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="xB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#1d4ed8"/></marker>
+            <marker id="xR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#be123c"/></marker>
+          </defs>
+          <!-- Determinant brackets -->
+          <line x1="75" y1="32" x2="75" y2="155" stroke="#1e293b" stroke-width="3.5"/>
+          <line x1="215" y1="32" x2="215" y2="155" stroke="#1e293b" stroke-width="3.5"/>
+          <!-- Cross arrows -->
+          <line x1="115" y1="68" x2="176" y2="125" stroke="#1d4ed8" stroke-width="3" marker-end="url(#xB)"/>
+          <line x1="178" y1="68" x2="117" y2="125" stroke="#be123c" stroke-width="3" marker-end="url(#xR)"/>
+          <!-- Entries -->
+          <circle cx="110" cy="62" r="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+          <circle cx="182" cy="130" r="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+          <circle cx="182" cy="62" r="18" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+          <circle cx="110" cy="130" r="18" fill="#ffe4e6" stroke="#be123c" stroke-width="1.5"/>
+          <text x="110" y="68" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a8a">a</text>
+          <text x="182" y="136" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a8a">d</text>
+          <text x="182" y="68" text-anchor="middle" font-size="18" font-weight="800" fill="#9f1239">b</text>
+          <text x="110" y="136" text-anchor="middle" font-size="18" font-weight="800" fill="#9f1239">c</text>
+
+          <!-- Result -->
+          <text x="235" y="102" font-size="20" font-weight="800" fill="#1e293b">=</text>
+          <text x="256" y="102" font-size="20" font-weight="800" fill="#1d4ed8">ad</text>
+          <text x="285" y="102" font-size="20" font-weight="800" fill="#be123c">− bc</text>
+
+          <!-- Legend -->
+          <text x="180" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">藍色主對角線 (＋)</text>
+          <text x="180" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#be123c">紅色副對角線 (－)</text>
+        </svg>
+        <div class="fig-cap">記法：左上×右下（正）減去 右上×左下（負），絕對值剛好是平行四邊形面積！</div>
+      </div>
+
+      <div>
+        <div class="formula-box">
+          <div class="formula-title">行列式四大必考性質</div>
+          <div class="f-row">1. <strong>轉置（行列互換）</strong>：<span class="mask">值完全不變</span></div>
+          <div class="f-row">2. <strong>兩列（或兩行）互換</strong>：<span class="mask">值變號（乘 −1）</span>；若成比例則值為 <span class="mask">0</span></div>
+          <div class="f-row">3. <strong>提公因數</strong>：單列乘 k 提 <span class="mask">k</span>；<strong>兩列都乘 k 提 <span class="mask">k²</span></strong>！</div>
+          <div class="f-row">4. <strong>列運算（某列 k 倍加到另一列）</strong>：<span class="mask">值完全不變！</span></div>
+        </div>
+        <div class="ex-box">
+          <strong>大數速算範例：</strong><span class="det"><span>2025</span><span>2026</span><span>2027</span><span>2028</span></span> → 第 2 列減第 1 列得 <span class="det"><span>2025</span><span>2026</span><span>2</span><span>2</span></span> → 第 2 行減第 1 行得 <span class="det"><span>2025</span><span>1</span><span>2</span><span>0</span></span> = <b>−2</b>！
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 10-2 -->
+  <article class="card">
+    <div class="card-head">
+      <h3><span class="num-pill u10-num">10-2</span> 克拉瑪公式（欄位替換圖解）</h3>
+      <span class="tag-mini">一看就背起來</span>
+    </div>
+    <div class="concept-grid">
+      <div class="fig-box">
+        <svg viewBox="0 0 380 205" xmlns="http://www.w3.org/2000/svg">
+          <text x="190" y="22" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e293b">方程組：a₁x + b₁y = c₁  與  a₂x + b₂y = c₂</text>
+
+          <!-- Delta -->
+          <rect x="12" y="40" width="108" height="118" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="66" y="60" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">Δ (分母)</text>
+          <rect x="26" y="72" width="36" height="72" rx="6" fill="#dbeafe"/>
+          <rect x="70" y="72" width="36" height="72" rx="6" fill="#ccfbf1"/>
+          <text x="44" y="100" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">a₁</text>
+          <text x="44" y="130" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">a₂</text>
+          <text x="88" y="100" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">b₁</text>
+          <text x="88" y="130" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">b₂</text>
+
+          <!-- Delta x -->
+          <rect x="136" y="40" width="108" height="118" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+          <text x="190" y="60" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">Δx (換 x 欄)</text>
+          <rect x="150" y="72" width="36" height="72" rx="6" fill="#fef08a" stroke="#d97706" stroke-width="1.5"/>
+          <rect x="194" y="72" width="36" height="72" rx="6" fill="#ccfbf1"/>
+          <text x="168" y="100" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">c₁</text>
+          <text x="168" y="130" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">c₂</text>
+          <text x="212" y="100" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">b₁</text>
+          <text x="212" y="130" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">b₂</text>
+
+          <!-- Delta y -->
+          <rect x="260" y="40" width="108" height="118" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+          <text x="314" y="60" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">Δy (換 y 欄)</text>
+          <rect x="274" y="72" width="36" height="72" rx="6" fill="#dbeafe"/>
+          <rect x="318" y="72" width="36" height="72" rx="6" fill="#fef08a" stroke="#d97706" stroke-width="1.5"/>
+          <text x="292" y="100" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">a₁</text>
+          <text x="292" y="130" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">a₂</text>
+          <text x="336" y="100" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">c₁</text>
+          <text x="336" y="130" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">c₂</text>
+
+          <text x="190" y="186" text-anchor="middle" font-size="13.5" font-weight="800" fill="#6d28d9">當 Δ ≠ 0 時：x = Δx / Δ ， y = Δy / Δ</text>
+        </svg>
+        <div class="fig-cap">口訣：「求誰，就把常數欄 (c₁, c₂) 塞進誰那一欄！」</div>
+      </div>
+
+      <div>
+        <div class="intuition">
+          <strong>白話理解：</strong>寫克拉瑪公式前，記得先把方程式整理成標準式 <strong>ax + by = c</strong>（常數 c 放右邊！），接著把常數欄取代 x 欄就是 Δx、取代 y 欄就是 Δy。
+        </div>
+        <div class="formula-box">
+          <div class="formula-title">必背公式與秒解技巧</div>
+          <div class="f-row">1. 唯一解公式（Δ ≠ 0）：<span class="mask">x = Δx / Δ ， y = Δy / Δ</span></div>
+          <div class="f-row">2. 齊次方程組（c₁ = c₂ = 0）有<strong>非零解</strong> ⇔ <span class="mask">Δ = 0</span></div>
+          <div class="f-row">3. 變數代換：原解 (x₀, y₀)，遇到換成 (u−1, 2v) ⇒ 直接令 <span class="mask">u−1 = x₀, 2v = y₀</span></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 10-3 -->
+  <article class="card">
+    <div class="card-head">
+      <h3><span class="num-pill u10-num">10-3</span> 聯立方程式的 3 種幾何解討論</h3>
+      <span class="tag-mini tag-hot">參數 k 必考題</span>
+    </div>
+    <div class="fig-box" style="margin-bottom: 14px;">
+      <svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg" style="max-width: 660px;">
+        <!-- Case 1: Intersecting -->
+        <rect x="8" y="8" width="198" height="174" rx="12" fill="#f0fdf4" stroke="#86efac"/>
+        <text x="107" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="#15803d">① 恰有一解（交於一點）</text>
+        <line x1="36" y1="122" x2="178" y2="54" stroke="#1d4ed8" stroke-width="2.6"/>
+        <line x1="36" y1="58" x2="178" y2="118" stroke="#0f766e" stroke-width="2.6"/>
+        <circle cx="107" cy="88" r="5" fill="#be123c"/>
+        <text x="107" y="148" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">Δ ≠ 0</text>
+        <text x="107" y="168" text-anchor="middle" font-size="11.5" fill="#475569">(a₁/a₂ ≠ b₁/b₂)</text>
+
+        <!-- Case 2: Coincident -->
+        <rect x="221" y="8" width="198" height="174" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+        <text x="320" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1d4ed8">② 無限多解（兩線重合）</text>
+        <line x1="250" y1="122" x2="390" y2="58" stroke="#1d4ed8" stroke-width="5.5" opacity="0.45"/>
+        <line x1="250" y1="122" x2="390" y2="58" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="6,4"/>
+        <text x="320" y="148" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">Δ = Δx = Δy = 0</text>
+        <text x="320" y="168" text-anchor="middle" font-size="11.5" fill="#475569">(a₁/a₂ = b₁/b₂ = c₁/c₂)</text>
+
+        <!-- Case 3: Parallel -->
+        <rect x="434" y="8" width="198" height="174" rx="12" fill="#fff1f2" stroke="#fda4af"/>
+        <text x="533" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="#be123c">③ 無解（兩線平行）</text>
+        <line x1="462" y1="108" x2="602" y2="48" stroke="#1d4ed8" stroke-width="2.6"/>
+        <line x1="462" y1="130" x2="602" y2="70" stroke="#0f766e" stroke-width="2.6"/>
+        <text x="533" y="148" text-anchor="middle" font-size="12.5" font-weight="800" fill="#be123c">Δ = 0，Δx, Δy 不全為 0</text>
+        <text x="533" y="168" text-anchor="middle" font-size="11.5" fill="#475569">(a₁/a₂ = b₁/b₂ ≠ c₁/c₂)</text>
+      </svg>
+    </div>
+    <div class="trap-box" style="margin-top: 0;">
+      🔥 <strong>段考解參數 k 黃金 SOP：</strong>題目問「無解」或「無限多解」時，先算 <strong>Δ = 0</strong> 解出兩個 k 值 → <strong>一定要把兩個 k 值代回原方程組檢驗</strong>！通常一個是「兩線重合（無限多解）」，另一個才是「兩線平行（無解）」，千萬別兩個都選！
+    </div>
+  </article>
+
+  <!-- ==================== 考前總表 ==================== -->
+  <div class="chapter-banner sum" id="summary">
+    <div>
+      <h2>⚡ 考前 1 分鐘必背總表 ＆ 6 大易錯陷阱</h2>
+      <p>進考場前把這張表掃過一遍，把最容易搞混的公式一次分清楚！</p>
+    </div>
+  </div>
+
+  <article class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>容易搞混的兩組觀念</th>
+            <th>左邊公式</th>
+            <th>右邊公式</th>
+            <th>一句話秒分</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>平行 vs 垂直</strong></td>
+            <td>平行：<span class="mask">x₁y₂ − x₂y₁ = 0</span></td>
+            <td>垂直：<span class="mask">x₁x₂ + y₁y₂ = 0</span></td>
+            <td>平行看「交叉相減」，垂直看「內積為 0」</td>
+          </tr>
+          <tr>
+            <td><strong>正射影 vs 正射影長</strong></td>
+            <td>正射影：<span class="mask">(<span class="vec">a</span>·<span class="vec">b</span> / |<span class="vec">b</span>|²) <span class="vec">b</span></span></td>
+            <td>正射影長：<span class="mask">|<span class="vec">a</span>·<span class="vec">b</span>| / |<span class="vec">b</span>|</span></td>
+            <td>向量分母有<strong>平方</strong>，長度沒有平方但要加絕對值</td>
+          </tr>
+          <tr>
+            <td><strong>平行四邊形 vs 三角形面積</strong></td>
+            <td>平行四邊形：<span class="mask">|x₁y₂ − x₂y₁|</span></td>
+            <td>三角形：<span class="mask">(1/2)|x₁y₂ − x₂y₁|</span></td>
+            <td>三角形永遠是平行四邊形的<strong>一半</strong></td>
+          </tr>
+          <tr>
+            <td><strong>行列式單列提 k vs 兩列提 k</strong></td>
+            <td>單列乘 k：提 <span class="mask">k</span></td>
+            <td>兩列都乘 k：提 <span class="mask">k²</span></td>
+            <td>行列式是一列一列提，2 列就要提兩次！</td>
+          </tr>
+          <tr>
+            <td><strong>兩平行線距離</strong></td>
+            <td colspan="2"><span class="mask">d = |c₁ − c₂| / √(a² + b²)</span></td>
+            <td><strong>第一步：先把兩條直線的 (a, b) 化成相同！</strong></td>
+          </tr>
+          <tr>
+            <td><strong>無解 vs 無限多解</strong></td>
+            <td>無解：<span class="mask">Δ = 0，Δx, Δy 不全為 0</span></td>
+            <td>無限多解：<span class="mask">Δ = Δx = Δy = 0</span></td>
+            <td>解出 Δ = 0 的 k 後，<strong>務必代回原式驗算</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cta-grid">
+      <a class="cta-card" href="./M3A_U8_平面向量_互動測驗.html">📘 單元 08 互動測驗<span>16 題觀念刷題 × 10 閃卡</span></a>
+      <a class="cta-card" href="./M3A_U9_平面向量的運算_互動測驗.html">📗 單元 09 互動測驗<span>16 題觀念刷題 × 10 閃卡</span></a>
+      <a class="cta-card" href="./M3A_U10_二元一次聯立方程式_互動測驗.html">📙 單元 10 互動測驗<span>16 題觀念刷題 × 10 閃卡</span></a>
+      <a class="cta-card" href="./M3A_U8-10_段考綜合與易錯題_互動測驗.html">🔥 U8～10 綜合易錯題<span>跨單元整合與陷阱特訓</span></a>
+    </div>
+  </article>
+
+  <footer>Nico 高中數位學習網 · 高二上三段 數學（三）A 圖解講義（支援手機閱讀、遮蔽自測與 A4 列印）</footer>
+</div>
+
+<script>
+  function toggleMask() {
+    const on = document.body.classList.toggle('mask-mode');
+    const btn = document.getElementById('btn-mask');
+    btn.classList.toggle('active', on);
+    btn.textContent = on ? '👁️ 顯示全部公式' : '🙈 遮蔽公式自測';
+    if (!on) {
+      document.querySelectorAll('.mask.revealed').forEach(el => el.classList.remove('revealed'));
+    }
+  }
+  document.addEventListener('click', (e) => {
+    if (!document.body.classList.contains('mask-mode')) return;
+    const m = e.target.closest('.mask');
+    if (m) m.classList.toggle('revealed');
+  });
+</script>
+</body>
+</html>
