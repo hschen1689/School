@@ -1,0 +1,38 @@
+name: 自動更新 Nico 學習進度快照
+
+on:
+  schedule:
+    # 台灣時間 (UTC+8) 每天 12:00、16:00、22:00 對應 UTC 04:00、08:00、14:00
+    - cron: '0 4,8,14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-progress:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Fetch cloud progress and update dashboard
+        run: python scripts/update_progress_snapshot.py
+
+      - name: Commit and push if progress changed
+        run: |
+          if git diff --quiet "plan/學習進度總覽.html"; then
+            echo "進度無變動，本次略過 commit。"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          TS=$(TZ="Asia/Taipei" date +"%Y-%m-%d %H:%M")
+          git add "plan/學習進度總覽.html"
+          git commit -m "自動更新 Nico 學習進度快照 (${TS})"
+          git push
