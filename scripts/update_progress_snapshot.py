@@ -87,7 +87,7 @@ def main() -> int:
     p_days = [k for k, v in (new_snap["plan"].get("days") or {}).items() if isinstance(v, dict) and v.get("done")]
     s_done = [k for k, v in (new_snap["scope"].get("flashKnown") or {}).items() if isinstance(v, dict) and v.get("known")]
     vid_done = [k for k, v in (new_snap["videos"].get("flashKnown") or {}).items() if isinstance(v, dict) and v.get("known")]
-    print(f"Fetched @ {now_tw} (UTC+8): vocab={len(v_days)}/42, plan={len(p_days)}/42, scope={len(s_done)}/61, videos={len(vid_done)}/74, quizzes={len(quizzes)}")
+    print(f"Fetched @ {now_tw} (UTC+8): vocab={len(v_days)}/42, plan={len(p_days)}/42, scope={len(s_done)}/61, videos={len(vid_done)}/75, quizzes={len(quizzes)}")
 
     if old_cmp == new_cmp:
         print("No progress change since last snapshot; skipping file write.")
